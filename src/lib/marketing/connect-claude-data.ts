@@ -9,7 +9,7 @@
  * with a default company and "Also allow these companies"), tools come from
  * the operation registry (ops-read.ts / ops-read-more.ts / ops-write.ts /
  * ops-phase1.ts / ops-phase2.ts / ops-sales.ts — the tool names below are
- * real registry names; 107 tools after codustry/tonbab#1589), writes create
+ * real registry names; 219 tools after codustry/tonbab#1731), writes create
  * drafts (incl. quotation, stock adjustment, stock transfer, delivery note),
  * requests a person approves (leave), the person's own CRM records, or
  * products / warehouses (create, edit, photo), never approve / post / pay, and
@@ -289,8 +289,8 @@ export const claudeSecurity: { key: string; title: Bi; body: Bi }[] = [
     key: "as-you",
     title: { th: "ทำงานในนามคุณ", en: "Acts as you" },
     body: {
-      th: "Claude เห็นและทำได้เท่าที่บทบาทและสิทธิ์ของคุณใน Tonbab อนุญาต ถ้าสิทธิ์ของคุณเปลี่ยน สิ่งที่ Claude ทำได้ก็เปลี่ยนตามทันที เงินเดือน เลขบัตรประชาชน และค่าคอมมิชชันไม่เปิดให้เลย",
-      en: "Claude sees and does only what your Tonbab role and permissions allow. If your permissions change, so does what Claude can do, right away. Salary, ID numbers and commission are never available.",
+      th: "Claude เห็นและทำได้เท่าที่บทบาทและสิทธิ์ของคุณใน Tonbab อนุญาต ถ้าสิทธิ์ของคุณเปลี่ยน สิ่งที่ Claude ทำได้ก็เปลี่ยนตามทันที เงินเดือนรายคน เลขบัตรประชาชน และค่าคอมมิชชันไม่เปิดให้เลย",
+      en: "Claude sees and does only what your Tonbab role and permissions allow. If your permissions change, so does what Claude can do, right away. Individual salaries, ID numbers and commission are never available.",
     },
   },
   {
@@ -305,8 +305,8 @@ export const claudeSecurity: { key: string; title: Bi; body: Bi }[] = [
     key: "drafts",
     title: { th: "ฉบับร่างและคำขอเท่านั้น", en: "Drafts and requests only" },
     body: {
-      th: "เครื่องมือที่เขียนข้อมูลสร้างได้แค่ฉบับร่าง (ใบขอซื้อ ใบตรวจนับ ใบเบิกค่าใช้จ่าย ใบเสนอราคา ใบปรับยอดและใบโอนย้ายสต็อก ใบส่งของ) คำขอที่รอคนอนุมัติ (ใบลา) งาน CRM ของคุณเอง (ลีด อัปเดตงาน ขั้นตอนของดีล) หรือเพิ่มและแก้ไขสินค้าและคลัง คนยังเป็นผู้ตรวจ ส่ง อนุมัติ ลงบัญชี และจ่ายเงินใน Tonbab เสมอ ถ้าการเชื่อมต่อหลุดแล้ว Claude ส่งซ้ำ ระบบบันทึกเพียงครั้งเดียว",
-      en: "Tools that write only create drafts (a purchase request, a stock count, an expense claim, a quotation, a stock adjustment or transfer, a delivery note), requests a person approves (leave), your own CRM work (a lead, a work update, a deal's stage), or add and edit products and warehouses. A person still checks, submits, approves, posts and pays in Tonbab. If a connection drops and Claude sends the same request again, it is saved once.",
+      th: "เครื่องมือที่เขียนข้อมูลสร้างได้แค่ฉบับร่าง (ใบขอซื้อ ใบสั่งซื้อ ใบรับสินค้า ใบตรวจนับ ใบปรับยอดและใบโอนย้ายสต็อก ใบเบิกค่าใช้จ่าย ใบเสนอราคา ใบแจ้งหนี้ บิลซื้อ ใบสำคัญรายวัน ใบส่งของ ใบรับคืน เที่ยววิ่ง ใบตรวจรับงานบริการ ใบเบิกงวดงาน) คำขอที่รอคนอนุมัติ (ใบลา) งาน CRM ของคุณเอง (ลีด อัปเดตงาน ขั้นตอนของดีล) หรือเพิ่มและแก้ไขสินค้าและคลัง คนยังเป็นผู้ตรวจ ส่ง อนุมัติ ลงบัญชี และจ่ายเงินใน Tonbab เสมอ ถ้าการเชื่อมต่อหลุดแล้ว Claude ส่งซ้ำ ระบบบันทึกเพียงครั้งเดียว",
+      en: "Tools that write only create drafts (purchase requests and orders, goods receipts, stock counts, adjustments and transfers, expense claims, quotations, invoices, bills, journal vouchers, delivery notes, returns, trips, service acceptances, progress claims), requests a person approves (leave), your own CRM work (a lead, a work update, a deal's stage), or add and edit products and warehouses. A person still checks, submits, approves, posts and pays in Tonbab. If a connection drops and Claude sends the same request again, it is saved once.",
     },
   },
   {
