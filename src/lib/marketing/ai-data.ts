@@ -35,8 +35,10 @@
  *     ($lib/server/api/oauth.ts), or a company API key as a Bearer header.
  *   - Tools = the operation registry (ops-read.ts / ops-read-more.ts /
  *     ops-write.ts / ops-phase1.ts / ops-phase2.ts / ops-sales.ts /
- *     ops-migration.ts): 107 tools = 70 reads + 21 writes + 16 migration
- *     writes (checked 2026-11-21 after codustry/tonbab#1588 + #1589). Writes
+ *     ops-migration.ts and the ops-*.ts files listed in executor.ts OPS):
+ *     219 tools = 136 reads + 50 writes + 33 migration writes (recounted
+ *     2026-11-29 by running OPS on codustry/tonbab main after #1731; was 107
+ *     = 70 + 21 + 16 on 2026-11-21). Writes
  *     create drafts (PR, stock count, expense claim, quotation, stock
  *     adjustment, stock transfer, delivery note), requests a person approves
  *     (leave), CRM records / updates within the person's CRM scope (company,
@@ -208,115 +210,159 @@ export const aiSafety: { key: string; title: Bi; body: Bi }[] = [
   },
 ];
 
-/** Real counts from the registry (see header): 70 reads + 21 writes + 16 migration writes = 107. */
-export const MCP_TOOL_TOTAL = 107;
-export const MCP_READ_TOTAL = 70;
-/** Everyday writes: drafts, requests a person approves, CRM records and updates. */
-export const MCP_WRITE_TOTAL = 21;
+/** Real counts from the registry (see header): 136 reads + 50 writes + 33 migration writes = 219. */
+export const MCP_TOOL_TOTAL = 219;
+export const MCP_READ_TOTAL = 136;
+/** Everyday writes: drafts, requests a person approves, records inside a person's own scope. */
+export const MCP_WRITE_TOTAL = 50;
 /** Writes that move history from the previous system, inside a migration job a person opens. */
-export const MCP_MIGRATION_TOTAL = 16;
+export const MCP_MIGRATION_TOTAL = 33;
 
 /**
  * What a connected assistant can reach, by area. `tools` = registry ops in
  * that area (the areas add up to MCP_TOOL_TOTAL). `writes` = what it can create
- * or change there.
+ * or change there. Area = registry tag, except: Events joins "account",
+ * Commerce joins "sales", Parties joins "crm", Products joins "stock",
+ * Documents (document flow) joins "accounting", Import issues joins
+ * "migration", Workshop joins "make-service", vehicle tools (Logistics tag)
+ * join "assets-fleet".
  */
 export const mcpCoverage: { key: string; area: Bi; reads: Bi; tools: number; writes?: Bi }[] = [
   {
     key: "accounting",
-    area: { th: "บัญชี", en: "Accounting" },
+    area: { th: "บัญชีและควบคุมต้นทุน", en: "Accounting and cost control" },
     reads: {
-      th: "สรุปยอดขาย ลูกหนี้และเจ้าหนี้ค้างชำระตามอายุ กำไรขาดทุน งบทดลอง บัญชีแยกประเภท ใบแจ้งหนี้ บิลซื้อ ใบเสนอราคา รับ-จ่ายเงิน ผังบัญชี บัญชีธนาคาร (แสดงเลข 4 ตัวท้าย) สินทรัพย์ถาวร รหัส VAT และอัตราภาษีหัก ณ ที่จ่ายที่ใช้บ่อย",
-      en: "Sales summary, receivables and payables aging, profit and loss, trial balance, general ledger, invoices, bills, quotations, receipts and payments, chart of accounts, bank accounts (last 4 digits only), fixed assets, VAT codes and the usual withholding-tax rates",
+      th: "สรุปยอดขาย ลูกหนี้และเจ้าหนี้ค้างชำระตามอายุ กำไรขาดทุน งบทดลอง งบดุล รายงาน VAT บัญชีแยกประเภท ใบสำคัญ ใบแจ้งหนี้ บิลซื้อ ใบเสนอราคา รับ-จ่ายเงิน ผังบัญชี บัญชีธนาคาร (แสดงเลข 4 ตัวท้าย) สินทรัพย์ถาวรและมูลค่าตามบัญชี รหัส VAT และอัตราภาษีหัก ณ ที่จ่าย ปีบัญชีและสถานะการล็อกงวด เงินประกันผลงานคงค้าง เส้นทางเอกสารตั้งแต่ใบเสนอราคาถึงใบเสร็จ และกำไรขาดทุนแยกตามแผนกและศูนย์กำไร พร้อมรายการที่ยังไม่ได้ระบุแผนก",
+      en: "Sales summary, receivables and payables aging, profit and loss, trial balance, balance sheet, VAT report, general ledger, vouchers, invoices, bills, quotations, receipts and payments, chart of accounts, bank accounts (last 4 digits only), fixed assets and book value, VAT codes and withholding-tax rates, fiscal years and period locks, retention balances, the document trail from quotation to receipt, and profit and loss by department and by profit center, with spend not yet assigned to a department",
     },
-    writes: { th: "ฉบับร่างใบเสนอราคา", en: "Draft quotation" },
-    tools: 16,
+    writes: {
+      th: "ฉบับร่างใบเสนอราคา ใบแจ้งหนี้ บิลซื้อ และใบสำคัญรายวัน (คนตรวจและลงบัญชีเอง) และบันทึกกฎจัดสรรค่าใช้จ่ายเข้าแผนก",
+      en: "Draft quotations, invoices, bills and journal vouchers (a person reviews and posts them); save a cost-center allocation rule",
+    },
+    tools: 38,
   },
   {
     key: "stock",
     area: { th: "สินค้าและสต็อก", en: "Products and stock" },
     reads: {
-      th: "สินค้า หน่วยนับ ยอดคงเหลือ คลัง ความเคลื่อนไหว ใบปรับยอดและใบโอนย้าย ล็อต ซีเรียล มูลค่าสต็อก (เฉพาะคนที่เห็นต้นทุน)",
-      en: "Products, units of measure, stock levels, warehouses, movements, stock adjustments and transfers, lots, serials, stock valuation (only for people who can see costs)",
+      th: "สินค้า หน่วยนับ ยอดคงเหลือ คลัง ความเคลื่อนไหว ใบปรับยอดและเหตุผลการปรับยอด ใบโอนย้าย ล็อต ซีเรียล มูลค่าสต็อก (เฉพาะคนที่เห็นต้นทุน)",
+      en: "Products, units of measure, stock levels, warehouses, movements, stock adjustments and their reason codes, transfers, lots, serials, stock valuation (only for people who can see costs)",
     },
     writes: {
       th: "เพิ่มและแก้ไขสินค้า (พร้อมรูปสินค้า) และคลัง ฉบับร่างใบตรวจนับ ใบปรับยอด และใบโอนย้ายสต็อก (คนกดบันทึกเอง)",
       en: "Add and edit products (with a product photo) and warehouses; draft stock counts, stock adjustments and stock transfers (a person posts them)",
     },
-    tools: 19,
+    tools: 20,
   },
   {
     key: "procurement",
-    area: { th: "จัดซื้อ", en: "Purchasing" },
-    reads: { th: "ใบขอซื้อ ใบสั่งซื้อ ใบรับสินค้า", en: "Purchase requests, purchase orders, goods receipts" },
-    writes: { th: "ฉบับร่างใบขอซื้อ", en: "Draft purchase request" },
-    tools: 7,
+    area: { th: "จัดซื้อและสัญญา", en: "Purchasing and contracts" },
+    reads: {
+      th: "ใบขอซื้อ ใบสั่งซื้อ ใบรับสินค้า การนำเข้า (บัตรต้นทุนนำเข้า ค่าใช้จ่ายหน้างาน ใบขนสินค้า และต้นทุนต่อรายการ) ใบตรวจรับงานบริการ และใบเบิกงวดงาน",
+      en: "Purchase requests, purchase orders, goods receipts, imports (the import cost card with charges, customs declarations and landed cost per line), service acceptances and progress claims",
+    },
+    writes: {
+      th: "ฉบับร่างใบขอซื้อ ใบสั่งซื้อ ใบรับสินค้า ใบตรวจรับงานบริการ และใบเบิกงวดงาน แก้ใบขอซื้อ และแนบไฟล์เข้ากับเอกสารที่คุณแก้ไขได้ (คนอนุมัติและบันทึกเอง)",
+      en: "Draft purchase requests, purchase orders, goods receipts, service acceptances and progress claims; edit a purchase request; attach a file to a record you can edit (a person approves and posts)",
+    },
+    tools: 19,
   },
   {
     key: "sales",
     area: { th: "งานขาย", en: "Sales" },
-    reads: { th: "ออเดอร์และใบส่งของ", en: "Sales orders and delivery notes" },
+    reads: { th: "ออเดอร์ ใบส่งของ และรายงานยอดขายหน้าร้านรายวัน", en: "Sales orders, delivery notes and the daily shop sales report" },
     writes: { th: "สร้างและแก้ไขฉบับร่างใบส่งของ (คนออกเอกสารเอง)", en: "Create and edit delivery note drafts (a person issues them)" },
-    tools: 6,
+    tools: 7,
+  },
+  {
+    key: "logistics",
+    area: { th: "การส่งของและขนส่ง", en: "Logistics and shipping" },
+    reads: {
+      th: "การคืนสินค้า รายการหยิบและแพ็ก พัสดุและไทม์ไลน์การติดตาม เที่ยววิ่ง และผู้ให้บริการขนส่ง",
+      en: "Returns, pick and pack lists, shipments and their tracking timeline, trips and carriers",
+    },
+    writes: {
+      th: "ฉบับร่างใบรับคืน ฉบับร่างเที่ยววิ่ง และบันทึกเหตุการณ์ของพัสดุ",
+      en: "Draft returns and trips; add a shipment tracking event",
+    },
+    tools: 12,
   },
   {
     key: "crm",
     area: { th: "ลูกค้า ผู้ขาย และ CRM", en: "Customers, vendors and CRM" },
     reads: {
-      th: "บริษัทคู่ค้า ผู้ติดต่อ ลีด ดีล ไปป์ไลน์และขั้นตอนการขาย กิจกรรม และรายงานไปป์ไลน์ ทั้งมูลค่าดีลที่เปิดอยู่ ยอดคาดการณ์ อัตราปิดการขาย และเหตุผลที่แพ้ดีล (ดีลและลีดเห็นตามสายงานเหมือนในแอป)",
-      en: "Companies, contacts, leads, deals, pipelines and stages, activities, and the pipeline report: open value, forecast, win rate and lost reasons (deals and leads follow your reporting line, like the app)",
+      th: "บริษัทคู่ค้าและสาขา ผู้ติดต่อ ลีด ดีล ไปป์ไลน์และขั้นตอนการขาย กิจกรรม ประกาศประมูลภาครัฐ (e-GP) และรายงานไปป์ไลน์ ทั้งมูลค่าดีลที่เปิดอยู่ ยอดคาดการณ์ อัตราปิดการขาย และเหตุผลที่แพ้ดีล (ดีลและลีดเห็นตามสายงานเหมือนในแอป)",
+      en: "Companies and their branches, contacts, leads, deals, pipelines and stages, activities, public-tender notices (e-GP), and the pipeline report: open value, forecast, win rate and lost reasons (deals and leads follow your reporting line, like the app)",
     },
     writes: {
       th: "ลูกค้า/ผู้ขาย ลีด ดีล กิจกรรม อัปเดตงาน ย้ายขั้นตอนหรือปิดดีลที่คุณดูแลเป็นได้หรือแพ้",
       en: "Customer/vendor, lead, deal, activity, work update; move a deal you're responsible for to another stage, or close it won or lost",
     },
-    tools: 16,
+    tools: 18,
   },
   {
     key: "people",
     area: { th: "บุคลากร", en: "People" },
     reads: {
-      th: "รายชื่อพนักงาน (ข้อมูลติดต่อเท่านั้น) วันลาคงเหลือของฉัน ใบลา ใบเบิกค่าใช้จ่าย ไม่มีเงินเดือนหรือเลขบัตรประชาชน",
-      en: "Employee directory (contact details only), my leave balance, leave requests, expense claims. Never salary or ID numbers",
+      th: "รายชื่อพนักงาน (ข้อมูลติดต่อเท่านั้น) วันลาคงเหลือของฉัน ใบลา ใบเบิกค่าใช้จ่าย เวลาเข้า-ออกงานของฉันและทีม รถส่วนตัวที่ฉันลงทะเบียนไว้ (สำหรับเบิกค่าเดินทาง) ผู้ที่อยู่ในช่วงทดลองงาน ทรัพย์สินที่พนักงานยืมไป และเช็กลิสต์การลาออก ไม่มีเงินเดือน เงินเดือนที่จ่าย หรือเลขบัตรประชาชน",
+      en: "Employee directory (contact details only), my leave balance, leave requests, expense claims, attendance for me and my team, my own registered cars (for mileage claims), people in probation, company items on loan to staff, and the offboarding checklist. Never salary, payroll or ID numbers",
     },
     writes: {
-      th: "ใบลาของตัวเอง (ผู้อนุมัติเป็นคนตัดสิน) และฉบับร่างใบเบิกค่าใช้จ่ายของตัวเอง",
-      en: "Your own leave request (your approver decides) and your own expense claim draft",
+      th: "ใบลาของตัวเอง (ผู้อนุมัติเป็นคนตัดสิน) ยกเลิกใบลาของตัวเอง ฉบับร่างใบเบิกค่าใช้จ่ายของตัวเอง และแนบใบเสร็จ",
+      en: "Your own leave request (your approver decides) and cancelling it, your own expense claim draft, and attaching a receipt",
     },
-    tools: 7,
+    tools: 17,
   },
   {
     key: "make-service",
     area: { th: "การผลิตและงานบริการ", en: "Manufacturing and service" },
     reads: {
-      th: "ใบสั่งผลิต Job Control พร้อมงบและต้นทุน (ต้นทุนเฉพาะคนที่เห็นต้นทุน) สูตรการผลิต (BOM) งานซ่อมบริการ และตารางงานช่าง",
-      en: "Work orders, job controls with budget and cost (cost only for people who can see costs), bills of materials, service jobs and the technician schedule",
+      th: "ใบสั่งผลิต Job Control พร้อมงบ ต้นทุน BOQ ความคืบหน้า งวดวางบิล และเวลาทำงาน (ต้นทุนเฉพาะคนที่เห็นต้นทุน) สูตรการผลิต (BOM) งานซ่อมบริการ ตารางงานช่าง และปฏิทินเวิร์กช็อป",
+      en: "Work orders, job controls with budget, cost, bill of quantities, progress, billing milestones and time logs (cost only for people who can see costs), bills of materials, service jobs, the technician schedule and the workshop calendar",
     },
-    tools: 9,
+    writes: {
+      th: "บันทึกชั่วโมงทำงานของตัวเองในงาน (ผู้จัดการงานอนุมัติ) บันทึกความคืบหน้า แก้ฉบับร่าง BOQ และงวดวางบิล สร้างและแก้ไขงานซ่อมบริการ (พร้อมรูป)",
+      en: "Log your own hours on a job (the job's manager approves), record job progress, edit the draft BOQ and billing milestones, create and update service jobs (with photos)",
+    },
+    tools: 22,
+  },
+  {
+    key: "assets-fleet",
+    area: { th: "ทรัพย์สินและยานพาหนะ", en: "Assets and fleet" },
+    reads: {
+      th: "ทะเบียนทรัพย์สิน ประเภททรัพย์สิน เอกสารที่ใกล้หมดอายุ เลขไมล์และชั่วโมงใช้งาน งานบำรุงรักษาที่ถึงกำหนด ต้นทุนต่อทรัพย์สิน รวมถึงรถ บัตรรถ (บัตรน้ำมัน ทางด่วน) และรายการเติมน้ำมัน",
+      en: "Asset register, asset classes, documents about to expire, meter readings, maintenance that is due, cost per asset, plus vehicles, vehicle cards (fuel, toll) and fuel transactions",
+    },
+    writes: {
+      th: "แจ้งปัญหาของทรัพย์สิน และบันทึกเลขไมล์หรือชั่วโมงใช้งาน",
+      en: "Report an asset problem; add a meter reading",
+    },
+    tools: 13,
   },
   {
     key: "docs",
     area: { th: "Docs", en: "Docs" },
     reads: { th: "ค้นหน้าเอกสาร อ่านหน้า และแถวในฐานข้อมูล", en: "Search pages, read a page, database rows" },
-    tools: 3,
+    writes: { th: "สร้างและแก้ไขหน้า และเพิ่มแถวในฐานข้อมูล", en: "Create and edit pages; add a database row" },
+    tools: 6,
   },
   {
     key: "account",
     area: { th: "งานรออนุมัติ คุณ และบริษัท", en: "Approvals, you and your companies" },
     reads: {
-      th: "งานที่รอคุณอนุมัติ (ใบขอซื้อ ใบเบิกค่าใช้จ่าย ใบลา โอที และอื่น ๆ) รอนานสุดกี่วันพร้อมลิงก์ไปตัดสินใจใน Tonbab ฉันเป็นใคร บริษัทที่เชื่อมไว้และบทบาทในแต่ละบริษัท สมาชิกในบริษัท (ให้ผู้ช่วยเรียกชื่อคนได้ถูก) เหตุการณ์ล่าสุด",
-      en: "What's waiting for your approval (purchase requests, expense claims, leave, overtime and more), how long the oldest has waited and a link to decide it in Tonbab; who am I, the companies connected and your role in each, company members (so the assistant can name people), recent events",
+      th: "งานที่รอคุณอนุมัติ (ใบขอซื้อ ใบเบิกค่าใช้จ่าย ใบลา โอที และอื่น ๆ) รอนานสุดกี่วันพร้อมลิงก์ไปตัดสินใจใน Tonbab ฉันเป็นใคร บริษัทที่เชื่อมไว้และบทบาทในแต่ละบริษัท สมาชิกในบริษัท (ให้ผู้ช่วยเรียกชื่อคนได้ถูก) ประกาศของบริษัท เหตุการณ์ล่าสุด",
+      en: "What's waiting for your approval (purchase requests, expense claims, leave, overtime and more), how long the oldest has waited and a link to decide it in Tonbab; who am I, the companies connected and your role in each, company members (so the assistant can name people), company announcements, recent events",
     },
-    tools: 5,
+    tools: 6,
   },
   {
     key: "migration",
     area: { th: "ย้ายข้อมูลจากระบบเดิม", en: "Moving from your previous system" },
     reads: {
-      th: "ผู้ติดต่อ สินค้า บัญชีธนาคาร ยอดยกมา บัญชีแยกประเภท เอกสาร รับ-จ่ายเงิน ภาษีหัก ณ ที่จ่าย สินทรัพย์ถาวร และประวัติการซื้อ ทำภายในงานย้ายข้อมูลที่คนเปิดไว้ มีการทดลองนำเข้า ดูก่อนย้อนกลับ และกระทบยอดก่อนมีคนอนุมัติ",
-      en: "Contacts, products, bank accounts, opening balances, the ledger, documents, payments, withholding tax, fixed assets and purchase history, inside a migration job a person opens, with dry runs, a rollback preview and a reconciliation before anyone signs off",
+      th: "ผู้ติดต่อ สินค้า บัญชีธนาคาร ยอดยกมา บัญชีแยกประเภท เอกสาร รับ-จ่ายเงิน ภาษีหัก ณ ที่จ่าย สินทรัพย์ถาวร และประวัติการซื้อ รวมถึงข้อมูล CRM ทำภายในงานย้ายข้อมูลที่คนเปิดไว้ มีการทดลองนำเข้า ดูก่อนย้อนกลับ และกระทบยอดก่อนมีคนอนุมัติ พร้อมรายงานและตรวจรายการที่นำเข้าติดปัญหา",
+      en: "Contacts, products, bank accounts, opening balances, the ledger, documents, payments, withholding tax, fixed assets, purchase history and CRM data, inside a migration job a person opens, with dry runs, a rollback preview and a reconciliation before anyone signs off, plus reporting and reviewing import issues",
     },
-    tools: 19,
+    tools: 41,
   },
 ];
 
@@ -389,6 +435,26 @@ export const examplePrompts: ExamplePrompt[] = [
     prompt: { th: "เปิดใบเบิกค่าแท็กซี่ไปหาลูกค้าเมื่อวาน 450 บาท", en: "Start an expense claim for yesterday's 450-baht taxi to a customer" },
     tools: ["create_expense_claim_draft"],
     draft: true,
+  },
+  {
+    prompt: { th: "กำไรขาดทุนเดือนนี้แยกตามแผนก แผนกไหนมีค่าใช้จ่ายที่ยังไม่ได้ระบุ", en: "Profit and loss this month by department, and which spend isn't assigned to one yet?" },
+    tools: ["department_profit_and_loss", "list_unassigned_spend"],
+  },
+  {
+    prompt: { th: "ใบสั่งซื้อนำเข้าใบนี้ต้นทุนรวมต่อชิ้นเท่าไหร่ มีค่าใช้จ่ายอะไรบ้าง", en: "What's the landed cost per unit on this import PO, and which charges are in it?" },
+    tools: ["get_import_costs"],
+  },
+  {
+    prompt: { th: "เงินประกันผลงานที่เรายังถือไว้และที่ลูกค้าถือไว้ ตอนนี้เท่าไหร่ แยกตามงาน", en: "How much retention are we holding, and how much do customers hold from us, by job?" },
+    tools: ["get_retention_balances"],
+  },
+  {
+    prompt: { th: "รถคันไหนประกันหรือ พ.ร.บ. ใกล้หมด และเครื่องจักรตัวไหนถึงรอบบำรุงรักษา", en: "Which vehicle documents expire soon, and which machines are due for maintenance?" },
+    tools: ["list_expiring_asset_documents", "list_maintenance_due"],
+  },
+  {
+    prompt: { th: "เช็กลิสต์การลาออกของพนักงานคนนี้เหลือรายการไหนยังไม่เสร็จ และมีของบริษัทที่ต้องคืนอะไรบ้าง", en: "What's left on the offboarding checklist for this leaver, including company items to return?" },
+    tools: ["get_offboarding_checklist", "list_employee_custody"],
   },
 ];
 
@@ -527,8 +593,8 @@ export const aiFaq: { q: Bi; a: Bi }[] = [
   {
     q: { th: "AI อนุมัติ ลงบัญชี หรือจ่ายเงินแทนเราได้ไหม?", en: "Can AI approve, post or pay anything?" },
     a: {
-      th: "ไม่ได้ AI ในตัวเตรียมฉบับร่างเท่านั้น ผู้ช่วยที่เชื่อมผ่าน MCP สร้างได้แค่ฉบับร่าง (ใบขอซื้อ ใบตรวจนับ ใบเบิกค่าใช้จ่าย ใบเสนอราคา ใบปรับยอดและใบโอนย้ายสต็อก ใบส่งของ) เพิ่มหรือแก้ไขสินค้าและคลัง ใบลาของตัวเองที่ผู้อนุมัติเป็นคนตัดสิน และงาน CRM ของคุณเอง (ลีด ดีล กิจกรรม อัปเดตงาน ย้ายขั้นตอนหรือปิดดีลที่คุณดูแล) ส่วนงานที่รอคุณอนุมัติ ผู้ช่วยแค่บอกว่ามีอะไรรออยู่ คนยังเป็นผู้ส่ง อนุมัติ ลงบัญชี และจ่ายเงินใน Tonbab ถ้าการเชื่อมต่อหลุดแล้วส่งซ้ำ ระบบบันทึกเพียงครั้งเดียว",
-      en: "No. Built-in AI only prepares drafts. An assistant connected over MCP can only create drafts (purchase requests, stock counts, expense claims, quotations, stock adjustments and transfers, delivery notes), add or edit products and warehouses, leave requests for yourself that your approver decides, and your own CRM work (leads, deals, activities, work updates, moving or closing a deal you're responsible for). For approvals it only tells you what's waiting. People still submit, approve, post and pay in Tonbab, and if a connection drops and a request is sent twice, it is saved once.",
+      th: "ไม่ได้ AI ในตัวเตรียมฉบับร่างเท่านั้น ผู้ช่วยที่เชื่อมผ่าน MCP สร้างได้แค่ฉบับร่าง (ใบขอซื้อ ใบสั่งซื้อ ใบรับสินค้า ใบตรวจนับ ใบปรับยอดและใบโอนย้ายสต็อก ใบเบิกค่าใช้จ่าย ใบเสนอราคา ใบแจ้งหนี้ บิลซื้อ ใบสำคัญรายวัน ใบส่งของ ใบรับคืน เที่ยววิ่ง ใบตรวจรับงานบริการ ใบเบิกงวดงาน) เพิ่มหรือแก้ไขสินค้าและคลัง ใบลาของตัวเองที่ผู้อนุมัติเป็นคนตัดสิน งาน CRM ของคุณเอง (ลีด ดีล กิจกรรม อัปเดตงาน ย้ายขั้นตอนหรือปิดดีลที่คุณดูแล) และบันทึกงาน ทรัพย์สิน และเอกสารภายในขอบเขตสิทธิ์ของคุณ ส่วนงานที่รอคุณอนุมัติ ผู้ช่วยแค่บอกว่ามีอะไรรออยู่ คนยังเป็นผู้ส่ง อนุมัติ ลงบัญชี และจ่ายเงินใน Tonbab ถ้าการเชื่อมต่อหลุดแล้วส่งซ้ำ ระบบบันทึกเพียงครั้งเดียว",
+      en: "No. Built-in AI only prepares drafts. An assistant connected over MCP can only create drafts (purchase requests and orders, goods receipts, stock counts, adjustments and transfers, expense claims, quotations, invoices, bills, journal vouchers, delivery notes, returns, trips, service acceptances, progress claims), add or edit products and warehouses, make leave requests for yourself that your approver decides, do your own CRM work (leads, deals, activities, work updates, moving or closing a deal you're responsible for), and log job hours, asset readings and Docs pages within your own permissions. For approvals it only tells you what's waiting. People still submit, approve, post and pay in Tonbab, and if a connection drops and a request is sent twice, it is saved once.",
     },
   },
   {

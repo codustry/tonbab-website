@@ -1,6 +1,6 @@
 ---
 title: "Tonbab API and MCP AI Connector Quickstart"
-description: "Connect Tonbab to Claude, ChatGPT or Gemini CLI via MCP (107 tools, several companies in one connection), or your systems via REST API: keys, permissions, webhooks and limits."
+description: "Connect Tonbab to Claude, ChatGPT or Gemini CLI via MCP (219 tools, several companies in one connection), or your systems via REST API: keys, permissions, webhooks and limits."
 section: api
 order: 1
 updated: 2026-11-20
@@ -42,20 +42,22 @@ Each connection acts as the person who connected it, within their role's permiss
 
 ### What the assistant can reach
 
-107 tools: 70 that read, 21 that create drafts or requests, and 16 for moving from a previous system. The writes cover purchase requests, stock counts, expense claims, leave requests and CRM updates, plus products and warehouses (create, edit, product photo), stock adjustment and stock transfer drafts, delivery note drafts and quotation drafts. A person still posts, issues or approves: nothing is posted or paid through the API. An area only shows up if the module is on and your role can open it.
+219 tools: 136 that read, 50 that create drafts, requests or records, and 33 for moving from a previous system. The writes cover drafts of purchase requests and orders, goods receipts, stock counts, adjustments and transfers, expense claims, quotations, invoices, supplier bills, journal vouchers, delivery notes, returns, trips, service acceptances and progress claims; leave requests; CRM updates; products and warehouses (create, edit, product photo); and a few records inside your own permissions (job hours, asset meter readings and problem reports, shipment tracking events, Docs pages, department allocation rules). A person still posts, issues or approves: nothing is posted or paid through the API. An area only shows up if the module is on and your role can open it.
 
-- **Accounting**: sales summary, receivables and payables aging, profit and loss, trial balance, invoices, bills, quotations, receipts and payments, chart of accounts, bank accounts (last 4 digits only), fixed assets, VAT codes and the usual withholding-tax rates
-- **Products and stock**: products, units of measure, stock levels, warehouses, movements, lots, serials, stock valuation (only if you can see costs)
-- **Purchasing**: purchase requests, purchase orders, goods receipts
-- **Sales**: sales orders, delivery notes
-- **Customers, vendors and CRM**: companies, contacts, leads, deals, pipelines and stages, activities, and the pipeline report: open value, forecast, win rate and lost reasons (deals and leads follow your reporting line, as in the app)
-- **People**: employee directory (contact details only), my leave balance, leave requests, expense claims
-- **Manufacturing and service**: work orders, job controls with budget and cost (cost only if you can see costs), BOMs, service jobs, the service schedule
-- **Docs**: search pages, read a page, database rows
+- **Accounting and cost control**: sales summary, receivables and payables aging, profit and loss (also by department and by profit center, with spend not yet assigned to a department), balance sheet, trial balance, VAT report, general ledger, vouchers, invoices, bills, quotations, receipts and payments, chart of accounts, bank accounts (last 4 digits only), fixed assets and book value, VAT codes and withholding-tax rates, fiscal years and period locks, retention and advance balances, and the document trail from quotation to receipt
+- **Products and stock**: products, units of measure, stock levels, warehouses, movements, stock adjustments and their reason codes, transfers, lots, serials, stock valuation (only if you can see costs)
+- **Purchasing and contracts**: purchase requests, purchase orders, goods receipts, imports (the import cost card: charges, customs declarations and landed cost per line), service acceptances and progress claims
+- **Sales**: sales orders, delivery notes, the daily shop sales report
+- **Logistics and shipping**: returns, pick and pack lists, shipments and their tracking timeline, trips, carriers
+- **Customers, vendors and CRM**: companies and branches, contacts, leads, deals, pipelines and stages, activities, public-tender notices (e-GP), and the pipeline report: open value, forecast, win rate and lost reasons (deals and leads follow your reporting line, as in the app)
+- **People**: employee directory (contact details only), my leave balance, leave requests, expense claims, attendance for me and my team, my own registered cars (for mileage claims), people in probation, company items on loan to staff, and the offboarding checklist
+- **Manufacturing and service**: work orders, job controls with budget, cost, bill of quantities, progress, billing milestones and time logs (cost only if you can see costs), BOMs, service jobs, the service schedule and the workshop calendar
+- **Assets and fleet**: asset register and classes, documents about to expire, meter readings, maintenance that is due, cost per asset, vehicles, fuel and toll cards, fuel transactions
+- **Docs**: search pages, read a page, database rows; create and edit pages
 - **Approvals inbox**: what's waiting for your approval (purchase requests, expense claims, leave, overtime and more), how long the oldest has waited, and a link to decide it in Tonbab
-- **Lookups**: company members (so the assistant can name people), CRM pipelines and stages, units of measure, VAT and withholding-tax rates
-- **Moving from your previous system**: contacts, products, opening balances, the ledger, documents, payments, withholding tax, fixed assets and purchase history, inside a migration job a person opens, with dry runs and a reconciliation before anyone signs off
-- **What it can create**: draft purchase requests, stock counts and expense claims; leave requests for yourself, which your approver decides; customer and vendor records, CRM leads, deals, activities and work updates; and moving a deal you're responsible for to another stage, or closing it as won or lost
+- **Lookups**: company members (so the assistant can name people), company announcements, CRM pipelines and stages, units of measure, VAT and withholding-tax rates
+- **Moving from your previous system**: contacts, products, opening balances, the ledger, documents, payments, withholding tax, fixed assets, purchase history and CRM data, inside a migration job a person opens, with dry runs and a reconciliation before anyone signs off
+- **What it can create**: drafts of purchase requests and orders, goods receipts, stock counts, adjustments and transfers, expense claims, quotations, invoices, supplier bills, journal vouchers, delivery notes, returns, trips, service acceptances and progress claims; leave requests for yourself, which your approver decides; customer and vendor records, CRM leads, deals, activities and work updates; moving a deal you're responsible for to another stage, or closing it as won or lost; and, within your permissions, your own job hours (the job manager approves), asset meter readings and problem reports, shipment tracking events and Docs pages
 
 **Safe retries.** Every tool that writes accepts a `client_request_id`. If a connection drops and the assistant sends the same request again within 24 hours, Tonbab returns the first result instead of creating a second record.
 

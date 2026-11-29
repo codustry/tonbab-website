@@ -48,19 +48,22 @@
 
 	const canRead: Bi[] = [
 		{ en: 'Your approvals inbox — what is waiting for you to approve, how long it has waited, and a link to decide it in Tonbab', th: 'งานรออนุมัติ — มีอะไรรอคุณอนุมัติ รอมานานเท่าไหร่ พร้อมลิงก์ไปตัดสินใจใน Tonbab' },
-		{ en: 'Accounting — sales summary, receivables and payables aging, profit and loss, trial balance, invoices, bills, payments', th: 'บัญชี — สรุปยอดขาย ลูกหนี้/เจ้าหนี้ตามอายุ กำไรขาดทุน งบทดลอง ใบแจ้งหนี้ บิลซื้อ รับ-จ่ายเงิน' },
+		{ en: 'Accounting and cost control — sales summary, receivables and payables aging, profit and loss (also by department and profit center), balance sheet, trial balance, ledger, invoices, bills, payments, retention balances', th: 'บัญชีและควบคุมต้นทุน — สรุปยอดขาย ลูกหนี้/เจ้าหนี้ตามอายุ กำไรขาดทุน (แยกตามแผนกและศูนย์กำไรได้) งบดุล งบทดลอง บัญชีแยกประเภท ใบแจ้งหนี้ บิลซื้อ รับ-จ่ายเงิน เงินประกันผลงานคงค้าง' },
 		{ en: 'Products and stock — levels, movements, lots, serials, valuation (cost-gated)', th: 'สินค้าและสต็อก — ยอดคงเหลือ ความเคลื่อนไหว ล็อต ซีเรียล มูลค่า (เฉพาะคนที่เห็นต้นทุน)' },
-		{ en: 'Purchasing — PRs, POs, goods receipts', th: 'จัดซื้อ — PR, PO, ใบรับสินค้า' },
-		{ en: 'Sales — orders and delivery notes', th: 'งานขาย — ออเดอร์และใบส่งของ' },
+		{ en: 'Purchasing and contracts — PRs, POs, goods receipts, import cost cards, service acceptances, progress claims', th: 'จัดซื้อและสัญญา — PR, PO, ใบรับสินค้า บัตรต้นทุนนำเข้า ใบตรวจรับงานบริการ ใบเบิกงวดงาน' },
+		{ en: 'Sales and logistics — orders, delivery notes, returns, shipments and tracking, trips', th: 'งานขายและการขนส่ง — ออเดอร์ ใบส่งของ การคืนสินค้า พัสดุและการติดตาม เที่ยววิ่ง' },
 		{ en: 'CRM — customers, contacts, leads, deals, activities, and the pipeline report (forecast, win rate, lost reasons)', th: 'CRM — ลูกค้า ผู้ติดต่อ ลีด ดีล กิจกรรม และรายงานไปป์ไลน์ (ยอดคาดการณ์ อัตราปิดการขาย เหตุผลที่แพ้ดีล)' },
-		{ en: 'People — my leave balance, leave requests, expense claims', th: 'บุคลากร — วันลาคงเหลือของฉัน ใบลา ใบเบิกค่าใช้จ่าย' },
-		{ en: 'Manufacturing and service — work orders, job controls and their cost, BOMs, service jobs and schedule', th: 'การผลิตและงานบริการ — ใบสั่งผลิต Job Control และต้นทุน BOM งานซ่อมบริการและตารางงาน' },
+		{ en: 'People — my leave balance, leave requests, expense claims, attendance, probation and offboarding checklists', th: 'บุคลากร — วันลาคงเหลือของฉัน ใบลา ใบเบิกค่าใช้จ่าย เวลาเข้า-ออกงาน ช่วงทดลองงาน และเช็กลิสต์การลาออก' },
+		{ en: 'Manufacturing and service — work orders, job controls with budget, cost and BOQ, BOMs, service jobs and schedule', th: 'การผลิตและงานบริการ — ใบสั่งผลิต Job Control พร้อมงบ ต้นทุน และ BOQ BOM งานซ่อมบริการและตารางงาน' },
+		{ en: 'Assets and fleet — asset register, due maintenance, expiring documents, meter readings, vehicles, fuel and toll cards', th: 'ทรัพย์สินและยานพาหนะ — ทะเบียนทรัพย์สิน งานบำรุงรักษาที่ถึงกำหนด เอกสารใกล้หมดอายุ เลขไมล์ รถ บัตรน้ำมันและทางด่วน' },
 		{ en: 'Docs — search pages, read database rows', th: 'Docs — ค้นหน้าเอกสาร อ่านแถวในฐานข้อมูล' },
 		{ en: 'Lookups — company members, CRM pipelines and stages, units of measure, VAT and withholding-tax rates', th: 'ข้อมูลอ้างอิง — สมาชิกในบริษัท ไปป์ไลน์และขั้นตอนการขาย หน่วยนับ อัตรา VAT และภาษีหัก ณ ที่จ่าย' }
 	];
 	const canDraft: Bi[] = [
 		{ en: 'A purchase request, a stock count or your own expense claim (as drafts)', th: 'ใบขอซื้อ ใบตรวจนับสต็อก หรือใบเบิกค่าใช้จ่ายของตัวเอง (เป็นฉบับร่าง)' },
 		{ en: 'A quotation, a stock adjustment, a stock transfer or a delivery note (as drafts — a person posts or issues them)', th: 'ใบเสนอราคา ใบปรับยอดสต็อก ใบโอนย้ายสต็อก หรือใบส่งของ (เป็นฉบับร่าง — คนบันทึกหรือออกเอกสารเอง)' },
+		{ en: 'An invoice, a supplier bill, a journal voucher, a purchase order, a goods receipt, a service acceptance, a progress claim, a return or a trip (as drafts — a person reviews and posts them)', th: 'ใบแจ้งหนี้ บิลซื้อ ใบสำคัญรายวัน ใบสั่งซื้อ ใบรับสินค้า ใบตรวจรับงานบริการ ใบเบิกงวดงาน ใบรับคืน หรือเที่ยววิ่ง (เป็นฉบับร่าง — คนตรวจและลงบัญชีเอง)' },
+		{ en: 'Your own job hours (the job manager approves), asset meter readings and problem reports, shipment tracking events and Docs pages', th: 'ชั่วโมงทำงานของคุณเองในงาน (ผู้จัดการงานอนุมัติ) เลขไมล์และการแจ้งปัญหาทรัพย์สิน เหตุการณ์ติดตามพัสดุ และหน้า Docs' },
 		{ en: 'New or edited products (with a product photo) and warehouses', th: 'เพิ่มหรือแก้ไขสินค้า (พร้อมรูปสินค้า) และคลัง' },
 		{ en: 'A leave request for yourself — your approver decides', th: 'ใบลาของตัวเอง — ผู้อนุมัติเป็นคนตัดสิน' },
 		{ en: 'A CRM lead, deal, activity or work update', th: 'ลีด ดีล กิจกรรม หรืออัปเดตงานใน CRM' },
