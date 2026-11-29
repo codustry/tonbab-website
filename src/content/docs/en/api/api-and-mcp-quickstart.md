@@ -61,7 +61,7 @@ Each connection acts as the person who connected it, within their role's permiss
 
 **Safe retries.** Every tool that writes accepts a `client_request_id`. If a connection drops and the assistant sends the same request again within 24 hours, Tonbab returns the first result instead of creating a second record.
 
-Salary, payroll, ID numbers and commission are never available.
+There are no payroll tools, and individual salaries, ID numbers and commission are never available. The only payroll figure an assistant can see is the payroll total inside a department P&L, and only for people already allowed to see salaries in Tonbab.
 
 ### Several companies
 

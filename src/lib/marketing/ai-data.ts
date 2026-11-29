@@ -304,8 +304,8 @@ export const mcpCoverage: { key: string; area: Bi; reads: Bi; tools: number; wri
     key: "people",
     area: { th: "บุคลากร", en: "People" },
     reads: {
-      th: "รายชื่อพนักงาน (ข้อมูลติดต่อเท่านั้น) วันลาคงเหลือของฉัน ใบลา ใบเบิกค่าใช้จ่าย เวลาเข้า-ออกงานของฉันและทีม รถส่วนตัวที่ฉันลงทะเบียนไว้ (สำหรับเบิกค่าเดินทาง) ผู้ที่อยู่ในช่วงทดลองงาน ทรัพย์สินที่พนักงานยืมไป และเช็กลิสต์การลาออก ไม่มีเงินเดือน เงินเดือนที่จ่าย หรือเลขบัตรประชาชน",
-      en: "Employee directory (contact details only), my leave balance, leave requests, expense claims, attendance for me and my team, my own registered cars (for mileage claims), people in probation, company items on loan to staff, and the offboarding checklist. Never salary, payroll or ID numbers",
+      th: "รายชื่อพนักงาน (ข้อมูลติดต่อเท่านั้น) วันลาคงเหลือของฉัน ใบลา ใบเบิกค่าใช้จ่าย เวลาเข้า-ออกงานของฉันและทีม รถส่วนตัวที่ฉันลงทะเบียนไว้ (สำหรับเบิกค่าเดินทาง) ผู้ที่อยู่ในช่วงทดลองงาน ทรัพย์สินที่พนักงานยืมไป และเช็กลิสต์การลาออก ไม่มีเงินเดือนรายคน การจ่ายเงินเดือน หรือเลขบัตรประชาชน",
+      en: "Employee directory (contact details only), my leave balance, leave requests, expense claims, attendance for me and my team, my own registered cars (for mileage claims), people in probation, company items on loan to staff, and the offboarding checklist. Never individual salaries, payroll runs or ID numbers",
     },
     writes: {
       th: "ใบลาของตัวเอง (ผู้อนุมัติเป็นคนตัดสิน) ยกเลิกใบลาของตัวเอง ฉบับร่างใบเบิกค่าใช้จ่ายของตัวเอง และแนบใบเสร็จ",

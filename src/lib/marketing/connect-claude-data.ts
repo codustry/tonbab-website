@@ -289,8 +289,8 @@ export const claudeSecurity: { key: string; title: Bi; body: Bi }[] = [
     key: "as-you",
     title: { th: "ทำงานในนามคุณ", en: "Acts as you" },
     body: {
-      th: "Claude เห็นและทำได้เท่าที่บทบาทและสิทธิ์ของคุณใน Tonbab อนุญาต ถ้าสิทธิ์ของคุณเปลี่ยน สิ่งที่ Claude ทำได้ก็เปลี่ยนตามทันที เงินเดือน เลขบัตรประชาชน และค่าคอมมิชชันไม่เปิดให้เลย",
-      en: "Claude sees and does only what your Tonbab role and permissions allow. If your permissions change, so does what Claude can do, right away. Salary, ID numbers and commission are never available.",
+      th: "Claude เห็นและทำได้เท่าที่บทบาทและสิทธิ์ของคุณใน Tonbab อนุญาต ถ้าสิทธิ์ของคุณเปลี่ยน สิ่งที่ Claude ทำได้ก็เปลี่ยนตามทันที เงินเดือนรายคน เลขบัตรประชาชน และค่าคอมมิชชันไม่เปิดให้เลย",
+      en: "Claude sees and does only what your Tonbab role and permissions allow. If your permissions change, so does what Claude can do, right away. Individual salaries, ID numbers and commission are never available.",
     },
   },
   {
