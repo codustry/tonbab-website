@@ -4,9 +4,10 @@
 	 * - `color`: blue stroke + amber head — on light surfaces.
 	 * - `white`: white stroke + amber head — on blue or dark surfaces.
 	 * - `mono`: one colour (currentColor) — stamps, thermal print, footers.
-	 * - `tile`: the app-icon tile (blue rounded square, white mark).
+	 * - `tile`: the app-icon tile, glass (blue gradient, frosted ต, amber bead), as in the app icon.
 	 */
 	import { MARK_PATH, MARK_HEAD, MARK_BOUNDS, BRAND } from './logo-paths.js';
+	import { glassTile } from './glass-tile.js';
 
 	let {
 		variant = 'color',
@@ -20,6 +21,7 @@
 		/** Accessible name; omit when the mark sits next to visible "tonbab" text. */
 		title?: string;
 	} = $props();
+	const uid = $props.id();
 
 	const stroke = $derived(
 		variant === 'color' ? BRAND.blue : variant === 'mono' ? 'currentColor' : '#FFFFFF'
@@ -42,9 +44,12 @@
 	aria-hidden={title ? undefined : 'true'}
 	xmlns="http://www.w3.org/2000/svg"
 >
-	{#if variant === 'tile'}<rect width="48" height="48" rx="11" fill={BRAND.blue} />{/if}
-	<g transform="translate({tx} {ty}) scale({s})">
-		<path d={MARK_PATH} fill="none" stroke={stroke} stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />
-		<circle cx={MARK_HEAD.cx} cy={MARK_HEAD.cy} r={MARK_HEAD.r} fill={head} />
-	</g>
+	{#if variant === 'tile'}
+		{@html glassTile(uid)}
+	{:else}
+		<g transform="translate({tx} {ty}) scale({s})">
+			<path d={MARK_PATH} fill="none" stroke={stroke} stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />
+			<circle cx={MARK_HEAD.cx} cy={MARK_HEAD.cy} r={MARK_HEAD.r} fill={head} />
+		</g>
+	{/if}
 </svg>
