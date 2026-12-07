@@ -3,11 +3,12 @@
 	 * The full Tonbab logo: ต mark + "tonbab" wordmark (+ "ต้นแบบ" unless compact).
 	 * Size it by height (the width follows). The wordmark is outlined paths, so it
 	 * renders identically without the brand fonts.
-	 * - `color`: blue mark, wordmark in currentColor (ink on light, white in .dark).
-	 * - `white`: everything white except the amber head — on blue/dark surfaces.
-	 * - `mono`: one colour (currentColor), including the head.
+	 * - `color`: glass tile mark, wordmark in currentColor (ink on light, white in .dark).
+	 * - `white`: glass tile mark, white wordmark — on blue/dark surfaces.
+	 * - `mono`: one colour (currentColor), flat mark including the head — stamps, thermal print.
 	 */
 	import * as P from './logo-paths.js';
+	import { glassTile } from './glass-tile.js';
 
 	let {
 		variant = 'color',
@@ -20,6 +21,9 @@
 		height?: number | string;
 		class?: string;
 	} = $props();
+	const uid = $props.id();
+	/** The glass tile sits in the mark's bounds (x 9..41.5, y 8.25..40.75 on the 48 grid). */
+	const TILE_T = `translate(${P.MARK_BOUNDS.x0} ${P.MARK_BOUNDS.y0}) scale(${(P.MARK_BOUNDS.y1 - P.MARK_BOUNDS.y0) / 48})`;
 
 	const vb = $derived(compact ? P.COMPACT_VIEWBOX : P.FULL_VIEWBOX);
 	const word = $derived(compact ? P.COMPACT_WORD : P.FULL_WORD);
@@ -44,8 +48,12 @@
 	xmlns="http://www.w3.org/2000/svg"
 >
 	<g transform={markT}>
-		<path d={P.MARK_PATH} fill="none" stroke={stroke} stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />
-		<circle cx={P.MARK_HEAD.cx} cy={P.MARK_HEAD.cy} r={P.MARK_HEAD.r} fill={head} />
+		{#if variant === 'mono'}
+			<path d={P.MARK_PATH} fill="none" stroke={stroke} stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />
+			<circle cx={P.MARK_HEAD.cx} cy={P.MARK_HEAD.cy} r={P.MARK_HEAD.r} fill={head} />
+		{:else}
+			<g transform={TILE_T}>{@html glassTile(uid)}</g>
+		{/if}
 	</g>
 	<path transform={word.transform} fill={wordFill} d={word.d} />
 	{#if !compact}
