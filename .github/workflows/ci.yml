@@ -1,14 +1,76 @@
 name: CI
 
+# Runner (2026-12-07, same as codustry/tonbab): the check job runs where "Pick runner"
+# says. Repo variable CI_RUNS_ON names the preferred self-hosted labels — ["self-hosted","mac"]
+# = the codustry org's Mac minis. With the org secret RUNNER_STATUS_TOKEN, Pick runner checks
+# that such a runner is ONLINE and otherwise falls back to GitHub-hosted ubuntu-latest, so a
+# switched-off Mac never leaves a PR queued. Unset CI_RUNS_ON = GitHub-hosted. The deploy
+# (deploy.yml) always stays GitHub-hosted, so the Cloudflare token never reaches a Mac.
+
 on:
   pull_request:
     branches: [main]
   push:
     branches: [main]
 
+concurrency:
+  group: ci-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref_name }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
-  check:
+  pick-runner:
+    name: Pick runner
     runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions: {}
+    outputs:
+      runs-on: ${{ steps.pick.outputs.runs-on }}
+    steps:
+      - id: pick
+        env:
+          PREFERRED: ${{ vars.CI_RUNS_ON }}
+          GH_TOKEN: ${{ secrets.RUNNER_STATUS_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: |
+          fallback='"ubuntu-latest"'
+          choose() { echo "runs-on=$1" >> "$GITHUB_OUTPUT"; echo "Runner: $1 ($2)"; }
+          if [ -z "$PREFERRED" ] || ! jq -e 'type == "array" or type == "string"' <<<"$PREFERRED" >/dev/null 2>&1; then
+            choose "$fallback" "CI_RUNS_ON not set"; exit 0
+          fi
+          if [ -z "$GH_TOKEN" ]; then
+            choose "$PREFERRED" "no RUNNER_STATUS_TOKEN: using CI_RUNS_ON without an online check"; exit 0
+          fi
+          # Org-level runners (shared by all codustry repos, e.g. the Mac Minis)
+          # and repo-level ones. Either list may be unreadable; one is enough.
+          runners='{"runners":[]}'; readable=0
+          for ep in "orgs/${REPO%%/*}/actions/runners?per_page=100" "repos/$REPO/actions/runners?per_page=100"; do
+            if r=$(gh api "$ep" 2>/dev/null); then
+              runners=$(printf '%s\n%s\n' "$runners" "$r" | jq -cs '{runners: (map(.runners // []) | add)}')
+              readable=1
+            fi
+          done
+          if [ "$readable" -eq 0 ]; then
+            echo "::warning::Could not read runner status (token scope?). Using GitHub-hosted."
+            choose "$fallback" "runner status unreadable"; exit 0
+          fi
+          online=$(jq --argjson want "$PREFERRED" '
+            ([$want] | flatten) as $w
+            | [.runners[] | select(.status == "online")
+               | [.labels[].name] as $have
+               | select(all($w[]; IN($have[])))] | length' <<<"$runners")
+          if [ "${online:-0}" -gt 0 ]; then
+            choose "$PREFERRED" "$online matching runner(s) online"
+          else
+            echo "::notice::No online runner matches $PREFERRED. Using GitHub-hosted."
+            choose "$fallback" "preferred runner offline"
+          fi
+
+  check:
+    name: Check, lint, test, build
+    needs: pick-runner
+    # Runs even if Pick runner failed (then GitHub-hosted), so the check is never skipped.
+    if: ${{ !cancelled() }}
+    runs-on: ${{ fromJSON(needs.pick-runner.outputs.runs-on || '"ubuntu-latest"') }}
     steps:
       - uses: actions/checkout@v4
 
