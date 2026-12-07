@@ -226,7 +226,10 @@ export const features: FeatureContent[] = [
         },
       },
       {
-        title: { th: "นับด้วย AI ในสถานีแพ็ก", en: "AI Count in the pack station" },
+        title: {
+          th: "นับด้วย AI ในสถานีแพ็ก",
+          en: "AI Count in the pack station",
+        },
         body: {
           th: "ถ่ายรูปกองของ AI จุดบนทุกชิ้นที่เห็น พนักงานตรวจและแก้ แล้วเก็บผลพร้อมรูปหลักฐาน ใช้ 1–2 เครดิต AI ต่อรูป",
           en: "Photograph a pile and AI dots every item it sees; staff check, correct and save it with a proof photo. 1–2 AI credits per photo.",
@@ -323,14 +326,20 @@ export const features: FeatureContent[] = [
     visual: "aicount",
     highlights: [
       {
-        title: { th: "AI ดูเองว่าจะนับอะไร", en: "Auto: AI decides what to count" },
+        title: {
+          th: "AI ดูเองว่าจะนับอะไร",
+          en: "Auto: AI decides what to count",
+        },
         body: {
           th: "โหมดอัตโนมัติให้ AI ดูรูปและระบุของที่ซ้ำกันก่อนนับ หรือเลือก ท่อ กล่อง ขวด กระป๋อง หรือพิมพ์ชนิดของเอง ถ้า AI บอกไม่ได้ว่าจะนับอะไร ระบบคืนเครดิตและให้เลือกเอง",
           en: "In Auto mode AI names the repeated item, then counts it. Or pick pipes, boxes, bottles, cans — or type the item. If AI can't tell what to count, the credit is refunded and it asks you to pick.",
         },
       },
       {
-        title: { th: "กองแน่น แบ่งนับเป็นส่วน", en: "Dense piles counted in sections" },
+        title: {
+          th: "กองแน่น แบ่งนับเป็นส่วน",
+          en: "Dense piles counted in sections",
+        },
         body: {
           th: "รูปที่ของแน่นมากถูกแบ่งเป็น 9 ส่วนที่ซ้อนทับกันเพื่อนับ รูปแบบนี้ใช้ 2 เครดิต รูปทั่วไปใช้ 1 เครดิต",
           en: "A very dense photo is split into 9 overlapping sections for counting; that photo uses 2 credits, a normal photo uses 1.",
@@ -358,7 +367,10 @@ export const features: FeatureContent[] = [
         },
       },
       {
-        title: { th: "1–2 เครดิตต่อรูป ด้วย Tonbab AI", en: "1–2 credits per photo, with Tonbab AI" },
+        title: {
+          th: "1–2 เครดิตต่อรูป ด้วย Tonbab AI",
+          en: "1–2 credits per photo, with Tonbab AI",
+        },
         body: {
           th: "ใช้เครดิต AI รายเดือนของแพ็กเกจ 1–2 เครดิตต่อรูป ไม่ว่าจะนับได้กี่ชิ้น นับไม่สำเร็จคืนเครดิตให้ รูปประมวลผลด้วย Tonbab AI",
           en: "Each photo takes 1–2 credits from your plan's monthly AI credits however many items it counts, and a failed count gives them back. Photos are processed by Tonbab AI.",
@@ -378,7 +390,10 @@ export const features: FeatureContent[] = [
         },
       },
       {
-        q: { th: "นับหนึ่งรูปใช้กี่เครดิต?", en: "How many credits does a photo use?" },
+        q: {
+          th: "นับหนึ่งรูปใช้กี่เครดิต?",
+          en: "How many credits does a photo use?",
+        },
         a: {
           th: "รูปทั่วไปใช้ 1 เครดิต กองที่แน่นจนต้องแบ่งนับเป็นส่วนใช้ 2 เครดิต ไม่ว่าจะนับได้กี่ชิ้น งาน AI ส่วนใหญ่ใช้ 1 เครดิต งานที่หนักกว่าใช้มากกว่านั้น ถ่ายรูปใหม่นับเป็นการนับใหม่ ถ้านับไม่สำเร็จระบบคืนเครดิตให้ เครดิตเริ่มนับใหม่ทุกเดือนตามเวลาประเทศไทย ดูยอดที่ใช้ได้ในหน้าค่าบริการ",
           en: "A normal photo uses 1 credit; a dense pile that has to be counted in sections uses 2 — however many items it finds. Most AI actions use 1 credit and heavier ones use more. A new photo is a new count. If a count fails, the credits are given back. Credits reset every month on Bangkok time, and usage shows on the Billing page.",
@@ -408,7 +423,10 @@ export const features: FeatureContent[] = [
       th: "ถ่ายรูปใบเสร็จหรือใบกำกับภาษี AI กรอกผู้ขาย เลขผู้เสียภาษี วันที่ VAT และยอดรวม ตรวจเลขผู้เสียภาษีและยอดให้ ไฮไลต์ช่องที่ไม่แน่ใจ แล้วเก็บเป็นฉบับร่าง 1 เครดิต AI ต่อใบ ทุกแพ็กเกจ",
       en: "Photograph a receipt or tax invoice: AI fills in the vendor, tax ID, date, VAT and total, checks the tax ID and totals, highlights what it isn't sure of and saves a draft. 1 AI credit per document, every plan.",
     },
-    eyebrow: { th: "บัญชี · People · สแกนใบเสร็จด้วย AI", en: "Accounting · People · AI receipt scan" },
+    eyebrow: {
+      th: "บัญชี · People · สแกนใบเสร็จด้วย AI",
+      en: "Accounting · People · AI receipt scan",
+    },
     h1: {
       th: "ถ่ายรูปใบเสร็จ ได้ฉบับร่างพร้อมตรวจ",
       en: "Photograph a receipt, get a draft ready to check",
@@ -438,14 +456,20 @@ export const features: FeatureContent[] = [
         },
       },
       {
-        title: { th: "ภาษีซื้อจากใบกำกับเต็มรูปเท่านั้น", en: "Input VAT only from a full tax invoice" },
+        title: {
+          th: "ภาษีซื้อจากใบกำกับเต็มรูปเท่านั้น",
+          en: "Input VAT only from a full tax invoice",
+        },
         body: {
           th: "ขอคืนภาษีซื้อได้เฉพาะใบกำกับภาษีเต็มรูปที่เลขผู้เสียภาษีถูกต้อง บิลเงินสด ใบเสร็จทั่วไป และใบกำกับภาษีอย่างย่อจะไม่ถูกนับเป็นภาษีซื้อ",
           en: "Input VAT is only claimable from a full tax invoice with a valid seller tax ID — never from a cash bill, a plain receipt or an abbreviated tax invoice.",
         },
       },
       {
-        title: { th: "จับคู่ผู้ขายที่มีอยู่", en: "Matches vendors you already have" },
+        title: {
+          th: "จับคู่ผู้ขายที่มีอยู่",
+          en: "Matches vendors you already have",
+        },
         body: {
           th: "หาผู้ขายในระบบจากเลขผู้เสียภาษีก่อน แล้วจึงจากชื่อ จะได้ไม่มีผู้ขายรายเดียวกันซ้ำสองรายการ",
           en: "Finds the vendor on file by tax ID first, then by name, so the same supplier isn't entered twice.",
@@ -459,7 +483,10 @@ export const features: FeatureContent[] = [
         },
       },
       {
-        title: { th: "ฉบับร่างเสมอ · 1 เครดิตต่อใบ", en: "Always a draft · 1 credit per document" },
+        title: {
+          th: "ฉบับร่างเสมอ · 1 เครดิตต่อใบ",
+          en: "Always a draft · 1 credit per document",
+        },
         body: {
           th: "ไม่มีอะไรถูกส่งหรือลงบัญชีเอง คนยังเป็นผู้กดส่งและอนุมัติ ใช้เครดิต AI รายเดือน 1 เครดิตต่อใบ อ่านไม่ออกคืนเครดิตให้ ประมวลผลด้วย Tonbab AI",
           en: "Nothing is submitted or posted on its own — a person still submits and approves. Uses 1 monthly AI credit per document, refunded if it can't be read. Processed by Tonbab AI.",
@@ -472,7 +499,10 @@ export const features: FeatureContent[] = [
     },
     faq: [
       {
-        q: { th: "อ่านเอกสารแบบไหนได้บ้าง?", en: "Which documents can it read?" },
+        q: {
+          th: "อ่านเอกสารแบบไหนได้บ้าง?",
+          en: "Which documents can it read?",
+        },
         a: {
           th: "ใบกำกับภาษีเต็มรูป ใบกำกับภาษีอย่างย่อ บิลเงินสด ใบเสร็จ และใบแจ้งหนี้ เป็นรูป JPEG, PNG, WebP หรือ PDF ขนาดไม่เกิน 8 MB",
           en: "Full and abbreviated tax invoices, cash bills, receipts and invoices — as a JPEG, PNG or WebP photo or a PDF, up to 8 MB.",

@@ -42,7 +42,6 @@ describe("(www) layout theme wiring", () => {
 
 describe("homepage hero wiring", () => {
   const server = readFileSync(here("./[locale]/+page.server.ts"), "utf8");
-  const page = readFileSync(here("./[locale]/+page.svelte"), "utf8");
 
   it("resolves hero copy per locale with en fallback", () => {
     expect(server).toContain("homepageHeroTitle");
@@ -50,10 +49,8 @@ describe("homepage hero wiring", () => {
     expect(server).toMatch(/heroTitle\?\.\[locale\] \?\? heroTitle\?\.en/);
   });
 
-  it("falls back to the Paraglide defaults when unset", () => {
-    expect(page).toMatch(/data\.hero\?\.title \?\? m\.site_name\(\)/);
-    expect(page).toMatch(/data\.hero\?\.subtitle \?\? m\.site_description\(\)/);
-  });
+  // The Tonbab homepage is a bespoke page (heroWords rotation) and does not render the
+  // operator-configurable hero copy; the server still resolves it for themes that do.
 });
 
 describe("settings action hex gate", () => {

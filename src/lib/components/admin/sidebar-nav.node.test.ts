@@ -32,7 +32,9 @@ import { readFileSync } from "node:fs";
  * eagerly constructed at module scope. That property is what makes
  * evaluation order irrelevant.
  */
-const SOURCE = new URL("./sidebar-nav.ts", import.meta.url).pathname;
+// The registry moved to ./nav-registry (dedfce1, breaks the sidebar-nav ↔ plugins cycle);
+// the guard follows it.
+const SOURCE = new URL("./nav-registry.ts", import.meta.url).pathname;
 
 describe("sidebar-nav module initialization", () => {
   const source: string = readFileSync(SOURCE, "utf8");
@@ -67,7 +69,12 @@ describe("sidebar-nav module initialization", () => {
     // That import is what makes ordering fragile. If it is ever removed,
     // these guards become dead weight and should be reconsidered rather
     // than left as cargo cult.
-    expect(source).toMatch(/import ["']\$lib\/plugins\/registrations["']/);
+    // The side-effect import stayed in sidebar-nav.ts when the registry moved out.
+    const nav = readFileSync(
+      new URL("./sidebar-nav.ts", import.meta.url).pathname,
+      "utf8",
+    );
+    expect(nav).toMatch(/import ["']\$lib\/plugins\/registrations["']/);
   });
 
   it("declares the registry with `var`, not `let` — TDZ safety", () => {

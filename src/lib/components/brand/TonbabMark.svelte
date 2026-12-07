@@ -45,6 +45,7 @@
 	xmlns="http://www.w3.org/2000/svg"
 >
 	{#if variant === 'tile'}
+		<!-- eslint-disable-next-line svelte/no-at-html-tags -- static SVG built in this file from constants; no user input -->
 		{@html glassTile(uid)}
 	{:else}
 		<g transform="translate({tx} {ty}) scale({s})">

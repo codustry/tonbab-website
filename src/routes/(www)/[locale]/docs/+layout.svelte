@@ -1,10 +1,11 @@
 <script lang="ts">
+	import type { LayoutData } from './$types';
 	import { localePath, toLocale } from '$lib/i18n';
 	import { page } from '$app/state';
 	import { Search, BookOpen, ChevronDown } from 'lucide-svelte';
 	import type { Snippet } from 'svelte';
 
-	let { data, children }: { data: any; children: Snippet } = $props();
+	let { data, children }: { data: LayoutData; children: Snippet } = $props();
 	const locale = $derived(toLocale(data.locale));
 	const th = $derived(locale === 'th');
 	const base = $derived(localePath(locale, '/docs'));

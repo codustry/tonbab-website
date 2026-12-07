@@ -84,7 +84,10 @@ export interface BuiltInAi {
 export const builtInLive: BuiltInAi[] = [
   {
     key: "receipt",
-    title: { th: "สแกนใบเสร็จและใบกำกับภาษี", en: "Receipt and tax-invoice scan" },
+    title: {
+      th: "สแกนใบเสร็จและใบกำกับภาษี",
+      en: "Receipt and tax-invoice scan",
+    },
     body: {
       th: "ถ่ายรูปหรืออัปโหลด PDF แล้ว AI กรอกผู้ขาย เลขผู้เสียภาษี เลขที่เอกสาร วันที่ ยอดก่อน VAT, VAT และยอดรวมให้ ระบบตรวจเลขผู้เสียภาษีและยอดรวมเอง ช่องที่ไม่แน่ใจจะไฮไลต์ให้ตรวจ แล้วคุณกดส่งเอง",
       en: "Take a photo or upload a PDF and AI fills in the vendor, tax ID, document number, date, subtotal, VAT and total. Tonbab checks the tax ID and the totals itself, highlights anything it isn't sure of, and you submit.",
@@ -98,13 +101,19 @@ export const builtInLive: BuiltInAi[] = [
   },
   {
     key: "count",
-    title: { th: "นับของจากรูปถ่าย (AI Count)", en: "Count stock from a photo (AI Count)" },
+    title: {
+      th: "นับของจากรูปถ่าย (AI Count)",
+      en: "Count stock from a photo (AI Count)",
+    },
     body: {
       th: "ในสถานีแพ็ก ถ่ายรูปกองท่อ กล่อง หรือขวด AI จุดบนทุกชิ้นที่เห็น พนักงานแตะแก้ แล้วเก็บจำนวนพร้อมรูปหลักฐาน ไม่ปรับสต็อกเอง",
       en: "In the pack station, photograph a pile of pipes, boxes or bottles. AI puts a dot on every item it sees, staff tap to correct, and the count is saved with a proof photo. It never changes stock by itself.",
     },
     credits: { th: "1–2 เครดิตต่อรูป", en: "1–2 credits per photo" },
-    where: { th: "สถานีแพ็ก (คีออสก์คลังสินค้า)", en: "Pack station (warehouse kiosk)" },
+    where: {
+      th: "สถานีแพ็ก (คีออสก์คลังสินค้า)",
+      en: "Pack station (warehouse kiosk)",
+    },
     href: "/features/ai-count",
   },
 ];
@@ -114,7 +123,10 @@ export const builtInSoon: { key: string; title: Bi; body: Bi; module: Bi }[] = [
   {
     key: "gantt",
     module: { th: "Operation", en: "Operation" },
-    title: { th: "แผนการผลิตแบบ Gantt พร้อม “✦ AI อธิบายแผน”", en: "Production schedule (Gantt) with “✦ AI explain the plan”" },
+    title: {
+      th: "แผนการผลิตแบบ Gantt พร้อม “✦ AI อธิบายแผน”",
+      en: "Production schedule (Gantt) with “✦ AI explain the plan”",
+    },
     body: {
       th: "ดูใบสั่งผลิตบนไทม์ไลน์ แล้วให้ AI สรุปเป็นภาษาคนว่าแผนนี้ติดตรงไหน",
       en: "See work orders on a timeline and let AI explain in plain words where the plan is stuck.",
@@ -150,7 +162,10 @@ export const builtInSoon: { key: string; title: Bi; body: Bi; module: Bi }[] = [
   {
     key: "nameplate",
     module: { th: "Service · Operation", en: "Service · Operation" },
-    title: { th: "อ่านป้ายรุ่นและหมายเลขซีเรียล", en: "Nameplate and serial reading" },
+    title: {
+      th: "อ่านป้ายรุ่นและหมายเลขซีเรียล",
+      en: "Nameplate and serial reading",
+    },
     body: {
       th: "ถ่ายรูปป้ายเครื่อง แล้วกรอกยี่ห้อ รุ่น และซีเรียลให้ พร้อมไฮไลต์ช่องที่ต้องตรวจ",
       en: "Photograph a machine's nameplate and the brand, model and serial are filled in, with fields to check highlighted.",
@@ -162,7 +177,10 @@ export const builtInSoon: { key: string; title: Bi; body: Bi; module: Bi }[] = [
 export const aiSafety: { key: string; title: Bi; body: Bi }[] = [
   {
     key: "infrastructure",
-    title: { th: "ประมวลผลบนโครงสร้างพื้นฐานของเรา", en: "Processed on our infrastructure" },
+    title: {
+      th: "ประมวลผลบนโครงสร้างพื้นฐานของเรา",
+      en: "Processed on our infrastructure",
+    },
     body: {
       th: "Tonbab AI ประมวลผลบนแพลตฟอร์มคลาวด์เดียวกับที่ระบบ Tonbab ทำงานอยู่ ไม่ส่งเอกสารของคุณไป ChatGPT, Claude, Gemini หรือแอป AI อื่น และไม่ต้องมีบัญชีกับบริการเหล่านั้น",
       en: "Tonbab AI runs on the same cloud platform that runs Tonbab. Your documents aren't sent to ChatGPT, Claude, Gemini or any other AI app, and no account with them is needed.",
@@ -227,7 +245,13 @@ export const MCP_MIGRATION_TOTAL = 33;
  * "migration", Workshop joins "make-service", vehicle tools (Logistics tag)
  * join "assets-fleet".
  */
-export const mcpCoverage: { key: string; area: Bi; reads: Bi; tools: number; writes?: Bi }[] = [
+export const mcpCoverage: {
+  key: string;
+  area: Bi;
+  reads: Bi;
+  tools: number;
+  writes?: Bi;
+}[] = [
   {
     key: "accounting",
     area: { th: "บัญชีและควบคุมต้นทุน", en: "Accounting and cost control" },
@@ -270,8 +294,14 @@ export const mcpCoverage: { key: string; area: Bi; reads: Bi; tools: number; wri
   {
     key: "sales",
     area: { th: "งานขาย", en: "Sales" },
-    reads: { th: "ออเดอร์ ใบส่งของ และรายงานยอดขายหน้าร้านรายวัน", en: "Sales orders, delivery notes and the daily shop sales report" },
-    writes: { th: "สร้างและแก้ไขฉบับร่างใบส่งของ (คนออกเอกสารเอง)", en: "Create and edit delivery note drafts (a person issues them)" },
+    reads: {
+      th: "ออเดอร์ ใบส่งของ และรายงานยอดขายหน้าร้านรายวัน",
+      en: "Sales orders, delivery notes and the daily shop sales report",
+    },
+    writes: {
+      th: "สร้างและแก้ไขฉบับร่างใบส่งของ (คนออกเอกสารเอง)",
+      en: "Create and edit delivery note drafts (a person issues them)",
+    },
     tools: 7,
   },
   {
@@ -342,13 +372,22 @@ export const mcpCoverage: { key: string; area: Bi; reads: Bi; tools: number; wri
   {
     key: "docs",
     area: { th: "Docs", en: "Docs" },
-    reads: { th: "ค้นหน้าเอกสาร อ่านหน้า และแถวในฐานข้อมูล", en: "Search pages, read a page, database rows" },
-    writes: { th: "สร้างและแก้ไขหน้า และเพิ่มแถวในฐานข้อมูล", en: "Create and edit pages; add a database row" },
+    reads: {
+      th: "ค้นหน้าเอกสาร อ่านหน้า และแถวในฐานข้อมูล",
+      en: "Search pages, read a page, database rows",
+    },
+    writes: {
+      th: "สร้างและแก้ไขหน้า และเพิ่มแถวในฐานข้อมูล",
+      en: "Create and edit pages; add a database row",
+    },
     tools: 6,
   },
   {
     key: "account",
-    area: { th: "งานรออนุมัติ คุณ และบริษัท", en: "Approvals, you and your companies" },
+    area: {
+      th: "งานรออนุมัติ คุณ และบริษัท",
+      en: "Approvals, you and your companies",
+    },
     reads: {
       th: "งานที่รอคุณอนุมัติ (ใบขอซื้อ ใบเบิกค่าใช้จ่าย ใบลา โอที และอื่น ๆ) รอนานสุดกี่วันพร้อมลิงก์ไปตัดสินใจใน Tonbab ฉันเป็นใคร บริษัทที่เชื่อมไว้และบทบาทในแต่ละบริษัท สมาชิกในบริษัท (ให้ผู้ช่วยเรียกชื่อคนได้ถูก) ประกาศของบริษัท เหตุการณ์ล่าสุด",
       en: "What's waiting for your approval (purchase requests, expense claims, leave, overtime and more), how long the oldest has waited and a link to decide it in Tonbab; who am I, the companies connected and your role in each, company members (so the assistant can name people), company announcements, recent events",
@@ -357,7 +396,10 @@ export const mcpCoverage: { key: string; area: Bi; reads: Bi; tools: number; wri
   },
   {
     key: "migration",
-    area: { th: "ย้ายข้อมูลจากระบบเดิม", en: "Moving from your previous system" },
+    area: {
+      th: "ย้ายข้อมูลจากระบบเดิม",
+      en: "Moving from your previous system",
+    },
     reads: {
       th: "ผู้ติดต่อ สินค้า บัญชีธนาคาร ยอดยกมา บัญชีแยกประเภท เอกสาร รับ-จ่ายเงิน ภาษีหัก ณ ที่จ่าย สินทรัพย์ถาวร และประวัติการซื้อ รวมถึงข้อมูล CRM ทำภายในงานย้ายข้อมูลที่คนเปิดไว้ มีการทดลองนำเข้า ดูก่อนย้อนกลับ และกระทบยอดก่อนมีคนอนุมัติ พร้อมรายงานและตรวจรายการที่นำเข้าติดปัญหา",
       en: "Contacts, products, bank accounts, opening balances, the ledger, documents, payments, withholding tax, fixed assets, purchase history and CRM data, inside a migration job a person opens, with dry runs, a rollback preview and a reconciliation before anyone signs off, plus reporting and reviewing import issues",
@@ -378,19 +420,31 @@ export interface ExamplePrompt {
 /** Each prompt is answerable with operations in ops-read.ts / ops-read-more.ts / ops-write.ts. */
 export const examplePrompts: ExamplePrompt[] = [
   {
-    prompt: { th: "สรุปยอดขายเดือนนี้ตามลูกค้า", en: "Summarize this month's sales by customer" },
+    prompt: {
+      th: "สรุปยอดขายเดือนนี้ตามลูกค้า",
+      en: "Summarize this month's sales by customer",
+    },
     tools: ["sales_summary"],
   },
   {
-    prompt: { th: "ลูกค้าคนไหนค้างจ่ายเกิน 30 วัน", en: "Which customers are more than 30 days overdue?" },
+    prompt: {
+      th: "ลูกค้าคนไหนค้างจ่ายเกิน 30 วัน",
+      en: "Which customers are more than 30 days overdue?",
+    },
     tools: ["ar_aging"],
   },
   {
-    prompt: { th: "กำไรขาดทุนเดือนนี้", en: "What's our profit and loss this month?" },
+    prompt: {
+      th: "กำไรขาดทุนเดือนนี้",
+      en: "What's our profit and loss this month?",
+    },
     tools: ["profit_and_loss"],
   },
   {
-    prompt: { th: "ใบลาของฉันเหลือกี่วัน", en: "How many leave days do I have left?" },
+    prompt: {
+      th: "ใบลาของฉันเหลือกี่วัน",
+      en: "How many leave days do I have left?",
+    },
     tools: ["my_leave_balance"],
   },
   {
@@ -402,58 +456,97 @@ export const examplePrompts: ExamplePrompt[] = [
     multiCompany: true,
   },
   {
-    prompt: { th: "PO ไหนค้างรับของบ้าง", en: "Which POs are still waiting for delivery?" },
+    prompt: {
+      th: "PO ไหนค้างรับของบ้าง",
+      en: "Which POs are still waiting for delivery?",
+    },
     tools: ["list_purchase_orders", "get_purchase_order"],
   },
   {
-    prompt: { th: "สกรู M6 เหลือคลังไหนเท่าไหร่", en: "How many M6 screws are left in each warehouse?" },
+    prompt: {
+      th: "สกรู M6 เหลือคลังไหนเท่าไหร่",
+      en: "How many M6 screws are left in each warehouse?",
+    },
     tools: ["get_stock_levels"],
   },
   {
-    prompt: { th: "สร้างใบขอซื้อสกรู M6 500 ตัว", en: "Create a purchase request for 500 M6 screws" },
+    prompt: {
+      th: "สร้างใบขอซื้อสกรู M6 500 ตัว",
+      en: "Create a purchase request for 500 M6 screws",
+    },
     tools: ["list_products", "create_purchase_request_draft"],
     draft: true,
   },
   {
-    prompt: { th: "ร่างใบโอนสกรู M6 200 ตัวจากโรงงานไปหน้าร้าน", en: "Draft a transfer of 200 M6 screws from the factory to the shop" },
+    prompt: {
+      th: "ร่างใบโอนสกรู M6 200 ตัวจากโรงงานไปหน้าร้าน",
+      en: "Draft a transfer of 200 M6 screws from the factory to the shop",
+    },
     tools: ["list_warehouses", "list_products", "create_stock_transfer_draft"],
     draft: true,
   },
   {
-    prompt: { th: "SOP การคืนของให้ซัพพลายเออร์เขียนไว้ว่าอะไร", en: "What does our SOP say about returning goods to a supplier?" },
+    prompt: {
+      th: "SOP การคืนของให้ซัพพลายเออร์เขียนไว้ว่าอะไร",
+      en: "What does our SOP say about returning goods to a supplier?",
+    },
     tools: ["search_docs", "get_doc"],
   },
   {
-    prompt: { th: "มีอะไรรอฉันอนุมัติบ้าง", en: "What's waiting for my approval?" },
+    prompt: {
+      th: "มีอะไรรอฉันอนุมัติบ้าง",
+      en: "What's waiting for my approval?",
+    },
     tools: ["list_my_approvals"],
   },
   {
-    prompt: { th: "ไปป์ไลน์เดือนนี้เป็นยังไง อัตราปิดการขายเท่าไหร่", en: "How does our pipeline look, and what's our win rate?" },
+    prompt: {
+      th: "ไปป์ไลน์เดือนนี้เป็นยังไง อัตราปิดการขายเท่าไหร่",
+      en: "How does our pipeline look, and what's our win rate?",
+    },
     tools: ["crm_pipeline_report"],
   },
   {
-    prompt: { th: "เปิดใบเบิกค่าแท็กซี่ไปหาลูกค้าเมื่อวาน 450 บาท", en: "Start an expense claim for yesterday's 450-baht taxi to a customer" },
+    prompt: {
+      th: "เปิดใบเบิกค่าแท็กซี่ไปหาลูกค้าเมื่อวาน 450 บาท",
+      en: "Start an expense claim for yesterday's 450-baht taxi to a customer",
+    },
     tools: ["create_expense_claim_draft"],
     draft: true,
   },
   {
-    prompt: { th: "กำไรขาดทุนเดือนนี้แยกตามแผนก แผนกไหนมีค่าใช้จ่ายที่ยังไม่ได้ระบุ", en: "Profit and loss this month by department, and which spend isn't assigned to one yet?" },
+    prompt: {
+      th: "กำไรขาดทุนเดือนนี้แยกตามแผนก แผนกไหนมีค่าใช้จ่ายที่ยังไม่ได้ระบุ",
+      en: "Profit and loss this month by department, and which spend isn't assigned to one yet?",
+    },
     tools: ["department_profit_and_loss", "list_unassigned_spend"],
   },
   {
-    prompt: { th: "ใบสั่งซื้อนำเข้าใบนี้ต้นทุนรวมต่อชิ้นเท่าไหร่ มีค่าใช้จ่ายอะไรบ้าง", en: "What's the landed cost per unit on this import PO, and which charges are in it?" },
+    prompt: {
+      th: "ใบสั่งซื้อนำเข้าใบนี้ต้นทุนรวมต่อชิ้นเท่าไหร่ มีค่าใช้จ่ายอะไรบ้าง",
+      en: "What's the landed cost per unit on this import PO, and which charges are in it?",
+    },
     tools: ["get_import_costs"],
   },
   {
-    prompt: { th: "เงินประกันผลงานที่เรายังถือไว้และที่ลูกค้าถือไว้ ตอนนี้เท่าไหร่ แยกตามงาน", en: "How much retention are we holding, and how much do customers hold from us, by job?" },
+    prompt: {
+      th: "เงินประกันผลงานที่เรายังถือไว้และที่ลูกค้าถือไว้ ตอนนี้เท่าไหร่ แยกตามงาน",
+      en: "How much retention are we holding, and how much do customers hold from us, by job?",
+    },
     tools: ["get_retention_balances"],
   },
   {
-    prompt: { th: "รถคันไหนประกันหรือ พ.ร.บ. ใกล้หมด และเครื่องจักรตัวไหนถึงรอบบำรุงรักษา", en: "Which vehicle documents expire soon, and which machines are due for maintenance?" },
+    prompt: {
+      th: "รถคันไหนประกันหรือ พ.ร.บ. ใกล้หมด และเครื่องจักรตัวไหนถึงรอบบำรุงรักษา",
+      en: "Which vehicle documents expire soon, and which machines are due for maintenance?",
+    },
     tools: ["list_expiring_asset_documents", "list_maintenance_due"],
   },
   {
-    prompt: { th: "เช็กลิสต์การลาออกของพนักงานคนนี้เหลือรายการไหนยังไม่เสร็จ และมีของบริษัทที่ต้องคืนอะไรบ้าง", en: "What's left on the offboarding checklist for this leaver, including company items to return?" },
+    prompt: {
+      th: "เช็กลิสต์การลาออกของพนักงานคนนี้เหลือรายการไหนยังไม่เสร็จ และมีของบริษัทที่ต้องคืนอะไรบ้าง",
+      en: "What's left on the offboarding checklist for this leaver, including company items to return?",
+    },
     tools: ["get_offboarding_checklist", "list_employee_custody"],
   },
 ];
@@ -473,13 +566,19 @@ export const assistants: AssistantGuide[] = [
   {
     key: "claude",
     name: "Claude",
-    where: { th: "claude.ai · แอปเดสก์ท็อป · มือถือ", en: "claude.ai · desktop app · mobile" },
+    where: {
+      th: "claude.ai · แอปเดสก์ท็อป · มือถือ",
+      en: "claude.ai · desktop app · mobile",
+    },
     steps: [
       {
         th: "ใน Claude เปิด Settings › Connectors (บางเวอร์ชันอยู่ใต้ Customize) แล้วกด Add custom connector",
         en: "In Claude, open Settings › Connectors (under Customize in some versions) and choose Add custom connector.",
       },
-      { th: "ตั้งชื่อ Tonbab แล้ววาง URL ด้านล่าง", en: "Name it Tonbab and paste the URL below." },
+      {
+        th: "ตั้งชื่อ Tonbab แล้ววาง URL ด้านล่าง",
+        en: "Name it Tonbab and paste the URL below.",
+      },
       {
         th: "กด Connect เข้าสู่ระบบ Tonbab เลือกบริษัทหลัก ติ๊กบริษัทอื่นที่ให้ใช้ได้ (ถ้ามี) เลือกสิทธิ์ แล้วกดอนุญาต",
         en: "Click Connect, sign in to Tonbab, pick your default company, tick any other companies it may use, choose permissions, then allow.",
@@ -520,14 +619,23 @@ export const assistants: AssistantGuide[] = [
   {
     key: "gemini",
     name: "Gemini CLI",
-    where: { th: "เทอร์มินัล (สำหรับนักพัฒนา)", en: "Terminal (for developers)" },
+    where: {
+      th: "เทอร์มินัล (สำหรับนักพัฒนา)",
+      en: "Terminal (for developers)",
+    },
     steps: [
-      { th: "เพิ่ม Tonbab ในไฟล์ ~/.gemini/settings.json ตามตัวอย่างด้านล่าง", en: "Add Tonbab to ~/.gemini/settings.json as below." },
+      {
+        th: "เพิ่ม Tonbab ในไฟล์ ~/.gemini/settings.json ตามตัวอย่างด้านล่าง",
+        en: "Add Tonbab to ~/.gemini/settings.json as below.",
+      },
       {
         th: "เปิด gemini แล้วพิมพ์ /mcp auth tonbab เพื่อเข้าสู่ระบบ Tonbab ในเบราว์เซอร์",
         en: "Start gemini and run /mcp auth tonbab to sign in to Tonbab in your browser.",
       },
-      { th: "เลือกบริษัทหลัก ติ๊กบริษัทอื่นที่ให้ใช้ได้ (ถ้ามี) เลือกสิทธิ์ แล้วกดอนุญาต", en: "Pick your default company, tick any other companies it may use, choose permissions, then allow." },
+      {
+        th: "เลือกบริษัทหลัก ติ๊กบริษัทอื่นที่ให้ใช้ได้ (ถ้ามี) เลือกสิทธิ์ แล้วกดอนุญาต",
+        en: "Pick your default company, tick any other companies it may use, choose permissions, then allow.",
+      },
     ],
     code: `{\n  "mcpServers": {\n    "tonbab": { "httpUrl": "${MCP_URL}" }\n  }\n}`,
     note: {
@@ -539,11 +647,20 @@ export const assistants: AssistantGuide[] = [
   {
     key: "claude-code",
     name: "Claude Code",
-    where: { th: "เทอร์มินัล (สำหรับนักพัฒนา)", en: "Terminal (for developers)" },
+    where: {
+      th: "เทอร์มินัล (สำหรับนักพัฒนา)",
+      en: "Terminal (for developers)",
+    },
     steps: [
       { th: "รันคำสั่งด้านล่างครั้งเดียว", en: "Run the command below once." },
-      { th: "ใน Claude Code พิมพ์ /mcp แล้วเลือก tonbab เพื่อเข้าสู่ระบบ", en: "In Claude Code, run /mcp and pick tonbab to sign in." },
-      { th: "เลือกบริษัทหลัก ติ๊กบริษัทอื่นที่ให้ใช้ได้ (ถ้ามี) เลือกสิทธิ์ แล้วกดอนุญาต", en: "Pick your default company, tick any other companies it may use, choose permissions, then allow." },
+      {
+        th: "ใน Claude Code พิมพ์ /mcp แล้วเลือก tonbab เพื่อเข้าสู่ระบบ",
+        en: "In Claude Code, run /mcp and pick tonbab to sign in.",
+      },
+      {
+        th: "เลือกบริษัทหลัก ติ๊กบริษัทอื่นที่ให้ใช้ได้ (ถ้ามี) เลือกสิทธิ์ แล้วกดอนุญาต",
+        en: "Pick your default company, tick any other companies it may use, choose permissions, then allow.",
+      },
     ],
     code: `claude mcp add --transport http tonbab ${MCP_URL}`,
     note: {
@@ -556,28 +673,40 @@ export const assistants: AssistantGuide[] = [
 
 export const aiFaq: { q: Bi; a: Bi }[] = [
   {
-    q: { th: "ต้องสมัคร ChatGPT, Claude หรือ Gemini เพิ่มไหม?", en: "Do I need a ChatGPT, Claude or Gemini subscription?" },
+    q: {
+      th: "ต้องสมัคร ChatGPT, Claude หรือ Gemini เพิ่มไหม?",
+      en: "Do I need a ChatGPT, Claude or Gemini subscription?",
+    },
     a: {
       th: "ไม่ต้อง Tonbab AI อย่างสแกนใบเสร็จและ AI Count อยู่ในระบบแล้ว และรวมอยู่ในแพ็กเกจผ่านเครดิต AI รายเดือน การเชื่อมผู้ช่วย AI ของคุณเองเป็นทางเลือกเสริมเท่านั้น",
       en: "No. Tonbab AI, such as receipt scan and AI Count, is built in and included in your plan through monthly AI credits. Connecting your own assistant is optional.",
     },
   },
   {
-    q: { th: "เครดิต AI คืออะไร หมดแล้วเป็นยังไง?", en: "What are AI credits, and what if they run out?" },
+    q: {
+      th: "เครดิต AI คืออะไร หมดแล้วเป็นยังไง?",
+      en: "What are AI credits, and what if they run out?",
+    },
     a: {
       th: "ทุกแพ็กเกจได้เครดิต AI ทุกเดือน: Free 30, Starter 300, Standard 1,000, Business 3,000 และ Enterprise 10,000 งาน AI ส่วนใหญ่ใช้ 1 เครดิต งานที่หนักกว่าใช้มากกว่านั้น สแกนใบเสร็จใช้ 1 เครดิต AI Count ใช้ 1–2 เครดิตต่อรูป ปุ่ม AI บอกจำนวนเครดิตก่อนกด เครดิตหมดแล้วยังกรอกเองได้ตามปกติ และเริ่มนับใหม่ทุกเดือนตามเวลาประเทศไทย",
       en: "Every plan gets monthly AI credits: Free 30, Starter 300, Standard 1,000, Business 3,000 and Enterprise 10,000. Most AI actions use 1 credit and heavier ones more: a receipt scan is 1, AI Count is 1–2 per photo. The AI button shows the cost before you tap. If credits run out you can still fill things in by hand, and they reset every month on Bangkok time.",
     },
   },
   {
-    q: { th: "เชื่อม Claude หรือ ChatGPT แล้วใช้เครดิต AI ของ Tonbab ไหม?", en: "Does connecting Claude or ChatGPT use Tonbab AI credits?" },
+    q: {
+      th: "เชื่อม Claude หรือ ChatGPT แล้วใช้เครดิต AI ของ Tonbab ไหม?",
+      en: "Does connecting Claude or ChatGPT use Tonbab AI credits?",
+    },
     a: {
       th: "ไม่ใช้ ผู้ช่วยคิดและตอบด้วยบัญชี AI ของคุณเอง ฝั่ง Tonbab นับแค่จำนวนครั้งที่เรียกข้อมูลตามโควตา API ของแพ็กเกจ (Free อ่านได้ 300 ครั้งต่อวัน Starter 3,000 ครั้ง) แพ็กเกจฟรีอ่านได้อย่างเดียว ส่วนการสร้างฉบับร่างและคำขอเริ่มที่ Starter",
       en: "No. The assistant thinks and answers on your own AI account. Tonbab only counts the data calls against your plan's API quota (Free reads 300 calls a day, Starter 3,000). Free is read-only; creating drafts and requests starts at Starter.",
     },
   },
   {
-    q: { th: "Claude เห็นบริษัทไหนบ้าง?", en: "Which companies can Claude see?" },
+    q: {
+      th: "Claude เห็นบริษัทไหนบ้าง?",
+      en: "Which companies can Claude see?",
+    },
     a: {
       th: "เฉพาะบริษัทที่คุณติ๊กตอนเชื่อมต่อ ทั้งบริษัทหลักและบริษัทอื่นที่เลือกเพิ่ม และในแต่ละบริษัทจะเห็นได้แค่ที่บทบาทของคุณในบริษัทนั้นเห็น เป็นแอดมินในบริษัทหนึ่งไม่ได้แปลว่าเป็นแอดมินในอีกบริษัท ทุกครั้งที่ถาม ระบบตรวจสิทธิ์ใหม่ในบริษัทนั้น ถ้าถามรวมทุกบริษัท คำตอบจะแยกเป็นทีละบริษัท ไม่รวมยอดข้ามบริษัท สิ่งที่สร้างยังเป็นฉบับร่างหรือคำขอให้คนอนุมัติเท่านั้น ใช้ได้เหมือนกันกับ ChatGPT และ Gemini CLI",
       en: "Only the companies you tick when you connect: your default company plus any others you choose. In each one it sees only what your role in that company can see — being an admin in one company gives nothing in another — and every call is re-checked there. Ask across all your companies and the answer comes back one company at a time, never added together. Anything it creates is still a draft or a request a person approves. The same applies to ChatGPT and Gemini CLI.",
@@ -591,21 +720,30 @@ export const aiFaq: { q: Bi; a: Bi }[] = [
     },
   },
   {
-    q: { th: "AI อนุมัติ ลงบัญชี หรือจ่ายเงินแทนเราได้ไหม?", en: "Can AI approve, post or pay anything?" },
+    q: {
+      th: "AI อนุมัติ ลงบัญชี หรือจ่ายเงินแทนเราได้ไหม?",
+      en: "Can AI approve, post or pay anything?",
+    },
     a: {
       th: "ไม่ได้ AI ในตัวเตรียมฉบับร่างเท่านั้น ผู้ช่วยที่เชื่อมผ่าน MCP สร้างได้แค่ฉบับร่าง (ใบขอซื้อ ใบสั่งซื้อ ใบรับสินค้า ใบตรวจนับ ใบปรับยอดและใบโอนย้ายสต็อก ใบเบิกค่าใช้จ่าย ใบเสนอราคา ใบแจ้งหนี้ บิลซื้อ ใบสำคัญรายวัน ใบส่งของ ใบรับคืน เที่ยววิ่ง ใบตรวจรับงานบริการ ใบเบิกงวดงาน) เพิ่มหรือแก้ไขสินค้าและคลัง ใบลาของตัวเองที่ผู้อนุมัติเป็นคนตัดสิน งาน CRM ของคุณเอง (ลีด ดีล กิจกรรม อัปเดตงาน ย้ายขั้นตอนหรือปิดดีลที่คุณดูแล) และบันทึกงาน ทรัพย์สิน และเอกสารภายในขอบเขตสิทธิ์ของคุณ ส่วนงานที่รอคุณอนุมัติ ผู้ช่วยแค่บอกว่ามีอะไรรออยู่ คนยังเป็นผู้ส่ง อนุมัติ ลงบัญชี และจ่ายเงินใน Tonbab ถ้าการเชื่อมต่อหลุดแล้วส่งซ้ำ ระบบบันทึกเพียงครั้งเดียว",
       en: "No. Built-in AI only prepares drafts. An assistant connected over MCP can only create drafts (purchase requests and orders, goods receipts, stock counts, adjustments and transfers, expense claims, quotations, invoices, bills, journal vouchers, delivery notes, returns, trips, service acceptances, progress claims), add or edit products and warehouses, make leave requests for yourself that your approver decides, do your own CRM work (leads, deals, activities, work updates, moving or closing a deal you're responsible for), and log job hours, asset readings and Docs pages within your own permissions. For approvals it only tells you what's waiting. People still submit, approve, post and pay in Tonbab, and if a connection drops and a request is sent twice, it is saved once.",
     },
   },
   {
-    q: { th: "ข้อมูลของเราถูกนำไปฝึก AI ไหม?", en: "Is our data used to train AI?" },
+    q: {
+      th: "ข้อมูลของเราถูกนำไปฝึก AI ไหม?",
+      en: "Is our data used to train AI?",
+    },
     a: {
       th: "Tonbab AI ไม่นำข้อมูลไปเทรนโมเดล แพลตฟอร์มที่ใช้ประมวลผลไม่เก็บข้อมูลของลูกค้าหลังตอบคำขอ และเราปิดการเก็บ log ไว้ ถ้าเชื่อมผู้ช่วยของคุณเอง ข้อมูลที่ผู้ช่วยดึงไปจะอยู่ภายใต้เงื่อนไขของผู้ให้บริการนั้น ควรตรวจการตั้งค่าข้อมูลในแพ็กเกจที่คุณใช้",
       en: "Not with Tonbab AI: your data isn't used to train models, the platform it runs on doesn't keep customer content after answering, and our logging is off. If you connect your own assistant, what it reads falls under that provider's terms — check the data settings of your plan with them.",
     },
   },
   {
-    q: { th: "ปิดการเชื่อมผู้ช่วย AI ทั้งบริษัทได้ไหม?", en: "Can we turn assistant connections off for the whole company?" },
+    q: {
+      th: "ปิดการเชื่อมผู้ช่วย AI ทั้งบริษัทได้ไหม?",
+      en: "Can we turn assistant connections off for the whole company?",
+    },
     a: {
       th: "ได้ ผู้ดูแลระบบปิดสวิตช์ “อนุญาตการเชื่อมต่อ AI (MCP)” ในหน้าตั้งค่า API ได้ทันที และแต่ละคนยกเลิกการเชื่อมต่อของตัวเองได้ทุกเมื่อในแท็บแอปที่เชื่อมต่อ",
       en: "Yes. An admin can switch off “Allow AI connectors (MCP)” in API settings and it takes effect immediately, and each person can disconnect their own connections any time from the Connected apps tab.",

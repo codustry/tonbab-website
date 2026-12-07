@@ -121,7 +121,10 @@ export function moduleMd(m: ModuleContent, l: Locale): string {
     ...m.featureGroups.flatMap((g) => [
       `## ${tr(g.title, l)}`,
       g.features
-        .map((f) => `- **${tr(f.title, l)}**${f.ai ? " (✦ AI)" : ""} — ${tr(f.body, l)}`)
+        .map(
+          (f) =>
+            `- **${tr(f.title, l)}**${f.ai ? " (✦ AI)" : ""} — ${tr(f.body, l)}`,
+        )
         .join("\n"),
     ]),
     `## ${th ? "เหมาะกับ" : "Who it's for"}`,
@@ -139,13 +142,21 @@ export function compareMd(v: VendorCompare, l: Locale): string {
     tr(v.summary, l),
     `| | ${v.name} | Tonbab |\n|---|---|---|\n` +
       v.rows
-        .map((r) => `| ${tr(r.label, l)} | ${tr(r.them, l)} | ${tr(r.tonbab, l)} |`)
+        .map(
+          (r) =>
+            `| ${tr(r.label, l)} | ${tr(r.them, l)} | ${tr(r.tonbab, l)} |`,
+        )
         .join("\n"),
   ];
   if (v.plans.length)
     parts.push(
       `## ${th ? `ราคา ${v.name}` : `${v.name} pricing`}`,
-      v.plans.map((p) => `- **${tr(p.name, l)}** — ${tr(p.price, l)} · ${tr(p.note, l)}`).join("\n"),
+      v.plans
+        .map(
+          (p) =>
+            `- **${tr(p.name, l)}** — ${tr(p.price, l)} · ${tr(p.note, l)}`,
+        )
+        .join("\n"),
     );
   if (v.plansNote) parts.push(tr(v.plansNote, l));
   if (v.scenario)
@@ -154,7 +165,8 @@ export function compareMd(v: VendorCompare, l: Locale): string {
       `- **${v.name}:** ${tr(v.scenario.them, l)} → ${tr(v.scenario.themTotal, l)}\n- **Tonbab:** ${tr(v.scenario.tonbab, l)} → ${tr(v.scenario.tonbabTotal, l)}` +
         (v.scenario.note ? `\n\n${tr(v.scenario.note, l)}` : ""),
     );
-  for (const s of v.sections) parts.push(`## ${tr(s.h, l)}`, s.p.map((p) => tr(p, l)).join("\n\n"));
+  for (const s of v.sections)
+    parts.push(`## ${tr(s.h, l)}`, s.p.map((p) => tr(p, l)).join("\n\n"));
   parts.push(
     `**${th ? `เลือก ${v.name} ถ้า` : `Choose ${v.name} if`}:** ${v.chooseThem.map((c) => tr(c, l)).join(" ")}`,
     `**${th ? "เลือก Tonbab ถ้า" : "Choose Tonbab if"}:** ${v.chooseTonbab.map((c) => tr(c, l)).join(" ")}`,
@@ -182,11 +194,20 @@ export function aiMd(l: Locale): string {
       )
       .join("\n"),
     `## ${th ? "เร็ว ๆ นี้" : "Coming soon"}`,
-    builtInSoon.map((s) => `- **${tr(s.title, l)}** (${tr(s.module, l)}) — ${tr(s.body, l)}`).join("\n"),
+    builtInSoon
+      .map(
+        (s) =>
+          `- **${tr(s.title, l)}** (${tr(s.module, l)}) — ${tr(s.body, l)}`,
+      )
+      .join("\n"),
     `## ${th ? "ความเป็นส่วนตัวและความปลอดภัย" : "Privacy and safety"}`,
-    aiSafety.map((p) => `- **${tr(p.title, l)}** — ${tr(p.body, l)}`).join("\n"),
+    aiSafety
+      .map((p) => `- **${tr(p.title, l)}** — ${tr(p.body, l)}`)
+      .join("\n"),
     `## ${th ? "เครดิต AI ต่อเดือน" : "AI credits per month"}`,
-    PLAN_FACTS.map((p) => `- ${p.name}: ${p.aiCredits.toLocaleString("en-US")}`).join("\n") +
+    PLAN_FACTS.map(
+      (p) => `- ${p.name}: ${p.aiCredits.toLocaleString("en-US")}`,
+    ).join("\n") +
       `\n\n${th ? "งาน AI ส่วนใหญ่ใช้ 1 เครดิต งานที่หนักกว่าใช้มากกว่านั้น สแกนใบเสร็จ 1 เครดิต AI Count 1–2 เครดิตต่อรูป" : "Most AI actions use 1 credit, heavier ones more: receipt scan 1, AI Count 1–2 per photo."} ${url(l, "/pricing")}`,
     `## ${th ? "ใช้ Tonbab ผ่าน AI ที่คุณใช้อยู่ (ทางเลือกเสริม)" : "Use Tonbab from the AI you already use (optional)"}`,
     th
@@ -198,11 +219,17 @@ export function aiMd(l: Locale): string {
       : `${MCP_TOOL_TOTAL} tools: ${MCP_READ_TOTAL} that read, ${MCP_WRITE_TOTAL} that create drafts or requests (plus CRM updates, new or edited products and warehouses, and job, asset and Docs records), and ${MCP_MIGRATION_TOTAL} for moving from your previous system.`) +
       "\n\n" +
       mcpCoverage
-        .map((c) => `- **${tr(c.area, l)}** (${c.tools}) — ${tr(c.reads, l)}${c.writes ? `. ${th ? "สร้างได้" : "Can create"}: ${tr(c.writes, l)}` : ""}`)
+        .map(
+          (c) =>
+            `- **${tr(c.area, l)}** (${c.tools}) — ${tr(c.reads, l)}${c.writes ? `. ${th ? "สร้างได้" : "Can create"}: ${tr(c.writes, l)}` : ""}`,
+        )
         .join("\n"),
     `### ${th ? "ตัวอย่างคำถาม" : "Example prompts"}`,
     examplePrompts
-      .map((p) => `- “${tr(p.prompt, l)}” → ${p.tools.map((x) => `\`${x}\``).join(", ")}${p.multiCompany ? ' (company: "all")' : ""}${p.draft ? (th ? " (ฉบับร่าง)" : " (draft)") : ""}`)
+      .map(
+        (p) =>
+          `- “${tr(p.prompt, l)}” → ${p.tools.map((x) => `\`${x}\``).join(", ")}${p.multiCompany ? ' (company: "all")' : ""}${p.draft ? (th ? " (ฉบับร่าง)" : " (draft)") : ""}`,
+      )
       .join("\n"),
     ...assistants.flatMap((a) => [
       `### ${a.name} — ${tr(a.where, l)}`,
@@ -236,16 +263,24 @@ export function connectClaudeMd(l: Locale): string {
         (g) =>
           `### ${tr(g.module, l)}\n\n` +
           g.prompts
-            .map((p) => `- “${tr(p.prompt, l)}” → ${p.tools.map((x) => `\`${x}\``).join(", ")}${p.draft ? (th ? " (ฉบับร่าง)" : " (draft)") : ""}${p.request ? (th ? " (คำขอให้อนุมัติ)" : " (request for approval)") : ""}`)
+            .map(
+              (p) =>
+                `- “${tr(p.prompt, l)}” → ${p.tools.map((x) => `\`${x}\``).join(", ")}${p.draft ? (th ? " (ฉบับร่าง)" : " (draft)") : ""}${p.request ? (th ? " (คำขอให้อนุมัติ)" : " (request for approval)") : ""}`,
+            )
             .join("\n"),
       )
       .join("\n\n"),
     `## ${th ? "วิธีเชื่อมต่อ" : "How to connect"}`,
     claudeSteps(CLAUDE_LISTED)
-      .map((s, i) => `${i + 1}. **${tr(s.title, l)}** — ${tr(s.body, l)}${s.code ? ` \`${s.code}\`` : ""}`)
+      .map(
+        (s, i) =>
+          `${i + 1}. **${tr(s.title, l)}** — ${tr(s.body, l)}${s.code ? ` \`${s.code}\`` : ""}`,
+      )
       .join("\n") + `\n\n${tr(claudeOrgNote, l)}`,
     `## ${th ? "ความปลอดภัยและสิทธิ์การเข้าถึง" : "Security and permissions"}`,
-    claudeSecurity.map((p) => `- **${tr(p.title, l)}** — ${tr(p.body, l)}`).join("\n") +
+    claudeSecurity
+      .map((p) => `- **${tr(p.title, l)}** — ${tr(p.body, l)}`)
+      .join("\n") +
       `\n\n${th ? "นโยบายความเป็นส่วนตัว" : "Privacy policy"}: ${url(l, "/privacy")}`,
     `## ${th ? "คำถามที่พบบ่อย" : "FAQ"}`,
     claudeFaq.map((q) => `**${tr(q.q, l)}**\n${tr(q.a, l)}`).join("\n\n"),
@@ -328,8 +363,14 @@ export function llmsFullTxt(): string {
       ...features.map((f) =>
         featureMd(f, l).replace(/^# /, "## ").replace(/\n## /g, "\n### "),
       ),
-      aiMd(l).replace(/^# /, "## ").replace(/\n### /g, "\n#### ").replace(/\n## /g, "\n### "),
-      connectClaudeMd(l).replace(/^# /, "## ").replace(/\n### /g, "\n#### ").replace(/\n## /g, "\n### "),
+      aiMd(l)
+        .replace(/^# /, "## ")
+        .replace(/\n### /g, "\n#### ")
+        .replace(/\n## /g, "\n### "),
+      connectClaudeMd(l)
+        .replace(/^# /, "## ")
+        .replace(/\n### /g, "\n#### ")
+        .replace(/\n## /g, "\n### "),
       `## ${th ? "บริการย้ายข้อมูล" : "Data migration"}\n\n` +
         migrationFaq
           .map((q) => `**${tr(q.q, l)}**\n${tr(q.a, l)}`)

@@ -53,7 +53,12 @@ export interface ModuleExamples {
   key: string;
   module: Bi;
   /** draft = creates a draft; request = sends a request a person approves. */
-  prompts: { prompt: Bi; tools: string[]; draft?: boolean; request?: boolean }[];
+  prompts: {
+    prompt: Bi;
+    tools: string[];
+    draft?: boolean;
+    request?: boolean;
+  }[];
 }
 
 /** Example questions per module; every tool is a real registry tool. */
@@ -151,7 +156,11 @@ export const claudeExamples: ModuleExamples[] = [
           th: "ร่างใบโอนสกรู M6 200 ตัวจากโรงงานไปหน้าร้าน",
           en: "Draft a transfer of 200 M6 screws from the factory to the shop",
         },
-        tools: ["list_warehouses", "list_products", "create_stock_transfer_draft"],
+        tools: [
+          "list_warehouses",
+          "list_products",
+          "create_stock_transfer_draft",
+        ],
         draft: true,
       },
       {
@@ -159,7 +168,11 @@ export const claudeExamples: ModuleExamples[] = [
           th: "ร่างใบส่งของให้ลูกค้ารายนี้ ตามรายการที่สั่ง",
           en: "Draft a delivery note for this customer with the items they ordered",
         },
-        tools: ["list_companies", "list_products", "create_delivery_note_draft"],
+        tools: [
+          "list_companies",
+          "list_products",
+          "create_delivery_note_draft",
+        ],
         draft: true,
       },
     ],

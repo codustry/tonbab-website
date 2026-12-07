@@ -1,6 +1,6 @@
 <script lang="ts">
 	import * as m from '$lib/paraglide/messages';
-	import { localePath, toLocale } from '$lib/i18n';
+	import { toLocale } from '$lib/i18n';
 	import { industries } from '$lib/marketing/industries-data';
 	import { Factory, Globe2, ShoppingBag, Sparkles, UtensilsCrossed, Laptop } from 'lucide-svelte';
 	let { data } = $props();

@@ -11,7 +11,8 @@ import type { Action } from "svelte/action";
 let registered = false;
 function ensure(): boolean {
   if (typeof window === "undefined") return false;
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return false;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches)
+    return false;
   if (!registered) {
     gsap.registerPlugin(ScrollTrigger);
     registered = true;
@@ -20,10 +21,10 @@ function ensure(): boolean {
 }
 
 /** Fade-up the node (or its direct children when stagger is set). */
-export const reveal: Action<HTMLElement, { stagger?: number; y?: number } | undefined> = (
-  node,
-  opts,
-) => {
+export const reveal: Action<
+  HTMLElement,
+  { stagger?: number; y?: number } | undefined
+> = (node, opts) => {
   if (!ensure()) return;
   const targets = opts?.stagger ? Array.from(node.children) : node;
   const tween = gsap.from(targets, {
