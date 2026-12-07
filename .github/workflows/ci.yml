@@ -1,13 +1,24 @@
 name: CI
 
+# Runner: GitHub-hosted ubuntu-latest, always. This repository is PUBLIC, so a pull request
+# from anyone (forks included) runs this workflow: it must never reach the codustry Mac minis
+# (self-hosted runners on a public repo would run strangers' code on our machines). GitHub-
+# hosted minutes are free for public repositories. The private app repo (codustry/tonbab)
+# keeps its Mac-mini runner picker.
+
 on:
   pull_request:
     branches: [main]
   push:
     branches: [main]
 
+concurrency:
+  group: ci-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref_name }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   check:
+    name: Check, lint, test, build
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
