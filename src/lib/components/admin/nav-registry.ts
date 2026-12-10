@@ -145,4 +145,3 @@ export function listNavGroups(): ReadonlyArray<NavGroup> {
     items: [...items] as ReadonlyArray<NavItem>,
   }));
 }
-

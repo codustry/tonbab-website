@@ -10,7 +10,11 @@ import {
 } from "$lib/server/config/platform-status";
 import { createContentProvider } from "$lib/server/content";
 import { QueryCache } from "$lib/server/content/query/cache";
-import { DEFAULT_LOCALE, SUPPORTED_LOCALES, localeFromPathname } from "$lib/i18n";
+import {
+  DEFAULT_LOCALE,
+  SUPPORTED_LOCALES,
+  localeFromPathname,
+} from "$lib/i18n";
 import type { Locale } from "$lib/server/content/types";
 import { R2MediaService } from "$lib/server/media";
 import { initPlugins } from "$lib/plugins";
@@ -140,7 +144,8 @@ function isConfigurationCheckExempt(pathname: string): boolean {
   if (pathname.startsWith("/src/")) return true;
   if (pathname.startsWith("/_app/")) return true;
   if (pathname === "/favicon.png") return true;
-  if (pathname === "/favicon.svg" || pathname === "/apple-touch-icon.png") return true;
+  if (pathname === "/favicon.svg" || pathname === "/apple-touch-icon.png")
+    return true;
   if (pathname.startsWith("/brand/")) return true;
   return false;
 }
@@ -565,8 +570,19 @@ const analyticsPageViewHook: Handle = async ({ event, resolve }) => {
  * alone.
  */
 const UNPREFIXED_RESERVED = new Set([
-  "admin", "api", "_app", "md", "feeds", "cart", "checkout", "lookup", "order",
-  "og", "brand", "pitch", "claude",
+  "admin",
+  "api",
+  "_app",
+  "md",
+  "feeds",
+  "cart",
+  "checkout",
+  "lookup",
+  "order",
+  "og",
+  "brand",
+  "pitch",
+  "claude",
 ]);
 const unprefixedRedirectHook: Handle = async ({ event, resolve }) => {
   const { pathname, search } = event.url;

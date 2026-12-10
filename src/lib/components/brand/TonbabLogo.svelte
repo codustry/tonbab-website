@@ -52,6 +52,7 @@
 			<path d={P.MARK_PATH} fill="none" stroke={stroke} stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />
 			<circle cx={P.MARK_HEAD.cx} cy={P.MARK_HEAD.cy} r={P.MARK_HEAD.r} fill={head} />
 		{:else}
+			<!-- eslint-disable-next-line svelte/no-at-html-tags -- static SVG built in this file from constants; no user input -->
 			<g transform={TILE_T}>{@html glassTile(uid)}</g>
 		{/if}
 	</g>

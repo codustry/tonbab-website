@@ -76,7 +76,14 @@ export const PLAN_FACTS: {
   /** Enterprise is "from" — priced per customer above the included scale. */
   from?: boolean;
 }[] = [
-  { code: "free", name: "Free", yearly: 0, monthly: 0, seats: 1, aiCredits: 30 },
+  {
+    code: "free",
+    name: "Free",
+    yearly: 0,
+    monthly: 0,
+    seats: 1,
+    aiCredits: 30,
+  },
   {
     code: "starter",
     name: "Starter",

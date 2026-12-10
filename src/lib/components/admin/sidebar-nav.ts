@@ -1,5 +1,3 @@
-import type { ComponentType } from "svelte";
-import type { Pathname } from "$app/types";
 import {
   LayoutDashboard,
   FileText,

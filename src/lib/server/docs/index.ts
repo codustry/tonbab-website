@@ -39,51 +39,50 @@ export interface DocHeading {
 }
 
 /** Sidebar order + labels. Unknown sections sort last under their key. */
-export const DOC_SECTIONS: { key: string; label: Bi }[] =
-  [
-    {
-      key: "getting-started",
-      label: { th: "เริ่มต้นใช้งาน", en: "Getting started" },
+export const DOC_SECTIONS: { key: string; label: Bi }[] = [
+  {
+    key: "getting-started",
+    label: { th: "เริ่มต้นใช้งาน", en: "Getting started" },
+  },
+  {
+    key: "operation",
+    label: {
+      th: "Operation — จัดซื้อ คลัง ผลิต",
+      en: "Operation — buy, stock, make",
     },
-    {
-      key: "operation",
-      label: {
-        th: "Operation — จัดซื้อ คลัง ผลิต",
-        en: "Operation — buy, stock, make",
-      },
+  },
+  {
+    key: "commerce",
+    label: {
+      th: "Commerce — POS และช่องทางขาย",
+      en: "Commerce — POS and channels",
     },
-    {
-      key: "commerce",
-      label: {
-        th: "Commerce — POS และช่องทางขาย",
-        en: "Commerce — POS and channels",
-      },
+  },
+  { key: "crm", label: { th: "CRM — งานขาย", en: "CRM — sales" } },
+  {
+    key: "people",
+    label: {
+      th: "People — บุคคลและเงินเดือน",
+      en: "People — HR and payroll",
     },
-    { key: "crm", label: { th: "CRM — งานขาย", en: "CRM — sales" } },
-    {
-      key: "people",
-      label: {
-        th: "People — บุคคลและเงินเดือน",
-        en: "People — HR and payroll",
-      },
-    },
-    { key: "service", label: { th: "Service — งานบริการ", en: "Service" } },
-    {
-      key: "docs",
-      label: { th: "Docs — คลังความรู้", en: "Docs — company wiki" },
-    },
-    {
-      key: "accounting",
-      label: { th: "บัญชี", en: "Accounting" },
-    },
-    {
-      key: "thai-compliance",
-      label: { th: "ภาษีและกฎหมายไทย", en: "Thai tax and labour law" },
-    },
-    { key: "migration", label: { th: "ย้ายข้อมูล", en: "Migration" } },
-    { key: "api", label: { th: "API และ MCP", en: "API and MCP" } },
-    { key: "faq", label: { th: "คำถามที่พบบ่อย", en: "FAQ" } },
-  ];
+  },
+  { key: "service", label: { th: "Service — งานบริการ", en: "Service" } },
+  {
+    key: "docs",
+    label: { th: "Docs — คลังความรู้", en: "Docs — company wiki" },
+  },
+  {
+    key: "accounting",
+    label: { th: "บัญชี", en: "Accounting" },
+  },
+  {
+    key: "thai-compliance",
+    label: { th: "ภาษีและกฎหมายไทย", en: "Thai tax and labour law" },
+  },
+  { key: "migration", label: { th: "ย้ายข้อมูล", en: "Migration" } },
+  { key: "api", label: { th: "API และ MCP", en: "API and MCP" } },
+  { key: "faq", label: { th: "คำถามที่พบบ่อย", en: "FAQ" } },
+];
 
 function parse(file: string, raw: string): Doc | null {
   const m = file.match(/\/src\/content\/docs\/(th|en)\/(.+)\.md$/);

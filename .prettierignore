@@ -18,3 +18,9 @@ drizzle/
 # Local tool output (graphify knowledge-graph export). Never committed;
 # ignored here so `pnpm lint` is usable locally after running the tool.
 graphify-out/
+# Authored content, not code: help docs (Markdown with hand-laid tables), the
+# translation catalogues and the agent notes. Reformatting them would rewrite
+# hundreds of lines with no change in meaning.
+src/content/
+messages/
+CLAUDE.md
