@@ -64,7 +64,7 @@
 
 	// ── Hero collage: real screens cross-fade until the visitor picks one.
 	const HERO_SHOTS: ShotKey[] = ['dashboard', 'pos', 'crm', 'accounting'];
-	const HERO_LABEL: Partial<Record<ShotKey, Bi>> = {
+	const HERO_LABEL: Record<string, Bi> = {
 		dashboard: { en: 'Home screen', th: 'หน้าแรก' },
 		pos: { en: 'POS', th: 'หน้าร้าน POS' },
 		crm: { en: 'CRM pipeline', th: 'ไปป์ไลน์ CRM' },
@@ -116,23 +116,13 @@
 			tab: { en: 'CRM', th: 'CRM' },
 			title: { en: 'Close more deals', th: 'ปิดการขายได้มากขึ้น' },
 			points: [
-				{ en: 'Drag deals across your pipeline', th: 'ลากดีลข้ามขั้นตอนได้เลย' },
+				{ en: 'Follow-ups found from customer history', th: 'ระบบหาเรื่องที่ควรตามจากประวัติลูกค้า' },
 				{ en: 'Quotations linked to every deal', th: 'ใบเสนอราคาผูกกับทุกดีล' },
-				{ en: 'Follow-ups that do not slip', th: 'ไม่พลาดการติดตามลูกค้า' }
+				{ en: 'Tonbab AI makes notes easy to read', th: 'Tonbab AI เรียบเรียงโน้ตให้อ่านง่าย' }
 			]
 		},
 		{
-			shot: 'chat', module: 'commerce', href: '/features/omnichannel-chat',
-			tab: { en: 'Chat', th: 'แชท' },
-			title: { en: 'Answer every chat in one inbox', th: 'ตอบแชททุกช่องทางในกล่องเดียว' },
-			points: [
-				{ en: 'LINE OA, Facebook and Instagram', th: 'LINE OA, Facebook และ Instagram' },
-				{ en: "See the customer's orders beside the chat", th: 'เห็นออเดอร์ของลูกค้าข้างแชท' },
-				{ en: 'Tonbab AI drafts a reply for you to check', th: 'Tonbab AI ร่างคำตอบให้ตรวจก่อนส่ง' }
-			]
-		},
-		{
-			shot: 'accounting', module: 'accounting', href: '/modules/accounting',
+			shot: 'vat', module: 'accounting', href: '/modules/accounting',
 			tab: { en: 'Accounting', th: 'บัญชี' },
 			title: { en: 'Books that keep themselves', th: 'บัญชีที่ลงให้เองจากงานจริง' },
 			points: [
@@ -149,6 +139,16 @@
 				{ en: 'Leave and OT requests from a phone', th: 'ขอลาและ OT จากมือถือ' },
 				{ en: 'Thai leave rules built in', th: 'กฎการลาตามกฎหมายไทย' },
 				{ en: 'Payroll with social security and tax', th: 'เงินเดือนพร้อมประกันสังคมและภาษี' }
+			]
+		},
+		{
+			shot: 'docs', module: 'docs', href: '/modules/docs',
+			tab: { en: 'Docs', th: 'คลังความรู้' },
+			title: { en: 'SOPs your team can find', th: 'SOP ที่ทีมหาเจอ' },
+			points: [
+				{ en: 'Company wiki in Thai and English', th: 'คลังความรู้บริษัท ไทยและอังกฤษ' },
+				{ en: 'Templates for SOPs and product specs', th: 'เทมเพลต SOP และสเปกสินค้า' },
+				{ en: 'Share a page by public link', th: 'แชร์หน้าเอกสารด้วยลิงก์สาธารณะ' }
 			]
 		}
 	];
@@ -232,7 +232,7 @@
 				{/each}
 			</div>
 			<div class="float-a absolute -bottom-2 -left-2 w-[30%] max-w-[190px] sm:-left-6 lg:-left-12">
-				<PhoneFrame shot="m-home" {locale} />
+				<PhoneFrame shot="m-pos" {locale} />
 			</div>
 			<!-- Live "chips" — small real facts about what the screen shows. -->
 			<div class="float-b absolute top-[18%] -right-1 hidden rounded-xl bg-white px-3.5 py-2.5 text-sm shadow-[0_18px_40px_-16px_rgba(23,22,28,0.35)] ring-1 ring-tnb-line sm:block lg:-right-4">

@@ -8,6 +8,8 @@
 	import Breadcrumbs from '$lib/components/www/Breadcrumbs.svelte';
 	import CtaBand from '$lib/components/www/CtaBand.svelte';
 	import { ArrowRight, Check, Info } from 'lucide-svelte';
+	import BrowserFrame from '$lib/components/www/BrowserFrame.svelte';
+	import { FEATURE_SHOTS } from '$lib/marketing/screenshots';
 
 	let { data } = $props();
 	const locale = $derived(toLocale(data.locale));
@@ -17,6 +19,7 @@
 	const related = $derived(f.related.flatMap((k) => features.filter((x) => x.key === k)));
 	const mods = $derived(f.modules.flatMap((k) => { const m = getModule(k); return m ? [m] : []; }));
 	const th = $derived(locale === 'th');
+	const shot = $derived(FEATURE_SHOTS[f.key]);
 
 	const STATE: Record<ChannelState, { label: Bi; cls: string }> = {
 		live: { label: { en: 'Live', th: 'ใช้งานได้' }, cls: 'bg-emerald-50 text-emerald-700 ring-emerald-200' },
@@ -37,11 +40,15 @@
 					<h1 class="mt-4 text-4xl leading-tight font-bold tracking-tight text-balance text-tnb-ink sm:text-5xl">{t(f.h1)}</h1>
 					<p class="mt-5 text-lg leading-relaxed text-tnb-ink-soft">{t(f.lede)}</p>
 					<div class="mt-7 flex flex-wrap gap-3">
-						<a href="https://app.tonbab.com/signup" class="btn-primary px-5 py-2.5">{th ? 'เริ่มใช้ฟรี' : 'Start free'}</a>
+						<a href="https://app.tonbab.com/signup" class="btn-amber px-6 py-3">{th ? 'เริ่มใช้ฟรี' : 'Start free'}<ArrowRight class="h-4 w-4" aria-hidden="true" /></a>
 						<a href={localePath(locale, '/pricing')} class="btn-soft px-5 py-2.5">{th ? 'ดูราคา' : 'See pricing'}</a>
 					</div>
 				</div>
-				<FeatureVisual visual={f.visual} {locale} />
+				{#if shot}
+					<BrowserFrame {shot} {locale} eager sizes="(min-width: 1024px) 560px, 94vw" />
+				{:else}
+					<FeatureVisual visual={f.visual} {locale} />
+				{/if}
 			</div>
 		</div>
 	</section>
@@ -61,9 +68,10 @@
 			<h2 class="text-2xl font-bold tracking-tight text-tnb-ink sm:text-3xl">{th ? 'ทำอะไรได้บ้าง' : 'What it does'}</h2>
 			<ul class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
 				{#each f.highlights as h (h.title.en)}
-					<li class="rounded-xl border border-tnb-line p-6">
-						<h3 class="flex items-start gap-2 font-semibold text-tnb-ink"><Check class="mt-0.5 h-4 w-4 shrink-0 {theme.text}" aria-hidden="true" />{t(h.title)}</h3>
-						<p class="mt-2 text-[15px] leading-relaxed text-tnb-ink-soft">{t(h.body)}</p>
+					<li class="rounded-2xl bg-tnb-mist p-5">
+						<span class="flex h-9 w-9 items-center justify-center rounded-xl {theme.chip}"><Check class="h-4.5 w-4.5" aria-hidden="true" /></span>
+						<h3 class="mt-3 font-semibold text-tnb-ink">{t(h.title)}</h3>
+						<p class="mt-1.5 text-[14.5px] leading-relaxed text-tnb-ink-soft">{t(h.body)}</p>
 					</li>
 				{/each}
 			</ul>
@@ -99,10 +107,12 @@
 			<h2 class="text-2xl font-bold tracking-tight text-tnb-ink sm:text-3xl">{th ? 'คำถามที่พบบ่อย' : 'Frequently asked questions'}</h2>
 			<div class="mt-8 space-y-3">
 				{#each f.faq as q (q.q.en)}
-					<div class="rounded-xl border border-tnb-line p-5">
-						<h3 class="font-semibold text-tnb-ink">{t(q.q)}</h3>
-						<p class="mt-2 leading-relaxed text-tnb-ink-soft">{t(q.a)}</p>
-					</div>
+					<details class="group rounded-xl border border-tnb-line bg-white p-5 open:border-tnb-blue/40 open:bg-tnb-wash/40">
+						<summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-tnb-ink marker:content-none">
+							<h3>{t(q.q)}</h3><span class="text-xl leading-none text-tnb-blue transition group-open:rotate-45" aria-hidden="true">+</span>
+						</summary>
+						<p class="mt-3 leading-relaxed text-tnb-ink-soft">{t(q.a)}</p>
+					</details>
 				{/each}
 			</div>
 		</div>

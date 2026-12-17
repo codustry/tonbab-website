@@ -3,7 +3,10 @@
 	import { localePath, toLocale } from '$lib/i18n';
 	import { getModule } from '$lib/marketing/modules-data';
 	import ModuleFlowDiagram from '$lib/components/www/ModuleFlowDiagram.svelte';
-	import { ArrowLeft, ArrowRight, BookOpen } from 'lucide-svelte';
+	import { ArrowLeft, ArrowRight, BookOpen, Check, ChevronDown } from 'lucide-svelte';
+	import BrowserFrame from '$lib/components/www/BrowserFrame.svelte';
+	import PhoneFrame from '$lib/components/www/PhoneFrame.svelte';
+	import { MODULE_SHOTS } from '$lib/marketing/screenshots';
 	import ProductMock from '$lib/components/www/ProductMock.svelte';
 	import { SUITE_THEME, type SuiteKey } from '$lib/marketing/suite-data';
 	let { data } = $props();
@@ -17,6 +20,7 @@
 	};
 	const moduleLabel = $derived(MODULE_LABEL[mod.key] ? t(MODULE_LABEL[mod.key]) : mod.key[0].toUpperCase() + mod.key.slice(1));
 	const theme = $derived(SUITE_THEME[mockKey]);
+	const shots = $derived(MODULE_SHOTS[mod.key]);
 	const relatedMods = $derived.by(() =>
 		mod.related.flatMap((k) => {
 			const r = getModule(k);
@@ -25,27 +29,30 @@
 	);
 </script>
 
-<!-- Hero -->
-<section class="bg-tnb-wash">
-	<div class="container mx-auto px-4 py-16">
+<!-- Hero: one line of promise + the real screen -->
+<section class="relative overflow-hidden bg-tnb-wash">
+	<div aria-hidden="true" class="mod-glow pointer-events-none absolute inset-0"></div>
+	<div class="relative container mx-auto px-4 pt-10 pb-16 sm:pt-14">
 		<a href={localePath(locale, '/modules')} class="inline-flex items-center gap-1.5 text-sm font-medium text-tnb-blue hover:underline">
 			<ArrowLeft class="h-4 w-4" aria-hidden="true" />{m.mod_back()}
 		</a>
-		<div class="mt-4 grid items-center gap-10 lg:grid-cols-2">
+		<div class="mt-6 grid items-center gap-12 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
 			<div>
 				<p class="mb-3 inline-flex items-center gap-2 rounded-full bg-white px-3 py-1 text-sm font-semibold {theme.text} ring-1 ring-tnb-line"><span class="h-2 w-2 rounded-full {theme.solid}"></span>{moduleLabel}</p>
-				<h1 class="max-w-3xl text-4xl font-bold leading-tight tracking-tight text-tnb-blue-deep sm:text-5xl">{t(mod.name)}</h1>
-				<p class="mt-4 max-w-2xl text-xl leading-relaxed text-tnb-ink">{t(mod.tagline)}</p>
-				<p class="mt-4 max-w-2xl leading-relaxed text-tnb-ink-soft">{t(mod.intro)}</p>
-				<div class="mt-6 flex flex-wrap gap-3">
-					<a href="https://app.tonbab.com/signup" class="btn-primary px-5 py-2.5">{m.mkt_start_free()}</a>
-					<a href={localePath(locale, '/pricing')} class="btn-soft px-5 py-2.5">{m.mod_cta_pricing()}</a>
+				<h1 class="max-w-3xl text-4xl leading-tight font-extrabold tracking-tight text-balance text-tnb-ink sm:text-5xl">{t(mod.name)}</h1>
+				<p class="mt-4 max-w-2xl text-lg leading-relaxed text-tnb-ink-soft sm:text-xl">{t(mod.tagline)}</p>
+				<div class="mt-7 flex flex-wrap gap-3">
+					<a href="https://app.tonbab.com/signup" class="btn-amber px-6 py-3">{m.mkt_start_free()}<ArrowRight class="h-4 w-4" aria-hidden="true" /></a>
+					<a href={localePath(locale, '/pricing')} class="btn-soft px-5 py-3">{m.mod_cta_pricing()}</a>
 				</div>
 			</div>
-			{#if mod.heroArt}
-				<figure class="overflow-hidden rounded-xl border border-tnb-line bg-tnb-paper shadow-[0_1px_3px_rgba(23,22,28,0.07)]">
-					<img src={mod.heroArt} alt={mod.heroArtAlt ? t(mod.heroArtAlt) : ''} class="block aspect-video w-full max-w-full object-cover" loading="eager" />
-				</figure>
+			{#if shots}
+				<div class="relative pb-8 sm:pr-4">
+					<BrowserFrame shot={shots.main} {locale} eager sizes="(min-width: 1024px) 720px, 94vw" />
+					<div class="absolute -bottom-2 -left-3 w-[26%] max-w-[170px] sm:-left-8">
+						<PhoneFrame shot={shots.phone} {locale} />
+					</div>
+				</div>
 			{:else}
 				<div class="min-w-0"><ProductMock module={mockKey} {locale} compact /></div>
 			{/if}
@@ -65,49 +72,55 @@
 	</div>
 </section>
 
-<!-- How it works -->
+<!-- How it works: numbered step flow -->
 <section class="bg-tnb-wash">
 	<div class="container mx-auto px-4 py-16">
-		<h2 class="text-2xl font-bold tracking-tight text-tnb-blue-deep">{m.mod_how_title()}</h2>
-		<ol class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+		<h2 class="text-2xl font-bold tracking-tight text-tnb-ink sm:text-3xl">{m.mod_how_title()}</h2>
+		<p class="mt-3 max-w-3xl leading-relaxed text-tnb-ink-soft">{t(mod.intro)}</p>
+		<ol class="steps mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
 			{#each mod.workflow as step, i (i)}
-				<li class="rounded-xl bg-tnb-paper p-6 shadow-[0_1px_3px_rgba(23,22,28,0.07)]">
-					<span class="inline-flex h-8 w-8 items-center justify-center rounded-full text-sm font-bold text-white {theme.solid}">{i + 1}</span>
+				<li class="relative rounded-2xl bg-white p-5 ring-1 ring-tnb-line">
+					<span class="inline-flex h-9 w-9 items-center justify-center rounded-full text-sm font-bold text-white {theme.solid}">{i + 1}</span>
 					<h3 class="mt-3 font-semibold leading-snug text-tnb-ink">{t(step.title)}</h3>
-					<p class="mt-2 text-[15px] leading-relaxed text-tnb-ink-soft">{t(step.body)}</p>
+					<p class="mt-1.5 text-[14px] leading-relaxed text-tnb-ink-soft">{t(step.body)}</p>
 				</li>
 			{/each}
 		</ol>
-
-		<!-- Illustrated product window (example data) — drawn in HTML, mirrors the real screen. -->
-		<figure class="mx-auto mt-10 max-w-4xl">
-			{#if mod.screenshot}
-				<img src={mod.screenshot} alt={t(mod.screenshotCaption)} class="block w-full max-w-full rounded-xl border border-tnb-line shadow-[0_1px_3px_rgba(23,22,28,0.07)]" loading="lazy" />
-			{:else}
-				<ProductMock module={mockKey} {locale} />
-			{/if}
-			<figcaption class="mt-3 text-center text-sm text-tnb-ink-soft">{t(mod.screenshotCaption)}</figcaption>
-		</figure>
+		{#if shots?.more}
+			<figure class="mx-auto mt-12 max-w-5xl">
+				<BrowserFrame shot={shots.more} {locale} />
+				<figcaption class="mt-3 text-center text-sm text-tnb-ink-soft">{t(mod.screenshotCaption)}</figcaption>
+			</figure>
+		{/if}
 	</div>
 </section>
 
-<!-- Feature groups -->
+<!-- Feature groups: scan the titles, open a row for the detail -->
 <section class="bg-tnb-paper">
 	<div class="container mx-auto px-4 py-16">
-		<h2 class="text-2xl font-bold tracking-tight text-tnb-ink">{m.mod_features_title()}</h2>
-		<div class="mt-8 space-y-12">
+		<h2 class="text-2xl font-bold tracking-tight text-tnb-ink sm:text-3xl">{m.mod_features_title()}</h2>
+		<p class="mt-2 text-tnb-ink-soft">{locale === 'th' ? 'แตะหัวข้อเพื่อดูรายละเอียด' : 'Tap a row for the detail.'}</p>
+		<div class="mt-8 grid gap-6 lg:grid-cols-2">
 			{#each mod.featureGroups as group (group.title.en)}
-				<div>
+				<div class="rounded-2xl bg-tnb-mist p-5 sm:p-6">
 					<h3 class="flex items-center gap-2 text-lg font-bold text-tnb-ink"><span class="h-2.5 w-2.5 rounded-full {theme.solid}" aria-hidden="true"></span>{t(group.title)}</h3>
-					<div class="mt-4 grid gap-x-10 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
+					<ul class="mt-4 space-y-2">
 						{#each group.features as f (f.title.en)}
-							<div class="rounded-xl border border-tnb-line p-6 shadow-[0_1px_3px_rgba(23,22,28,0.05)]">
-								<h4 class="font-semibold text-tnb-ink">{t(f.title)}{#if f.ai}<span class="ml-1.5 inline-flex items-center gap-0.5 rounded-full border border-violet-300 bg-violet-50 px-1.5 py-px align-middle text-[10.5px] font-semibold text-violet-700" title="AI">✦ AI</span>{/if}</h4>
-								<p class="mt-2 text-[15px] leading-relaxed text-tnb-ink-soft">{t(f.body)}</p>
-								{#if f.href}<a href={localePath(locale, f.href)} class="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-tnb-blue hover:underline">{locale === 'th' ? 'ดูรายละเอียด' : 'Learn more'} →</a>{/if}
-							</div>
+							<li>
+								<details class="feat group rounded-xl bg-white ring-1 ring-tnb-hair open:ring-tnb-line">
+									<summary class="flex cursor-pointer list-none items-center gap-2.5 px-4 py-3 font-medium text-tnb-ink marker:content-none">
+										<Check class="h-4 w-4 shrink-0 {theme.text}" aria-hidden="true" />
+										<span class="min-w-0 flex-1">{t(f.title)}{#if f.ai}<span class="ml-1.5 inline-flex items-center gap-0.5 rounded-full border border-violet-300 bg-violet-50 px-1.5 py-px align-middle text-[10.5px] font-semibold text-violet-700" title="AI">✦ AI</span>{/if}</span>
+										<ChevronDown class="h-4 w-4 shrink-0 text-tnb-ink-soft transition group-open:rotate-180" aria-hidden="true" />
+									</summary>
+									<div class="px-4 pb-4 pl-11 text-[15px] leading-relaxed text-tnb-ink-soft">
+										<p>{t(f.body)}</p>
+										{#if f.href}<a href={localePath(locale, f.href)} class="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-tnb-blue hover:underline">{locale === 'th' ? 'ดูรายละเอียด' : 'Learn more'} →</a>{/if}
+									</div>
+								</details>
+							</li>
 						{/each}
-					</div>
+					</ul>
 				</div>
 			{/each}
 		</div>
@@ -118,10 +131,10 @@
 <section class="bg-tnb-wash">
 	<div class="container mx-auto px-4 py-16">
 		<h2 class="text-2xl font-bold tracking-tight text-tnb-blue-deep">{m.mod_whofor_title()}</h2>
-		<ul class="mt-8 grid gap-5 sm:grid-cols-2">
+		<ul class="mt-8 grid gap-3 sm:grid-cols-2">
 			{#each mod.whoFor as who, i (i)}
-				<li class="flex items-start gap-3 rounded-xl bg-tnb-paper p-5 shadow-[0_1px_3px_rgba(23,22,28,0.07)]">
-					<span class="mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full bg-tnb-amber" aria-hidden="true"></span>
+				<li class="flex items-start gap-3 rounded-xl bg-tnb-paper px-4 py-3.5 ring-1 ring-tnb-line">
+					<span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-tnb-amber/15 text-tnb-amber-deep"><Check class="h-3.5 w-3.5" aria-hidden="true" /></span>
 					<p class="leading-relaxed text-tnb-ink">{t(who)}</p>
 				</li>
 			{/each}
@@ -133,12 +146,14 @@
 <section class="bg-tnb-paper">
 	<div class="container mx-auto px-4 py-16">
 		<h2 class="text-2xl font-bold tracking-tight text-tnb-ink">{m.mod_faq_title()}</h2>
-		<div class="mt-8 grid gap-6 lg:grid-cols-2">
+		<div class="mt-8 max-w-3xl space-y-3">
 			{#each mod.faq as entry (entry.q.en)}
-				<div class="rounded-xl border border-tnb-line p-6">
-					<h3 class="font-semibold text-tnb-ink">{t(entry.q)}</h3>
-					<p class="mt-2 text-[15px] leading-relaxed text-tnb-ink-soft">{t(entry.a)}</p>
-				</div>
+				<details class="group rounded-xl border border-tnb-line bg-white p-5 open:border-tnb-blue/40 open:bg-tnb-wash/40">
+					<summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-tnb-ink marker:content-none">
+						<h3>{t(entry.q)}</h3><span class="text-xl leading-none text-tnb-blue transition group-open:rotate-45" aria-hidden="true">+</span>
+					</summary>
+					<p class="mt-3 text-[15px] leading-relaxed text-tnb-ink-soft">{t(entry.a)}</p>
+				</details>
 			{/each}
 		</div>
 	</div>
@@ -181,8 +196,14 @@
 		<h2 class="text-3xl font-bold tracking-tight text-white">{m.mod_cta_title()}</h2>
 		<p class="mx-auto mt-4 max-w-xl leading-relaxed text-white/70">{m.mod_cta_body()}</p>
 		<div class="mt-8 flex flex-wrap items-center justify-center gap-3">
-			<a href="https://app.tonbab.com/signup" class="btn-primary px-6 py-3 text-base">{m.mkt_start_free()}</a>
+			<a href="https://app.tonbab.com/signup" class="btn-amber px-7 py-3.5 text-base">{m.mkt_start_free()}<ArrowRight class="h-4 w-4" aria-hidden="true" /></a>
 			<a href={localePath(locale, '/pricing')} class="inline-flex items-center rounded-lg px-6 py-3 text-base font-semibold text-white ring-1 ring-white/25 transition hover:bg-white/10">{m.mod_cta_pricing()}</a>
 		</div>
 	</div>
 </section>
+
+<style>
+	.mod-glow {
+		background: radial-gradient(55% 60% at 85% 30%, rgba(91, 140, 255, 0.25), transparent 70%);
+	}
+</style>
