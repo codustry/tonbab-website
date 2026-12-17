@@ -217,6 +217,30 @@ export const modulesContent: ModuleContent[] = [
               th: "วัตถุดิบขาดจากใบสั่งผลิตถูกรวมตามผู้ขายเป็นร่าง PR — ระบบเสนอให้ตรวจ แต่ไม่ส่งอนุมัติเอง",
             },
           },
+          {
+            title: { en: "Approval by amount", th: "อนุมัติตามวงเงิน" },
+            body: {
+              en: "Company thresholds decide who approves each PR and PO, and a PO re-approves per line when it drifts from its PR or price tolerance.",
+              th: "กำหนดวงเงินของบริษัทว่าใครอนุมัติ PR และ PO แต่ละใบ และ PO ต้องอนุมัติซ้ำรายบรรทัดเมื่อราคาหรือจำนวนเกินจาก PR หรือเกณฑ์ที่ตั้งไว้",
+            },
+          },
+          {
+            title: { en: "Three-way match", th: "ตรวจสามทาง (3-way match)" },
+            body: {
+              en: "A vendor bill is checked against its PO and goods receipt (or work acceptance) before it is paid.",
+              th: "บิลผู้ขายถูกตรวจเทียบกับ PO และใบรับสินค้า (หรือใบตรวจรับงาน) ก่อนจ่ายเงิน",
+            },
+          },
+          {
+            title: {
+              en: "Free items and VAT-inclusive prices",
+              th: "ของแถมและราคารวม VAT",
+            },
+            body: {
+              en: "Free-of-charge lines and VAT-inclusive prices on PRs and POs, calculated at exactly 7%.",
+              th: "รายการของแถม (FOC) และราคารวม VAT บน PR และ PO คำนวณ VAT 7% ตรงตามจริง",
+            },
+          },
         ],
       },
       {
@@ -245,6 +269,27 @@ export const modulesContent: ModuleContent[] = [
               en: "A THB vendor inside an import RFQ stays plain THB — no FX noise where it doesn't belong.",
               th: "ผู้ขายในประเทศที่อยู่ใน RFQ นำเข้า ยังคงเป็นราคาบาทล้วน — ไม่มี FX มาปนในที่ที่ไม่ควรมี",
             },
+          },
+          {
+            title: {
+              en: "Inbound shipments board",
+              th: "บอร์ดติดตามการขนส่งขาเข้า",
+            },
+            body: {
+              en: "Group POs into shipments, follow each leg, allocate freight, duty and bank fees per line, and receive per shipment.",
+              th: "รวม PO เป็นชิปเมนต์ ติดตามทีละช่วงการขนส่ง ปันส่วนค่าขนส่ง อากร และค่าธรรมเนียมธนาคารลงรายบรรทัด แล้วรับของตามชิปเมนต์",
+            },
+          },
+          {
+            title: {
+              en: "Tonbab AI reads import documents",
+              th: "Tonbab AI อ่านเอกสารนำเข้า",
+            },
+            body: {
+              en: "Drop an invoice, bill of lading or customs entry and AI drafts the charges for you to check.",
+              th: "วางใบแจ้งหนี้ ใบตราส่ง หรือใบขนสินค้า แล้ว AI ร่างรายการค่าใช้จ่ายให้ตรวจ",
+            },
+            ai: true,
           },
         ],
       },
@@ -301,6 +346,33 @@ export const modulesContent: ModuleContent[] = [
             body: {
               en: "In the pack station, photograph a pile of pipes, boxes or bottles: AI dots every item, staff correct the dots and save the count with a proof photo. 1–2 AI credits per photo however many items, processed by Tonbab AI; it never changes stock by itself.",
               th: "ในสถานีแพ็ก ถ่ายรูปกองท่อ กล่อง หรือขวด AI จุดบนทุกชิ้น พนักงานแก้จุดแล้วเก็บจำนวนพร้อมรูปหลักฐาน ใช้ 1–2 เครดิต AI ต่อรูป ไม่ว่าจะนับได้กี่ชิ้น ประมวลผลด้วย Tonbab AI และไม่ปรับสต็อกเอง",
+            },
+          },
+          {
+            title: { en: "Consignment stock", th: "สต็อกฝากขาย" },
+            body: {
+              en: "Deliver into a customer's consignment location, confirm receipt and invoice on sell-through.",
+              th: "ส่งของเข้าคลังฝากขายของลูกค้า ยืนยันการรับ และออกบิลตามยอดที่ขายได้จริง",
+            },
+          },
+          {
+            title: {
+              en: "Serials fixed after the fact",
+              th: "แก้และเพิ่มซีเรียลย้อนหลังได้",
+            },
+            body: {
+              en: "Convert existing stock to lot or serial tracking, add missing serials after a goods receipt, and correct a mistyped one with a trail.",
+              th: "แปลงสต็อกเดิมให้ติดตามล็อตหรือซีเรียล เพิ่มซีเรียลที่ตกหล่นหลังรับของ และแก้เลขที่พิมพ์ผิดโดยมีประวัติ",
+            },
+          },
+          {
+            title: {
+              en: "Packaging and box suggestions",
+              th: "บรรจุภัณฑ์และแนะนำกล่อง",
+            },
+            body: {
+              en: "A packaging master with Thai postal box sizes, tape calculation and a recommended box per order.",
+              th: "ข้อมูลบรรจุภัณฑ์พร้อมขนาดกล่องไปรษณีย์ไทย คำนวณเทป และแนะนำกล่องที่เหมาะกับแต่ละออเดอร์",
             },
           },
         ],
@@ -867,8 +939,8 @@ export const modulesContent: ModuleContent[] = [
       th: "ขายหน้าร้านและออนไลน์ ด้วยสต็อกที่ตรงกับความจริง",
     },
     intro: {
-      en: "A POS that installs on any tablet or phone, marketplace sync with Shopee and Lazada, chat from LINE OA and Facebook/Instagram in one inbox — all cutting the same inventory ledger as your factory floor.",
-      th: "POS ที่ติดตั้งบนแท็บเล็ตหรือมือถือเครื่องไหนก็ได้ ซิงค์ Shopee และ Lazada แชทจาก LINE OA และ Facebook/Instagram ในกล่องเดียว — ทั้งหมดตัดสต็อกจากบัญชีเดียวกับโรงงานของคุณ",
+      en: "A POS that installs on any tablet or phone; orders from Shopee, Lazada, Shopify and LINE SHOPPING; one shared inbox for LINE OA, Messenger, Instagram and marketplace buyer chat; and a membership programme customers join with LINE — all cutting the same inventory ledger as your factory floor.",
+      th: "POS ที่ติดตั้งบนแท็บเล็ตหรือมือถือเครื่องไหนก็ได้ ออเดอร์จาก Shopee, Lazada, Shopify และ LINE SHOPPING กล่องแชทรวมสำหรับ LINE OA, Messenger, Instagram และแชทผู้ซื้อในมาร์เก็ตเพลส และระบบสมาชิกที่ลูกค้าสมัครด้วย LINE — ทั้งหมดตัดสต็อกจากบัญชีเดียวกับโรงงานของคุณ",
     },
     heroArt: "/api/media/tnb-art-module-commerce",
     heroArtAlt: {
@@ -910,8 +982,8 @@ export const modulesContent: ModuleContent[] = [
           th: "รับออเดอร์จากทุกช่องทาง",
         },
         body: {
-          en: "Shopee and Lazada orders pull in automatically after a one-time per-shop connection. Staff can also key orders directly and send a payment link by email or QR — the webhook confirms payment and cuts stock exactly once.",
-          th: "ออเดอร์จาก Shopee และ Lazada ดึงเข้ามาอัตโนมัติหลังเชื่อมต่อร้านครั้งเดียว พนักงานยังสร้างออเดอร์เองแล้วส่งลิงก์ชำระเงินทางอีเมลหรือ QR ได้ — webhook ยืนยันการจ่ายและตัดสต็อกเพียงครั้งเดียวแน่นอน",
+          en: "Shopee, Lazada, Shopify and LINE SHOPPING orders pull in automatically after a one-time per-shop connection; BigSeller users can import its exports instead. Staff can also key chat orders, send a PromptPay QR and check the transfer slip, or send a payment link — payment is confirmed and stock cut exactly once.",
+          th: "ออเดอร์จาก Shopee, Lazada, Shopify และ LINE SHOPPING ดึงเข้ามาอัตโนมัติหลังเชื่อมต่อร้านครั้งเดียว ร้านที่ใช้ BigSeller นำเข้าไฟล์แทนได้ พนักงานยังเปิดออเดอร์จากแชท ส่ง PromptPay QR แล้วตรวจสลิป หรือส่งลิงก์ชำระเงินได้ — ยืนยันการจ่ายและตัดสต็อกเพียงครั้งเดียวแน่นอน",
         },
       },
       {
@@ -927,8 +999,8 @@ export const modulesContent: ModuleContent[] = [
           th: "จัดส่ง — แยกส่งบางส่วนได้",
         },
         body: {
-          en: "Ship whole orders or per-line partials; stock issues at actual ship time. Marketplace orders push tracking back with carrier AWB labels.",
-          th: "ส่งทั้งออเดอร์หรือแยกส่งเป็นรายบรรทัด สต็อกถูกตัดเมื่อส่งจริง ออเดอร์มาร์เก็ตเพลสส่งเลขพัสดุกลับพร้อมป้าย AWB ของขนส่ง",
+          en: "Ship whole orders or per-line partials; stock issues at actual ship time. Book Flash Express or DHL eCommerce from the order, print the marketplace label, record a packing video, and the customer gets an order page and a LINE message when it ships.",
+          th: "ส่งทั้งออเดอร์หรือแยกส่งเป็นรายบรรทัด สต็อกถูกตัดเมื่อส่งจริง จอง Flash Express หรือ DHL eCommerce จากออเดอร์ พิมพ์ใบปะหน้ามาร์เก็ตเพลส อัดวิดีโอการแพ็ก และลูกค้าได้หน้าติดตามออเดอร์พร้อมข้อความ LINE เมื่อส่งของ",
         },
       },
       {
@@ -937,8 +1009,8 @@ export const modulesContent: ModuleContent[] = [
           th: "ตอบแชทข้าง ๆ ออเดอร์",
         },
         body: {
-          en: "Customer messages from LINE OA, Facebook Messenger and Instagram DMs arrive in one inbox next to that customer's orders — staff reply with the context in front of them.",
-          th: "ข้อความลูกค้าจาก LINE OA, Facebook Messenger และ Instagram DM เข้ากล่องเดียว อยู่ข้างประวัติออเดอร์ของลูกค้าคนนั้น — พนักงานตอบโดยเห็นบริบทครบ",
+          en: "Messages from LINE OA, Facebook Messenger, Instagram DMs and Shopee/Lazada buyers arrive in one shared inbox next to that customer's orders. Chats are assigned, noted and answered with saved replies.",
+          th: "ข้อความจาก LINE OA, Facebook Messenger, Instagram DM และผู้ซื้อ Shopee/Lazada เข้ากล่องแชทรวม อยู่ข้างประวัติออเดอร์ของลูกค้าคนนั้น มอบหมายคนดูแล เขียนโน้ต และตอบด้วยข้อความสำเร็จรูปได้",
         },
       },
       {
@@ -960,7 +1032,10 @@ export const modulesContent: ModuleContent[] = [
       },
       {
         label: { en: "Online orders", th: "ออเดอร์ออนไลน์" },
-        sub: { en: "Shopee · Lazada · links", th: "Shopee · Lazada · ลิงก์" },
+        sub: {
+          en: "marketplaces · chat · links",
+          th: "มาร์เก็ตเพลส · แชท · ลิงก์",
+        },
       },
       {
         label: { en: "Reserve", th: "จองสต็อก" },
@@ -1027,6 +1102,27 @@ export const modulesContent: ModuleContent[] = [
               th: "ใบกำกับภาษีเต็มรูปพร้อมรหัสสาขา และโหมดราคารวม VAT",
             },
           },
+          {
+            title: {
+              en: "Abbreviated tax invoices (ภ.พ.06-ready)",
+              th: "ใบกำกับภาษีอย่างย่อ (พร้อมยื่น ภ.พ.06)",
+            },
+            body: {
+              en: "POS receipts ready for the Revenue Department's ภ.พ.06 approval, with POS and Commerce sales posting to the ledger and VAT report.",
+              th: "ใบเสร็จ POS พร้อมสำหรับการขออนุมัติ ภ.พ.06 จากกรมสรรพากร ยอดขาย POS และ Commerce ลงบัญชีและรายงานภาษีขายให้เอง",
+            },
+          },
+          {
+            title: {
+              en: "Member scan at the counter",
+              th: "สแกนสมาชิกที่หน้าร้าน",
+            },
+            body: {
+              en: "Scan a member card or find the customer by phone, and invite non-members to join.",
+              th: "สแกนบัตรสมาชิกหรือค้นลูกค้าด้วยเบอร์โทร และชวนลูกค้าที่ยังไม่เป็นสมาชิกให้สมัคร",
+            },
+            href: "/features/members-loyalty",
+          },
         ],
       },
       {
@@ -1073,92 +1169,154 @@ export const modulesContent: ModuleContent[] = [
         ],
       },
       {
-        title: { en: "Marketplaces", th: "มาร์เก็ตเพลส" },
+        title: {
+          en: "Marketplaces & online stores",
+          th: "มาร์เก็ตเพลสและร้านออนไลน์",
+        },
         features: [
           {
+            title: { en: "Shopee & Lazada", th: "Shopee และ Lazada" },
+            body: {
+              en: "One OAuth connection per shop: orders in, stock pushed back by per-shop rules, Shopee shipping labels, and buyer chat in the shared inbox.",
+              th: "เชื่อม OAuth ครั้งเดียวต่อร้าน: ดึงออเดอร์ ส่งสต็อกกลับตามกฎรายร้าน พิมพ์ใบปะหน้า Shopee และตอบแชทผู้ซื้อในกล่องแชทรวม",
+            },
+            href: "/features/sales-channels",
+          },
+          {
             title: {
-              en: "Shopee & Lazada connection",
-              th: "เชื่อมต่อ Shopee และ Lazada",
+              en: "Shopify & LINE SHOPPING",
+              th: "Shopify และ LINE SHOPPING",
             },
             body: {
-              en: "One OAuth connection per shop — no API keys to copy around.",
-              th: "เชื่อมต่อ OAuth ครั้งเดียวต่อร้าน — ไม่ต้องก๊อป API key ไปมา",
-            },
-          },
-          {
-            title: { en: "Order pull", th: "ดึงออเดอร์เข้า" },
-            body: {
-              en: "Marketplace orders land in the same order hub as POS and manual orders.",
-              th: "ออเดอร์มาร์เก็ตเพลสเข้าศูนย์ออเดอร์เดียวกับ POS และออเดอร์ที่คีย์เอง",
+              en: "Orders from your Shopify store and LINE SHOPPING land in the same order hub, with SKU mapping, 7% VAT and customer matching.",
+              th: "ออเดอร์จากร้าน Shopify และ LINE SHOPPING เข้าศูนย์ออเดอร์เดียวกัน พร้อมจับคู่ SKU คิด VAT 7% และจับคู่ลูกค้า",
             },
           },
           {
-            title: { en: "Stock push-back", th: "ส่งสต็อกกลับ" },
+            title: { en: "BigSeller bridge", th: "สะพานข้อมูล BigSeller" },
             body: {
-              en: "Tonbab pushes availability back to the marketplaces so listings reflect real stock.",
-              th: "Tonbab ส่งจำนวนคงเหลือกลับไปมาร์เก็ตเพลส หน้าร้านออนไลน์จึงแสดงสต็อกจริง",
+              en: "Already run shops through BigSeller? Import its order and finance exports with SKU mapping so stock and books stay right.",
+              th: "ใช้ BigSeller ดูแลร้านอยู่แล้ว? นำเข้าไฟล์ออเดอร์และไฟล์การเงินพร้อมจับคู่ SKU สต็อกและบัญชีก็ยังถูกต้อง",
             },
           },
           {
-            title: { en: "Ship push with AWB", th: "แจ้งส่งพร้อม AWB" },
+            title: {
+              en: "Payouts and COD to the ledger",
+              th: "เงินโอนและ COD ลงบัญชี",
+            },
             body: {
-              en: "Mark shipped in Tonbab and the tracking plus carrier AWB label flow back to the marketplace.",
-              th: "กดส่งใน Tonbab แล้วเลขพัสดุพร้อมป้าย AWB ของขนส่งไหลกลับไปมาร์เก็ตเพลสเอง",
+              en: "Marketplace payouts and COD remittances are matched to bank deposits and posted with fees and input VAT.",
+              th: "จับคู่เงินโอนจากมาร์เก็ตเพลสและเงิน COD กับรายการเงินเข้าธนาคาร แล้วลงบัญชีพร้อมค่าธรรมเนียมและภาษีซื้อ",
+            },
+          },
+          {
+            title: {
+              en: "TikTok Shop — coming soon",
+              th: "TikTok Shop — เร็ว ๆ นี้",
+            },
+            body: {
+              en: "Not connected yet. Until then, TikTok orders handled in BigSeller can come in through the BigSeller import.",
+              th: "ยังไม่เชื่อมต่อ ระหว่างนี้ออเดอร์ TikTok ที่จัดการใน BigSeller นำเข้าผ่านไฟล์ BigSeller ได้",
             },
           },
         ],
       },
       {
-        title: { en: "Chat inbox", th: "กล่องแชท" },
+        title: { en: "Shared chat inbox", th: "กล่องแชทรวม" },
         features: [
           {
-            title: { en: "LINE OA", th: "LINE OA" },
+            title: {
+              en: "LINE OA, Messenger, Instagram, marketplaces",
+              th: "LINE OA, Messenger, Instagram และมาร์เก็ตเพลส",
+            },
             body: {
-              en: "Messages to your LINE Official Account arrive in the shared inbox and staff reply from Tonbab.",
-              th: "ข้อความถึง LINE Official Account เข้ากล่องรวม พนักงานตอบกลับจาก Tonbab ได้เลย",
+              en: "Every customer conversation in one inbox — several LINE OA accounts included — on phone or desktop, from a floating chat button on any page.",
+              th: "ทุกบทสนทนาลูกค้าในกล่องเดียว รวม LINE OA หลายบัญชี ใช้ได้ทั้งมือถือและคอมพิวเตอร์ เปิดจากปุ่มแชทลอยได้ทุกหน้า",
+            },
+            href: "/features/omnichannel-chat",
+          },
+          {
+            title: {
+              en: "Assignment, notes, tickets",
+              th: "มอบหมาย โน้ต และติดตามเรื่อง",
+            },
+            body: {
+              en: "Give each chat an owner, keep internal notes and close it like a light ticket, so nothing waits unanswered.",
+              th: "กำหนดคนดูแลแต่ละแชท เขียนโน้ตภายใน และปิดเรื่องเหมือนตั๋วงานแบบง่าย ไม่มีแชทค้าง",
+            },
+          },
+          {
+            title: { en: "Saved replies", th: "ข้อความตอบกลับสำเร็จรูป" },
+            body: {
+              en: "Shortcuts, categories, attachments and approval, with Thai starter replies and usage stats.",
+              th: "คีย์ลัด หมวดหมู่ ไฟล์แนบ และการอนุมัติ พร้อมชุดเริ่มต้นภาษาไทยและสถิติการใช้",
             },
           },
           {
             title: {
-              en: "Facebook & Instagram DMs",
-              th: "Facebook และ Instagram DM",
+              en: "LINE auto-reply & rich menus",
+              th: "ตอบอัตโนมัติและ Rich menu ของ LINE",
             },
             body: {
-              en: "Messenger and Instagram direct messages join the same inbox after connecting your pages.",
-              th: "ข้อความ Messenger และ Instagram เข้ากล่องเดียวกันหลังเชื่อมต่อเพจของคุณ",
+              en: "Greeting, Thai-aware keyword rules, away message and hand-over to a person; multi-tab rich menus with tap analytics.",
+              th: "ข้อความทักทาย กฎคำค้นที่เข้าใจภาษาไทย ข้อความนอกเวลา และส่งต่อให้คนตอบ พร้อม Rich menu หลายแท็บและสถิติการกด",
             },
           },
           {
             title: { en: "Context beside the chat", th: "บริบทอยู่ข้างแชท" },
             body: {
-              en: 'The customer\'s orders and details sit next to the conversation — no tab-switching to answer "where is my order?"',
+              en: "The customer’s orders and details sit next to the conversation — no tab-switching to answer “where is my order?”",
               th: "ออเดอร์และข้อมูลลูกค้าอยู่ข้างบทสนทนา — ตอบคำถาม “ของถึงไหนแล้ว” ได้โดยไม่ต้องสลับแท็บ",
             },
           },
         ],
       },
       {
-        title: { en: "Alerts & hand-offs", th: "การแจ้งเตือนและส่งต่องาน" },
+        title: { en: "Members & campaigns", th: "สมาชิกและแคมเปญ" },
         features: [
           {
-            title: { en: "New-chat notifications", th: "แจ้งเตือนแชทใหม่" },
+            title: {
+              en: "Join with LINE or email",
+              th: "สมัครด้วย LINE หรืออีเมล",
+            },
             body: {
-              en: "A new conversation pings the assigned agent — or everyone on chat duty — so nobody waits.",
-              th: "แชทใหม่แจ้งเตือนแอดมินที่รับผิดชอบ — หรือทุกคนที่ดูแลแชท — ลูกค้าจึงไม่ต้องรอ",
+              en: "Your shop's member page where customers sign in with LINE or an emailed code, with PDPA consent — no app to install.",
+              th: "หน้าสมาชิกของร้าน ลูกค้าเข้าด้วย LINE หรือรหัสทางอีเมล พร้อมความยินยอมตาม PDPA ไม่ต้องโหลดแอป",
+            },
+            href: "/features/members-loyalty",
+          },
+          {
+            title: { en: "Member card", th: "บัตรสมาชิก" },
+            body: {
+              en: "A digital card with QR and a check-digit member number, scanned at the POS.",
+              th: "บัตรดิจิทัลพร้อม QR และเลขสมาชิกที่มีเลขตรวจสอบ สแกนได้ที่ POS",
             },
           },
           {
-            title: { en: "Answered in the LINE app", th: "ตอบในแอป LINE แล้ว" },
+            title: {
+              en: "Campaign QR to first order",
+              th: "QR แคมเปญถึงออเดอร์แรก",
+            },
             body: {
-              en: "If someone replied from the LINE OA app, mark it handled so the inbox stays honest.",
-              th: "ถ้ามีคนตอบจากแอป LINE OA แล้ว กดทำเครื่องหมายว่าจัดการแล้ว กล่องแชทจะตรงกับความจริง",
+              en: "Tracked links and A4/A5 QR posters, measured from scan to sign-up to first order, with marketing analytics.",
+              th: "ลิงก์ติดตามและโปสเตอร์ QR ขนาด A4/A5 วัดผลจากสแกน สมัคร ถึงออเดอร์แรก พร้อมสถิติการตลาด",
             },
           },
           {
-            title: { en: "Discounts at the counter", th: "ส่วนลดหน้าร้าน" },
+            title: { en: "Forms with uploads", th: "แบบฟอร์มรับไฟล์" },
             body: {
-              en: "Percent or baht discounts per sale, recorded on the order.",
-              th: "ส่วนลดเป็นเปอร์เซ็นต์หรือบาทต่อการขาย บันทึกไว้บนออเดอร์",
+              en: "Member forms that accept photos, videos and documents.",
+              th: "แบบฟอร์มสำหรับสมาชิกที่รับรูป วิดีโอ และเอกสารได้",
+            },
+          },
+          {
+            title: {
+              en: "Points & tiers — coming soon",
+              th: "แต้มสะสมและระดับสมาชิก — เร็ว ๆ นี้",
+            },
+            body: {
+              en: "Loyalty points and tiers are planned and not live yet.",
+              th: "ระบบแต้มสะสมและระดับสมาชิกอยู่ในแผน ยังไม่เปิดใช้",
             },
           },
         ],
@@ -1166,8 +1324,8 @@ export const modulesContent: ModuleContent[] = [
     ],
     whoFor: [
       {
-        en: "Retailers and brand owners selling in-store and on Shopee/Lazada who are tired of stock drifting apart per channel.",
-        th: "ร้านค้าปลีกและเจ้าของแบรนด์ที่ขายหน้าร้านและบน Shopee/Lazada แล้วเบื่อสต็อกแต่ละช่องทางไม่ตรงกัน",
+        en: "Retailers and brand owners selling in-store, on Shopee/Lazada and on their own Shopify or LINE SHOPPING store, tired of stock drifting apart per channel.",
+        th: "ร้านค้าปลีกและเจ้าของแบรนด์ที่ขายหน้าร้าน บน Shopee/Lazada และร้าน Shopify หรือ LINE SHOPPING ของตัวเอง แล้วเบื่อสต็อกแต่ละช่องทางไม่ตรงกัน",
       },
       {
         en: "Manufacturers opening a storefront — factory stock and shop stock are finally the same number.",
@@ -1176,6 +1334,10 @@ export const modulesContent: ModuleContent[] = [
       {
         en: "Shops that answer customers on LINE, Facebook and Instagram all day and lose track of who ordered what.",
         th: "ร้านที่ตอบลูกค้าทาง LINE, Facebook และ Instagram ทั้งวัน จนจำไม่ได้ว่าใครสั่งอะไรไปแล้ว",
+      },
+      {
+        en: "Shops that want repeat customers: a member card, campaign QR codes and a LINE relationship instead of anonymous walk-ins.",
+        th: "ร้านที่อยากได้ลูกค้าประจำ: มีบัตรสมาชิก แคมเปญ QR และคุยต่อทาง LINE แทนลูกค้าขาจรที่ไม่รู้จักชื่อ",
       },
       {
         en: "Anyone replacing a cash-only counter with PromptPay and cards without buying POS hardware.",
@@ -1199,8 +1361,8 @@ export const modulesContent: ModuleContent[] = [
           th: "กล่องแชทรวมแชท Shopee และ Lazada ด้วยไหม",
         },
         a: {
-          en: "Not yet — the inbox covers LINE OA, Facebook Messenger and Instagram DMs today. Shopee/Lazada buyer chat still happens in the seller apps; their orders, stock and shipping do sync with Tonbab.",
-          th: "ยังไม่รวม — วันนี้กล่องแชทครอบคลุม LINE OA, Facebook Messenger และ Instagram DM ส่วนแชทผู้ซื้อ Shopee/Lazada ยังอยู่ในแอปผู้ขาย แต่ออเดอร์ สต็อก และการจัดส่งซิงค์กับ Tonbab แล้ว",
+          en: "Yes — Shopee and Lazada buyer messages arrive in the same inbox as LINE OA, Messenger and Instagram, and you reply from Tonbab. TikTok chat is not supported yet.",
+          th: "รวมแล้ว — ข้อความผู้ซื้อ Shopee และ Lazada เข้ากล่องเดียวกับ LINE OA, Messenger และ Instagram และตอบกลับจาก Tonbab ได้ ส่วนแชท TikTok ยังไม่รองรับ",
         },
       },
       {
@@ -1234,8 +1396,8 @@ export const modulesContent: ModuleContent[] = [
       th: "CRM ที่รู้ว่าลูกค้าถึงรอบสั่งซ้ำเมื่อไหร่ — เพราะเห็นออเดอร์จริง",
     },
     intro: {
-      en: "Most CRMs guess. Tonbab's reorder-due queue is computed from real order history in the same database. Plan visits with photo + GPS check-in, run deal pipelines including a government-tender board, and convert a won deal straight into a Job Control.",
-      th: "CRM ทั่วไปต้องเดา แต่คิวลูกค้าถึงรอบสั่งซ้ำของ Tonbab คำนวณจากประวัติออเดอร์จริงในฐานข้อมูลเดียวกัน วางแผนเยี่ยมลูกค้าพร้อมเช็คอินรูปถ่าย + GPS จัดการไปป์ไลน์ดีลรวมถึงบอร์ดงานประมูลราชการ และแปลงดีลที่ชนะเป็น Job Control ได้ทันที",
+      en: "Most CRMs guess. Tonbab's reorder-due queue is computed from real order history in the same database. Capture leads from QR campaigns, chats and business cards, route them by sales territory, plan visits with photo + GPS check-in, run deal pipelines including a government-tender board, forecast with rep commits, and convert a won deal straight into a Job Control.",
+      th: "CRM ทั่วไปต้องเดา แต่คิวลูกค้าถึงรอบสั่งซ้ำของ Tonbab คำนวณจากประวัติออเดอร์จริงในฐานข้อมูลเดียวกัน เก็บลีดจากแคมเปญ QR แชท และนามบัตร ส่งต่อตามเขตการขาย วางแผนเยี่ยมลูกค้าพร้อมเช็คอินรูปถ่าย + GPS จัดการไปป์ไลน์ดีลรวมถึงบอร์ดงานประมูลราชการ พยากรณ์ยอดด้วยตัวเลขที่เซลส์ยืนยัน และแปลงดีลที่ชนะเป็น Job Control ได้ทันที",
     },
     heroArt: "/api/media/tnb-art-module-crm",
     heroArtAlt: {
@@ -1434,6 +1596,158 @@ export const modulesContent: ModuleContent[] = [
         ],
       },
       {
+        title: { en: "Leads & campaigns", th: "ลีดและแคมเปญ" },
+        features: [
+          {
+            title: { en: "QR lead campaigns", th: "แคมเปญลีดด้วย QR" },
+            body: {
+              en: "A public lead page from a link or QR — one per salesperson if you like — with name and phone required and A4/A5 posters to print.",
+              th: "หน้าเก็บลีดสาธารณะจากลิงก์หรือ QR ทำแยกต่อเซลส์ได้ บังคับแค่ชื่อและเบอร์ พิมพ์เป็นโปสเตอร์ A4/A5 ได้",
+            },
+            href: "/features/crm-lead-campaigns",
+          },
+          {
+            title: { en: "Campaign funnel", th: "ฟันเนลแคมเปญ" },
+            body: {
+              en: "Scans → leads → qualified → deals → won value, per campaign and per link.",
+              th: "สแกน → ลีด → ผ่านการคัด → ดีล → มูลค่าที่ปิดได้ แยกตามแคมเปญและตามลิงก์",
+            },
+          },
+          {
+            title: { en: "Leads from chat", th: "ลีดจากแชท" },
+            body: {
+              en: "New LINE OA, Facebook and Instagram chats create leads automatically, showing which account the customer wrote to.",
+              th: "แชทใหม่จาก LINE OA, Facebook และ Instagram สร้างลีดให้อัตโนมัติ พร้อมบอกว่าลูกค้าทักมาทางบัญชีไหน",
+            },
+            href: "/features/omnichannel-chat",
+          },
+          {
+            title: {
+              en: "AI reads chats and business cards",
+              th: "AI อ่านแชทและนามบัตร",
+            },
+            body: {
+              en: "AI fills a lead's phone, company, province and intent from a chat, a screenshot or a business card photo — you check before saving.",
+              th: "AI กรอกเบอร์ บริษัท จังหวัด และความต้องการของลีดจากแชท ภาพหน้าจอ หรือรูปนามบัตร ตรวจก่อนบันทึก",
+            },
+            ai: true,
+          },
+          {
+            title: { en: "Leads inbox", th: "กล่องลีด" },
+            body: {
+              en: "A full-width split view with summary strip, filters, quick log and bulk assign.",
+              th: "มุมมองแบ่งจอเต็มความกว้าง มีแถบสรุป ตัวกรอง บันทึกด่วน และมอบหมายทีละหลายรายการ",
+            },
+          },
+        ],
+      },
+      {
+        title: { en: "Territories & team", th: "เขตการขายและทีม" },
+        features: [
+          {
+            title: { en: "Flexible territories", th: "เขตการขายยืดหยุ่น" },
+            body: {
+              en: "Territories by region, province, district or overseas country; every customer always has a salesperson.",
+              th: "กำหนดเขตตามภาค จังหวัด อำเภอ หรือประเทศสำหรับลูกค้าต่างประเทศ ลูกค้าทุกรายมีเซลส์ดูแลเสมอ",
+            },
+          },
+          {
+            title: { en: "Sales team hub", th: "ศูนย์รวมทีมขาย" },
+            body: {
+              en: "Team structure, a territory map, targets, visibility and hand-over on one interactive page.",
+              th: "โครงสร้างทีม แผนที่เขตการขาย เป้าหมาย สิทธิ์การมองเห็น และการส่งต่องาน ในหน้าเดียว",
+            },
+          },
+          {
+            title: { en: "One-step hand-over", th: "ส่งต่องานในขั้นตอนเดียว" },
+            body: {
+              en: "When a rep leaves, move their territories, accounts, deals and leads in one go, with reports kept attached.",
+              th: "เมื่อเซลส์ย้ายงาน โอนเขต ลูกค้า ดีล และลีดได้ในครั้งเดียว โดยรายงานเดิมยังอยู่ครบ",
+            },
+          },
+          {
+            title: {
+              en: "Who can see what, and why",
+              th: "ใครเห็นอะไร และเพราะอะไร",
+            },
+            body: {
+              en: "An access viewer explains each person's CRM visibility; a Sales Support role helps a manager's team without seeing commission.",
+              th: "หน้าตรวจสิทธิ์อธิบายว่าแต่ละคนเห็นข้อมูล CRM อะไรเพราะอะไร มีบทบาท Sales Support ช่วยงานทีมโดยไม่เห็นค่าคอมมิชชัน",
+            },
+          },
+        ],
+      },
+      {
+        title: { en: "Forecast & control", th: "พยากรณ์และการควบคุม" },
+        features: [
+          {
+            title: { en: "Forecast commit", th: "ยืนยันยอดพยากรณ์" },
+            body: {
+              en: "Reps commit their number, managers roll it up, and a weekly pipeline snapshot keeps history.",
+              th: "เซลส์ยืนยันยอดของตัวเอง ผู้จัดการรวมยอดทีม และเก็บภาพรวมไปป์ไลน์รายสัปดาห์ไว้เป็นประวัติ",
+            },
+          },
+          {
+            title: {
+              en: "Win probability with reasons",
+              th: "โอกาสปิดดีลพร้อมเหตุผล",
+            },
+            body: {
+              en: "A per-company model scores each deal and says why.",
+              th: "โมเดลของแต่ละบริษัทให้คะแนนโอกาสปิดดีล พร้อมบอกเหตุผล",
+            },
+          },
+          {
+            title: {
+              en: "Deal risk and the evening digest",
+              th: "ดีลเสี่ยงและสรุปช่วงเย็น",
+            },
+            body: {
+              en: "Risk signals and a next step on every deal, a daily activity page and an evening email digest.",
+              th: "สัญญาณความเสี่ยงและขั้นตอนถัดไปบนทุกดีล หน้ากิจกรรมการขายรายวัน และอีเมลสรุปช่วงเย็น",
+            },
+          },
+          {
+            title: { en: "Approval matrix", th: "เมทริกซ์การอนุมัติ" },
+            body: {
+              en: "Discount, quotation and credit-override approvals by rule.",
+              th: "อนุมัติส่วนลด ใบเสนอราคา และการขายเกินวงเงินตามกฎที่ตั้งไว้",
+            },
+          },
+          {
+            title: {
+              en: "Automation, custom fields and field rules",
+              th: "ระบบอัตโนมัติ ฟิลด์เพิ่มเติม และกฎของฟิลด์",
+            },
+            body: {
+              en: "Automation rules, your own fields on deals, leads, companies and contacts, and fields required or hidden by condition.",
+              th: "กฎอัตโนมัติ ฟิลด์ของคุณเองบนดีล ลีด บริษัท และผู้ติดต่อ และกำหนดให้ฟิลด์บังคับหรือซ่อนตามเงื่อนไข",
+            },
+          },
+          {
+            title: {
+              en: "Saved and scheduled reports",
+              th: "รายงานที่บันทึกและตั้งเวลาส่ง",
+            },
+            body: {
+              en: "Pivot reports and a trend pack (win rate, cycle time, conversion, forecast accuracy) you can save, share and email on a schedule.",
+              th: "รายงาน pivot และชุดรายงานแนวโน้ม (อัตราปิดดีล ระยะเวลาการขาย อัตราแปลง ความแม่นยำของพยากรณ์) บันทึก แชร์ และตั้งเวลาส่งอีเมลได้",
+            },
+          },
+          {
+            title: {
+              en: "Ask Tonbab on CRM pages",
+              th: "ถาม Tonbab ในหน้า CRM",
+            },
+            body: {
+              en: "Ask questions about your pipeline in Thai or English right inside the CRM.",
+              th: "ถามเรื่องไปป์ไลน์เป็นภาษาไทยหรืออังกฤษได้ในหน้า CRM เลย",
+            },
+            ai: true,
+          },
+        ],
+      },
+      {
         title: { en: "Closing the loop", th: "ปิดวงจรการขาย" },
         features: [
           {
@@ -1510,6 +1824,10 @@ export const modulesContent: ModuleContent[] = [
         th: "บริษัทที่เข้าประมูลงานราชการ และต้องการไปป์ไลน์แยกสำหรับงานประมูลโดยเฉพาะ",
       },
       {
+        en: "Teams that meet customers at trade shows, roadshows and dealer events and want every lead to reach the right rep.",
+        th: "ทีมที่พบลูกค้าในงานแฟร์ โรดโชว์ และงานตัวแทนจำหน่าย และอยากให้ทุกลีดถึงมือเซลส์ที่ถูกคน",
+      },
+      {
         en: "Owners tired of a standalone CRM that never matches the numbers in the ERP.",
         th: "เจ้าของกิจการที่เบื่อ CRM แยกระบบ ซึ่งตัวเลขไม่เคยตรงกับ ERP สักที",
       },
@@ -1543,6 +1861,16 @@ export const modulesContent: ModuleContent[] = [
         a: {
           en: "Yes — stages are editable per pipeline, and you can run multiple boards, including a dedicated one for government tenders.",
           th: "ได้ — สเตจแก้ไขได้รายไปป์ไลน์ และเปิดหลายบอร์ดพร้อมกันได้ รวมถึงบอร์ดเฉพาะสำหรับงานประมูลราชการ",
+        },
+      },
+      {
+        q: {
+          en: "How do leads from a QR campaign reach the right salesperson?",
+          th: "ลีดจากแคมเปญ QR ไปถึงเซลส์ที่ถูกคนได้อย่างไร",
+        },
+        a: {
+          en: "In order: the rep who already owns that customer, then the owner of the QR that was scanned, then the territory rep for the customer's province, then your default owner. Anything else waits in the leads inbox.",
+          th: "ตามลำดับ: เซลส์ที่ดูแลลูกค้ารายนั้นอยู่แล้ว ต่อด้วยเจ้าของ QR ที่ถูกสแกน เซลส์ประจำเขตจังหวัดของลูกค้า แล้วจึงเป็นผู้รับผิดชอบหลัก ที่เหลือรออยู่ในกล่องลีด",
         },
       },
       {

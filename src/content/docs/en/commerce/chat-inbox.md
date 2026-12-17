@@ -3,10 +3,10 @@ title: "Unified Chat Inbox: LINE OA, Messenger and Instagram"
 description: "Connect LINE OA, Facebook Messenger and Instagram to one Tonbab inbox, assign chats, link them to customers and see delivery status."
 section: commerce
 order: 4
-updated: 2026-11-17
+updated: 2026-12-17
 ---
 
-The **Chat** menu in Commerce brings messages from LINE OA, Facebook Messenger and Instagram into one inbox. Your team can reply from Tonbab, assign chats to each other, and link conversations to customer records to see purchase history.
+The **Chat** menu in Commerce brings messages from LINE OA, Facebook Messenger, Instagram and Shopee/Lazada buyers into one inbox. Your team can reply from Tonbab, assign chats to each other, and link conversations to customer records to see purchase history.
 
 ## Supported channels
 
@@ -15,7 +15,8 @@ The **Chat** menu in Commerce brings messages from LINE OA, Facebook Messenger a
 | LINE Official Account | Live |
 | Facebook Messenger | Live |
 | Instagram Direct | Live |
-| Shopee / Lazada chat | Not available |
+| Shopee / Lazada buyer chat | Live (comes with the shop connection, see [Sales channels](/en/docs/commerce/sales-channels)) |
+| TikTok chat | Not available |
 
 Sales channels and chat are included in Enterprise, or available as an add-on on Business. See [Plans and billing](/en/docs/getting-started/plans-and-billing).
 

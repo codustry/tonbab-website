@@ -20,6 +20,16 @@
  * check, input VAT only from a full tax invoice, vendor match, highlighted
  * unsure fields, always a draft. Used in My expenses and the new vendor bill.
  *
+ * 2026-12-17 refresh (site PR feat/site-refresh-dec-2026), checked against
+ * codustry/tonbab origin/main 77dc825: "sales-channels" now covers Shopee /
+ * Lazada stock push rules (#2070) and buyer chat (#2047), Shopify + LINE
+ * SHOPPING order import (#2131), the BigSeller file bridge (#2049), Flash +
+ * DHL booking (#2050/#2051) and payout matching (#2066/#2073). TikTok Shop has
+ * no connector on main — "soon". New pages: "omnichannel-chat" (#2114, #2130,
+ * #2111, #2110, #2035; chat → existing CRM record is open PR #2133 → "soon"),
+ * "members-loyalty" (#2099–#2124; points/tiers are placeholders → "soon") and
+ * "crm-lead-campaigns" (#2125, #2045/#2046, territories #2018–#2029).
+ *
  * Each page leads with `answer` — a short, factual "what is it" paragraph
  * that search snippets and AI answer engines can quote verbatim.
  */
@@ -39,7 +49,10 @@ export type FeatureVisual =
   | "mobile"
   | "security"
   | "aicount"
-  | "receipt";
+  | "receipt"
+  | "chat"
+  | "members"
+  | "leads";
 export type ChannelState = "live" | "dev" | "soon" | "off";
 
 export interface FeatureContent {
@@ -1055,152 +1068,179 @@ export const features: FeatureContent[] = [
     key: "sales-channels",
     module: "commerce",
     keyword: {
-      th: "เชื่อมต่อ Shopee Lazada LINE OA",
-      en: "Shopee Lazada LINE OA integration",
+      th: "เชื่อมต่อ Shopee Lazada Shopify LINE SHOPPING",
+      en: "Shopee, Lazada, Shopify and LINE SHOPPING integration",
     },
     seoTitle: {
-      th: "เชื่อม Shopee Lazada และแชท LINE OA Messenger ในระบบเดียว | Tonbab",
-      en: "Shopee & Lazada Order Sync + LINE OA, Messenger Inbox | Tonbab",
+      th: "เชื่อม Shopee Lazada Shopify LINE SHOPPING ตัดสต็อกคลังเดียว | Tonbab",
+      en: "Shopee, Lazada, Shopify & LINE SHOPPING Order Sync | Tonbab",
     },
     metaDescription: {
-      th: "ดึงออเดอร์ Shopee และ Lazada อัตโนมัติ รวมแชท LINE OA Messenger และ Instagram ในกล่องเดียว ตัดสต็อกจากคลังเดียวกับ POS — TikTok Shop และ LINE Shopping เร็ว ๆ นี้",
-      en: "Pull Shopee and Lazada orders automatically and answer LINE OA, Messenger and Instagram in one inbox, all on the same stock as your POS. TikTok Shop and LINE Shopping coming soon.",
+      th: "ดึงออเดอร์ Shopee Lazada Shopify และ LINE SHOPPING เข้าระบบเดียว ส่งสต็อกกลับ Shopee/Lazada ตามกฎที่ตั้งเอง นำเข้าไฟล์จาก BigSeller จองขนส่ง Flash และ DHL กระทบยอดเงินโอนจากมาร์เก็ตเพลส",
+      en: "Pull Shopee, Lazada, Shopify and LINE SHOPPING orders into one system, push stock to Shopee/Lazada by your own rules, import BigSeller exports, book Flash and DHL, and match marketplace payouts.",
     },
     eyebrow: {
-      th: "Commerce · ช่องทางขายและแชท",
-      en: "Commerce · Channels and chat",
+      th: "Commerce · มาร์เก็ตเพลสและขนส่ง",
+      en: "Commerce · Marketplaces and shipping",
     },
     h1: {
-      th: "ทุกช่องทางขายและแชท ไหลเข้าที่เดียว",
-      en: "Every sales channel and chat, in one place",
+      th: "ออเดอร์จากทุกร้านออนไลน์ ตัดสต็อกจากคลังเดียว",
+      en: "Every online shop's orders, one stock ledger",
     },
     lede: {
-      th: "ออเดอร์จากหน้าร้านและมาร์เก็ตเพลส แชทจาก LINE และ Meta รวมในระบบเดียวกับสต็อกและลูกค้า เราบอกชัดว่าอะไรใช้ได้แล้วและอะไรยังพัฒนาอยู่",
-      en: "Orders from the counter and marketplaces, chats from LINE and Meta, in one system with your stock and customers — and we say plainly what is live and what is still in development.",
+      th: "เชื่อมร้าน Shopee Lazada Shopify และ LINE SHOPPING ตรงกับ Tonbab แพ็ก จองขนส่ง และกระทบยอดเงินโอนได้ในระบบเดียวกับสต็อกและบัญชี",
+      en: "Connect Shopee, Lazada, Shopify and LINE SHOPPING shops directly, then pack, book couriers and match payouts in the same system as your stock and books.",
     },
     answer: {
-      th: "Tonbab Commerce เชื่อม Shopee และ Lazada ผ่าน Open Platform แบบ OAuth รายร้าน แล้วดึงออเดอร์อัตโนมัติแบบไม่ซ้ำ ส่วนแชทตอบได้สองทางจาก LINE OA, Messenger และ Instagram ในกล่องเดียว การส่งยอดสต็อกกลับร้านออนไลน์อยู่ระหว่างพัฒนา TikTok Shop และ LINE Shopping จะตามมาเร็ว ๆ นี้ และแชทของ Shopee/Lazada ยังไม่เปิด",
-      en: "Tonbab Commerce connects Shopee and Lazada through their Open Platforms with per-shop OAuth and pulls orders automatically without duplicates. LINE OA, Messenger and Instagram chats are answered two-way in one inbox. Stock push-back to marketplaces is in development, TikTok Shop and LINE Shopping are coming soon, and Shopee/Lazada chat is not available.",
+      th: "Tonbab Commerce เชื่อม Shopee และ Lazada แบบ OAuth รายร้าน ดึงออเดอร์อัตโนมัติ ส่งยอดสต็อกกลับตามกฎที่ร้านตั้ง และตอบแชทผู้ซื้อได้จากกล่องแชทรวม Shopify และ LINE SHOPPING ดึงออเดอร์เข้าท่อเดียวกัน ร้านที่ใช้ BigSeller อยู่นำเข้าไฟล์ออเดอร์และไฟล์การเงินพร้อมจับคู่ SKU ได้ ทุกออเดอร์ตัดสต็อกจากคลังเดียวกับ POS และโรงงาน TikTok Shop ยังไม่เปิด (เร็ว ๆ นี้)",
+      en: "Tonbab Commerce connects Shopee and Lazada with per-shop OAuth: orders arrive automatically, stock is pushed back by rules you set, and buyer chats are answered from the shared inbox. Shopify and LINE SHOPPING orders flow into the same pipeline, and shops already on BigSeller can import its order and finance exports with SKU mapping. Every order uses the same stock ledger as the POS and factory. TikTok Shop is not connected yet (coming soon).",
     },
     visual: "channels",
     statusRows: [
       {
-        name: "POS",
-        group: { th: "ช่องทางขาย", en: "Sales channel" },
-        state: "live",
-      },
-      {
         name: "Shopee",
-        group: { th: "ช่องทางขาย", en: "Sales channel" },
+        group: { th: "มาร์เก็ตเพลส", en: "Marketplace" },
         state: "live",
-        note: { th: "ดึงออเดอร์อัตโนมัติ", en: "Automatic order pull" },
+        note: {
+          th: "ออเดอร์ · ส่งสต็อกกลับตามกฎ · ใบปะหน้า · แชทผู้ซื้อ",
+          en: "Orders · rule-based stock push · shipping label · buyer chat",
+        },
       },
       {
         name: "Lazada",
-        group: { th: "ช่องทางขาย", en: "Sales channel" },
+        group: { th: "มาร์เก็ตเพลส", en: "Marketplace" },
         state: "live",
-        note: { th: "ดึงออเดอร์อัตโนมัติ", en: "Automatic order pull" },
+        note: {
+          th: "ออเดอร์ · ส่งสต็อกกลับตามกฎ · แชทผู้ซื้อ",
+          en: "Orders · rule-based stock push · buyer chat",
+        },
+      },
+      {
+        name: "Shopify",
+        group: { th: "ร้านออนไลน์", en: "Online store" },
+        state: "live",
+        note: { th: "ดึงออเดอร์", en: "Order import" },
+      },
+      {
+        name: "LINE SHOPPING",
+        group: { th: "ร้านออนไลน์", en: "Online store" },
+        state: "live",
+        note: { th: "ดึงออเดอร์", en: "Order import" },
       },
       {
         name: {
-          th: "ส่งสต็อกกลับร้านออนไลน์",
-          en: "Stock push-back to marketplaces",
+          th: "BigSeller (นำเข้าไฟล์)",
+          en: "BigSeller (file import)",
         },
-        group: { th: "ช่องทางขาย", en: "Sales channel" },
-        state: "dev",
+        group: { th: "สะพานข้อมูล", en: "Bridge" },
+        state: "live",
+        note: {
+          th: "ไฟล์ออเดอร์และไฟล์การเงิน พร้อมจับคู่ SKU",
+          en: "Order and finance exports, with SKU mapping",
+        },
+      },
+      {
+        name: "Flash Express · DHL eCommerce",
+        group: { th: "จองขนส่ง", en: "Courier booking" },
+        state: "live",
       },
       {
         name: "TikTok Shop",
-        group: { th: "ช่องทางขาย", en: "Sales channel" },
+        group: { th: "มาร์เก็ตเพลส", en: "Marketplace" },
         state: "soon",
       },
       {
-        name: "LINE Shopping",
-        group: { th: "ช่องทางขาย", en: "Sales channel" },
-        state: "soon",
-      },
-      { name: "LINE OA", group: { th: "แชท", en: "Chat" }, state: "live" },
-      { name: "Messenger", group: { th: "แชท", en: "Chat" }, state: "live" },
-      { name: "Instagram DM", group: { th: "แชท", en: "Chat" }, state: "live" },
-      {
-        name: { th: "แชท Shopee / Lazada", en: "Shopee / Lazada chat" },
+        name: "LINE OA · Messenger · Instagram",
         group: { th: "แชท", en: "Chat" },
-        state: "off",
+        state: "live",
+        note: {
+          th: "ดูหน้ากล่องแชทรวม",
+          en: "See the shared chat inbox page",
+        },
       },
     ],
     highlights: [
       {
         title: {
-          th: "ออเดอร์มาร์เก็ตเพลสอัตโนมัติ",
-          en: "Marketplace orders, automatically",
+          th: "ออเดอร์เข้ามาเอง",
+          en: "Orders arrive by themselves",
         },
         body: {
-          th: "เชื่อมร้าน Shopee และ Lazada ด้วย OAuth รายร้าน ระบบดึงออเดอร์ใหม่เข้ามาเองโดยไม่ซ้ำ",
-          en: "Connect each Shopee and Lazada shop with OAuth; new orders arrive by themselves, never duplicated.",
-        },
-      },
-      {
-        title: { th: "กล่องแชทเดียว", en: "One inbox" },
-        body: {
-          th: "ตอบ LINE OA, Messenger และ Instagram จากหน้าจอเดียว เห็นประวัติลูกค้าและออเดอร์ข้างแชท",
-          en: "Reply to LINE OA, Messenger and Instagram from one screen, with the customer's history and orders beside the chat.",
-        },
-      },
-      {
-        title: { th: "สต็อกชุดเดียว", en: "One stock ledger" },
-        body: {
-          th: "ออเดอร์ทุกช่องทางจองและตัดสต็อกจากคลังเดียวกับ POS และโกดัง",
-          en: "Orders from every channel reserve and issue stock from the same ledger as the POS and warehouse.",
-        },
-      },
-      {
-        title: { th: "แพ็กและจัดส่ง", en: "Pick, pack, ship" },
-        body: {
-          th: "ออเดอร์ไหลต่อไปที่สถานีแพ็ก สแกนแพ็กและพิมพ์ใบปะหน้า รองรับส่งบางส่วน",
-          en: "Orders flow on to the pack station — scan, pack, print the label — with partial shipments.",
+          th: "เชื่อม Shopee Lazada Shopify และ LINE SHOPPING ครั้งเดียว ออเดอร์ใหม่เข้าศูนย์ออเดอร์เดียวกับ POS แบบไม่ซ้ำ พร้อมจับคู่ SKU และลูกค้า",
+          en: "Connect Shopee, Lazada, Shopify and LINE SHOPPING once; new orders land in the same order hub as the POS, never duplicated, with SKU and customer matching.",
         },
       },
       {
         title: {
-          th: "ลูกค้าคนเดียว ทุกช่องทาง",
-          en: "One customer across channels",
+          th: "ส่งสต็อกกลับตามกฎ",
+          en: "Stock push by your rules",
         },
         body: {
-          th: "รวมตัวตนลูกค้าจากแชทและออเดอร์ เห็นยอดซื้อและความถี่",
-          en: "Customer identities from chats and orders are linked, with spend and frequency.",
+          th: "ตั้งกฎส่งยอดคงเหลือกลับร้าน Shopee และ Lazada รายร้าน เช่น กันสต็อกไว้บางส่วน เพื่อไม่ให้ขายเกิน",
+          en: "Set per-shop rules for pushing available stock back to Shopee and Lazada — for example holding a buffer — so you don't oversell.",
         },
       },
       {
-        title: { th: "ซื่อตรงเรื่องสถานะ", en: "Honest about status" },
+        title: {
+          th: "แพ็ก ถ่ายวิดีโอ ส่งมอบ",
+          en: "Pack, record, hand over",
+        },
         body: {
-          th: "แพลตฟอร์มไม่อนุญาตให้ร้านเริ่มแชทก่อน (เช่นกฎ 24 ชม. ของ Meta) ระบบจึงไม่แสดงว่าส่งสำเร็จถ้าส่งไม่ได้จริง",
-          en: "Platforms don't let shops start chats (e.g. Meta's 24-hour rule), so Tonbab never shows a message as delivered when it can't be.",
+          th: "สถานีแพ็กสแกนตรวจของ พิมพ์ใบปะหน้า อัดวิดีโอการแพ็กไว้เป็นหลักฐาน และสแกนส่งมอบให้ขนส่ง",
+          en: "The pack station scans to verify, prints the label, records a packing video as proof and scans the courier handover.",
+        },
+      },
+      {
+        title: { th: "จองขนส่งในระบบ", en: "Book couriers in Tonbab" },
+        body: {
+          th: "จอง Flash Express และ DHL eCommerce จากออเดอร์ด้วยที่อยู่ไทยแบบมีโครงสร้าง และแจ้งลูกค้าทาง LINE เมื่อส่งของ",
+          en: "Book Flash Express and DHL eCommerce from the order with a structured Thai address, and message the customer on LINE when it ships.",
+        },
+      },
+      {
+        title: {
+          th: "เงินโอนตรงกับบัญชี",
+          en: "Payouts that reconcile",
+        },
+        body: {
+          th: "จับคู่เงินโอนจากมาร์เก็ตเพลสและเงิน COD กับรายการเงินเข้าธนาคาร แล้วลงบัญชีพร้อมค่าธรรมเนียมและภาษีซื้อ",
+          en: "Match marketplace payouts and COD remittances to bank deposits, then post them to the ledger with fees and input VAT.",
+        },
+      },
+      {
+        title: {
+          th: "ใช้ BigSeller อยู่ก็เริ่มได้",
+          en: "Already on BigSeller? Start anyway",
+        },
+        body: {
+          th: "นำเข้าไฟล์ออเดอร์และไฟล์การเงินที่ส่งออกจาก BigSeller จับคู่ SKU ครั้งเดียว แล้วสต็อกและบัญชีใน Tonbab ก็ตรงกัน",
+          en: "Import the order and finance files you export from BigSeller, map SKUs once, and Tonbab's stock and books line up.",
         },
       },
     ],
     plan: {
-      th: "แชท LINE OA และ Meta ใช้ได้ใน Commerce; Shopee/Lazada อยู่ในแพ็กเสริมช่องทางขาย ฿2,400/ปี (รวมใน Enterprise)",
-      en: "LINE OA and Meta chat are part of Commerce; Shopee/Lazada are in the sales-channels add-on, ฿2,400/yr (included in Enterprise).",
+      th: "Shopee Lazada Shopify และ LINE SHOPPING อยู่ในแพ็กเสริมทุกช่องทางขาย ฿2,400/ปี สำหรับแพ็กเกจ Business (รวมใน Enterprise)",
+      en: "Shopee, Lazada, Shopify and LINE SHOPPING are in the all-channels add-on, ฿2,400/yr on Business (included in Enterprise).",
     },
     faq: [
       {
         q: {
           th: "Tonbab ส่งยอดสต็อกกลับไป Shopee/Lazada ได้หรือยัง?",
-          en: "Does Tonbab push stock back to Shopee/Lazada yet?",
+          en: "Does Tonbab push stock back to Shopee/Lazada?",
         },
         a: {
-          th: "ยังไม่ได้ ฟีเจอร์นี้อยู่ระหว่างพัฒนา ตอนนี้ระบบดึงออเดอร์เข้ามาและตัดสต็อกในคลัง Tonbab",
-          en: "Not yet — it is in development. Today Tonbab pulls orders in and deducts stock in its own ledger.",
+          th: "ได้แล้ว ตั้งกฎการส่งสต็อกกลับได้รายร้านใน Commerce › ตั้งค่า ส่วน Shopify และ LINE SHOPPING ตอนนี้เป็นการดึงออเดอร์เข้ามา",
+          en: "Yes. Set stock push rules per shop in Commerce settings. Shopify and LINE SHOPPING currently bring orders in.",
         },
       },
       {
         q: {
-          th: "รองรับ TikTok Shop และ LINE Shopping ไหม?",
-          en: "Do you support TikTok Shop and LINE Shopping?",
+          th: "รองรับ TikTok Shop ไหม?",
+          en: "Do you support TikTok Shop?",
         },
         a: {
-          th: "อยู่ในแผน เร็ว ๆ นี้ ยังไม่เปิดให้เชื่อมต่อ",
-          en: "They are planned and coming soon; they can't be connected yet.",
+          th: "ยังไม่รองรับ อยู่ในแผน เร็ว ๆ นี้ ถ้าขายบน TikTok ผ่าน BigSeller อยู่ ใช้การนำเข้าไฟล์จาก BigSeller ไปก่อนได้",
+          en: "Not yet — it is planned and coming soon. If you sell on TikTok through BigSeller, the BigSeller file import covers you in the meantime.",
         },
       },
       {
@@ -1209,13 +1249,387 @@ export const features: FeatureContent[] = [
           en: "Can I answer Shopee/Lazada chats?",
         },
         a: {
-          th: "ยังไม่ได้ แชทที่ตอบได้ตอนนี้คือ LINE OA, Messenger และ Instagram",
-          en: "Not yet. Live chat channels today are LINE OA, Messenger and Instagram.",
+          th: "ได้ ข้อความผู้ซื้อจาก Shopee และ Lazada เข้ากล่องแชทรวมคู่กับ LINE OA, Messenger และ Instagram และตอบกลับจาก Tonbab ได้",
+          en: "Yes. Shopee and Lazada buyer messages arrive in the shared inbox beside LINE OA, Messenger and Instagram, and you reply from Tonbab.",
+        },
+      },
+      {
+        q: {
+          th: "จองขนส่งเจ้าไหนได้บ้าง?",
+          en: "Which couriers can I book?",
+        },
+        a: {
+          th: "วันนี้จอง Flash Express และ DHL eCommerce ได้จาก Tonbab ส่วนออเดอร์ Shopee ใช้ใบปะหน้าของ Shopee ได้",
+          en: "Today you can book Flash Express and DHL eCommerce from Tonbab; Shopee orders can use Shopee's own shipping label.",
         },
       },
     ],
-    related: ["pos", "kiosk", "inventory"],
+    related: ["omnichannel-chat", "kiosk", "inventory"],
     modules: ["commerce"],
+  },
+  {
+    key: "omnichannel-chat",
+    module: "commerce",
+    keyword: {
+      th: "รวมแชท LINE OA Facebook Instagram",
+      en: "Shared inbox for LINE OA, Messenger and Instagram",
+    },
+    seoTitle: {
+      th: "รวมแชท LINE OA Facebook Instagram Shopee Lazada ในกล่องเดียว | Tonbab",
+      en: "One Inbox for LINE OA, Messenger, Instagram, Shopee & Lazada | Tonbab",
+    },
+    metaDescription: {
+      th: "ตอบแชทลูกค้าจาก LINE OA, Messenger, Instagram, Shopee และ Lazada ในกล่องเดียว มอบหมายคนดูแล โน้ตภายใน ข้อความตอบกลับสำเร็จรูป ตอบอัตโนมัติ LINE และจัดการ Rich menu เห็นออเดอร์ลูกค้าข้างแชท",
+      en: "Answer LINE OA, Messenger, Instagram, Shopee and Lazada chats in one inbox — assignment, internal notes, saved replies, LINE auto-reply and rich menus — with the customer's orders beside the chat.",
+    },
+    eyebrow: {
+      th: "Commerce · กล่องแชทรวม",
+      en: "Commerce · Shared chat inbox",
+    },
+    h1: {
+      th: "ทุกแชทลูกค้า ตอบจากที่เดียว",
+      en: "Every customer chat, answered from one place",
+    },
+    lede: {
+      th: "ทีมขายและแอดมินเห็นแชทเดียวกัน รู้ว่าใครดูแลอยู่ ตอบด้วยข้อความสำเร็จรูป และเห็นออเดอร์กับข้อมูลลูกค้าข้างบทสนทนา",
+      en: "Sales and admins share one inbox, see who owns each chat, reply with saved answers and have the customer's orders right beside the conversation.",
+    },
+    answer: {
+      th: "กล่องแชทรวมของ Tonbab รับข้อความจาก LINE OA, Facebook Messenger, Instagram DM และแชทผู้ซื้อ Shopee/Lazada มาไว้ที่เดียว มอบหมายแชทให้พนักงาน เขียนโน้ตภายใน ติดตามเป็นเรื่องแบบง่าย ใช้ข้อความตอบกลับสำเร็จรูปพร้อมไฟล์แนบ ตั้งข้อความตอบอัตโนมัติและ Rich menu ของ LINE OA และสร้างลีด CRM จากแชทใหม่ให้อัตโนมัติ ใช้ได้ทั้งบนมือถือและคอมพิวเตอร์ เปิดได้จากปุ่มแชทลอยในทุกหน้า",
+      en: "Tonbab's shared inbox brings LINE OA, Facebook Messenger, Instagram DMs and Shopee/Lazada buyer chats into one place. Assign chats to staff, keep internal notes, track light tickets, answer with saved replies (files included), set LINE OA auto-replies and rich menus, and have new chats create CRM leads automatically. It works on phones and desktops and opens from a floating chat button on every page.",
+    },
+    visual: "chat",
+    highlights: [
+      {
+        title: { th: "ทุกช่องทางในกล่องเดียว", en: "Every channel, one inbox" },
+        body: {
+          th: "LINE OA (หลายบัญชีได้) Messenger Instagram และแชทผู้ซื้อ Shopee/Lazada ตอบกลับได้จาก Tonbab พร้อมตัวจับเวลาหน้าต่าง 24 ชั่วโมงของแพลตฟอร์ม",
+          en: "LINE OA (several accounts), Messenger, Instagram and Shopee/Lazada buyer chat, answered from Tonbab, with a timer for the platforms' 24-hour reply window.",
+        },
+      },
+      {
+        title: { th: "มอบหมายและโน้ตภายใน", en: "Assignment and notes" },
+        body: {
+          th: "กำหนดคนดูแลแต่ละแชท เขียนโน้ตที่ลูกค้าไม่เห็น และปิดเรื่องเมื่อจัดการเสร็จ ไม่มีแชทตกหล่น",
+          en: "Assign an owner per chat, write notes the customer never sees, and close the thread when it's done — nothing falls through.",
+        },
+      },
+      {
+        title: { th: "ข้อความตอบกลับสำเร็จรูป", en: "Saved replies" },
+        body: {
+          th: "คลังคำตอบพร้อมคีย์ลัด หมวดหมู่ ไฟล์แนบ การอนุมัติก่อนใช้ และสถิติการใช้งาน มีชุดเริ่มต้นภาษาไทยให้ทันที",
+          en: "A library of answers with shortcuts, categories, attachments, approval before use and usage stats — with Thai starter replies included.",
+        },
+      },
+      {
+        title: { th: "ตอบอัตโนมัติ LINE OA", en: "LINE OA auto-reply" },
+        body: {
+          th: "ข้อความทักทาย กฎคำค้นที่เข้าใจภาษาไทย ข้อความนอกเวลาทำการ และส่งต่อให้คนตอบเมื่อลูกค้าต้องการ",
+          en: "Greetings, Thai-aware keyword rules, an away message, and a hand-over to a person when the customer needs one.",
+        },
+      },
+      {
+        title: { th: "จัดการ Rich menu", en: "Rich menu manager" },
+        body: {
+          th: "ออกแบบ Rich menu ของ LINE OA แบบหลายแท็บ แสดงตามกลุ่มลูกค้า และดูสถิติการกด",
+          en: "Build multi-tab LINE OA rich menus, show different menus to different customers and see tap analytics.",
+        },
+      },
+      {
+        title: { th: "แชทกลายเป็นลีด", en: "Chats become leads" },
+        body: {
+          th: "แชทใหม่จาก LINE OA หรือเพจ Facebook/Instagram สร้างลีดใน CRM ให้เอง พร้อมบอกว่าลูกค้าทักมาทางบัญชีไหน และให้ AI อ่านแชทช่วยกรอกเบอร์ บริษัท และจังหวัด",
+          en: "New LINE OA or Facebook/Instagram chats create CRM leads automatically, tagged with the account the customer wrote to — and AI can read the chat to fill phone, company and province.",
+        },
+      },
+    ],
+    plan: {
+      th: "แชท LINE OA, Messenger และ Instagram เป็นส่วนหนึ่งของ Commerce ในทุกแพ็กเกจ ส่วนแชทมาร์เก็ตเพลสมากับแพ็กเสริมช่องทางขาย ฿2,400/ปี สำหรับแพ็กเกจ Business (รวมใน Enterprise) TikTok Shop เร็ว ๆ นี้ ฟีเจอร์ AI ใช้เครดิต AI รายเดือนของแพ็กเกจ",
+      en: "LINE OA, Messenger and Instagram chat are part of Commerce on every plan. Marketplace chat comes with the sales-channels add-on, ฿2,400/yr on Business (included in Enterprise). TikTok Shop is coming soon. AI features use the plan's monthly AI credits.",
+    },
+    faq: [
+      {
+        q: {
+          th: "เชื่อม LINE OA หลายบัญชีได้ไหม?",
+          en: "Can I connect several LINE OA accounts?",
+        },
+        a: {
+          th: "ได้ แต่ละแชทแสดงว่ามาจากบัญชีไหน และลีดที่สร้างจากแชทก็บันทึกบัญชีต้นทางไว้ด้วย",
+          en: "Yes. Each chat shows which account it came from, and leads created from chats record the source account too.",
+        },
+      },
+      {
+        q: {
+          th: "ทักลูกค้าก่อนได้ไหม?",
+          en: "Can we message customers first?",
+        },
+        a: {
+          th: "ตามกฎของแพลตฟอร์ม เช่น หน้าต่าง 24 ชั่วโมงของ Meta ระบบแสดงเวลาที่เหลือ และไม่แสดงว่าส่งสำเร็จถ้าแพลตฟอร์มไม่ยอมให้ส่ง",
+          en: "Within each platform's rules, such as Meta's 24-hour window. Tonbab shows the time left and never marks a message as sent when the platform refuses it.",
+        },
+      },
+      {
+        q: {
+          th: "ผูกแชทกับลูกค้าที่มีอยู่แล้วใน CRM ได้ไหม?",
+          en: "Can I link a chat to an existing CRM customer?",
+        },
+        a: {
+          th: "วันนี้แชทใหม่สร้างลีดให้อัตโนมัติ การผูกแชทเข้ากับลีด บริษัท หรือผู้ติดต่อที่มีอยู่แล้ว พร้อมประวัติดีลและการซื้อ กำลังจะเปิดใช้เร็ว ๆ นี้",
+          en: "Today new chats create leads automatically. Linking a chat to an existing lead, company or contact — with their deal and purchase history — is coming soon.",
+        },
+      },
+      {
+        q: {
+          th: "แชท TikTok ล่ะ?",
+          en: "What about TikTok chat?",
+        },
+        a: {
+          th: "ยังไม่รองรับ อยู่ในแผน",
+          en: "Not supported yet; it is planned.",
+        },
+      },
+    ],
+    related: ["sales-channels", "members-loyalty", "crm-lead-campaigns"],
+    modules: ["commerce", "crm"],
+  },
+  {
+    key: "members-loyalty",
+    module: "commerce",
+    keyword: {
+      th: "ระบบสมาชิกร้านค้า",
+      en: "Customer membership system",
+    },
+    seoTitle: {
+      th: "ระบบสมาชิกร้านค้า สมัครผ่าน LINE บัตรสมาชิก QR แคมเปญ | Tonbab",
+      en: "Customer Membership for Thai Shops — LINE Sign-up, Member Card, Campaign QR | Tonbab",
+    },
+    metaDescription: {
+      th: "ให้ลูกค้าสมัครสมาชิกด้วย LINE หรืออีเมล ได้บัตรสมาชิกพร้อมเลขสมาชิก สแกนที่ POS ทำแคมเปญ QR วัดผลถึงออเดอร์แรก แบบฟอร์มรับรูปและไฟล์ และรวมลูกค้าซ้ำ",
+      en: "Customers join with LINE or email and get a member card with a member number, scanned at the POS. Run campaign QR codes measured to the first order, build forms with photo and file upload, and merge duplicate customers.",
+    },
+    eyebrow: {
+      th: "Commerce · สมาชิกและแคมเปญ",
+      en: "Commerce · Members and campaigns",
+    },
+    h1: {
+      th: "สมาชิกร้านค้า ที่ต่อกับ POS และออเดอร์จริง",
+      en: "A membership programme wired to your POS and orders",
+    },
+    lede: {
+      th: "ลูกค้าสมัครด้วย LINE หรืออีเมลในไม่กี่วินาที ร้านรู้ว่าใครซื้ออะไร มาจากแคมเปญไหน และคุยต่อได้ทาง LINE",
+      en: "Customers join with LINE or email in seconds, and you know who bought what, which campaign brought them in, and can keep talking on LINE.",
+    },
+    answer: {
+      th: "ระบบสมาชิกของ Tonbab ให้ลูกค้าสมัครผ่านหน้าสมาชิกของร้าน (/m/ชื่อร้าน) ด้วย LINE หรือรหัสทางอีเมล พร้อมความยินยอมตาม PDPA ได้บัตรสมาชิกดิจิทัลพร้อมเลขสมาชิกที่มีเลขตรวจสอบ พนักงานสแกนหรือค้นด้วยเบอร์โทรที่ POS ร้านทำแคมเปญด้วยลิงก์และโปสเตอร์ QR ที่วัดผลถึงออเดอร์แรก สร้างแบบฟอร์มที่รับรูป วิดีโอ และไฟล์ ดูสถิติการตลาด และรวมข้อมูลลูกค้าซ้ำโดยมี AI ช่วยแนะนำ ระบบแต้มสะสมและระดับสมาชิกยังไม่เปิด (เร็ว ๆ นี้)",
+      en: "Tonbab Members gives your shop a member page (/m/your-shop) where customers join with LINE or an emailed code, with PDPA consent. They get a digital member card with a check-digit member number that staff scan, or look up by phone, at the POS. Run campaigns with tracked links and QR posters measured to the first order, build forms that accept photos, videos and files, read marketing analytics, and merge duplicate customers with AI suggestions. Points and tiers are not live yet (coming soon).",
+    },
+    visual: "members",
+    highlights: [
+      {
+        title: {
+          th: "สมัครด้วย LINE หรืออีเมล",
+          en: "Join with LINE or email",
+        },
+        body: {
+          th: "หน้าสมาชิกของร้านเอง ลูกค้าเข้าด้วย LINE หรือรหัส 6 หลักทางอีเมล ไม่ต้องจำรหัสผ่าน เก็บความยินยอมแยกเรื่องติดต่อและการตลาด",
+          en: "Your own member page: customers sign in with LINE or a 6-digit email code — no password — with separate contact and marketing consent.",
+        },
+      },
+      {
+        title: { th: "บัตรสมาชิกและเลขสมาชิก", en: "Member card and number" },
+        body: {
+          th: "บัตรดิจิทัลพร้อม QR เลขสมาชิกมีรหัสประเทศและเลขตรวจสอบ เลขเดิมยังอยู่แม้รวมข้อมูลลูกค้าซ้ำ",
+          en: "A digital card with a QR code; the member number carries a country prefix and check digit, and survives a duplicate merge.",
+        },
+      },
+      {
+        title: { th: "สแกนที่ POS", en: "Scan at the POS" },
+        body: {
+          th: "แคชเชียร์สแกนบัตรหรือค้นด้วยเบอร์โทร ยอดขายผูกกับสมาชิกทันที และชวนลูกค้าที่ยังไม่เป็นสมาชิกให้สมัครได้",
+          en: "Cashiers scan the card or search by phone so the sale is tied to the member, and can invite non-members to join.",
+        },
+      },
+      {
+        title: { th: "แคมเปญ QR วัดผลได้", en: "Campaign QR you can measure" },
+        body: {
+          th: "สร้างลิงก์ติดตามและโปสเตอร์ QR ขนาด A4/A5 ต่อแคมเปญ เห็นตั้งแต่สแกน สมัคร จนถึงออเดอร์แรก",
+          en: "Tracked links and A4/A5 QR posters per campaign, followed from scan to sign-up to first order.",
+        },
+      },
+      {
+        title: {
+          th: "แบบฟอร์มรับรูปและไฟล์",
+          en: "Forms with photo and file upload",
+        },
+        body: {
+          th: "สร้างแบบฟอร์มสำหรับสมาชิก เช่น ลงทะเบียนรับประกันหรือส่งรีวิว รับรูป วิดีโอ และเอกสารได้",
+          en: "Build member forms — warranty registration, review submissions — that accept photos, videos and documents.",
+        },
+      },
+      {
+        title: {
+          th: "ลูกค้าคนเดียว ไม่ซ้ำ",
+          en: "One customer, no duplicates",
+        },
+        body: {
+          th: "ทำความสะอาดเบอร์โทร หาลูกค้าซ้ำโดยมี AI ช่วยแนะนำ รวมข้อมูลพร้อมย้ายความยินยอมและประวัติ และให้พนักงานยืนยันเมื่อเบอร์สมัครตรงกับลูกค้าเดิม",
+          en: "Clean phone numbers, find duplicates with AI suggestions, merge with consents and history moved, and have staff confirm when a sign-up matches an existing customer.",
+        },
+      },
+    ],
+    plan: {
+      th: "ระบบสมาชิกอยู่ในโมดูล Commerce ทุกแพ็กเกจ แพ็กเกจต่างกันที่ขนาด ฟีเจอร์ AI ใช้เครดิต AI รายเดือน",
+      en: "Members is part of Commerce on every plan; plans differ by size. AI suggestions use the monthly AI credits.",
+    },
+    faq: [
+      {
+        q: {
+          th: "มีระบบสะสมแต้มและแลกของรางวัลไหม?",
+          en: "Are there points and rewards?",
+        },
+        a: {
+          th: "ยังไม่มี แต้มสะสมและระดับสมาชิกอยู่ในแผน เร็ว ๆ นี้ วันนี้ใช้ได้แล้วคือการสมัคร บัตรสมาชิก การสแกนที่ POS แคมเปญ QR แบบฟอร์ม และสถิติ",
+          en: "Not yet — points and tiers are planned and coming soon. Live today: sign-up, member card, POS scan, campaign QR, forms and analytics.",
+        },
+      },
+      {
+        q: {
+          th: "ลูกค้าต้องโหลดแอปไหม?",
+          en: "Do customers need to install an app?",
+        },
+        a: {
+          th: "ไม่ต้อง หน้าสมาชิกเปิดในเบราว์เซอร์หรือใน LINE ได้ทันที",
+          en: "No. The member page opens in the browser or inside LINE.",
+        },
+      },
+      {
+        q: {
+          th: "ข้อมูลสมาชิกเป็นไปตาม PDPA ไหม?",
+          en: "Does it handle PDPA consent?",
+        },
+        a: {
+          th: "ระบบเก็บความยินยอมแยกเรื่องการติดต่อและการตลาด พร้อมหน้าข้อกำหนดและนโยบายความเป็นส่วนตัวของร้าน และย้ายความยินยอมไปด้วยเมื่อรวมลูกค้าซ้ำ",
+          en: "It records contact and marketing consent separately, shows your shop's terms and privacy pages, and carries consents over when duplicates are merged.",
+        },
+      },
+    ],
+    related: ["pos", "omnichannel-chat", "crm-lead-campaigns"],
+    modules: ["commerce"],
+  },
+  {
+    key: "crm-lead-campaigns",
+    module: "crm",
+    keyword: {
+      th: "แคมเปญลีดด้วย QR",
+      en: "QR lead capture",
+    },
+    seoTitle: {
+      th: "เก็บลีดด้วย QR ต่อเซลส์ ส่งเข้า CRM อัตโนมัติ ดูฟันเนล | Tonbab",
+      en: "QR Lead Campaigns — Per-Rep QR, Auto-Routed Leads, Funnel | Tonbab",
+    },
+    metaDescription: {
+      th: "สร้างแคมเปญเก็บลีดด้วยลิงก์และ QR ต่อเซลส์ ลูกค้ากรอกชื่อและเบอร์ ลีดเข้า CRM และส่งต่อให้เซลส์ตามเขตการขาย สแกนนามบัตรด้วย AI ดูฟันเนลจากสแกนถึงยอดปิด",
+      en: "Run lead campaigns with links and per-rep QR codes. Visitors leave a name and phone, leads land in the CRM routed by territory, AI scans business cards, and a funnel runs from scan to won value.",
+    },
+    eyebrow: { th: "CRM · ลีดและแคมเปญ", en: "CRM · Leads and campaigns" },
+    h1: {
+      th: "จากบูธงานแฟร์ ถึงดีลที่ปิดได้ — วัดผลได้ทุกขั้น",
+      en: "From trade-show booth to won deal — measured at every step",
+    },
+    lede: {
+      th: "ลูกค้าสแกน QR กรอกชื่อและเบอร์ ลีดเข้า CRM ถึงมือเซลส์ที่ถูกคนทันที และผู้จัดการเห็นว่าแคมเปญไหนได้ยอดจริง",
+      en: "A visitor scans a QR code and leaves a name and phone; the lead reaches the right salesperson in the CRM, and managers see which campaign actually sold.",
+    },
+    answer: {
+      th: "แคมเปญลีดของ Tonbab CRM สร้างหน้าเก็บลีดสาธารณะที่เปิดจากลิงก์หรือ QR ลูกค้ากรอกชื่อและเบอร์โทร (บริษัท อีเมล และจังหวัดไม่บังคับ) พร้อมความยินยอม ไม่ต้องล็อกอิน เซลส์แต่ละคนมี QR ของตัวเองพิมพ์เป็นโปสเตอร์ A4/A5 ได้ ลีดถูกส่งต่ออัตโนมัติให้เจ้าของลูกค้าเดิม เจ้าของ QR หรือเซลส์ประจำเขตจังหวัด และฟันเนลแสดงตั้งแต่สแกน ลีด ลีดที่ผ่านการคัด ดีล จนถึงมูลค่าที่ปิดได้",
+      en: "Tonbab CRM lead campaigns create a public lead page opened from a link or QR code. Visitors enter a name and phone (company, email and province optional) with consent — no login. Each salesperson can have their own QR, printable as A4/A5 posters. Leads route automatically to the existing account owner, the QR's owner or the province's territory rep, and a funnel shows scans, leads, qualified leads, deals and won value.",
+    },
+    visual: "leads",
+    highlights: [
+      {
+        title: { th: "QR ต่อเซลส์", en: "A QR per salesperson" },
+        body: {
+          th: "แต่ละลิงก์มี QR ของตัวเอง ตั้งเป็น QR ประจำตัวเซลส์ได้ ดาวน์โหลด PNG/SVG หรือโปสเตอร์ A4/A5",
+          en: "Every link has its own QR, can be set as a salesperson's QR, and downloads as PNG/SVG or an A4/A5 poster.",
+        },
+      },
+      {
+        title: { th: "กรอกง่าย ไม่ต้องล็อกอิน", en: "Short form, no login" },
+        body: {
+          th: "บังคับแค่ชื่อและเบอร์โทร ที่เหลือไม่บังคับ มีช่องยินยอมการติดต่อและการตลาดแยกกัน",
+          en: "Only name and phone are required; the rest is optional, with separate contact and marketing consent.",
+        },
+      },
+      {
+        title: { th: "ส่งลีดถึงคนที่ใช่", en: "Leads reach the right rep" },
+        body: {
+          th: "ลีดไปหาเจ้าของลูกค้าเดิมก่อน ตามด้วยเจ้าของ QR เซลส์ประจำเขตจังหวัด หรือผู้รับผิดชอบหลัก ลีดสแปมถูกพักไว้ ไม่ถูกลบทิ้ง",
+          en: "Leads go to the existing owner first, then the QR's owner, the province's territory rep or the default owner. Spam is held for review, never silently dropped.",
+        },
+      },
+      {
+        title: { th: "ฟันเนลถึงยอดปิด", en: "A funnel to won value" },
+        body: {
+          th: "สแกน → ลีด → ผ่านการคัด → ดีล → มูลค่าที่ปิดได้ แยกตามแคมเปญและตามลิงก์",
+          en: "Scans → leads → qualified → deals → won value, per campaign and per link.",
+        },
+      },
+      {
+        title: { th: "สแกนนามบัตรด้วย AI", en: "AI business card scan" },
+        body: {
+          th: "ถ่ายนามบัตรหรือภาพหน้าจอแชท AI กรอกชื่อ บริษัท เบอร์ และอีเมลให้ ตรวจแล้วค่อยบันทึก ครั้งละ 1 เครดิต",
+          en: "Snap a business card or a chat screenshot and AI fills name, company, phone and email for you to check before saving — 1 credit each.",
+        },
+      },
+      {
+        title: {
+          th: "เขตการขายและการส่งต่องาน",
+          en: "Territories and hand-over",
+        },
+        body: {
+          th: "แบ่งเขตตามภาค จังหวัด อำเภอ หรือลูกค้าต่างประเทศ ลูกค้าทุกรายมีเซลส์ดูแลเสมอ เมื่อเซลส์ย้ายงาน โอนเขตและลูกค้าได้ในครั้งเดียว",
+          en: "Territories by region, province, district or overseas customers; every customer always has a salesperson, and a hand-over moves territories and accounts in one go.",
+        },
+      },
+    ],
+    plan: {
+      th: "แคมเปญลีดอยู่ใน CRM ทุกแพ็กเกจ รวมถึง Free (จำนวนลูกค้าตามขนาดแพ็กเกจ) การสแกนนามบัตรใช้เครดิต AI รายเดือน",
+      en: "Lead campaigns are in CRM on every plan, Free included (customer counts follow the plan size). Card scans use the monthly AI credits.",
+    },
+    faq: [
+      {
+        q: {
+          th: "ลูกค้าต้องล็อกอิน LINE หรืออีเมลไหม?",
+          en: "Do visitors need to log in with LINE or email?",
+        },
+        a: {
+          th: "ไม่ต้อง กรอกชื่อและเบอร์โทรก็ส่งได้เลย ลดคนที่ทิ้งฟอร์มกลางทาง",
+          en: "No. A name and phone number are enough, so fewer people abandon the form.",
+        },
+      },
+      {
+        q: {
+          th: "ถ้าลูกค้าเป็นลูกค้าเดิมอยู่แล้วล่ะ?",
+          en: "What if the visitor is already a customer?",
+        },
+        a: {
+          th: "ลีดจะไปหาเซลส์ที่ดูแลลูกค้ารายนั้นอยู่ก่อน ไม่ไปหาเจ้าของ QR ทีมขายจึงไม่แย่งลูกค้ากัน",
+          en: "The lead goes to the salesperson who already owns that customer before the QR's owner, so reps don't fight over accounts.",
+        },
+      },
+      {
+        q: {
+          th: "ต่างจากแคมเปญสมาชิกใน Commerce อย่างไร?",
+          en: "How is this different from member campaigns in Commerce?",
+        },
+        a: {
+          th: "แคมเปญลีดใช้กับงานขาย B2B ผลลัพธ์คือลีดและดีลใน CRM ส่วนแคมเปญสมาชิกใช้กับลูกค้าหน้าร้าน ผลลัพธ์คือสมาชิกและออเดอร์",
+          en: "Lead campaigns serve B2B selling and produce CRM leads and deals; member campaigns serve retail customers and produce members and orders.",
+        },
+      },
+    ],
+    related: ["egp-tender-leads", "omnichannel-chat", "members-loyalty"],
+    modules: ["crm"],
   },
   {
     key: "egp-tender-leads",
@@ -1292,7 +1706,7 @@ export const features: FeatureContent[] = [
         },
       },
     ],
-    related: ["mobile", "security", "sales-channels"],
+    related: ["crm-lead-campaigns", "mobile", "security"],
     modules: ["crm"],
   },
   {

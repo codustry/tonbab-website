@@ -7,7 +7,7 @@
 		CalendarClock, Landmark, RefreshCw, BarChart3, Wrench, UserCheck, ShieldCheck, LayoutDashboard, Inbox,
 		MonitorSmartphone, KeyRound, FileSpreadsheet, Languages, QrCode, Scale, Smartphone, Package, Check,
 		ArrowRight, Play, Pause, Handshake, Layers, BookOpen, Table2, BadgeCheck, FileText, Percent, BookOpenCheck,
-		Bot, Calculator
+		Bot, Calculator, MapPin
 	} from 'lucide-svelte';
 	import { countUp } from '$lib/marketing/animate';
 	import ProductMock from '$lib/components/www/ProductMock.svelte';
@@ -31,7 +31,7 @@
 		CalendarRange, UserPlus, UserCircle, Store, ShoppingBag, MessageCircle, CreditCard, Kanban, Building2,
 		CalendarClock, Landmark, RefreshCw, BarChart3, Wrench, UserCheck, ShieldCheck, LayoutDashboard, Inbox,
 		MonitorSmartphone, KeyRound, FileSpreadsheet, Languages, QrCode, Scale, Smartphone, Package, BookOpen, Table2,
-		BadgeCheck, FileText, Percent, BookOpenCheck, Bot
+		BadgeCheck, FileText, Percent, BookOpenCheck, Bot, MapPin
 	};
 	const MODULE_ICON: Record<SuiteKey, typeof Factory> = {
 		operation: Factory, people: Users, commerce: Store, crm: Handshake, service: Wrench, docs: BookOpen,
@@ -99,6 +99,12 @@
 	});
 	const loopStep = $derived(loopSteps[step]);
 
+	// "New in Tonbab" band — the four areas that shipped in December 2026.
+	// Every card links to a /features page whose status table says what is
+	// live and what is still coming.
+	const NEW_KEYS = ['crm-lead-campaigns', 'omnichannel-chat', 'members-loyalty', 'sales-channels'];
+	const newFeatures = NEW_KEYS.flatMap((k) => features.filter((f) => f.key === k));
+
 	const trust = [m.mkt_trust_bilingual, m.mkt_trust_pwa, m.mkt_trust_promptpay];
 	const faqs = [
 		{ q: m.mkt_faq_q1, a: m.mkt_faq_a1 },
@@ -129,8 +135,8 @@
 		</h1>
 		<p class="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-tnb-ink-soft">
 			{t({
-				en: 'Purchasing, stock, production, HR, POS, chat, sales, after-sales service and your company wiki — in one database, in Thai and English, on every device.',
-				th: 'จัดซื้อ สต็อก การผลิต บุคคล หน้าร้าน แชท งานขาย บริการหลังการขาย และคลังความรู้ของบริษัท — ในฐานข้อมูลเดียว ภาษาไทยและอังกฤษ ใช้ได้ทุกอุปกรณ์'
+				en: 'Purchasing, stock, production, HR, POS, marketplaces, chat, members, sales, after-sales service, accounting and your company wiki — in one database, in Thai and English, on every device.',
+				th: 'จัดซื้อ สต็อก การผลิต บุคคล หน้าร้าน มาร์เก็ตเพลส แชท สมาชิก งานขาย บริการหลังการขาย บัญชี และคลังความรู้ของบริษัท — ในฐานข้อมูลเดียว ภาษาไทยและอังกฤษ ใช้ได้ทุกอุปกรณ์'
 			})}
 		</p>
 		<div class="mt-8 flex flex-wrap items-center justify-center gap-3">
@@ -189,6 +195,27 @@
 				</div>
 			</div>
 			<p class="mt-3 text-xs text-tnb-ink-soft/80">{t({ en: 'Illustrated screens with example data.', th: 'ภาพหน้าจอจำลองพร้อมข้อมูลตัวอย่าง' })}</p>
+		</div>
+	</div>
+</section>
+
+<!-- ───────────────────── New in Tonbab (Dec 2026) ───────────────────── -->
+<section class="border-t border-tnb-hair bg-white" aria-labelledby="new-title">
+	<div class="container mx-auto max-w-6xl px-4 py-20">
+		<p class="text-sm font-semibold tracking-wider text-tnb-blue uppercase">{t({ en: 'New in Tonbab · December 2026', th: 'ใหม่ใน Tonbab · ธันวาคม 2569' })}</p>
+		<h2 id="new-title" class="mt-3 max-w-3xl text-3xl font-bold tracking-tight text-balance text-tnb-ink sm:text-4xl">{t({ en: 'From the first chat to the repeat order', th: 'ตั้งแต่แชทแรก จนถึงออเดอร์ซ้ำ' })}</h2>
+		<p class="mt-4 max-w-2xl text-lg leading-relaxed text-tnb-ink-soft">{t({ en: 'Lead campaigns for your sales team, one inbox for every chat, a membership programme for your shop and direct connections to the marketplaces — all on the same customers and stock.', th: 'แคมเปญลีดสำหรับทีมขาย กล่องแชทรวมทุกช่องทาง ระบบสมาชิกสำหรับร้าน และการเชื่อมมาร์เก็ตเพลสโดยตรง — ใช้ลูกค้าและสต็อกชุดเดียวกันทั้งหมด' })}</p>
+		<div class="mt-10 grid gap-5 md:grid-cols-2">
+			{#each newFeatures as f (f.key)}
+				{@const th = SUITE_THEME[f.module]}
+				<a href={localePath(locale, `/features/${f.key}`)} class="group flex min-w-0 flex-col rounded-2xl bg-tnb-mist p-5 ring-1 ring-tnb-hair transition hover:-translate-y-0.5 hover:shadow-[0_14px_34px_-14px_rgba(23,22,28,0.25)]">
+					<FeatureVisual visual={f.visual} {locale} />
+					<p class="mt-4 flex items-center gap-2 text-[11px] font-semibold tracking-wider uppercase {th.text}"><span class="h-2 w-2 rounded-full {th.solid}"></span>{t(f.eyebrow)}</p>
+					<h3 class="mt-1.5 text-lg font-semibold text-tnb-ink group-hover:text-tnb-blue">{t(f.h1)}</h3>
+					<p class="mt-1.5 text-[15px] leading-relaxed text-tnb-ink-soft">{t(f.lede)}</p>
+					<span class="mt-3 inline-flex items-center gap-1 text-sm font-medium text-tnb-blue">{t({ en: 'See what is live', th: 'ดูสิ่งที่ใช้ได้แล้ว' })}<ArrowRight class="h-4 w-4" aria-hidden="true" /></span>
+				</a>
+			{/each}
 		</div>
 	</div>
 </section>
@@ -292,7 +319,7 @@
 						{:else if uc.key === 'chat'}
 							<div class="space-y-1.5 text-[10.5px]">
 								<span class="block w-fit rounded-xl rounded-bl-sm bg-white px-2.5 py-1 shadow-sm"><b class="mr-1 text-[#06C755]">LINE</b>{t({ en: 'In stock?', th: 'มีของไหม' })}</span>
-								<span class="ml-auto block w-fit rounded-xl rounded-br-sm px-2.5 py-1 text-white {th.solid}">{t({ en: 'Yes! Order opened ✓', th: 'มีค่ะ เปิดออเดอร์แล้ว ✓' })}</span>
+								<span class="ml-auto block w-fit rounded-xl rounded-br-sm px-2.5 py-1 text-white {th.solid}">{t({ en: 'Yes! Order opened ✓', th: 'มีครับ เปิดออเดอร์แล้ว ✓' })}</span>
 								<span class="block w-fit rounded-lg bg-white px-2.5 py-1 font-semibold shadow-sm">PromptPay · ฿780</span>
 							</div>
 						{:else}

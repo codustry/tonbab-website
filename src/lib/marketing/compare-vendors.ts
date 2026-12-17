@@ -84,7 +84,8 @@ export const TONBAB_YEARLY = {
   standard: 9900,
   business: 39900,
   enterprise: 120000,
-  setup: 9900,
+  setup: 50000, // setup service, low end of the ฿50,000–100,000 range (quoted by scope)
+  setupMax: 100000,
   channels: 2400,
   hikcentral: 2400,
 };
@@ -94,7 +95,7 @@ const B = {
   standard: baht(TONBAB_YEARLY.standard),
   business: baht(TONBAB_YEARLY.business),
   enterprise: baht(TONBAB_YEARLY.enterprise),
-  setup: baht(TONBAB_YEARLY.setup),
+  setup: `${baht(TONBAB_YEARLY.setup)}–${baht(TONBAB_YEARLY.setupMax)}`,
   channels: baht(TONBAB_YEARLY.channels),
   hikcentral: baht(TONBAB_YEARLY.hikcentral),
 };
@@ -165,8 +166,8 @@ const faqMigrate = (name: string) => ({
     `Can I move my data from ${name} to Tonbab?`,
   ),
   a: bi(
-    `ได้ ส่งออกรายชื่อลูกค้า ผู้ขาย สินค้า และยอดยกมาจาก ${name} เป็น Excel แล้วนำเข้า Tonbab ด้วยเครื่องมือนำเข้าในระบบ หรือให้ทีมเราตั้งค่าและย้ายข้อมูลให้ (บริการตั้งค่าเริ่มต้น ${B.setup} ครั้งเดียว) ประวัติเอกสารเดิมเก็บไว้อ้างอิงที่ระบบเดิมได้`,
-    `Yes. Export customers, suppliers, products and opening balances from ${name} to Excel and bring them in with Tonbab's import tools — or have our team set up and migrate for you (onboarding service ${B.setup} one-time). Keep old document history in the old system for reference.`,
+    `ได้ ส่งออกรายชื่อลูกค้า ผู้ขาย สินค้า และยอดยกมาจาก ${name} เป็น Excel แล้วนำเข้า Tonbab ด้วยเครื่องมือนำเข้าในระบบ หรือให้ทีมเราตั้งค่าและย้ายข้อมูลให้ (บริการตั้งค่า ${B.setup} ครั้งเดียว ประเมินตามขอบเขตงาน) ประวัติเอกสารเดิมเก็บไว้อ้างอิงที่ระบบเดิมได้`,
+    `Yes. Export customers, suppliers, products and opening balances from ${name} to Excel and bring them in with Tonbab's import tools — or have our team set up and migrate for you (setup service ${B.setup} one-time, quoted by scope). Keep old document history in the old system for reference.`,
   ),
 });
 const faqTry = {
@@ -696,8 +697,8 @@ export const vendorCompares: VendorCompare[] = [
           "฿50,000–140,000 one-time, by user count",
         ),
         bi(
-          `สมัครใช้เองได้ฟรี หรือบริการตั้งค่า ${B.setup} ครั้งเดียว`,
-          `Self-serve at no cost, or a ${B.setup} one-time setup service`,
+          `สมัครใช้เองได้ฟรี หรือบริการตั้งค่า ${B.setup} ครั้งเดียว (ประเมินตามขอบเขตงาน)`,
+          `Self-serve at no cost, or a ${B.setup} one-time setup service (quoted by scope)`,
         ),
       ),
       row(
@@ -785,16 +786,16 @@ export const vendorCompares: VendorCompare[] = [
         "≈ ฿177,000 first year (accounting not included)",
       ),
       tonbab: bi(
-        `Standard ${B.standard} (10 ผู้ใช้ การผลิต บัญชี เงินเดือน ทุกฟีเจอร์) + บริการตั้งค่า ${B.setup} ถ้าต้องการ`,
-        `Standard ${B.standard} (10 users, manufacturing, accounting, payroll — every feature) + optional ${B.setup} setup`,
+        `Standard ${B.standard} (10 ผู้ใช้ การผลิต บัญชี เงินเดือน ทุกฟีเจอร์) + บริการตั้งค่า ${B.setup} (ประเมินตามขอบเขต) ถ้าต้องการ`,
+        `Standard ${B.standard} (10 users, manufacturing, accounting, payroll — every feature) + optional setup service ${B.setup} (quoted by scope)`,
       ),
       tonbabTotal: bi(
-        `${baht(TONBAB_YEARLY.standard)}–${baht(TONBAB_YEARLY.standard + TONBAB_YEARLY.setup)} ปีแรก`,
-        `${baht(TONBAB_YEARLY.standard)}–${baht(TONBAB_YEARLY.standard + TONBAB_YEARLY.setup)} first year`,
+        `${baht(TONBAB_YEARLY.standard)} (ตั้งค่าเอง) หรือเริ่มที่ ${baht(TONBAB_YEARLY.standard + TONBAB_YEARLY.setup)} ปีแรก เมื่อใช้บริการตั้งค่า`,
+        `${baht(TONBAB_YEARLY.standard)} self-serve, or from ${baht(TONBAB_YEARLY.standard + TONBAB_YEARLY.setup)} first year with the setup service`,
       ),
       note: bi(
-        "MineERP มีการวางแผนการผลิตด้วย AI และทีมวางระบบให้ ค่าวางระบบนั้นรวมบริการที่ปรึกษาที่ Tonbab ไม่ได้รวมไว้ในราคาแพ็กเกจ",
-        "MineERP includes AI production scheduling and a hands-on implementation team; its onboarding fee buys consulting that Tonbab doesn't bundle into the plan price.",
+        "MineERP มีการวางแผนการผลิตด้วย AI และทีมวางระบบให้ ทั้งสองระบบคิดค่าตั้งค่าแยกครั้งเดียวถ้าต้องการให้ทีมช่วย โดยค่าวางระบบของ MineERP รวมบริการที่ปรึกษาวางระบบทั้งโรงงาน ส่วนบริการตั้งค่าของ Tonbab ประเมินตามขอบเขตงาน",
+        "MineERP includes AI production scheduling and a hands-on implementation team; both charge a separate one-time fee if you want a team to do the setup — MineERP's covers factory-wide implementation consulting, while Tonbab's setup service is quoted by scope.",
       ),
     },
     sections: [
@@ -930,8 +931,8 @@ export const vendorCompares: VendorCompare[] = [
           "Core strength — 1–3 channels by plan, +฿5,200/channel/yr",
         ),
         bi(
-          `LINE Shopee Lazada Meta Shopify — บริการเสริม ${B.channels}/ปี (Business) · TikTok Shop เร็วๆ นี้`,
-          `LINE, Shopee, Lazada, Meta, Shopify — ${B.channels}/yr add-on (Business) · TikTok Shop coming soon`,
+          `แชท LINE OA และ Meta รวมใน Commerce ทุกแพ็กเกจ · Shopee Lazada Shopify LINE SHOPPING บริการเสริม ${B.channels}/ปี (Business) · TikTok Shop เร็ว ๆ นี้`,
+          `LINE OA and Meta chat included in Commerce on every plan · Shopee, Lazada, Shopify, LINE SHOPPING — ${B.channels}/yr add-on (Business) · TikTok Shop coming soon`,
         ),
       ),
       row(
@@ -1390,8 +1391,8 @@ export const vendorCompares: VendorCompare[] = [
           "Usually through a partner, billed separately",
         ),
         bi(
-          `สมัครเองได้ทันที หรือบริการตั้งค่า ${B.setup}`,
-          `Self-serve today, or a ${B.setup} setup service`,
+          `สมัครเองได้ทันที หรือบริการตั้งค่า ${B.setup} (ประเมินตามขอบเขตงาน)`,
+          `Self-serve today, or a ${B.setup} setup service (quoted by scope)`,
         ),
       ),
     ],
@@ -1450,7 +1451,10 @@ export const vendorCompares: VendorCompare[] = [
         `Business ${B.business} — 25 ผู้ใช้ ทุกโมดูล`,
         `Business ${B.business} — 25 users, every module`,
       ),
-      tonbabTotal: bi(`${B.business} ต่อปี`, `${B.business} per year`),
+      tonbabTotal: bi(
+        `${B.business} ต่อปี ตั้งค่าเอง (บริการตั้งค่าเริ่มที่ ${baht(TONBAB_YEARLY.setup)} ถ้าต้องการ)`,
+        `${B.business} per year self-serve (optional setup service from ${baht(TONBAB_YEARLY.setup)})`,
+      ),
       note: bi(
         "อัตราแลกเปลี่ยนเป็นตัวเลขประมาณของเรา ไม่ใช่ของ Odoo ปีแรกลูกค้าใหม่จ่าย US$13.50 (≈ US$3,240 ต่อปีสำหรับ 20 ผู้ใช้) ถ้าต้องการปรับแต่งระบบมาก หรือใช้แอปที่ Tonbab ไม่มี Odoo ยืดหยุ่นกว่า",
         "The exchange rate is our approximation, not Odoo's. In the first year a new customer pays US$13.50 (≈ US$3,240 a year for 20 users). If you need heavy customisation or apps Tonbab doesn't have, Odoo is more flexible.",
@@ -2276,8 +2280,8 @@ export const vendorCompares: VendorCompare[] = [
           "Microsoft directs purchases and implementation to partners",
         ),
         bi(
-          `สมัครเองได้ทันที หรือบริการตั้งค่า ${B.setup}`,
-          `Self-serve today, or a ${B.setup} setup service`,
+          `สมัครเองได้ทันที หรือบริการตั้งค่า ${B.setup} (ประเมินตามขอบเขตงาน)`,
+          `Self-serve today, or a ${B.setup} setup service (quoted by scope)`,
         ),
       ),
       row(
@@ -2346,7 +2350,10 @@ export const vendorCompares: VendorCompare[] = [
         `Standard ${B.standard} — 10 ผู้ใช้ การผลิต บัญชี ภาษีไทย เงินเดือน POS CRM`,
         `Standard ${B.standard} — 10 users, manufacturing, accounting, Thai tax, payroll, POS, CRM`,
       ),
-      tonbabTotal: bi(`${B.standard} ต่อปี`, `${B.standard} per year`),
+      tonbabTotal: bi(
+        `${B.standard} ต่อปี ตั้งค่าเอง (บริการตั้งค่าเริ่มที่ ${baht(TONBAB_YEARLY.setup)} ถ้าต้องการ)`,
+        `${B.standard} per year self-serve (optional setup service from ${baht(TONBAB_YEARLY.setup)})`,
+      ),
       note: bi(
         "อัตราแลกเปลี่ยนเป็นตัวเลขประมาณของเรา Business Central ลึกกว่ามากด้านการเงินหลายบริษัท ซัพพลายเชน และการปรับแต่ง และเข้ากับ Microsoft 365 ถ้าบริษัทแม่ใช้ Microsoft หรือคุณต้องการระบบระดับนั้น ค่าใช้จ่ายที่สูงกว่าอาจคุ้ม",
         "The exchange rate is our approximation. Business Central goes much deeper on multi-company finance, supply chain and customisation, and fits Microsoft 365. If your group runs Microsoft or you need that depth, the higher cost can be worth it.",
@@ -2484,8 +2491,8 @@ export const vendorCompares: VendorCompare[] = [
           "Self-hosting means running servers, upgrades and backups yourself · implementation via partners",
         ),
         bi(
-          `ไม่ต้องดูแลเซิร์ฟเวอร์ สมัครแล้วใช้ได้ทันที หรือบริการตั้งค่า ${B.setup}`,
-          `No servers to run — sign up and go, or a ${B.setup} setup service`,
+          `ไม่ต้องดูแลเซิร์ฟเวอร์ สมัครแล้วใช้ได้ทันที หรือบริการตั้งค่า ${B.setup} (ประเมินตามขอบเขตงาน)`,
+          `No servers to run — sign up and go, or a ${B.setup} setup service (quoted by scope)`,
         ),
       ),
     ],
@@ -2539,7 +2546,10 @@ export const vendorCompares: VendorCompare[] = [
         `Business ${B.business} — 25 ผู้ใช้ ภาษีไทย เงินเดือน 200 คน ไม่ต้องดูแลเซิร์ฟเวอร์`,
         `Business ${B.business} — 25 users, Thai tax, payroll for 200, no servers to run`,
       ),
-      tonbabTotal: bi(`${B.business} ต่อปี`, `${B.business} per year`),
+      tonbabTotal: bi(
+        `${B.business} ต่อปี ตั้งค่าเอง (บริการตั้งค่าเริ่มที่ ${baht(TONBAB_YEARLY.setup)} ถ้าต้องการ)`,
+        `${B.business} per year self-serve (optional setup service from ${baht(TONBAB_YEARLY.setup)})`,
+      ),
       note: bi(
         "ค่าซอฟต์แวร์ของ ERPNext ถูกกว่าชัดเจน ถ้าคุณมีทีมไอทีหรือพาร์ทเนอร์ที่ทำภาษีไทยให้ได้ ERPNext ยืดหยุ่นกว่าและเป็นเจ้าของโค้ดเอง Tonbab คุ้มเมื่อคุณอยากได้ภาษีไทยพร้อมใช้และไม่อยากดูแลระบบเอง",
         "ERPNext's software cost is clearly lower. If you have an IT team or a partner who can do Thai tax, ERPNext is more flexible and you own the code. Tonbab pays off when you want Thai tax ready to use and no system to maintain.",
@@ -3305,8 +3315,8 @@ export const vendorCompares: VendorCompare[] = [
           "FB, LINE OA, IG chats in one place, auto-replies, broadcasts, FB/IG live selling with auto bills — the core strength",
         ),
         bi(
-          `กล่องแชท LINE OA Messenger Instagram ตอบสองทาง — อยู่ในบริการเสริมช่องทางขาย ${B.channels}/ปี (Business)`,
-          `Two-way LINE OA, Messenger, Instagram inbox — in the sales-channels add-on, ${B.channels}/yr (Business)`,
+          `กล่องแชท LINE OA Messenger Instagram ตอบสองทาง — รวมใน Commerce ทุกแพ็กเกจ`,
+          `Two-way LINE OA, Messenger, Instagram inbox — included in Commerce on every plan`,
         ),
       ),
       row(
@@ -3402,8 +3412,8 @@ export const vendorCompares: VendorCompare[] = [
         `${baht(TONBAB_YEARLY.business + TONBAB_YEARLY.channels)} per year`,
       ),
       note: bi(
-        `สำหรับร้านที่ขายผ่านแชทและไลฟ์เป็นหลัก Page365 ถูกกว่ามากและเชี่ยวชาญกว่า ทั้งไลฟ์ขายของ ขนส่ง และซิงก์ TikTok Shop Tonbab คุ้มเมื่อคุณผลิตเอง ขายส่ง มีหน้าร้าน หรือต้องการบัญชีและเงินเดือนในระบบเดียว ถ้าไม่ต้องใช้กล่องแชท Standard ${B.standard} รองรับ 3,000 ออเดอร์ต่อเดือน`,
-        `For shops selling mainly through chat and live streams, Page365 is far cheaper and more specialised — live selling, shipping and TikTok Shop sync. Tonbab pays off when you produce, wholesale, run a counter, or want accounting and payroll in one system. Without the chat inbox, Standard at ${B.standard} covers 3,000 orders a month.`,
+        `สำหรับร้านที่ขายผ่านแชทและไลฟ์เป็นหลัก Page365 ถูกกว่ามากและเชี่ยวชาญกว่า ทั้งไลฟ์ขายของ ขนส่ง และซิงก์ TikTok Shop Tonbab คุ้มเมื่อคุณผลิตเอง ขายส่ง มีหน้าร้าน หรือต้องการบัญชีและเงินเดือนในระบบเดียว แพ็กเกจ Standard ${B.standard} มีกล่องแชทและรองรับ 3,000 ออเดอร์ต่อเดือน`,
+        `For shops selling mainly through chat and live streams, Page365 is far cheaper and more specialised — live selling, shipping and TikTok Shop sync. Tonbab pays off when you produce, wholesale, run a counter, or want accounting and payroll in one system. Standard at ${B.standard} includes the chat inbox and covers 3,000 orders a month.`,
       ),
     },
     sections: [
@@ -3498,8 +3508,8 @@ export const vendorCompares: VendorCompare[] = [
           "Professional US$1,500 · Enterprise US$3,500 one-time",
         ),
         bi(
-          `ไม่มีค่าบังคับ · บริการตั้งค่า ${B.setup} ถ้าต้องการ`,
-          `None required · optional ${B.setup} setup service`,
+          `ไม่มีค่าบังคับ · บริการตั้งค่า ${B.setup} (ประเมินตามขอบเขตงาน) ถ้าต้องการ`,
+          `None required · optional ${B.setup} setup service (quoted by scope)`,
         ),
       ),
       row(
@@ -3585,7 +3595,10 @@ export const vendorCompares: VendorCompare[] = [
         `Standard ${B.standard} — 10 ผู้ใช้ ลูกค้า 5,000 ดีลเปิด 1,000 พร้อมใบเสนอราคา สต็อก บัญชี`,
         `Standard ${B.standard} — 10 users, 5,000 customers, 1,000 open deals, with quotations, stock and accounting`,
       ),
-      tonbabTotal: bi(`${B.standard} ต่อปี`, `${B.standard} per year`),
+      tonbabTotal: bi(
+        `${B.standard} ต่อปี ตั้งค่าเอง (บริการตั้งค่าเริ่มที่ ${baht(TONBAB_YEARLY.setup)} ถ้าต้องการ)`,
+        `${B.standard} per year self-serve (optional setup service from ${baht(TONBAB_YEARLY.setup)})`,
+      ),
       note: bi(
         "อัตราแลกเปลี่ยนเป็นตัวเลขประมาณของเรา ถ้าต้องการแค่จดลูกค้าและดีล HubSpot Free (2 ผู้ใช้) ไม่มีค่าใช้จ่าย หรือ Starter ราคาถูกกว่ามาก ถ้าการตลาดอัตโนมัติ อีเมล และลำดับการติดตามคือหัวใจ HubSpot ครบกว่า Tonbab มาก",
         "The exchange rate is our approximation. If you only need to log customers and deals, HubSpot Free (2 users) costs nothing, and Starter is far cheaper. If marketing automation, email and sequences are the heart of your sales, HubSpot goes much further than Tonbab.",
@@ -3884,8 +3897,8 @@ export const vendorCompares: VendorCompare[] = [
           "Facebook leads · lead import/export API · R-ChatCenter link",
         ),
         bi(
-          `กล่องแชท LINE OA Messenger Instagram (บริการเสริม ${B.channels}/ปี Business) · REST API`,
-          `LINE OA, Messenger, Instagram inbox (${B.channels}/yr add-on, Business) · REST API`,
+          `กล่องแชท LINE OA Messenger Instagram (รวมใน Commerce ทุกแพ็กเกจ) · REST API`,
+          `LINE OA, Messenger, Instagram inbox (included in Commerce on every plan) · REST API`,
         ),
       ),
       row(
