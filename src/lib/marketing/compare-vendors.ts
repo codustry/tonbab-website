@@ -930,8 +930,8 @@ export const vendorCompares: VendorCompare[] = [
           "Core strength — 1–3 channels by plan, +฿5,200/channel/yr",
         ),
         bi(
-          `LINE Shopee Lazada Meta Shopify — บริการเสริม ${B.channels}/ปี (Business) · TikTok Shop เร็วๆ นี้`,
-          `LINE, Shopee, Lazada, Meta, Shopify — ${B.channels}/yr add-on (Business) · TikTok Shop coming soon`,
+          `แชท LINE OA และ Meta รวมใน Commerce ทุกแพ็กเกจ · Shopee Lazada Shopify LINE SHOPPING บริการเสริม ${B.channels}/ปี (Business) · TikTok Shop เร็ว ๆ นี้`,
+          `LINE OA and Meta chat included in Commerce on every plan · Shopee, Lazada, Shopify, LINE SHOPPING — ${B.channels}/yr add-on (Business) · TikTok Shop coming soon`,
         ),
       ),
       row(
@@ -3305,8 +3305,8 @@ export const vendorCompares: VendorCompare[] = [
           "FB, LINE OA, IG chats in one place, auto-replies, broadcasts, FB/IG live selling with auto bills — the core strength",
         ),
         bi(
-          `กล่องแชท LINE OA Messenger Instagram ตอบสองทาง — อยู่ในบริการเสริมช่องทางขาย ${B.channels}/ปี (Business)`,
-          `Two-way LINE OA, Messenger, Instagram inbox — in the sales-channels add-on, ${B.channels}/yr (Business)`,
+          `กล่องแชท LINE OA Messenger Instagram ตอบสองทาง — รวมใน Commerce ทุกแพ็กเกจ`,
+          `Two-way LINE OA, Messenger, Instagram inbox — included in Commerce on every plan`,
         ),
       ),
       row(
@@ -3402,8 +3402,8 @@ export const vendorCompares: VendorCompare[] = [
         `${baht(TONBAB_YEARLY.business + TONBAB_YEARLY.channels)} per year`,
       ),
       note: bi(
-        `สำหรับร้านที่ขายผ่านแชทและไลฟ์เป็นหลัก Page365 ถูกกว่ามากและเชี่ยวชาญกว่า ทั้งไลฟ์ขายของ ขนส่ง และซิงก์ TikTok Shop Tonbab คุ้มเมื่อคุณผลิตเอง ขายส่ง มีหน้าร้าน หรือต้องการบัญชีและเงินเดือนในระบบเดียว ถ้าไม่ต้องใช้กล่องแชท Standard ${B.standard} รองรับ 3,000 ออเดอร์ต่อเดือน`,
-        `For shops selling mainly through chat and live streams, Page365 is far cheaper and more specialised — live selling, shipping and TikTok Shop sync. Tonbab pays off when you produce, wholesale, run a counter, or want accounting and payroll in one system. Without the chat inbox, Standard at ${B.standard} covers 3,000 orders a month.`,
+        `สำหรับร้านที่ขายผ่านแชทและไลฟ์เป็นหลัก Page365 ถูกกว่ามากและเชี่ยวชาญกว่า ทั้งไลฟ์ขายของ ขนส่ง และซิงก์ TikTok Shop Tonbab คุ้มเมื่อคุณผลิตเอง ขายส่ง มีหน้าร้าน หรือต้องการบัญชีและเงินเดือนในระบบเดียว แพ็กเกจ Standard ${B.standard} มีกล่องแชทและรองรับ 3,000 ออเดอร์ต่อเดือน`,
+        `For shops selling mainly through chat and live streams, Page365 is far cheaper and more specialised — live selling, shipping and TikTok Shop sync. Tonbab pays off when you produce, wholesale, run a counter, or want accounting and payroll in one system. Standard at ${B.standard} includes the chat inbox and covers 3,000 orders a month.`,
       ),
     },
     sections: [
@@ -3884,8 +3884,8 @@ export const vendorCompares: VendorCompare[] = [
           "Facebook leads · lead import/export API · R-ChatCenter link",
         ),
         bi(
-          `กล่องแชท LINE OA Messenger Instagram (บริการเสริม ${B.channels}/ปี Business) · REST API`,
-          `LINE OA, Messenger, Instagram inbox (${B.channels}/yr add-on, Business) · REST API`,
+          `กล่องแชท LINE OA Messenger Instagram (รวมใน Commerce ทุกแพ็กเกจ) · REST API`,
+          `LINE OA, Messenger, Instagram inbox (included in Commerce on every plan) · REST API`,
         ),
       ),
       row(

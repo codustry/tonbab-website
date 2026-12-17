@@ -1344,8 +1344,8 @@ export const features: FeatureContent[] = [
       },
     ],
     plan: {
-      th: "การเชื่อม LINE OA, Meta และแชทมาร์เก็ตเพลสอยู่ในแพ็กเสริมทุกช่องทางขาย ฿2,400/ปี สำหรับแพ็กเกจ Business (รวมใน Enterprise) ฟีเจอร์ AI ใช้เครดิต AI รายเดือนของแพ็กเกจ",
-      en: "Connecting LINE OA, Meta and marketplace chat is part of the all-channels add-on, ฿2,400/yr on Business (included in Enterprise). AI features use the plan's monthly AI credits.",
+      th: "แชท LINE OA, Messenger และ Instagram เป็นส่วนหนึ่งของ Commerce ในทุกแพ็กเกจ ส่วนแชทมาร์เก็ตเพลสมากับแพ็กเสริมช่องทางขาย ฿2,400/ปี สำหรับแพ็กเกจ Business (รวมใน Enterprise) TikTok Shop เร็ว ๆ นี้ ฟีเจอร์ AI ใช้เครดิต AI รายเดือนของแพ็กเกจ",
+      en: "LINE OA, Messenger and Instagram chat are part of Commerce on every plan. Marketplace chat comes with the sales-channels add-on, ฿2,400/yr on Business (included in Enterprise). TikTok Shop is coming soon. AI features use the plan's monthly AI credits.",
     },
     faq: [
       {
