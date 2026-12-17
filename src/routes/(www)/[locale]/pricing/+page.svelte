@@ -162,13 +162,13 @@
 		}
 	];
 
-	const addOns: { name: () => string; detail?: () => string; price: number; once?: boolean; business?: boolean; businessUp?: boolean; enterprise?: boolean; inEnterprise?: boolean }[] = [
+	const addOns: { name: () => string; detail?: () => string; price: number; priceText?: () => string; unitText?: () => string; once?: boolean; business?: boolean; businessUp?: boolean; enterprise?: boolean; inEnterprise?: boolean }[] = [
 		{ name: m.pr_ao_storage, price: 1000, businessUp: true },
 		{ name: m.pr_ao_shop, price: 1800, businessUp: true },
 		{ name: m.pr_ao_pos, price: 900, businessUp: true },
 		{ name: m.pr_ao_channels, detail: m.pr_ao_channels_d, price: 2400, business: true, inEnterprise: true },
 		{ name: m.pr_ao_hik, price: 2400, business: true, inEnterprise: true },
-		{ name: m.pr_ao_onboarding, detail: m.pr_ao_onboarding_d, price: 9900, once: true },
+		{ name: m.pr_ao_onboarding, detail: m.pr_ao_onboarding_d, price: 50000, priceText: m.pr_ao_onboarding_price, unitText: m.pr_ao_onboarding_unit, once: true },
 		{ name: m.pr_ao_support, detail: m.pr_ao_support_d, price: 24000, enterprise: true }
 	];
 
@@ -334,8 +334,8 @@
 				<div class="flex items-start justify-between gap-3">
 					<p class="font-semibold text-tnb-ink">{a.name()}</p>
 					<p class="shrink-0 text-right">
-						<span class="font-semibold tabular-nums text-tnb-ink">{thb(a.price)}</span>
-						<span class="block text-xs text-tnb-ink-soft">{a.once ? m.pr_one_time() : m.pr_per_year()}</span>
+						<span class="font-semibold tabular-nums text-tnb-ink">{a.priceText ? a.priceText() : thb(a.price)}</span>
+						<span class="block text-xs text-tnb-ink-soft">{a.unitText ? a.unitText() : a.once ? m.pr_one_time() : m.pr_per_year()}</span>
 					</p>
 				</div>
 				{#if a.detail}<p class="mt-1 text-sm text-tnb-ink-soft">{a.detail()}</p>{/if}

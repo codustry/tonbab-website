@@ -82,7 +82,7 @@ Add-ons are sold on Business and Enterprise only; on smaller plans, upgrade inst
 - One extra POS device: ฿900/year
 - All sales channels (Shopee, Lazada and more) for Business: ฿2,400/year
 - HikCentral connector for Business: ฿2,400/year
-- Onboarding (setup and data migration): ฿9,900 one-time
+- Onboarding and setup service (setup, data migration and training): ฿50,000–100,000 one-time before VAT, quoted by scope (number of companies, data volume, training). Contact us. Self-serve setup with the import tools stays free.
 - Enterprise support pack (99.9% SLA, named success manager, onboarding): ฿24,000/year
 
 Enterprise already includes all sales channels and HikCentral.

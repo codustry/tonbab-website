@@ -30,7 +30,7 @@ Yes, on every plan, **Free included**. Plans differ by size (users, storage, doc
 
 ### Can I move my data from my current software?
 
-Yes. Move from FlowAccount, PEAK, Express, Xero, QuickBooks and other accounting software via Excel, or have our team do it with the ฿9,900 onboarding service. See [Data migration](/en/docs/migration/migrate-from-other-software).
+Yes. Move from FlowAccount, PEAK, Express, Xero, QuickBooks and other accounting software via Excel, or have our team do it with our setup service (฿50,000–100,000 one-time, quoted by scope; contact us). See [Data migration](/en/docs/migration/migrate-from-other-software).
 
 ### Does it connect to Shopee and Lazada?
 
