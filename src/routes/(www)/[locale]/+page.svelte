@@ -186,6 +186,11 @@
 	];
 </script>
 
+<svelte:head>
+	<!-- LCP: the first hero screen. Preloaded so it paints with the headline. -->
+	<link rel="preload" as="image" type="image/avif" imagesrcset="/screens/dashboard-960.avif 960w, /screens/dashboard-1600.avif 1600w" imagesizes="(min-width: 1024px) 760px, 94vw" fetchpriority="high" />
+</svelte:head>
+
 <!-- ───────────────────────── Hero ─────────────────────────
      One line of promise, one line of proof, one amber button — and the real
      product on the right. The first screenshot is the LCP element: eager +
