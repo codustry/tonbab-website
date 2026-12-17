@@ -14,7 +14,7 @@
 	import PhoneFrame from '$lib/components/www/PhoneFrame.svelte';
 	import type { ShotKey } from '$lib/marketing/screenshots';
 	import {
-		SUITE_THEME, suiteModules, useCases, suiteApps, loopSteps, thaiPoints, realStats, kiosks,
+		SUITE_THEME, suiteModules, suiteApps, loopSteps, thaiPoints, realStats, kiosks,
 		type SuiteKey
 	} from '$lib/marketing/suite-data';
 	import type { Bi } from '$lib/marketing/compare-data';
@@ -431,65 +431,6 @@
 	</div>
 </section>
 
-<!-- ───────────────────── Use cases ───────────────────── -->
-<section class="bg-white">
-	<div class="container mx-auto px-4 py-20">
-		<h2 class="section-title">{t({ en: 'How every team runs better on Tonbab', th: 'ทุกทีมทำงานได้ดีขึ้นด้วย Tonbab' })}</h2>
-		<p class="section-lede">{t({ en: 'The same records flow from sales to the warehouse to the technician — nobody re-types an order.', th: 'ข้อมูลชุดเดียวไหลจากฝ่ายขาย ไปคลังสินค้า ไปจนถึงช่าง — ไม่มีใครต้องพิมพ์ออเดอร์ซ้ำ' })}</p>
-		<div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-			{#each useCases as uc (uc.key)}
-				{@const th = SUITE_THEME[uc.module]}
-				<article class="flex flex-col overflow-hidden rounded-2xl border border-tnb-line bg-white transition hover:-translate-y-1 hover:shadow-[0_14px_34px_-14px_rgba(23,22,28,0.25)]">
-					<div class="relative h-36 overflow-hidden p-4 {th.wash}" aria-hidden="true">
-						{#if uc.key === 'jobcost'}
-							<div class="rounded-lg bg-white p-3 shadow-sm">
-								<p class="text-[10px] text-tnb-ink-soft">JC-2026-014</p>
-								<div class="mt-1.5 h-2 rounded-full bg-tnb-line"><div class="h-2 w-[68%] rounded-full {th.solid}"></div></div>
-								<div class="mt-2 grid grid-cols-3 gap-1 text-[9.5px] text-tnb-ink-soft">
-									<span>PO ฿412k</span><span>WO ฿138k</span><span>DN ฿21k</span>
-								</div>
-							</div>
-							<span class="absolute right-4 bottom-3 rounded-full bg-white px-2 py-0.5 text-[10px] font-semibold text-emerald-700 shadow-sm">฿304k {t({ en: 'left', th: 'คงเหลือ' })}</span>
-						{:else if uc.key === 'approve'}
-							<div class="mx-auto w-36 rounded-2xl border-4 border-tnb-ink bg-white p-2 shadow-md">
-								{#each [{ k: 'PR-0144', c: 'bg-blue-500' }, { k: '🌴 2d', c: 'bg-violet-500' }, { k: 'PO-0154', c: 'bg-blue-500' }] as a (a.k)}
-									<div class="mb-1 flex items-center gap-1.5 rounded-md bg-slate-50 px-1.5 py-1 text-[9px]">
-										<span class="h-2 w-2 rounded-full {a.c}"></span>
-										<span class="flex-1 text-tnb-ink">{a.k}</span>
-										<span class="font-bold text-emerald-600">✓</span>
-									</div>
-								{/each}
-							</div>
-						{:else if uc.key === 'chat'}
-							<div class="space-y-1.5 text-[10.5px]">
-								<span class="block w-fit rounded-xl rounded-bl-sm bg-white px-2.5 py-1 shadow-sm"><b class="mr-1 text-[#06C755]">LINE</b>{t({ en: 'In stock?', th: 'มีของไหม' })}</span>
-								<span class="ml-auto block w-fit rounded-xl rounded-br-sm px-2.5 py-1 text-white {th.solid}">{t({ en: 'Yes! Order opened ✓', th: 'มีครับ เปิดออเดอร์แล้ว ✓' })}</span>
-								<span class="block w-fit rounded-lg bg-white px-2.5 py-1 font-semibold shadow-sm">PromptPay · ฿780</span>
-							</div>
-						{:else}
-							<div class="flex h-full items-center justify-center gap-3">
-								<div class="rounded-lg bg-white p-2 text-[10px] shadow-sm">
-									<p class="font-semibold text-tnb-ink">📍 {t({ en: 'Checked in', th: 'เช็คอินแล้ว' })}</p>
-									<p class="text-tnb-ink-soft">09:42 · GPS ±8 m</p>
-								</div>
-								<div class="rounded-lg bg-white p-2 text-[10px] shadow-sm">
-									<p class="font-semibold text-tnb-ink">✍️ {t({ en: 'Signed', th: 'เซ็นรับแล้ว' })}</p>
-									<p class="text-tnb-ink-soft">{t({ en: '3 photos', th: 'รูป 3 ใบ' })}</p>
-								</div>
-							</div>
-						{/if}
-					</div>
-					<div class="flex flex-1 flex-col p-5">
-						<p class="text-xs font-semibold uppercase tracking-wider {th.text}">{t(MODULE_LABEL[uc.module])}</p>
-						<h3 class="mt-1.5 text-lg font-semibold leading-snug text-tnb-ink">{t(uc.title)}</h3>
-						<p class="mt-2 text-[15px] leading-relaxed text-tnb-ink-soft">{t(uc.body)}</p>
-					</div>
-				</article>
-			{/each}
-		</div>
-	</div>
-</section>
-
 <!-- ───────────────────── One platform: every app ───────────────────── -->
 <section id="apps" class="scroll-mt-20 bg-tnb-mist" aria-labelledby="apps-title">
 	<div class="container mx-auto px-4 py-20">
@@ -606,14 +547,13 @@
 	<div class="container mx-auto px-4 py-20">
 		<h2 class="section-title">{t({ en: 'What other systems leave out', th: 'สิ่งที่ระบบทั่วไปไม่มี' })}</h2>
 		<p class="section-lede">{t({ en: 'Each one has its own page with the real status — live, in development or coming soon.', th: 'แต่ละเรื่องมีหน้าอธิบายพร้อมสถานะตามจริง — ใช้งานได้ กำลังพัฒนา หรือเร็ว ๆ นี้' })}</p>
-		<ul class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+		<ul class="mt-12 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
 			{#each features as f (f.key)}
 				{@const th = SUITE_THEME[f.module]}
 				<li>
-					<a href={localePath(locale, `/features/${f.key}`)} class="group flex h-full flex-col rounded-xl border border-tnb-line/60 bg-white p-5 transition hover:-translate-y-0.5 hover:shadow-md">
+					<a href={localePath(locale, `/features/${f.key}`)} class="group flex h-full flex-col rounded-xl border border-tnb-line/60 bg-white p-4 transition hover:-translate-y-0.5 hover:shadow-md sm:p-5">
 						<span class="flex items-center gap-2 text-[11px] font-semibold tracking-wider uppercase {th.text}"><span class="h-2 w-2 rounded-full {th.solid}"></span>{t(MODULE_LABEL[f.module])}</span>
 						<span class="mt-2 font-semibold text-tnb-ink group-hover:text-tnb-blue">{t(f.keyword)}{#if f.ai}<span class="ml-1.5 inline-flex items-center gap-0.5 rounded-full border border-violet-300 bg-violet-50 px-1.5 py-px align-middle text-[10.5px] font-semibold text-violet-700" title="AI">✦ AI</span>{/if}</span>
-						<span class="mt-1.5 text-[14px] leading-snug text-tnb-ink-soft">{t(f.lede)}</span>
 					</a>
 				</li>
 			{/each}
