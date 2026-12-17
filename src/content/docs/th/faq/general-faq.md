@@ -3,7 +3,7 @@ title: "คำถามที่พบบ่อยเกี่ยวกับ To
 description: "คำตอบสั้น ๆ สำหรับคำถามที่พบบ่อยเรื่องราคา ทดลองใช้ จำนวนผู้ใช้ ภาษาไทย ระบบบัญชี การย้ายข้อมูล Shopee Lazada แอปมือถือ และความปลอดภัยของข้อมูล"
 section: faq
 order: 1
-updated: 2026-11-20
+updated: 2026-12-17
 ---
 
 รวมคำถามที่ลูกค้าถามบ่อยเกี่ยวกับ Tonbab พร้อมลิงก์ไปยังคู่มือที่เกี่ยวข้อง ถ้าไม่พบคำตอบ ติดต่อ sales@codustry.com หรือ 02-873-4448
@@ -34,11 +34,11 @@ Free 0 บาท, Starter 2,990 บาท/ปี, Standard 9,900 บาท/ป�
 
 ### เชื่อม Shopee และ Lazada ได้ไหม
 
-ได้ ซิงก์ออเดอร์และแจ้งจัดส่งกลับใช้งานได้แล้ว ส่วนการส่งยอดสต็อกกลับไปที่มาร์เก็ตเพลสอยู่ระหว่างพัฒนา TikTok Shop และ LINE Shopping เร็ว ๆ นี้ ดู [ช่องทางขาย](/th/docs/commerce/sales-channels)
+ได้ ซิงก์ออเดอร์ แจ้งจัดส่ง ส่งยอดสต็อกกลับตามกฎ และตอบแชทผู้ซื้อ Shopee และ Lazada ใช้งานได้แล้ว ออเดอร์ Shopify และ LINE SHOPPING ก็ดึงเข้ามาได้ และนำเข้าไฟล์จาก BigSeller ได้ ส่วน TikTok Shop เร็ว ๆ นี้ ดู [ช่องทางขาย](/th/docs/commerce/sales-channels)
 
 ### ตอบแชทลูกค้าจาก Tonbab ได้ไหม
 
-ได้ สำหรับ LINE OA, Facebook Messenger และ Instagram ส่วนแชท Shopee และ Lazada ยังไม่รองรับ ดู [กล่องแชท](/th/docs/commerce/chat-inbox)
+ได้ สำหรับ LINE OA, Facebook Messenger, Instagram และแชทผู้ซื้อ Shopee/Lazada พร้อมมอบหมายคนดูแล โน้ต และข้อความสำเร็จรูป ส่วนแชท TikTok ยังไม่รองรับ ดู [กล่องแชท](/th/docs/commerce/chat-inbox)
 
 ### ใช้บนมือถือได้ไหม
 

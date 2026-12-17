@@ -3,7 +3,7 @@ title: "Connect Shopee and Lazada: Automatic Order Sync"
 description: "Connect Shopee and Lazada shops to Tonbab, sync orders automatically, reserve stock and notify the marketplace when you ship."
 section: commerce
 order: 3
-updated: 2026-11-17
+updated: 2026-12-17
 ---
 
 Tonbab pulls orders from Shopee and Lazada in automatically, next to your shop orders. Paid orders reserve stock in the warehouse you choose, and when you ship in Tonbab, it tells the marketplace too.
@@ -14,13 +14,14 @@ Tonbab pulls orders from Shopee and Lazada in automatically, next to your shop o
 |---|---|
 | Shopee order sync and ship notification | Live |
 | Lazada order sync and ship notification | Live |
-| Stock push-back to Shopee / Lazada | In development |
+| Stock push to Shopee / Lazada (per-shop rules) | Live |
+| Shopee / Lazada buyer chat | Live, see [Chat inbox](/en/docs/commerce/chat-inbox) |
+| Shopify order import | Live |
+| LINE SHOPPING order import | Live |
+| BigSeller order and finance file import | Live |
+| Courier booking: Flash Express, DHL eCommerce | Live |
 | TikTok Shop | Coming soon |
-| LINE Shopping | Coming soon |
 | LINE OA, Messenger and Instagram chat | Live, see [Chat inbox](/en/docs/commerce/chat-inbox) |
-| Shopee / Lazada chat | Not available |
-
-Until stock push-back is available, keep updating stock quantities in your Shopee and Lazada seller centres as you do today.
 
 ## Which plan includes channels
 

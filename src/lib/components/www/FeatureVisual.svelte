@@ -27,6 +27,9 @@
 		mobile: { en: 'Approvals on a phone (example data)', th: 'อนุมัติบนมือถือ (ข้อมูลตัวอย่าง)' },
 		security: { en: 'Who can see what — enforced in the database', th: 'ใครเห็นอะไร — บังคับที่ฐานข้อมูล' },
 		aicount: { en: 'AI Count: one dot per item, checked by a person (example photo)', th: 'นับด้วย AI: หนึ่งจุดต่อหนึ่งชิ้น คนตรวจก่อนเก็บ (รูปตัวอย่าง)' },
+		chat: { en: 'Shared inbox: every channel, an owner per chat, saved replies (example data)', th: 'กล่องแชทรวม: ทุกช่องทาง มีคนดูแลทุกแชท ตอบด้วยข้อความสำเร็จรูป (ข้อมูลตัวอย่าง)' },
+		members: { en: 'Member card and a campaign QR, followed to the first order (example data)', th: 'บัตรสมาชิกและ QR แคมเปญ ติดตามถึงออเดอร์แรก (ข้อมูลตัวอย่าง)' },
+		leads: { en: 'Lead campaign: a QR per salesperson and the funnel to won value (example data)', th: 'แคมเปญลีด: QR ต่อเซลส์ และฟันเนลถึงยอดปิด (ข้อมูลตัวอย่าง)' },
 		receipt: { en: 'Receipt scan: fields filled, checked and highlighted, saved as a draft (example data)', th: 'สแกนใบเสร็จ: กรอกให้ ตรวจให้ ไฮไลต์ช่องที่ต้องดู แล้วเก็บเป็นฉบับร่าง (ข้อมูลตัวอย่าง)' }
 	};
 
@@ -61,11 +64,25 @@
 		off: 'bg-slate-50 text-slate-500 ring-slate-200'
 	} as const;
 	const channels: { name: string; s: keyof typeof stateStyle }[] = [
-		{ name: 'POS', s: 'live' }, { name: 'Shopee', s: 'live' }, { name: 'Lazada', s: 'live' },
-		{ name: 'TikTok Shop', s: 'soon' }, { name: 'LINE Shopping', s: 'soon' }
+		{ name: 'Shopee', s: 'live' }, { name: 'Lazada', s: 'live' }, { name: 'Shopify', s: 'live' },
+		{ name: 'LINE SHOPPING', s: 'live' }, { name: 'BigSeller', s: 'live' }, { name: 'TikTok Shop', s: 'soon' }
 	];
 	const chats: { name: string; s: keyof typeof stateStyle }[] = [
-		{ name: 'LINE OA', s: 'live' }, { name: 'Messenger', s: 'live' }, { name: 'Instagram', s: 'live' }
+		{ name: 'POS', s: 'live' }, { name: 'Flash Express', s: 'live' }, { name: 'DHL eCommerce', s: 'live' }
+	];
+	// Shared inbox drawing (omnichannel-chat). Channel colours are each
+	// platform's own; the rest is the Tonbab palette.
+	const inbox: { ch: string; color: string; name: Bi; msg: Bi; who: Bi; open?: boolean }[] = [
+		{ ch: 'LINE', color: 'bg-[#06C755]', name: { en: 'Khun Ploy', th: 'คุณพลอย' }, msg: { en: 'Do you deliver to Chiang Mai?', th: 'ส่งเชียงใหม่ได้ไหมคะ' }, who: { en: 'Nok', th: 'นก' }, open: true },
+		{ ch: 'IG', color: 'bg-[#C13584]', name: { en: 'somchai.k', th: 'somchai.k' }, msg: { en: 'Price for 12 pcs?', th: 'ราคา 12 ชิ้นเท่าไหร่' }, who: { en: 'Unassigned', th: 'ยังไม่มีคนดูแล' } },
+		{ ch: 'Shopee', color: 'bg-[#EE4D2D]', name: { en: 'Buyer #8812', th: 'ผู้ซื้อ #8812' }, msg: { en: 'Order not arrived yet', th: 'ของยังไม่ถึงเลย' }, who: { en: 'Beam', th: 'บีม' } }
+	];
+	const funnel: { label: Bi; n: string; w: number }[] = [
+		{ label: { en: 'Scans', th: 'สแกน' }, n: '412', w: 100 },
+		{ label: { en: 'Leads', th: 'ลีด' }, n: '138', w: 64 },
+		{ label: { en: 'Qualified', th: 'ผ่านการคัด' }, n: '61', w: 42 },
+		{ label: { en: 'Deals', th: 'ดีล' }, n: '24', w: 26 },
+		{ label: { en: 'Won', th: 'ปิดได้' }, n: '฿1.2M', w: 16 }
 	];
 	const stateLabel: Record<keyof typeof stateStyle, Bi> = {
 		live: { en: 'Live', th: 'ใช้งานได้' },
@@ -105,7 +122,7 @@
 				</div>
 				<div class="mx-auto rounded-xl bg-orange-700 px-3 py-4 text-center text-xs font-semibold text-white">Tonbab<br />Commerce</div>
 				<div class="space-y-1.5">
-					<p class="text-[11px] font-semibold uppercase tracking-wider text-tnb-ink-soft">{t({ en: 'Chat inbox', th: 'กล่องแชท' })}</p>
+					<p class="text-[11px] font-semibold uppercase tracking-wider text-tnb-ink-soft">{t({ en: 'Counter & couriers', th: 'หน้าร้านและขนส่ง' })}</p>
 					{#each chats as c (c.name)}<div class="flex items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-[13px] ring-1 {stateStyle[c.s]}"><span class="font-medium">{c.name}</span><span class="text-[10.5px]">{t(stateLabel[c.s])}</span></div>{/each}
 				</div>
 			</div>
@@ -158,6 +175,62 @@
 				{#each [{ l: { en: 'Company A', th: 'บริษัท A' }, s: { en: 'row-level security', th: 'Row-Level Security' } }, { l: { en: 'Role: Purchasing', th: 'บทบาท: จัดซื้อ' }, s: { en: 'sees PR / PO / stock', th: 'เห็น PR / PO / สต็อก' } }, { l: { en: 'Tier: Salary', th: 'ชั้นสิทธิ์: เงินเดือน' }, s: { en: 'HR & Admin only', th: 'เฉพาะ HR และ Admin' } }] as r, i (r.l.en)}
 					<div class="flex items-center justify-between rounded-lg px-3 py-2.5 ring-1 ring-tnb-line" style="margin-left:{i * 1.25}rem"><span class="font-semibold text-tnb-ink">{t(r.l)}</span><span class="text-tnb-ink-soft">{t(r.s)}</span></div>
 				{/each}
+			</div>
+		{:else if visual === 'chat'}
+			<div class="grid overflow-hidden rounded-xl border border-tnb-line bg-white text-[12.5px] shadow-[0_10px_30px_-12px_rgba(23,22,28,0.2)] sm:grid-cols-[13rem_1fr]">
+				<div class="border-b border-tnb-line sm:border-r sm:border-b-0">
+					<p class="border-b border-tnb-line bg-tnb-mist px-3 py-2 text-xs font-semibold text-tnb-ink">{t({ en: 'Inbox · 3 open', th: 'กล่องแชท · เปิดอยู่ 3' })}</p>
+					{#each inbox as c (c.name.en)}
+						<div class="flex gap-2 border-b border-tnb-line px-3 py-2 last:border-b-0 {c.open ? 'bg-tnb-wash' : ''}">
+							<span class="mt-0.5 h-fit shrink-0 rounded px-1 py-px text-[9.5px] font-bold text-white {c.color}">{c.ch}</span>
+							<div class="min-w-0"><p class="truncate font-semibold text-tnb-ink">{t(c.name)}</p><p class="truncate text-tnb-ink-soft">{t(c.msg)}</p><p class="text-[10.5px] text-tnb-ink-soft">→ {t(c.who)}</p></div>
+						</div>
+					{/each}
+				</div>
+				<div class="flex flex-col gap-2 p-3">
+					<span class="w-fit max-w-[85%] rounded-2xl rounded-bl-sm bg-[#f1f3f7] px-3 py-1.5 text-tnb-ink">{t({ en: 'Do you deliver to Chiang Mai?', th: 'ส่งเชียงใหม่ได้ไหมคะ' })}</span>
+					<span class="w-fit self-end rounded-lg border border-dashed border-amber-300 bg-amber-50 px-2.5 py-1 text-[11px] text-amber-900">{t({ en: 'Note: repeat customer, VIP', th: 'โน้ต: ลูกค้าประจำ' })}</span>
+					<span class="w-fit max-w-[85%] self-end rounded-2xl rounded-br-sm bg-tnb-blue px-3 py-1.5 text-white">{t({ en: 'Yes — Flash Express, 1–2 days. Shall I open the order?', th: 'ส่งได้ครับ Flash Express 1–2 วัน เปิดออเดอร์ให้เลยไหมครับ' })}</span>
+					<div class="mt-auto flex flex-wrap gap-1.5 border-t border-tnb-line pt-2">
+						{#each ['/ship', '/price', '/promptpay'] as k (k)}<span class="rounded-full bg-tnb-mist px-2 py-0.5 font-mono text-[11px] text-tnb-ink-soft">{k}</span>{/each}
+						<span class="ml-auto text-[11px] text-tnb-ink-soft">{t({ en: 'Saved replies', th: 'ข้อความสำเร็จรูป' })}</span>
+					</div>
+				</div>
+			</div>
+		{:else if visual === 'members'}
+			<div class="grid items-center gap-4 sm:grid-cols-2">
+				<div class="rounded-2xl bg-gradient-to-br from-tnb-blue to-tnb-blue-deep p-5 text-white shadow-xl">
+					<p class="text-xs font-semibold tracking-wider text-white/70 uppercase">{t({ en: 'Member card', th: 'บัตรสมาชิก' })}</p>
+					<p class="mt-1 text-lg font-bold">{t({ en: 'Thongdee Homeware', th: 'ทองดี โฮมแวร์' })}</p>
+					<div class="mt-4 flex items-end justify-between gap-3">
+						<div><p class="text-[11px] text-white/70">{t({ en: 'Khun Ploy', th: 'คุณพลอย' })}</p><p class="font-mono text-sm tracking-wider">TH 0000 1234 5</p></div>
+						<div class="grid h-14 w-14 grid-cols-4 gap-0.5 rounded bg-white p-1.5">{#each Array.from({ length: 16 }, (_, i) => i) as i (i)}<span class="{[0, 2, 3, 5, 6, 9, 10, 12, 15].includes(i) ? 'bg-tnb-ink' : 'bg-white'}"></span>{/each}</div>
+					</div>
+					<p class="mt-3 text-[10.5px] text-white/60">{t({ en: 'Points & tiers — coming soon', th: 'แต้มและระดับสมาชิก — เร็ว ๆ นี้' })}</p>
+				</div>
+				<div class="rounded-xl border border-tnb-line bg-white p-4 text-[12.5px] shadow-[0_10px_30px_-12px_rgba(23,22,28,0.2)]">
+					<p class="font-semibold text-tnb-ink">{t({ en: 'Campaign · New Year poster', th: 'แคมเปญ · โปสเตอร์ปีใหม่' })}</p>
+					{#each [{ l: { en: 'QR scans', th: 'สแกน QR' }, v: '1,240' }, { l: { en: 'New members', th: 'สมาชิกใหม่' }, v: '318' }, { l: { en: 'First orders', th: 'ออเดอร์แรก' }, v: '97' }] as r (r.l.en)}
+						<div class="mt-2 flex items-center justify-between rounded-lg bg-tnb-mist px-2.5 py-2"><span class="text-tnb-ink-soft">{t(r.l)}</span><span class="font-semibold tabular-nums text-tnb-ink">{r.v}</span></div>
+					{/each}
+					<p class="mt-3 rounded-lg bg-tnb-ink px-3 py-2 text-center text-xs font-semibold text-white">{t({ en: 'Download A4 poster', th: 'ดาวน์โหลดโปสเตอร์ A4' })}</p>
+				</div>
+			</div>
+		{:else if visual === 'leads'}
+			<div class="grid gap-4 sm:grid-cols-[10rem_1fr]">
+				<div class="rounded-xl border border-tnb-line bg-white p-3 text-center text-[12px] shadow-[0_10px_30px_-12px_rgba(23,22,28,0.2)]">
+					<p class="font-semibold text-tnb-ink">{t({ en: 'Scan to talk to us', th: 'สแกนเพื่อคุยกับเรา' })}</p>
+					<div class="mx-auto mt-2 grid h-24 w-24 grid-cols-5 gap-0.5 rounded bg-white p-1 ring-1 ring-tnb-line">{#each Array.from({ length: 25 }, (_, i) => i) as i (i)}<span class="{[0, 1, 3, 4, 5, 7, 9, 12, 14, 15, 17, 20, 21, 23, 24].includes(i) ? 'bg-tnb-ink' : 'bg-white'}"></span>{/each}</div>
+					<p class="mt-2 text-tnb-ink-soft">{t({ en: 'Rep: Khun Arm', th: 'เซลส์: คุณอาร์ม' })}</p>
+				</div>
+				<div class="rounded-xl border border-tnb-line bg-white p-4 text-[12.5px] shadow-[0_10px_30px_-12px_rgba(23,22,28,0.2)]">
+					<p class="font-semibold text-tnb-ink">{t({ en: 'Campaign funnel · Factory expo', th: 'ฟันเนลแคมเปญ · งานแฟร์โรงงาน' })}</p>
+					<div class="mt-3 space-y-1.5">
+						{#each funnel as f (f.label.en)}
+							<div class="flex items-center gap-2"><span class="w-20 shrink-0 text-tnb-ink-soft">{t(f.label)}</span><span class="h-5 flex-1"><span class="block h-5 rounded bg-tnb-blue/80" style="width:{f.w}%"></span></span><span class="shrink-0 font-semibold tabular-nums text-tnb-ink">{f.n}</span></div>
+						{/each}
+					</div>
+				</div>
 			</div>
 		{:else if visual === 'receipt'}
 			<div class="overflow-hidden rounded-xl border border-tnb-line bg-white shadow-[0_10px_30px_-12px_rgba(23,22,28,0.2)]">

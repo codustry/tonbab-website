@@ -263,7 +263,7 @@
 						</div>
 						<div class="flex flex-1 flex-col gap-2 p-3 text-[11.5px]">
 							<span class="max-w-[80%] self-start rounded-2xl rounded-bl-sm bg-[#f1f3f7] px-3 py-1.5 text-tnb-ink">{t(chats[0].msg)}</span>
-							<span class="max-w-[80%] self-end rounded-2xl rounded-br-sm {theme.solid} px-3 py-1.5 text-white">{t({ en: 'Yes — 24 in stock. Shall I open an order?', th: 'มีค่ะ เหลือ 24 ขวด เปิดออเดอร์ให้เลยไหมคะ' })}</span>
+							<span class="max-w-[80%] self-end rounded-2xl rounded-br-sm {theme.solid} px-3 py-1.5 text-white">{t({ en: 'Yes — 24 in stock. Shall I open an order?', th: 'มีครับ เหลือ 24 ขวด เปิดออเดอร์ให้เลยไหมครับ' })}</span>
 							<span class="max-w-[80%] self-start rounded-2xl rounded-bl-sm bg-[#f1f3f7] px-3 py-1.5 text-tnb-ink">{t({ en: '2 please, PromptPay 🙏', th: 'เอา 2 ขวด จ่าย PromptPay ค่ะ 🙏' })}</span>
 						</div>
 						<div class="flex items-center justify-between gap-2 border-t border-tnb-line px-3 py-2">

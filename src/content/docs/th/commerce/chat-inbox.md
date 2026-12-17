@@ -3,10 +3,10 @@ title: "กล่องแชทรวม LINE OA, Messenger และ Instagram
 description: "เชื่อม LINE Official Account, Facebook Messenger และ Instagram เข้ากล่องแชทเดียวใน Tonbab มอบหมายแชทให้ทีม ผูกกับลูกค้า และดูสถานะการส่งข้อความ"
 section: commerce
 order: 4
-updated: 2026-11-17
+updated: 2026-12-17
 ---
 
-เมนู **แชท** ในคอมเมิร์ซรวมข้อความจาก LINE OA, Facebook Messenger และ Instagram ไว้ในกล่องเดียว ทีมตอบลูกค้าได้จาก Tonbab มอบหมายแชทให้กัน และผูกบทสนทนากับข้อมูลลูกค้าเพื่อเห็นประวัติการซื้อ
+เมนู **แชท** ในคอมเมิร์ซรวมข้อความจาก LINE OA, Facebook Messenger, Instagram และผู้ซื้อ Shopee/Lazada ไว้ในกล่องเดียว ทีมตอบลูกค้าได้จาก Tonbab มอบหมายแชทให้กัน และผูกบทสนทนากับข้อมูลลูกค้าเพื่อเห็นประวัติการซื้อ
 
 ## รองรับช่องทางไหนบ้าง
 
@@ -15,7 +15,8 @@ updated: 2026-11-17
 | LINE Official Account | ใช้งานได้ |
 | Facebook Messenger | ใช้งานได้ |
 | Instagram Direct | ใช้งานได้ |
-| แชท Shopee / Lazada | ยังไม่รองรับ |
+| แชทผู้ซื้อ Shopee / Lazada | ใช้งานได้ (มากับการเชื่อมร้าน ดู [ช่องทางขาย](/th/docs/commerce/sales-channels)) |
+| แชท TikTok | ยังไม่รองรับ |
 
 การเชื่อมช่องทางขายและแชทรวมอยู่ในแพ็กเกจ Enterprise หรือซื้อเพิ่มสำหรับ Business ดู [แพ็กเกจและค่าบริการ](/th/docs/getting-started/plans-and-billing)
 

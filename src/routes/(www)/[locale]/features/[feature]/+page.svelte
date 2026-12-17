@@ -74,7 +74,7 @@
 		<section class="bg-tnb-mist">
 			<div class="container mx-auto max-w-3xl px-4 py-14">
 				<h2 class="text-2xl font-bold tracking-tight text-tnb-ink">{th ? 'สถานะการเชื่อมต่อ' : 'Connection status'}</h2>
-				<p class="mt-2 text-tnb-ink-soft">{th ? 'อัปเดต 17 พฤศจิกายน 2569 — เราแสดงตามจริง ไม่ประกาศสิ่งที่ยังไม่พร้อม' : 'Updated 17 November 2026 — we list things as they are, not as planned.'}</p>
+				<p class="mt-2 text-tnb-ink-soft">{th ? 'อัปเดต 17 ธันวาคม 2569 — เราแสดงตามจริง ไม่ประกาศสิ่งที่ยังไม่พร้อม' : 'Updated 17 December 2026 — we list things as they are, not as planned.'}</p>
 				<div class="mt-6 overflow-hidden rounded-xl bg-white ring-1 ring-tnb-line">
 					<table class="w-full text-left text-[15px]">
 						<thead class="bg-tnb-paper text-sm text-tnb-ink-soft"><tr><th scope="col" class="px-4 py-3 font-medium">{th ? 'ช่องทาง' : 'Channel'}</th><th scope="col" class="px-4 py-3 font-medium">{th ? 'ประเภท' : 'Type'}</th><th scope="col" class="px-4 py-3 font-medium">{th ? 'สถานะ' : 'Status'}</th></tr></thead>

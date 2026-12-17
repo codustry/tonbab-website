@@ -119,7 +119,7 @@ export interface SuiteModule {
   pitch: Bi;
   /** Three proof points shown under the hero window for the active tab. */
   points: Bi[];
-  /** Early-access flag — no module currently sets it (Accounting is included from Starter since 2026-11-18). */
+  /** Early-access flag — no module currently sets it (Accounting is in every plan, Free included, since 2026-11-18). */
   earlyAccess?: boolean;
 }
 
@@ -175,8 +175,8 @@ export const suiteModules: SuiteModule[] = [
     name: { en: "Commerce", th: "Commerce" },
     short: { en: "POS & channels", th: "หน้าร้านและช่องทางขาย" },
     pitch: {
-      en: "A tablet POS, orders from every channel, and LINE / Facebook / Instagram chat in one inbox.",
-      th: "POS บนแท็บเล็ต ออเดอร์จากทุกช่องทาง และแชท LINE / Facebook / Instagram ในกล่องเดียว",
+      en: "A tablet POS, orders from every marketplace, one chat inbox and a membership programme customers join with LINE.",
+      th: "POS บนแท็บเล็ต ออเดอร์จากทุกมาร์เก็ตเพลส กล่องแชทรวม และระบบสมาชิกที่ลูกค้าสมัครด้วย LINE",
     },
     points: [
       {
@@ -184,12 +184,12 @@ export const suiteModules: SuiteModule[] = [
         th: "รับ PromptPay QR และบัตรที่หน้าร้าน",
       },
       {
-        en: "One chat inbox for LINE OA, Messenger, IG",
-        th: "กล่องแชทเดียวสำหรับ LINE OA, Messenger, IG",
+        en: "One inbox for LINE OA, Messenger, IG, Shopee, Lazada",
+        th: "กล่องแชทเดียวสำหรับ LINE OA, Messenger, IG, Shopee, Lazada",
       },
       {
-        en: "Stock cuts from the same ERP inventory",
-        th: "ตัดสต็อกจากคลังเดียวกับ ERP",
+        en: "Member card and campaign QR, scanned at the POS",
+        th: "บัตรสมาชิกและ QR แคมเปญ สแกนที่ POS",
       },
     ],
   },
@@ -198,21 +198,21 @@ export const suiteModules: SuiteModule[] = [
     name: { en: "CRM", th: "CRM" },
     short: { en: "B2B sales", th: "งานขาย B2B" },
     pitch: {
-      en: "Pipelines, visit plans and a reorder-due list computed from real orders — plus government tenders.",
-      th: "ไปป์ไลน์ แผนเยี่ยมลูกค้า และคิวถึงรอบสั่งซ้ำที่คำนวณจากออเดอร์จริง — รวมงานประมูลภาครัฐ",
+      en: "Leads from QR campaigns and chat, territories, pipelines and a reorder-due list computed from real orders — plus government tenders.",
+      th: "ลีดจากแคมเปญ QR และแชท เขตการขาย ไปป์ไลน์ และคิวถึงรอบสั่งซ้ำที่คำนวณจากออเดอร์จริง — รวมงานประมูลภาครัฐ",
     },
     points: [
       {
-        en: "Deals with product lines and weighted forecast",
-        th: "ดีลพร้อมรายการสินค้าและพยากรณ์ถ่วงน้ำหนัก",
+        en: "QR lead campaigns with a funnel to won value",
+        th: "แคมเปญลีดด้วย QR พร้อมฟันเนลถึงยอดปิด",
       },
       {
         en: "e-GP tender leads fed in automatically",
         th: "ดึงงานประมูล e-GP เข้ามาอัตโนมัติ",
       },
       {
-        en: "Renewals and reorder reminders",
-        th: "เตือนต่ออายุและรอบสั่งซื้อซ้ำ",
+        en: "Territories, forecast commits and win probability",
+        th: "เขตการขาย การยืนยันยอดพยากรณ์ และโอกาสปิดดีล",
       },
     ],
   },
@@ -280,8 +280,8 @@ export const suiteModules: SuiteModule[] = [
         th: "รายงาน ภ.พ.30 และ ภ.ง.ด.",
       },
       {
-        en: "Included from the Starter plan",
-        th: "รวมอยู่ในแพ็กเกจ Starter ขึ้นไป",
+        en: "Included in every plan, Free too",
+        th: "รวมอยู่ในทุกแพ็กเกจ รวมถึง Free",
       },
     ],
   },
@@ -492,8 +492,28 @@ export const suiteApps: SuiteApp[] = [
     icon: "MessageCircle",
     name: { en: "Chat inbox", th: "กล่องแชท" },
     body: {
-      en: "LINE OA, Facebook Messenger and Instagram DMs, assigned to agents.",
-      th: "LINE OA, Facebook Messenger และ Instagram DM มอบหมายให้แอดมิน",
+      en: "LINE OA, Messenger, Instagram and Shopee/Lazada chat, assigned, with saved replies.",
+      th: "LINE OA, Messenger, Instagram และแชท Shopee/Lazada มอบหมายคนดูแล พร้อมข้อความสำเร็จรูป",
+    },
+  },
+  {
+    module: "commerce",
+    icon: "ShoppingCart",
+    href: "/features/sales-channels",
+    name: { en: "Marketplaces", th: "มาร์เก็ตเพลส" },
+    body: {
+      en: "Shopee, Lazada, Shopify and LINE SHOPPING orders; BigSeller import.",
+      th: "ออเดอร์ Shopee, Lazada, Shopify และ LINE SHOPPING นำเข้าไฟล์ BigSeller",
+    },
+  },
+  {
+    module: "commerce",
+    icon: "BadgeCheck",
+    href: "/features/members-loyalty",
+    name: { en: "Members", th: "สมาชิก" },
+    body: {
+      en: "LINE or email sign-up, member card, campaign QR and forms.",
+      th: "สมัครด้วย LINE หรืออีเมล บัตรสมาชิก QR แคมเปญ และแบบฟอร์ม",
     },
   },
   {
@@ -515,6 +535,25 @@ export const suiteApps: SuiteApp[] = [
     },
   },
   // CRM
+  {
+    module: "crm",
+    icon: "QrCode",
+    href: "/features/crm-lead-campaigns",
+    name: { en: "Lead campaigns", th: "แคมเปญลีด" },
+    body: {
+      en: "QR per salesperson, auto-routed leads and a funnel to won value.",
+      th: "QR ต่อเซลส์ ส่งลีดอัตโนมัติ และฟันเนลถึงยอดปิด",
+    },
+  },
+  {
+    module: "crm",
+    icon: "MapPin",
+    name: { en: "Territories", th: "เขตการขาย" },
+    body: {
+      en: "Region, province and district territories with one-step hand-over.",
+      th: "เขตการขายตามภาค จังหวัด อำเภอ พร้อมส่งต่องานในขั้นตอนเดียว",
+    },
+  },
   {
     module: "crm",
     icon: "Kanban",
@@ -565,8 +604,8 @@ export const suiteApps: SuiteApp[] = [
     icon: "BarChart3",
     name: { en: "Forecast & reports", th: "พยากรณ์และรายงาน" },
     body: {
-      en: "Weighted forecast, goals per rep, win/loss reports.",
-      th: "พยากรณ์ถ่วงน้ำหนัก เป้าหมายรายคน รายงานชนะ/แพ้",
+      en: "Rep commits, win probability, goals per rep, scheduled reports.",
+      th: "เซลส์ยืนยันยอด โอกาสปิดดีล เป้าหมายรายคน รายงานตั้งเวลาส่ง",
     },
   },
   // Service
