@@ -9,7 +9,7 @@
  * with a default company and "Also allow these companies"), tools come from
  * the operation registry (ops-read.ts / ops-read-more.ts / ops-write.ts /
  * ops-phase1.ts / ops-phase2.ts / ops-sales.ts — the tool names below are
- * real registry names; 219 tools after codustry/tonbab#1731), writes create
+ * real registry names; 275 tools after codustry/tonbab#2149), writes create
  * drafts (incl. quotation, stock adjustment, stock transfer, delivery note),
  * requests a person approves (leave), the person's own CRM records, or
  * products / warehouses (create, edit, photo), never approve / post / pay, and
@@ -58,6 +58,8 @@ export interface ModuleExamples {
     tools: string[];
     draft?: boolean;
     request?: boolean;
+    /** Acts (sends a chat reply, decides a claim) only after you say yes in the chat. */
+    confirm?: boolean;
   }[];
 }
 
@@ -231,6 +233,48 @@ export const claudeExamples: ModuleExamples[] = [
         },
         tools: ["create_expense_claim_draft"],
         draft: true,
+      },
+    ],
+  },
+  {
+    key: "members",
+    module: { th: "สมาชิกและแต้มสะสม", en: "Members and loyalty" },
+    prompts: [
+      {
+        prompt: {
+          th: "ลูกค้าเบอร์ 081-234-5678 มีแต้มเหลือเท่าไหร่",
+          en: "How many points does the member with phone 081-234-5678 have?",
+        },
+        tools: ["list_members", "get_member"],
+      },
+      {
+        prompt: {
+          th: "มีคำขอแต้มอะไรรอตรวจบ้าง อนุมัติอันที่มีใบเสร็จครบให้หน่อย",
+          en: "Which points claims are waiting? Approve the ones with a full receipt",
+        },
+        tools: ["list_points_claims", "decide_points_claim"],
+        confirm: true,
+      },
+    ],
+  },
+  {
+    key: "chat",
+    module: { th: "กล่องแชทรวมของทีม", en: "Shared chat inbox" },
+    prompts: [
+      {
+        prompt: {
+          th: "มีแชทลูกค้าไหนที่ยังไม่มีใครตอบบ้าง",
+          en: "Which customer chats has nobody answered yet?",
+        },
+        tools: ["list_chat_threads"],
+      },
+      {
+        prompt: {
+          th: "ร่างคำตอบเรื่องค่าส่งจากข้อความที่บันทึกไว้ แล้วส่งเมื่อฉันโอเค",
+          en: "Draft a shipping-cost answer from our saved replies and send it when I say OK",
+        },
+        tools: ["get_chat_thread", "list_saved_replies", "send_chat_reply"],
+        confirm: true,
       },
     ],
   },
