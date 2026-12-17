@@ -231,7 +231,7 @@
 					</div>
 				{/each}
 			</div>
-			<div class="float-a absolute -bottom-2 -left-2 w-[30%] max-w-[190px] sm:-left-6 lg:-left-12">
+			<div class="float-a absolute -bottom-2 -left-2 w-[36%] max-w-[190px] sm:w-[30%] sm:-left-6 lg:-left-12">
 				<PhoneFrame shot="m-pos" {locale} />
 			</div>
 			<!-- Live "chips" — small real facts about what the screen shows. -->

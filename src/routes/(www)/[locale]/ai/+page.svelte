@@ -1,4 +1,5 @@
 <script lang="ts">
+	import BrowserFrame from '$lib/components/www/BrowserFrame.svelte';
 	/**
 	 * /ai — Tonbab AI. Built-in AI ("Tonbab AI" — never name the AI vendor in
 	 * customer copy, owner 2026-11-19) is the main story; connecting your own
@@ -49,7 +50,7 @@
 				})}
 			</p>
 			<div class="mt-8 flex flex-wrap gap-3">
-				<a href={ENTITY.signupUrl} class="btn-primary px-5 py-2.5">{m.mkt_start_free()}</a>
+				<a href={ENTITY.signupUrl} class="btn-amber px-6 py-3">{m.mkt_start_free()}<ArrowRight class="h-4 w-4" aria-hidden="true" /></a>
 				<a href="#built-in" class="btn-soft px-5 py-2.5">{t({ en: 'See it work', th: 'ดูการทำงาน' })}<ArrowRight class="h-4 w-4" aria-hidden="true" /></a>
 			</div>
 			<ul class="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-tnb-ink-soft">
@@ -122,6 +123,24 @@
 </section>
 
 <!-- ───────────────────── Coming soon ───────────────────── -->
+<!-- Tonbab AI inside the real app (demo company) -->
+<section class="border-t border-tnb-hair bg-white" aria-labelledby="ai-real-title">
+	<div class="container mx-auto max-w-6xl px-4 py-16">
+		<h2 id="ai-real-title" class="text-2xl font-bold tracking-tight text-tnb-ink sm:text-3xl">{t({ en: 'Where you meet Tonbab AI', th: 'เจอ Tonbab AI ตรงไหนบ้าง' })}</h2>
+		<p class="mt-2 text-tnb-ink-soft">{t({ en: 'Every AI button shows the ✦ AI mark and its credit cost before you tap.', th: 'ทุกปุ่ม AI มีเครื่องหมาย ✦ AI และบอกจำนวนเครดิตก่อนกด' })}</p>
+		<div class="mt-8 grid gap-6 lg:grid-cols-2">
+			<figure>
+				<BrowserFrame shot="vat" {locale} sizes="(min-width: 1024px) 560px, 94vw" />
+				<figcaption class="mt-3 text-sm text-tnb-ink-soft">{t({ en: 'Tax filing: AI checks purchase documents before the VAT return', th: 'ยื่นภาษี: AI ช่วยตรวจเอกสารซื้อก่อนยื่น ภ.พ.30' })}</figcaption>
+			</figure>
+			<figure>
+				<BrowserFrame shot="crm" {locale} sizes="(min-width: 1024px) 560px, 94vw" />
+				<figcaption class="mt-3 text-sm text-tnb-ink-soft">{t({ en: 'CRM: AI rewrites follow-up notes so they are easy to read', th: 'CRM: AI เรียบเรียงเรื่องที่ควรตามให้อ่านง่าย' })}</figcaption>
+			</figure>
+		</div>
+	</div>
+</section>
+
 <section class="bg-tnb-mist">
 	<div class="container mx-auto max-w-6xl px-4 py-20">
 		<p class="flex items-center gap-2 text-sm font-semibold tracking-wider text-tnb-ink-soft uppercase"><Clock class="h-4 w-4" aria-hidden="true" />{t({ en: 'Coming soon', th: 'เร็ว ๆ นี้' })}</p>
@@ -205,21 +224,28 @@
 
 		<!-- Tool coverage by area — counts come from the app's operation registry -->
 		<h3 class="mt-12 text-lg font-semibold text-tnb-ink">{t({ en: 'What it can reach', th: 'เข้าถึงอะไรได้บ้าง' })}</h3>
-		<p class="mt-1 text-sm text-tnb-ink-soft">
+		<details class="group mt-1">
+			<summary class="cursor-pointer list-none text-sm font-medium text-tnb-blue marker:hidden">{t({ en: `${MCP_TOOL_TOTAL} tools — what they can and cannot do`, th: `${MCP_TOOL_TOTAL} เครื่องมือ — ทำอะไรได้ และอะไรที่ไม่ทำ` })} <span class="inline-block transition group-open:rotate-180" aria-hidden="true">⌄</span></summary>
+		<p class="mt-2 text-sm leading-relaxed text-tnb-ink-soft">
 			{t({
 				en: `${MCP_TOOL_TOTAL} tools: ${MCP_READ_TOTAL} that read, ${MCP_WRITE_TOTAL} that create drafts or requests (plus CRM updates, new or edited products and warehouses, and job, asset and Docs records), and ${MCP_MIGRATION_TOTAL} for moving from your previous system. Nothing is posted or paid: a person posts, issues or approves. Each area appears only if the module is on and your role can open it. Every write is safe to retry: the same request sent twice is saved once.`,
 				th: `${MCP_TOOL_TOTAL} เครื่องมือ: อ่านข้อมูล ${MCP_READ_TOTAL} ตัว สร้างฉบับร่างหรือคำขอ ${MCP_WRITE_TOTAL} ตัว (รวมอัปเดต CRM เพิ่มหรือแก้ไขสินค้าและคลัง และบันทึกงาน ทรัพย์สิน และ Docs) และย้ายข้อมูลจากระบบเดิม ${MCP_MIGRATION_TOTAL} ตัว ไม่มีอะไรลงบัญชีหรือจ่ายเงินแทนคน คนเป็นผู้บันทึก ออกเอกสาร หรืออนุมัติเอง แต่ละหมวดจะใช้ได้เมื่อเปิดโมดูลนั้นและบทบาทของคุณเปิดดูได้ ทุกการเขียนส่งซ้ำได้อย่างปลอดภัย คำขอเดียวกันที่ส่งสองครั้งจะบันทึกเพียงครั้งเดียว`
 			})}
 		</p>
-		<ul class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+		</details>
+		<ul class="mt-4 grid items-start gap-3 sm:grid-cols-2 lg:grid-cols-3">
 			{#each mcpCoverage as c (c.key)}
-				<li class="min-w-0 rounded-2xl bg-white p-5 ring-1 ring-tnb-hair">
-					<p class="flex items-baseline justify-between gap-3">
-						<span class="font-semibold text-tnb-ink">{t(c.area)}</span>
-						<span class="shrink-0 text-xs text-tnb-ink-soft tabular-nums">{c.tools} {t({ en: c.tools === 1 ? 'tool' : 'tools', th: 'เครื่องมือ' })}</span>
-					</p>
-					<p class="mt-1.5 text-[14px] leading-relaxed text-tnb-ink-soft">{t(c.reads)}</p>
-					{#if c.writes}<p class="mt-2 text-[13px] text-tnb-ink-soft"><span class="font-medium text-tnb-ink">{t({ en: 'Can create:', th: 'สร้างได้:' })}</span> {t(c.writes)}</p>{/if}
+				<li class="min-w-0">
+					<details class="group rounded-2xl bg-white ring-1 ring-tnb-hair open:ring-tnb-line">
+						<summary class="flex cursor-pointer list-none items-baseline justify-between gap-3 p-4 marker:hidden">
+							<span class="font-semibold text-tnb-ink">{t(c.area)}</span>
+							<span class="shrink-0 rounded-full bg-tnb-wash px-2 py-0.5 text-xs font-medium text-tnb-blue-deep tabular-nums">{c.tools} {t({ en: c.tools === 1 ? 'tool' : 'tools', th: 'เครื่องมือ' })}</span>
+						</summary>
+						<div class="px-4 pb-4">
+							<p class="text-[14px] leading-relaxed text-tnb-ink-soft">{t(c.reads)}</p>
+							{#if c.writes}<p class="mt-2 text-[13px] text-tnb-ink-soft"><span class="font-medium text-tnb-ink">{t({ en: 'Can create:', th: 'สร้างได้:' })}</span> {t(c.writes)}</p>{/if}
+						</div>
+					</details>
 				</li>
 			{/each}
 		</ul>

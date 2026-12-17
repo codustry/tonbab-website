@@ -108,17 +108,8 @@
 		</section>
 	{/if}
 
-	<section class="bg-tnb-paper">
-		<div class="container mx-auto max-w-3xl px-4 py-12">
-			{#each v.sections as s (s.h.en)}
-				<h2 class="mt-10 text-2xl font-bold tracking-tight text-tnb-ink first:mt-0">{t(s.h)}</h2>
-				{#each s.p as para (para.en)}<p class="mt-4 text-[17px] leading-relaxed text-tnb-ink">{t(para)}</p>{/each}
-			{/each}
-		</div>
-	</section>
-
 	<section id="which" class="scroll-mt-20 bg-tnb-paper">
-		<div class="container mx-auto grid max-w-4xl gap-6 px-4 pb-12 sm:grid-cols-2">
+		<div class="container mx-auto grid max-w-4xl gap-6 px-4 py-12 sm:grid-cols-2">
 			<div class="rounded-xl border border-tnb-line p-6">
 				<h2 class="text-lg font-bold text-tnb-ink">{th ? `เลือก ${v.name} ถ้า…` : `Choose ${v.name} if…`}</h2>
 				<ul class="mt-3 list-disc space-y-2 pl-5 text-tnb-ink-soft">{#each v.chooseThem as c (c.en)}<li>{t(c)}</li>{/each}</ul>
@@ -126,8 +117,26 @@
 			<div class="rounded-xl border-2 border-tnb-blue/40 bg-tnb-wash/40 p-6">
 				<h2 class="text-lg font-bold text-tnb-ink">{th ? 'เลือก Tonbab ถ้า…' : 'Choose Tonbab if…'}</h2>
 				<ul class="mt-3 space-y-2 text-tnb-ink">{#each v.chooseTonbab as c (c.en)}<li class="flex gap-2"><Check class="mt-1 h-4 w-4 shrink-0 text-tnb-blue" aria-hidden="true" /><span>{t(c)}</span></li>{/each}</ul>
-				<a href="https://app.tonbab.com/signup" class="btn-primary mt-5 inline-flex px-5 py-2.5">{th ? 'ทดลอง Business ฟรี 30 วัน' : 'Try Business free for 30 days'}</a>
+				<a href="https://app.tonbab.com/signup" class="btn-amber mt-5 inline-flex px-5 py-2.5">{th ? 'ทดลอง Business ฟรี 30 วัน' : 'Try Business free for 30 days'}</a>
 			</div>
+		</div>
+	</section>
+
+	<!-- The long comparison: lead paragraph visible, the rest one tap away (still in the HTML for search). -->
+	<section class="bg-tnb-paper">
+		<div class="container mx-auto max-w-3xl space-y-4 px-4 pb-12">
+			{#each v.sections as s (s.h.en)}
+				<div class="rounded-2xl bg-tnb-mist p-6">
+					<h2 class="text-xl font-bold tracking-tight text-tnb-ink">{t(s.h)}</h2>
+					{#if s.p[0]}<p class="mt-3 leading-relaxed text-tnb-ink">{t(s.p[0])}</p>{/if}
+					{#if s.p.length > 1}
+						<details class="group mt-3">
+							<summary class="cursor-pointer list-none text-sm font-semibold text-tnb-blue marker:hidden">{th ? 'อ่านต่อ' : 'Read more'} <span class="inline-block transition group-open:rotate-180" aria-hidden="true">⌄</span></summary>
+							{#each s.p.slice(1) as para (para.en)}<p class="mt-3 leading-relaxed text-tnb-ink-soft">{t(para)}</p>{/each}
+						</details>
+					{/if}
+				</div>
+			{/each}
 		</div>
 	</section>
 

@@ -6,7 +6,7 @@
 	import { ArrowLeft, ArrowRight, BookOpen, Check, ChevronDown } from 'lucide-svelte';
 	import BrowserFrame from '$lib/components/www/BrowserFrame.svelte';
 	import PhoneFrame from '$lib/components/www/PhoneFrame.svelte';
-	import { MODULE_SHOTS } from '$lib/marketing/screenshots';
+	import { MODULE_SHOTS, SHOTS } from '$lib/marketing/screenshots';
 	import ProductMock from '$lib/components/www/ProductMock.svelte';
 	import { SUITE_THEME, type SuiteKey } from '$lib/marketing/suite-data';
 	let { data } = $props();
@@ -49,7 +49,7 @@
 			{#if shots}
 				<div class="relative pb-8 sm:pr-4">
 					<BrowserFrame shot={shots.main} {locale} eager sizes="(min-width: 1024px) 720px, 94vw" />
-					<div class="absolute -bottom-2 -left-3 w-[26%] max-w-[170px] sm:-left-8">
+					<div class="absolute -bottom-2 left-1 w-[28%] max-w-[170px] sm:-left-8 sm:w-[26%]">
 						<PhoneFrame shot={shots.phone} {locale} />
 					</div>
 				</div>
@@ -77,9 +77,9 @@
 	<div class="container mx-auto px-4 py-16">
 		<h2 class="text-2xl font-bold tracking-tight text-tnb-ink sm:text-3xl">{m.mod_how_title()}</h2>
 		<p class="mt-3 max-w-3xl leading-relaxed text-tnb-ink-soft">{t(mod.intro)}</p>
-		<ol class="steps mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+		<ol class="steps no-scrollbar -mx-4 mt-10 flex snap-x gap-4 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 lg:grid-cols-4">
 			{#each mod.workflow as step, i (i)}
-				<li class="relative rounded-2xl bg-white p-5 ring-1 ring-tnb-line">
+				<li class="relative w-[80%] shrink-0 snap-start rounded-2xl bg-white p-5 ring-1 ring-tnb-line sm:w-auto">
 					<span class="inline-flex h-9 w-9 items-center justify-center rounded-full text-sm font-bold text-white {theme.solid}">{i + 1}</span>
 					<h3 class="mt-3 font-semibold leading-snug text-tnb-ink">{t(step.title)}</h3>
 					<p class="mt-1.5 text-[14px] leading-relaxed text-tnb-ink-soft">{t(step.body)}</p>
@@ -89,7 +89,7 @@
 		{#if shots?.more}
 			<figure class="mx-auto mt-12 max-w-5xl">
 				<BrowserFrame shot={shots.more} {locale} />
-				<figcaption class="mt-3 text-center text-sm text-tnb-ink-soft">{t(mod.screenshotCaption)}</figcaption>
+				<figcaption class="mt-3 text-center text-sm text-tnb-ink-soft">{t(SHOTS[shots.more].alt)}</figcaption>
 			</figure>
 		{/if}
 	</div>
@@ -203,6 +203,12 @@
 </section>
 
 <style>
+	.no-scrollbar {
+		scrollbar-width: none;
+	}
+	.no-scrollbar::-webkit-scrollbar {
+		display: none;
+	}
 	.mod-glow {
 		background: radial-gradient(55% 60% at 85% 30%, rgba(91, 140, 255, 0.25), transparent 70%);
 	}

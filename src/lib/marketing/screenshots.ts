@@ -120,7 +120,10 @@ export const SHOTS = {
 export type ShotKey = keyof typeof SHOTS;
 
 /** Hero screen (desktop) + companion phone screen for each module page. */
-export const MODULE_SHOTS: Record<string, { main: ShotKey; phone: ShotKey; more?: ShotKey }> = {
+export const MODULE_SHOTS: Record<
+  string,
+  { main: ShotKey; phone: ShotKey; more?: ShotKey }
+> = {
   operation: { main: "stock", phone: "m-home", more: "purchase" },
   commerce: { main: "commerce", phone: "m-pos", more: "orders" },
   crm: { main: "crm", phone: "m-crm", more: "crm-accounts" },
