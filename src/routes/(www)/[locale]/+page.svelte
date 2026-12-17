@@ -10,9 +10,11 @@
 		Bot, Calculator, MapPin
 	} from 'lucide-svelte';
 	import { countUp } from '$lib/marketing/animate';
-	import ProductMock from '$lib/components/www/ProductMock.svelte';
+	import BrowserFrame from '$lib/components/www/BrowserFrame.svelte';
+	import PhoneFrame from '$lib/components/www/PhoneFrame.svelte';
+	import type { ShotKey } from '$lib/marketing/screenshots';
 	import {
-		SUITE_THEME, heroWords, suiteModules, useCases, suiteApps, loopSteps, thaiPoints, realStats, kiosks,
+		SUITE_THEME, suiteModules, useCases, suiteApps, loopSteps, thaiPoints, realStats, kiosks,
 		type SuiteKey
 	} from '$lib/marketing/suite-data';
 	import type { Bi } from '$lib/marketing/compare-data';
@@ -60,28 +62,98 @@
 		return () => clearTimeout(id);
 	});
 
-	// ── Hero: rotating word
-	let wordIdx = $state(0);
+	// ── Hero collage: real screens cross-fade until the visitor picks one.
+	const HERO_SHOTS: ShotKey[] = ['dashboard', 'pos', 'crm', 'accounting'];
+	const HERO_LABEL: Partial<Record<ShotKey, Bi>> = {
+		dashboard: { en: 'Home screen', th: 'หน้าแรก' },
+		pos: { en: 'POS', th: 'หน้าร้าน POS' },
+		crm: { en: 'CRM pipeline', th: 'ไปป์ไลน์ CRM' },
+		accounting: { en: 'Accounting', th: 'บัญชี' }
+	};
+	let heroIdx = $state(0);
+	let heroPinned = $state(false);
 	$effect(() => {
-		if (reduced || !settled) return;
-		const id = setInterval(() => (wordIdx = (wordIdx + 1) % heroWords.length), 2200);
+		if (reduced || heroPinned || !settled) return;
+		const id = setInterval(() => (heroIdx = (heroIdx + 1) % HERO_SHOTS.length), 4500);
 		return () => clearInterval(id);
 	});
-	const word = $derived(heroWords[wordIdx]);
 
-	// ── Hero: module switcher (auto-advances until the visitor picks one)
-	let active = $state(0);
-	let userPicked = $state(false);
-	$effect(() => {
-		if (reduced || userPicked || !settled) return;
-		const id = setInterval(() => (active = (active + 1) % suiteModules.length), 6500);
-		return () => clearInterval(id);
-	});
-	const activeMod = $derived(suiteModules[active]);
-	function pick(i: number) {
-		active = i;
-		userPicked = true;
-	}
+	// ── Product tour: one real screen + three plain points per stop.
+	type TourStop = { shot: ShotKey; module: Exclude<SuiteKey, 'platform'>; tab: Bi; title: Bi; points: Bi[]; href: string };
+	const TOUR: TourStop[] = [
+		{
+			shot: 'pos', module: 'commerce', href: '/features/pos',
+			tab: { en: 'POS', th: 'หน้าร้าน' },
+			title: { en: 'Sell at the counter', th: 'ขายหน้าร้านได้ทันที' },
+			points: [
+				{ en: 'PromptPay QR, cash and card', th: 'รับพร้อมเพย์ เงินสด และบัตร' },
+				{ en: 'Stock drops the moment you sell', th: 'ขายแล้วตัดสต็อกทันที' },
+				{ en: 'Runs on a tablet, phone or Sunmi', th: 'ใช้บนแท็บเล็ต มือถือ หรือเครื่อง Sunmi' }
+			]
+		},
+		{
+			shot: 'orders', module: 'commerce', href: '/features/sales-channels',
+			tab: { en: 'Orders', th: 'ออเดอร์' },
+			title: { en: 'Every channel, one order list', th: 'ออเดอร์ทุกช่องทางในที่เดียว' },
+			points: [
+				{ en: 'Shop, LINE and marketplace orders together', th: 'หน้าร้าน LINE และมาร์เก็ตเพลสรวมกัน' },
+				{ en: 'Pick, pack and ship from the same screen', th: 'หยิบ แพ็ก ส่ง จากหน้าจอเดียว' },
+				{ en: 'One stock count for all channels', th: 'สต็อกชุดเดียวทุกช่องทาง' }
+			]
+		},
+		{
+			shot: 'stock', module: 'operation', href: '/features/inventory',
+			tab: { en: 'Stock', th: 'สต็อก' },
+			title: { en: 'Know what you have, everywhere', th: 'รู้สต็อกจริงทุกคลัง' },
+			points: [
+				{ en: 'On hand, reserved and available', th: 'คงเหลือ จอง และพร้อมขาย' },
+				{ en: 'Lots and serials, first-expired first-out', th: 'ล็อตและซีเรียล หมดอายุก่อนออกก่อน' },
+				{ en: 'Every movement traced to its document', th: 'ทุกความเคลื่อนไหวย้อนดูเอกสารต้นทางได้' }
+			]
+		},
+		{
+			shot: 'crm', module: 'crm', href: '/modules/crm',
+			tab: { en: 'CRM', th: 'CRM' },
+			title: { en: 'Close more deals', th: 'ปิดการขายได้มากขึ้น' },
+			points: [
+				{ en: 'Drag deals across your pipeline', th: 'ลากดีลข้ามขั้นตอนได้เลย' },
+				{ en: 'Quotations linked to every deal', th: 'ใบเสนอราคาผูกกับทุกดีล' },
+				{ en: 'Follow-ups that do not slip', th: 'ไม่พลาดการติดตามลูกค้า' }
+			]
+		},
+		{
+			shot: 'chat', module: 'commerce', href: '/features/omnichannel-chat',
+			tab: { en: 'Chat', th: 'แชท' },
+			title: { en: 'Answer every chat in one inbox', th: 'ตอบแชททุกช่องทางในกล่องเดียว' },
+			points: [
+				{ en: 'LINE OA, Facebook and Instagram', th: 'LINE OA, Facebook และ Instagram' },
+				{ en: "See the customer's orders beside the chat", th: 'เห็นออเดอร์ของลูกค้าข้างแชท' },
+				{ en: 'Tonbab AI drafts a reply for you to check', th: 'Tonbab AI ร่างคำตอบให้ตรวจก่อนส่ง' }
+			]
+		},
+		{
+			shot: 'accounting', module: 'accounting', href: '/modules/accounting',
+			tab: { en: 'Accounting', th: 'บัญชี' },
+			title: { en: 'Books that keep themselves', th: 'บัญชีที่ลงให้เองจากงานจริง' },
+			points: [
+				{ en: 'Sales and purchases post automatically', th: 'ขายและซื้อลงบัญชีให้อัตโนมัติ' },
+				{ en: 'VAT and withholding tax reports', th: 'รายงาน VAT และภาษีหัก ณ ที่จ่าย' },
+				{ en: 'Included in every plan', th: 'มีในทุกแพ็กเกจ' }
+			]
+		},
+		{
+			shot: 'leave', module: 'people', href: '/modules/people',
+			tab: { en: 'People', th: 'พนักงาน' },
+			title: { en: 'HR without the paperwork', th: 'งาน HR ไม่ต้องใช้กระดาษ' },
+			points: [
+				{ en: 'Leave and OT requests from a phone', th: 'ขอลาและ OT จากมือถือ' },
+				{ en: 'Thai leave rules built in', th: 'กฎการลาตามกฎหมายไทย' },
+				{ en: 'Payroll with social security and tax', th: 'เงินเดือนพร้อมประกันสังคมและภาษี' }
+			]
+		}
+	];
+	let tour = $state(0);
+	const activeStop = $derived(TOUR[tour]);
 
 	// ── App directory: every app, grouped by module (8 groups instead of 40 cards)
 	const GROUPS: SuiteKey[] = ['operation', 'people', 'commerce', 'crm', 'service', 'docs', 'accounting', 'platform'];
@@ -114,88 +186,164 @@
 	];
 </script>
 
-<!-- ───────────────────────── Hero ───────────────────────── -->
-<section class="relative overflow-hidden bg-tnb-paper">
-	<!-- Blueprint grid — Tonbab (ต้นแบบ) means "the master plan". -->
+<!-- ───────────────────────── Hero ─────────────────────────
+     One line of promise, one line of proof, one amber button — and the real
+     product on the right. The first screenshot is the LCP element: eager +
+     fetchpriority=high, fixed aspect ratio so nothing shifts. -->
+<section class="hero relative overflow-hidden bg-tnb-paper">
 	<div aria-hidden="true" class="blueprint pointer-events-none absolute inset-0"></div>
-	<div class="relative container mx-auto px-4 pt-20 pb-16 text-center sm:pt-28">
-		<p class="mb-6 inline-flex items-center gap-2 rounded-full bg-tnb-mist px-3.5 py-1.5 text-sm font-medium text-tnb-ink-soft">
-			<span class="flex gap-0.5" aria-hidden="true">
-				{#each suiteModules as sm (sm.key)}<span class="h-2 w-2 rounded-full {SUITE_THEME[sm.key].solid}"></span>{/each}
-			</span>
-			{t({ en: 'Thai-first cloud ERP for SMEs · 7 modules · 3 kiosk apps', th: 'โปรแกรม ERP ภาษาไทยสำหรับ SME · 7 โมดูล · 3 แอปคีออสก์' })}
-		</p>
-		<h1 class="mx-auto max-w-4xl text-[2.6rem] font-bold leading-[1.1] tracking-tight text-tnb-ink sm:text-7xl">
-			{t({ en: 'One system that runs your', th: 'ระบบเดียว ที่ดูแลครบทั้ง' })}
-			<span class="relative inline-block min-w-[6ch]">
-				{#key wordIdx}
-					<span class="word inline-block {SUITE_THEME[word.key].text}">{t(word.word)}</span>
-				{/key}
-			</span>
-		</h1>
-		<p class="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-tnb-ink-soft">
-			{t({
-				en: 'Purchasing, stock, production, HR, POS, marketplaces, chat, members, sales, after-sales service, accounting and your company wiki — in one database, in Thai and English, on every device.',
-				th: 'จัดซื้อ สต็อก การผลิต บุคคล หน้าร้าน มาร์เก็ตเพลส แชท สมาชิก งานขาย บริการหลังการขาย บัญชี และคลังความรู้ของบริษัท — ในฐานข้อมูลเดียว ภาษาไทยและอังกฤษ ใช้ได้ทุกอุปกรณ์'
-			})}
-		</p>
-		<div class="mt-8 flex flex-wrap items-center justify-center gap-3">
-			<a href="https://app.tonbab.com/signup" class="btn-primary px-6 py-3 text-base">{m.mkt_start_free()}</a>
-			<a href="#apps" class="btn-soft px-6 py-3 text-base">
-				{t({ en: 'See every app', th: 'ดูแอปทั้งหมด' })}<ArrowRight class="h-4 w-4" aria-hidden="true" />
-			</a>
+	<div aria-hidden="true" class="hero-glow pointer-events-none absolute inset-0"></div>
+	<div class="relative container mx-auto grid items-center gap-12 px-4 pt-12 pb-16 sm:pt-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] lg:gap-10 lg:pb-24">
+		<div class="text-center lg:text-left">
+			<p class="mb-5 inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-1.5 text-sm font-medium text-tnb-ink-soft shadow-sm ring-1 ring-tnb-line">
+				<span class="flex gap-0.5" aria-hidden="true">
+					{#each suiteModules as sm (sm.key)}<span class="h-2 w-2 rounded-full {SUITE_THEME[sm.key].solid}"></span>{/each}
+				</span>
+				{t({ en: 'Thai-first cloud ERP for SMEs', th: 'ERP ภาษาไทยสำหรับ SME' })}
+			</p>
+			<h1 class="text-[2.6rem] leading-[1.08] font-extrabold tracking-tight text-balance text-tnb-ink sm:text-6xl xl:text-[4.25rem]">
+				{t({ en: 'Your whole business.', th: 'ทั้งธุรกิจ' })}
+				<span class="hero-gradient block">{t({ en: 'One app.', th: 'จบในแอปเดียว' })}</span>
+			</h1>
+			<p class="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-tnb-ink-soft sm:text-xl lg:mx-0">
+				{t({
+					en: 'Shop, stock, sales, people and accounts — in Thai, on every device.',
+					th: 'หน้าร้าน สต็อก งานขาย พนักงาน และบัญชี — ภาษาไทย ใช้ได้ทุกอุปกรณ์'
+				})}
+			</p>
+			<div class="mt-8 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
+				<a href="https://app.tonbab.com/signup" class="btn-amber px-7 py-3.5 text-base">{m.mkt_start_free()}<ArrowRight class="h-4 w-4" aria-hidden="true" /></a>
+				<a href="#tour" class="btn-soft px-6 py-3.5 text-base"><Play class="h-4 w-4" aria-hidden="true" />{t({ en: 'See the real screens', th: 'ดูหน้าจอจริง' })}</a>
+			</div>
+			<ul class="mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm text-tnb-ink-soft lg:justify-start">
+				{#each trust as tr (tr)}
+					<li class="inline-flex items-center gap-1.5"><Check class="h-4 w-4 text-emerald-600" aria-hidden="true" />{tr()}</li>
+				{/each}
+			</ul>
 		</div>
-		<ul class="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-tnb-ink-soft">
-			{#each trust as tr (tr)}
-				<li class="inline-flex items-center gap-1.5"><Check class="h-4 w-4 text-tnb-ink-soft" aria-hidden="true" />{tr()}</li>
-			{/each}
-		</ul>
 
-		<!-- Module switcher + illustrated product window -->
-		<div class="mx-auto mt-12 max-w-5xl">
-			<div role="tablist" aria-label={t({ en: 'Modules', th: 'โมดูล' })} class="flex flex-wrap justify-center gap-2">
-				{#each suiteModules as sm, i (sm.key)}
-					{@const Icon = MODULE_ICON[sm.key]}
-					{@const th = SUITE_THEME[sm.key]}
-					<button
-						type="button"
-						role="tab"
-						aria-selected={active === i}
-						onclick={() => pick(i)}
-						class="relative inline-flex items-center gap-2 overflow-hidden rounded-full border bg-white px-4 py-2 text-sm font-semibold transition
-							{active === i ? `${th.ring} ${th.text} shadow-sm` : 'border-tnb-line text-tnb-ink-soft hover:border-tnb-ink-soft/40 hover:text-tnb-ink'}"
-					>
-						<span class="flex h-6 w-6 items-center justify-center rounded-full {th.chip}"><Icon class="h-3.5 w-3.5" aria-hidden="true" /></span>
-						{t(sm.name)}
-						<span class="hidden text-xs font-normal text-tnb-ink-soft md:inline">· {t(sm.short)}</span>
-						{#if active === i && !userPicked && !reduced && settled}
-							<span class="progress absolute bottom-0 left-0 h-0.5 {th.solid}"></span>
-						{/if}
-					</button>
+		<!-- Product collage: desktop browser + phone, both real screens. -->
+		<div class="relative mx-auto w-full max-w-3xl pb-10 sm:pb-14 lg:pr-6">
+			<div class="relative">
+				{#each HERO_SHOTS as hs, i (hs)}
+					<div class="{i === 0 ? 'relative' : 'absolute inset-0'} transition-opacity duration-700 {heroIdx === i ? 'opacity-100' : 'opacity-0'}" aria-hidden={heroIdx !== i}>
+						<BrowserFrame shot={hs} {locale} eager={i === 0} sizes="(min-width: 1024px) 760px, 94vw" />
+					</div>
 				{/each}
 			</div>
+			<div class="float-a absolute -bottom-2 -left-2 w-[30%] max-w-[190px] sm:-left-6 lg:-left-12">
+				<PhoneFrame shot="m-home" {locale} />
+			</div>
+			<!-- Live "chips" — small real facts about what the screen shows. -->
+			<div class="float-b absolute top-[18%] -right-1 hidden rounded-xl bg-white px-3.5 py-2.5 text-sm shadow-[0_18px_40px_-16px_rgba(23,22,28,0.35)] ring-1 ring-tnb-line sm:block lg:-right-4">
+				<p class="flex items-center gap-1.5 font-semibold text-tnb-ink"><span class="h-2 w-2 rounded-full bg-emerald-500"></span>{t({ en: 'Stock updated', th: 'ตัดสต็อกแล้ว' })}</p>
+				<p class="text-xs text-tnb-ink-soft">{t({ en: 'POS → warehouse, same second', th: 'หน้าร้าน → คลัง ในวินาทีเดียว' })}</p>
+			</div>
+			<div class="float-a absolute right-[8%] -bottom-1 hidden rounded-xl bg-tnb-ink px-3.5 py-2.5 text-sm text-white shadow-xl sm:block">
+				<p class="font-semibold">✦ Tonbab AI</p>
+				<p class="text-xs text-white/70">{t({ en: 'Reads receipts, drafts replies', th: 'อ่านใบเสร็จ ร่างคำตอบแชท' })}</p>
+			</div>
+			<div class="mt-5 flex justify-center gap-1.5" role="tablist" aria-label={t({ en: 'Screens', th: 'หน้าจอ' })}>
+				{#each HERO_SHOTS as hs, i (hs)}
+					<button type="button" role="tab" aria-selected={heroIdx === i} aria-label={t(HERO_LABEL[hs])} onclick={() => { heroIdx = i; heroPinned = true; }} class="h-2 rounded-full transition-all {heroIdx === i ? 'w-6 bg-tnb-blue' : 'w-2 bg-tnb-line hover:bg-tnb-ink-soft/40'}"></button>
+				{/each}
+			</div>
+		</div>
+	</div>
+</section>
 
-			<div class="mt-6 grid items-center gap-6 text-left lg:grid-cols-[1fr_17rem]">
-				{#key active}
-					<div class="fade-in min-w-0"><ProductMock module={activeMod.key} {locale} /></div>
-				{/key}
-				<div class="rounded-2xl bg-white/85 p-5 ring-1 ring-tnb-wash-deep">
-					<p class="text-xs font-semibold uppercase tracking-wider {SUITE_THEME[activeMod.key].text}">{t(activeMod.short)}</p>
-					<p class="mt-2 font-semibold leading-snug text-tnb-ink">{t(activeMod.pitch)}</p>
-					<ul class="mt-4 space-y-2.5">
-						{#each activeMod.points as p (p.en)}
-							<li class="flex gap-2 text-sm text-tnb-ink-soft">
-								<Check class="mt-0.5 h-4 w-4 shrink-0 {SUITE_THEME[activeMod.key].text}" aria-hidden="true" />{t(p)}
-							</li>
+<!-- ───────────────────── Module strip: what runs in one app ───────────────────── -->
+<section class="border-y border-tnb-hair bg-white" aria-labelledby="strip-title">
+	<div class="container mx-auto px-4 py-10">
+		<h2 id="strip-title" class="text-center text-sm font-semibold text-tnb-ink-soft">{t({ en: 'Seven modules, one database — switch on what you need', th: '7 โมดูล ฐานข้อมูลเดียว — เปิดใช้เฉพาะที่ต้องการ' })}</h2>
+		<ul class="no-scrollbar -mx-4 mt-6 flex snap-x gap-3 overflow-x-auto px-4 pb-2 lg:mx-0 lg:grid lg:grid-cols-7 lg:overflow-visible lg:px-0">
+			{#each suiteModules as sm (sm.key)}
+				{@const Icon = MODULE_ICON[sm.key]}
+				{@const th = SUITE_THEME[sm.key]}
+				<li class="w-[42%] shrink-0 snap-start sm:w-[28%] lg:w-auto">
+					<a href={localePath(locale, `/modules/${sm.key}`)} class="group flex h-full flex-col items-center gap-2 rounded-2xl p-4 text-center ring-1 ring-tnb-hair transition hover:-translate-y-0.5 hover:bg-tnb-mist hover:shadow-md">
+						<span class="flex h-12 w-12 items-center justify-center rounded-2xl {th.chip} transition group-hover:scale-110"><Icon class="h-6 w-6" aria-hidden="true" /></span>
+						<span class="font-semibold text-tnb-ink">{t(sm.name)}</span>
+						<span class="text-[13px] leading-snug text-tnb-ink-soft">{t(sm.short)}</span>
+					</a>
+				</li>
+			{/each}
+		</ul>
+	</div>
+</section>
+
+<!-- ───────────────────── Product tour: real screens, three points each ───────────────────── -->
+<section id="tour" class="scroll-mt-20 bg-tnb-mist" aria-labelledby="tour-title">
+	<div class="container mx-auto px-4 py-20">
+		<h2 id="tour-title" class="section-title">{t({ en: 'See it before you sign up', th: 'ดูหน้าจอจริง ก่อนสมัคร' })}</h2>
+		<p class="section-lede">{t({ en: 'Real screens from a demo shop. Pick one.', th: 'หน้าจอจริงจากร้านตัวอย่าง เลือกดูได้เลย' })}</p>
+		<div role="tablist" aria-label={t({ en: 'Product tour', th: 'ทัวร์หน้าจอ' })} class="no-scrollbar -mx-4 mt-10 flex gap-2 overflow-x-auto px-4 pb-1 sm:justify-center">
+			{#each TOUR as stop, i (stop.shot)}
+				{@const th = SUITE_THEME[stop.module]}
+				{@const Icon = MODULE_ICON[stop.module]}
+				<button
+					type="button"
+					role="tab"
+					id="tour-tab-{i}"
+					aria-controls="tour-panel"
+					aria-selected={tour === i}
+					onclick={() => (tour = i)}
+					class="inline-flex shrink-0 items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold transition {tour === i ? 'bg-white text-tnb-ink shadow-md ring-1 ring-tnb-line' : 'text-tnb-ink-soft hover:bg-white/70 hover:text-tnb-ink'}"
+				>
+					<span class="flex h-6 w-6 items-center justify-center rounded-full {th.chip}"><Icon class="h-3.5 w-3.5" aria-hidden="true" /></span>{t(stop.tab)}
+				</button>
+			{/each}
+		</div>
+		<div id="tour-panel" role="tabpanel" aria-labelledby="tour-tab-{tour}" class="mx-auto mt-8 grid max-w-6xl items-center gap-8 lg:grid-cols-[minmax(0,1fr)_18rem]">
+			<div class="relative min-w-0">
+				{#each TOUR as stop, i (stop.shot)}
+					<div class="{i === 0 ? 'relative' : 'absolute inset-0'} transition-opacity duration-500 {tour === i ? 'opacity-100' : 'pointer-events-none opacity-0'}" aria-hidden={tour !== i}>
+						<BrowserFrame shot={stop.shot} {locale} />
+					</div>
+				{/each}
+			</div>
+			{#key tour}
+				<div class="fade-in">
+					<p class="text-xs font-semibold tracking-wider uppercase {SUITE_THEME[activeStop.module].text}">{t(MODULE_LABEL[activeStop.module])}</p>
+					<h3 class="mt-2 text-2xl font-bold tracking-tight text-tnb-ink">{t(activeStop.title)}</h3>
+					<ul class="mt-5 space-y-3">
+						{#each activeStop.points as p (p.en)}
+							<li class="flex gap-2.5 text-[15px] leading-snug text-tnb-ink"><span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-50 text-emerald-600"><Check class="h-3.5 w-3.5" aria-hidden="true" /></span>{t(p)}</li>
 						{/each}
 					</ul>
-					<a href={localePath(locale, `/modules/${activeMod.key}`)} class="mt-5 inline-flex items-center gap-1 text-sm font-semibold {SUITE_THEME[activeMod.key].text} hover:underline">
-						{t({ en: `Explore ${activeMod.name.en}`, th: `ดูโมดูล ${activeMod.name.th}` })}<ArrowRight class="h-4 w-4" aria-hidden="true" />
-					</a>
+					<a href={localePath(locale, activeStop.href)} class="mt-6 inline-flex items-center gap-1 text-sm font-semibold text-tnb-blue hover:underline">{t({ en: 'Learn more', th: 'ดูรายละเอียด' })}<ArrowRight class="h-4 w-4" aria-hidden="true" /></a>
 				</div>
-			</div>
-			<p class="mt-3 text-xs text-tnb-ink-soft/80">{t({ en: 'Illustrated screens with example data.', th: 'ภาพหน้าจอจำลองพร้อมข้อมูลตัวอย่าง' })}</p>
+			{/key}
 		</div>
+	</div>
+</section>
+
+<!-- ───────────────────── Customers ───────────────────── -->
+<section class="border-t border-tnb-hair bg-tnb-mist" aria-labelledby="customers-title">
+	<div class="container mx-auto max-w-6xl px-4 pt-14 pb-10">
+		<h2 id="customers-title" class="text-center text-sm font-semibold tracking-wider text-tnb-ink-soft uppercase">{t({ en: 'Thai companies running on Tonbab every day', th: 'บริษัทไทยที่ทำงานบน Tonbab ทุกวัน' })}</h2>
+		<div class="mt-6"><LogoWall {locale} /></div>
+		<p class="mt-5 text-center"><a href={localePath(locale, '/customers')} class="text-sm font-medium text-tnb-blue hover:underline">{t({ en: 'Meet our customers', th: 'ดูลูกค้าของเรา' })} →</a></p>
+	</div>
+</section>
+
+<!-- ───────────────────── Real numbers ───────────────────── -->
+<section class="bg-tnb-mist">
+	<div class="container mx-auto px-4 pt-4 pb-16">
+		<div class="grid grid-cols-2 gap-8 text-center sm:grid-cols-4">
+			{#each realStats as s (s.value)}
+				<div>
+					<!-- countUp only parses a single number; "5 + 3" stays static. -->
+					{#if /^[\d,]+\+?$/.test(s.value)}
+						<p class="text-4xl font-bold text-tnb-blue-deep tabular-nums" use:countUp>{s.value}</p>
+					{:else}
+						<p class="text-4xl font-bold text-tnb-blue-deep tabular-nums">{s.value}</p>
+					{/if}
+					<p class="mt-1.5 text-sm text-tnb-ink-soft">{t(s.label)}</p>
+				</div>
+			{/each}
+		</div>
+		<p class="mt-8 text-center text-xs text-tnb-ink-soft">{t({ en: 'Real counts from live customer workspaces, October 2026.', th: 'ตัวเลขจริงจากระบบลูกค้าที่ใช้งานอยู่ ตุลาคม 2569' })}</p>
 	</div>
 </section>
 
@@ -275,15 +423,6 @@
 			<a href={localePath(locale, '/ai')} class="btn-primary px-6 py-3 text-base">{t({ en: 'Explore Tonbab AI', th: 'ดู AI ของ Tonbab ทั้งหมด' })}<ArrowRight class="h-4 w-4" aria-hidden="true" /></a>
 			<a href={localePath(locale, '/ai') + '#credits'} class="inline-flex items-center rounded-lg px-5 py-3 text-base font-semibold text-white ring-1 ring-white/25 transition hover:bg-white/10">{t({ en: 'AI credits per plan', th: 'เครดิต AI ตามแพ็กเกจ' })}</a>
 		</div>
-	</div>
-</section>
-
-<!-- ───────────────────── Customers ───────────────────── -->
-<section class="border-y border-tnb-hair bg-tnb-mist" aria-labelledby="customers-title">
-	<div class="container mx-auto max-w-6xl px-4 py-12">
-		<h2 id="customers-title" class="text-center text-sm font-semibold tracking-wider text-tnb-ink-soft uppercase">{t({ en: 'Thai companies running on Tonbab every day', th: 'บริษัทไทยที่ทำงานบน Tonbab ทุกวัน' })}</h2>
-		<div class="mt-6"><LogoWall {locale} /></div>
-		<p class="mt-5 text-center"><a href={localePath(locale, '/customers')} class="text-sm font-medium text-tnb-blue hover:underline">{t({ en: 'Meet our customers', th: 'ดูลูกค้าของเรา' })} →</a></p>
 	</div>
 </section>
 
@@ -524,26 +663,6 @@
 	</div>
 </section>
 
-<!-- ───────────────────── Real numbers ───────────────────── -->
-<section class="bg-tnb-mist">
-	<div class="container mx-auto px-4 py-16">
-		<div class="grid grid-cols-2 gap-8 text-center sm:grid-cols-4">
-			{#each realStats as s (s.value)}
-				<div>
-					<!-- countUp only parses a single number; "5 + 3" stays static. -->
-					{#if /^[\d,]+\+?$/.test(s.value)}
-						<p class="text-4xl font-bold text-tnb-blue-deep tabular-nums" use:countUp>{s.value}</p>
-					{:else}
-						<p class="text-4xl font-bold text-tnb-blue-deep tabular-nums">{s.value}</p>
-					{/if}
-					<p class="mt-1.5 text-sm text-tnb-ink-soft">{t(s.label)}</p>
-				</div>
-			{/each}
-		</div>
-		<p class="mt-8 text-center text-xs text-tnb-ink-soft">{t({ en: 'Real counts from live customer workspaces, October 2026.', th: 'ตัวเลขจริงจากระบบลูกค้าที่ใช้งานอยู่ ตุลาคม 2569' })}</p>
-	</div>
-</section>
-
 <!-- ───────────────────── FAQ ───────────────────── -->
 <section class="bg-white">
 	<div class="container mx-auto max-w-3xl px-4 py-20">
@@ -573,13 +692,46 @@
 		<h2 class="text-3xl font-bold tracking-tight text-white sm:text-4xl">{m.mkt_cta_title()}</h2>
 		<p class="mx-auto mt-4 max-w-xl leading-relaxed text-white/70">{m.mkt_cta_subtitle()}</p>
 		<div class="mt-9 flex flex-wrap items-center justify-center gap-4">
-			<a href="https://app.tonbab.com/signup" class="btn-primary px-6 py-3 text-base">{m.mkt_start_free()}</a>
+			<a href="https://app.tonbab.com/signup" class="btn-amber px-7 py-3.5 text-base">{m.mkt_start_free()}<ArrowRight class="h-4 w-4" aria-hidden="true" /></a>
 			<a href={localePath(locale, '/docs')} class="inline-flex items-center rounded-lg px-6 py-3 text-base font-semibold text-white ring-1 ring-white/25 transition hover:bg-white/10">{m.mkt_cta_secondary()}</a>
 		</div>
 	</div>
 </section>
 
 <style>
+	.hero-glow {
+		background:
+			radial-gradient(60% 50% at 85% 20%, rgba(91, 140, 255, 0.22), transparent 70%),
+			radial-gradient(40% 40% at 10% 90%, rgba(245, 166, 35, 0.12), transparent 70%);
+	}
+	.hero-gradient {
+		background: linear-gradient(90deg, #1d3fa8, #2e5ce6 45%, #5b8cff);
+		-webkit-background-clip: text;
+		background-clip: text;
+		color: transparent;
+		padding-bottom: 0.08em;
+	}
+	.float-a {
+		animation: float 7s ease-in-out infinite;
+	}
+	.float-b {
+		animation: float 8s ease-in-out -3s infinite;
+	}
+	@keyframes float {
+		0%,
+		100% {
+			transform: translateY(0);
+		}
+		50% {
+			transform: translateY(-8px);
+		}
+	}
+	.no-scrollbar {
+		scrollbar-width: none;
+	}
+	.no-scrollbar::-webkit-scrollbar {
+		display: none;
+	}
 	.blueprint {
 		background-image:
 			linear-gradient(rgba(46, 92, 230, 0.07) 1px, transparent 1px),
@@ -620,31 +772,14 @@
 		line-height: 1.65;
 		color: var(--color-tnb-ink-soft);
 	}
-	.word {
-		animation: word-in 0.45s ease-out;
-	}
 	.fade-in {
 		animation: fade-in 0.4s ease-out;
-	}
-	.progress {
-		width: 100%;
-		transform-origin: left;
-		animation: progress 6.5s linear forwards;
-	}
-	@keyframes word-in {
-		from { opacity: 0; transform: translateY(0.35em); }
-		to { opacity: 1; transform: none; }
 	}
 	@keyframes fade-in {
 		from { opacity: 0.2; transform: translateY(6px); }
 		to { opacity: 1; transform: none; }
 	}
-	/* transform, not width: compositor-only, no layout per frame. */
-	@keyframes progress {
-		from { transform: scaleX(0); }
-		to { transform: scaleX(1); }
-	}
 	@media (prefers-reduced-motion: reduce) {
-		.word, .fade-in, .progress { animation: none; }
+		.fade-in, .float-a, .float-b { animation: none; }
 	}
 </style>

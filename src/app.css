@@ -167,6 +167,27 @@
     background: var(--color-tnb-wash-deep);
   }
 }
+/* Amber = the one "start now" call to action per screen (owner, 2026-12):
+ * landing hero + closing CTA band. Ink text keeps 4.5:1 contrast on amber. */
+@utility btn-amber {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  border-radius: 0.625rem;
+  background: var(--color-tnb-amber);
+  padding: 0.625rem 1.125rem;
+  font-weight: 700;
+  color: var(--color-tnb-ink);
+  box-shadow: 0 8px 24px -10px rgba(224, 140, 0, 0.7);
+  transition:
+    background-color 150ms,
+    transform 150ms;
+  &:hover {
+    background: #ffb83d;
+    transform: translateY(-1px);
+  }
+}
 @utility btn-ghost {
   display: inline-flex;
   align-items: center;
