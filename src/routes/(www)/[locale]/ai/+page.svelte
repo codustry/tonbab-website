@@ -135,7 +135,7 @@
 			</figure>
 			<figure>
 				<BrowserFrame shot="crm" {locale} sizes="(min-width: 1024px) 560px, 94vw" />
-				<figcaption class="mt-3 text-sm text-tnb-ink-soft">{t({ en: 'CRM: AI rewrites follow-up notes so they are easy to read', th: 'CRM: AI เรียบเรียงเรื่องที่ควรตามให้อ่านง่าย' })}</figcaption>
+				<figcaption class="mt-3 text-sm text-tnb-ink-soft">{t({ en: 'CRM: AI rewrites follow-up notes so they are easy to read', th: 'งานขาย: AI สรุปเรื่องที่ควรตามลูกค้าให้อ่านง่าย' })}</figcaption>
 			</figure>
 		</div>
 	</div>

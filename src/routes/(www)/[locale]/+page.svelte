@@ -10,6 +10,7 @@
 		Bot, Calculator, MapPin
 	} from 'lucide-svelte';
 	import { countUp } from '$lib/marketing/animate';
+	import LaptopFrame from '$lib/components/www/LaptopFrame.svelte';
 	import BrowserFrame from '$lib/components/www/BrowserFrame.svelte';
 	import PhoneFrame from '$lib/components/www/PhoneFrame.svelte';
 	import type { ShotKey } from '$lib/marketing/screenshots';
@@ -66,8 +67,8 @@
 	const HERO_SHOTS: ShotKey[] = ['dashboard', 'pos', 'crm', 'accounting'];
 	const HERO_LABEL: Record<string, Bi> = {
 		dashboard: { en: 'Home screen', th: 'หน้าแรก' },
-		pos: { en: 'POS', th: 'หน้าร้าน POS' },
-		crm: { en: 'CRM pipeline', th: 'ไปป์ไลน์ CRM' },
+		pos: { en: 'POS', th: 'ขายหน้าร้าน' },
+		crm: { en: 'CRM pipeline', th: 'ติดตามดีลลูกค้า' },
 		accounting: { en: 'Accounting', th: 'บัญชี' }
 	};
 	let heroIdx = $state(0);
@@ -96,7 +97,7 @@
 			tab: { en: 'Orders', th: 'ออเดอร์' },
 			title: { en: 'Every channel, one order list', th: 'ออเดอร์ทุกช่องทางในที่เดียว' },
 			points: [
-				{ en: 'Shop, LINE and marketplace orders together', th: 'หน้าร้าน LINE และมาร์เก็ตเพลสรวมกัน' },
+				{ en: 'Shop, LINE and marketplace orders together', th: 'ออเดอร์หน้าร้าน LINE และร้านออนไลน์ รวมที่เดียว' },
 				{ en: 'Pick, pack and ship from the same screen', th: 'หยิบ แพ็ก ส่ง จากหน้าจอเดียว' },
 				{ en: 'One stock count for all channels', th: 'สต็อกชุดเดียวทุกช่องทาง' }
 			]
@@ -107,13 +108,13 @@
 			title: { en: 'Know what you have, everywhere', th: 'รู้สต็อกจริงทุกคลัง' },
 			points: [
 				{ en: 'On hand, reserved and available', th: 'คงเหลือ จอง และพร้อมขาย' },
-				{ en: 'Lots and serials, first-expired first-out', th: 'ล็อตและซีเรียล หมดอายุก่อนออกก่อน' },
+				{ en: 'Lots and serials, first-expired first-out', th: 'คุมล็อตและซีเรียล ของใกล้หมดอายุออกก่อน' },
 				{ en: 'Every movement traced to its document', th: 'ทุกความเคลื่อนไหวย้อนดูเอกสารต้นทางได้' }
 			]
 		},
 		{
 			shot: 'crm', module: 'crm', href: '/modules/crm',
-			tab: { en: 'CRM', th: 'CRM' },
+			tab: { en: 'CRM', th: 'ลูกค้า' },
 			title: { en: 'Close more deals', th: 'ปิดการขายได้มากขึ้น' },
 			points: [
 				{ en: 'Follow-ups found from customer history', th: 'ระบบหาเรื่องที่ควรตามจากประวัติลูกค้า' },
@@ -127,16 +128,16 @@
 			title: { en: 'Books that keep themselves', th: 'บัญชีที่ลงให้เองจากงานจริง' },
 			points: [
 				{ en: 'Sales and purchases post automatically', th: 'ขายและซื้อลงบัญชีให้อัตโนมัติ' },
-				{ en: 'VAT and withholding tax reports', th: 'รายงาน VAT และภาษีหัก ณ ที่จ่าย' },
+				{ en: 'VAT and withholding tax reports', th: 'รายงานภาษีซื้อ-ขาย และภาษีหัก ณ ที่จ่าย' },
 				{ en: 'Included in every plan', th: 'มีในทุกแพ็กเกจ' }
 			]
 		},
 		{
 			shot: 'leave', module: 'people', href: '/modules/people',
 			tab: { en: 'People', th: 'พนักงาน' },
-			title: { en: 'HR without the paperwork', th: 'งาน HR ไม่ต้องใช้กระดาษ' },
+			title: { en: 'HR without the paperwork', th: 'งานบุคคลไม่ต้องใช้กระดาษ' },
 			points: [
-				{ en: 'Leave and OT requests from a phone', th: 'ขอลาและ OT จากมือถือ' },
+				{ en: 'Leave and OT requests from a phone', th: 'ขอลาและขอโอทีจากมือถือ' },
 				{ en: 'Thai leave rules built in', th: 'กฎการลาตามกฎหมายไทย' },
 				{ en: 'Payroll with social security and tax', th: 'เงินเดือนพร้อมประกันสังคมและภาษี' }
 			]
@@ -144,10 +145,10 @@
 		{
 			shot: 'docs', module: 'docs', href: '/modules/docs',
 			tab: { en: 'Docs', th: 'คลังความรู้' },
-			title: { en: 'SOPs your team can find', th: 'SOP ที่ทีมหาเจอ' },
+			title: { en: 'SOPs your team can find', th: 'คู่มืองานที่ทีมหาเจอทันที' },
 			points: [
 				{ en: 'Company wiki in Thai and English', th: 'คลังความรู้บริษัท ไทยและอังกฤษ' },
-				{ en: 'Templates for SOPs and product specs', th: 'เทมเพลต SOP และสเปกสินค้า' },
+				{ en: 'Templates for SOPs and product specs', th: 'แม่แบบคู่มืองานและสเปกสินค้า' },
 				{ en: 'Share a page by public link', th: 'แชร์หน้าเอกสารด้วยลิงก์สาธารณะ' }
 			]
 		}
@@ -188,7 +189,7 @@
 
 <svelte:head>
 	<!-- LCP: the first hero screen. Preloaded so it paints with the headline. -->
-	<link rel="preload" as="image" type="image/avif" imagesrcset="/screens/dashboard-960.avif 960w, /screens/dashboard-1600.avif 1600w" imagesizes="(min-width: 1024px) 760px, 94vw" fetchpriority="high" />
+	<link rel="preload" as="image" type="image/avif" imagesrcset="/screens/dashboard-960.avif 960w, /screens/dashboard-1600.avif 1600w" imagesizes="(min-width: 1024px) 640px, 80vw" fetchpriority="high" />
 </svelte:head>
 
 <!-- ───────────────────────── Hero ─────────────────────────
@@ -204,7 +205,7 @@
 				<span class="flex gap-0.5" aria-hidden="true">
 					{#each suiteModules as sm (sm.key)}<span class="h-2 w-2 rounded-full {SUITE_THEME[sm.key].solid}"></span>{/each}
 				</span>
-				{t({ en: 'Thai-first cloud ERP for SMEs', th: 'ERP ภาษาไทยสำหรับ SME' })}
+				{t({ en: 'Thai-first cloud ERP for SMEs', th: 'ระบบบริหารธุรกิจภาษาไทย สำหรับ SME' })}
 			</p>
 			<h1 class="text-[2.6rem] leading-[1.08] font-extrabold tracking-tight text-balance text-tnb-ink sm:text-6xl xl:text-[4.25rem]">
 				{t({ en: 'Your whole business.', th: 'ทั้งธุรกิจ' })}
@@ -213,7 +214,7 @@
 			<p class="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-tnb-ink-soft sm:text-xl lg:mx-0">
 				{t({
 					en: 'Shop, stock, sales, people and accounts — in Thai, on every device.',
-					th: 'หน้าร้าน สต็อก งานขาย พนักงาน และบัญชี — ภาษาไทย ใช้ได้ทุกอุปกรณ์'
+					th: 'ขายหน้าร้าน คุมสต็อก ดูแลลูกค้า พนักงาน และบัญชี ครบในที่เดียว ใช้ได้ทุกอุปกรณ์'
 				})}
 			</p>
 			<div class="mt-8 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
@@ -227,24 +228,24 @@
 			</ul>
 		</div>
 
-		<!-- Product collage: desktop browser + phone, both real screens. -->
-		<div class="relative mx-auto w-full max-w-3xl pb-10 sm:pb-14 lg:pr-6">
-			<div class="relative">
+		<!-- Product collage: laptop + iPhone, both real screens from the demo shop. -->
+		<div class="relative mx-auto w-full max-w-3xl pb-[16%] sm:pb-[10%] lg:pr-2">
+			<div class="relative w-[94%] sm:w-[90%]">
 				{#each HERO_SHOTS as hs, i (hs)}
 					<div class="{i === 0 ? 'relative' : 'absolute inset-0'} transition-opacity duration-700 {heroIdx === i ? 'opacity-100' : 'opacity-0'}" aria-hidden={heroIdx !== i}>
-						<BrowserFrame shot={hs} {locale} eager={i === 0} sizes="(min-width: 1024px) 760px, 94vw" />
+						<LaptopFrame shot={hs} {locale} eager={i === 0} sizes="(min-width: 1024px) 640px, 80vw" />
 					</div>
 				{/each}
 			</div>
-			<div class="float-a absolute -bottom-2 -left-2 w-[36%] max-w-[190px] sm:w-[30%] sm:-left-6 lg:-left-12">
-				<PhoneFrame shot="m-pos" {locale} />
+			<div class="float-a absolute right-0 bottom-0 w-[33%] max-w-[210px] sm:w-[26%] lg:w-[24%]">
+				<PhoneFrame shot="m-pos" {locale} sizes="(min-width: 1024px) 220px, 34vw" />
 			</div>
 			<!-- Live "chips" — small real facts about what the screen shows. -->
-			<div class="float-b absolute top-[18%] -right-1 hidden rounded-xl bg-white px-3.5 py-2.5 text-sm shadow-[0_18px_40px_-16px_rgba(23,22,28,0.35)] ring-1 ring-tnb-line sm:block lg:-right-4">
+			<div class="float-b absolute top-[8%] -left-3 hidden rounded-xl bg-white px-3.5 py-2.5 text-sm shadow-[0_18px_40px_-16px_rgba(23,22,28,0.35)] ring-1 ring-tnb-line sm:block lg:-left-8">
 				<p class="flex items-center gap-1.5 font-semibold text-tnb-ink"><span class="h-2 w-2 rounded-full bg-emerald-500"></span>{t({ en: 'Stock updated', th: 'ตัดสต็อกแล้ว' })}</p>
-				<p class="text-xs text-tnb-ink-soft">{t({ en: 'POS → warehouse, same second', th: 'หน้าร้าน → คลัง ในวินาทีเดียว' })}</p>
+				<p class="text-xs text-tnb-ink-soft">{t({ en: 'POS → warehouse, same second', th: 'ขายปุ๊บ คลังอัปเดตทันที' })}</p>
 			</div>
-			<div class="float-a absolute right-[8%] -bottom-1 hidden rounded-xl bg-tnb-ink px-3.5 py-2.5 text-sm text-white shadow-xl sm:block">
+			<div class="float-b absolute bottom-[4%] left-[6%] hidden rounded-xl bg-tnb-ink px-3.5 py-2.5 text-sm text-white shadow-xl sm:block">
 				<p class="font-semibold">✦ Tonbab AI</p>
 				<p class="text-xs text-white/70">{t({ en: 'Reads receipts, drafts replies', th: 'อ่านใบเสร็จ ร่างคำตอบแชท' })}</p>
 			</div>
@@ -260,7 +261,7 @@
 <!-- ───────────────────── Module strip: what runs in one app ───────────────────── -->
 <section class="border-y border-tnb-hair bg-white" aria-labelledby="strip-title">
 	<div class="container mx-auto px-4 py-10">
-		<h2 id="strip-title" class="text-center text-sm font-semibold text-tnb-ink-soft">{t({ en: 'Seven modules, one database — switch on what you need', th: '7 โมดูล ฐานข้อมูลเดียว — เปิดใช้เฉพาะที่ต้องการ' })}</h2>
+		<h2 id="strip-title" class="text-center text-sm font-semibold text-tnb-ink-soft">{t({ en: 'Seven modules, one database — switch on what you need', th: '7 ระบบ ข้อมูลชุดเดียว เลือกเปิดเฉพาะที่ใช้' })}</h2>
 		<ul class="no-scrollbar -mx-4 mt-6 flex snap-x gap-3 overflow-x-auto px-4 pb-2 lg:mx-0 lg:grid lg:grid-cols-7 lg:overflow-visible lg:px-0">
 			{#each suiteModules as sm (sm.key)}
 				{@const Icon = MODULE_ICON[sm.key]}

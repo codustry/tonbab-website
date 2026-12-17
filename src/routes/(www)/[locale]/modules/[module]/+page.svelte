@@ -4,6 +4,7 @@
 	import { getModule } from '$lib/marketing/modules-data';
 	import ModuleFlowDiagram from '$lib/components/www/ModuleFlowDiagram.svelte';
 	import { ArrowLeft, ArrowRight, BookOpen, Check, ChevronDown } from 'lucide-svelte';
+	import LaptopFrame from '$lib/components/www/LaptopFrame.svelte';
 	import BrowserFrame from '$lib/components/www/BrowserFrame.svelte';
 	import PhoneFrame from '$lib/components/www/PhoneFrame.svelte';
 	import { MODULE_SHOTS, SHOTS } from '$lib/marketing/screenshots';
@@ -47,10 +48,12 @@
 				</div>
 			</div>
 			{#if shots}
-				<div class="relative pb-8 sm:pr-4">
-					<BrowserFrame shot={shots.main} {locale} eager sizes="(min-width: 1024px) 720px, 94vw" />
-					<div class="absolute -bottom-2 left-1 w-[28%] max-w-[170px] sm:-left-8 sm:w-[26%]">
-						<PhoneFrame shot={shots.phone} {locale} />
+				<div class="relative pb-[14%] sm:pb-[9%]">
+					<div class="w-[94%] sm:w-[90%]">
+						<LaptopFrame shot={shots.main} {locale} eager sizes="(min-width: 1024px) 560px, 80vw" />
+					</div>
+					<div class="absolute right-0 bottom-0 w-[31%] max-w-[200px] sm:w-[26%]">
+						<PhoneFrame shot={shots.phone} {locale} sizes="(min-width: 1024px) 190px, 32vw" />
 					</div>
 				</div>
 			{:else}

@@ -97,6 +97,33 @@
 	}
 </script>
 
+<!-- Thai-first language toggle: TH always sits first; the current language
+     is a highlighted label, the other one is the link (keeps the path). -->
+{#snippet langToggle()}
+	<div
+		class="inline-flex items-center rounded-lg border border-tnb-line bg-white p-0.5 text-[13px] font-semibold"
+		role="group"
+		aria-label="ภาษา / Language"
+	>
+		{#each ['th', 'en'] as const as l (l)}
+			{#if l === toLocale(data.locale)}
+				<span aria-current="true" class="rounded-md bg-tnb-ink px-2 py-1 text-white">{l.toUpperCase()}</span>
+			{:else}
+				<a
+					href={alternateHref}
+					hreflang={l}
+					lang={l}
+					onclick={rememberLocale}
+					data-sveltekit-reload
+					class="rounded-md px-2 py-1 text-tnb-ink-soft hover:bg-tnb-mist hover:text-tnb-ink"
+					>{l.toUpperCase()}</a
+				>
+			{/if}
+		{/each}
+	</div>
+{/snippet}
+
+
 <svelte:window
 	onclick={() => (openMenu = null)}
 	onkeydown={(e) => { if (e.key === 'Escape') openMenu = null; }}
@@ -182,15 +209,7 @@
 				{/each}
 				<div class="ml-auto flex items-center gap-1.5">
 					<HeaderSearch locale={toLocale(data.locale)} />
-					<a
-						href={alternateHref}
-						hreflang={alternateLocale}
-						onclick={rememberLocale}
-						data-sveltekit-reload
-						class="rounded-md px-2.5 py-1.5 text-sm text-tnb-ink-soft hover:bg-tnb-mist"
-					>
-						{m.lang_switch()}
-					</a>
+					{@render langToggle()}
 					<!-- Login is a plain link: app.tonbab.com routes signed-in/out itself. -->
 					<a href="https://app.tonbab.com" class="btn-ghost text-[15px]">{m.mkt_login()}</a>
 					<a href="https://app.tonbab.com/signup" class="btn-primary px-4 py-2 text-[15px]">{m.mkt_start_free()}</a>
@@ -243,15 +262,7 @@
 				</div>
 				<div class="mt-3 flex items-center gap-3 border-t border-tnb-line pt-4">
 					<HeaderSearch locale={toLocale(data.locale)} />
-					<a
-						href={alternateHref}
-						hreflang={alternateLocale}
-						onclick={rememberLocale}
-						data-sveltekit-reload
-						class="rounded border border-tnb-line px-2.5 py-1.5 text-sm hover:bg-tnb-mist"
-					>
-						{m.lang_switch()}
-					</a>
+					{@render langToggle()}
 					<a href="https://app.tonbab.com" class="btn-ghost ml-auto">{m.mkt_login()}</a>
 				</div>
 			</nav>

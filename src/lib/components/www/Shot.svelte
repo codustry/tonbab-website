@@ -12,8 +12,17 @@
 		locale,
 		eager = false,
 		sizes = '(min-width: 1024px) 960px, 100vw',
+		fill = false,
 		class: cls = ''
-	}: { shot: ShotKey; locale: 'th' | 'en'; eager?: boolean; sizes?: string; class?: string } = $props();
+	}: {
+		shot: ShotKey;
+		locale: 'th' | 'en';
+		eager?: boolean;
+		sizes?: string;
+		/** Fill a positioned parent edge to edge (object-cover, anchored top). */
+		fill?: boolean;
+		class?: string;
+	} = $props();
 
 	const s = $derived(SHOTS[shot]);
 	const t = (b: Bi) => (locale === 'th' ? b.th : b.en);
@@ -32,6 +41,6 @@
 		loading={eager ? 'eager' : 'lazy'}
 		fetchpriority={eager ? 'high' : 'auto'}
 		decoding={eager ? 'sync' : 'async'}
-		class="block h-auto w-full {cls}"
+		class="{fill ? 'absolute inset-0 h-full w-full object-cover object-top' : 'block h-auto w-full'} {cls}"
 	/>
 </picture>

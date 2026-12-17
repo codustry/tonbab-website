@@ -8,7 +8,7 @@
 	import Breadcrumbs from '$lib/components/www/Breadcrumbs.svelte';
 	import CtaBand from '$lib/components/www/CtaBand.svelte';
 	import { ArrowRight, Check, Info } from 'lucide-svelte';
-	import BrowserFrame from '$lib/components/www/BrowserFrame.svelte';
+	import LaptopFrame from '$lib/components/www/LaptopFrame.svelte';
 	import { FEATURE_SHOTS } from '$lib/marketing/screenshots';
 
 	let { data } = $props();
@@ -45,7 +45,7 @@
 					</div>
 				</div>
 				{#if shot}
-					<BrowserFrame {shot} {locale} eager sizes="(min-width: 1024px) 560px, 94vw" />
+					<LaptopFrame {shot} {locale} eager sizes="(min-width: 1024px) 480px, 80vw" />
 				{:else}
 					<FeatureVisual visual={f.visual} {locale} />
 				{/if}
