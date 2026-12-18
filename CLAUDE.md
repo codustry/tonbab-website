@@ -79,8 +79,13 @@ accent only, never the button colour. Demo-booking runs on Khao Pad Forms.
 The operating entity is **บริษัท โคดัสทรี (ประเทศไทย) จำกัด / Codustry
 (Thailand) Co., Ltd.** Every legal surface — Privacy Policy, Terms, Cookie
 Policy, footer copyright — must name this entity, never "Tonbab" alone and
-never the khaopad placeholder. Legal pages are seeded via the CMS legal
-templates and must be edited to carry this entity before publishing.
+never the khaopad placeholder. **Terms (/terms) and Privacy (/privacy) are
+code-owned Markdown** since 2026-12-19: `src/content/legal/<th|en>/{terms,privacy}.md`,
+loaded by `$lib/server/legal`, shipped with a deploy (the old CMS rows with
+the same slugs are shadowed). TH and EN must keep the same numbered sections
+(`legal-content.node.test.ts` checks this and the banned-names list); the
+Terms say the Thai version prevails. Never name infrastructure vendors there
+(say "cloud hosting and database providers").
 
 ## SEO / AI search (2026-11)
 
