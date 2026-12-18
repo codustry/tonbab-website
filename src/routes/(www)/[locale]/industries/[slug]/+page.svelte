@@ -6,7 +6,7 @@
 	import type { Bi } from '$lib/marketing/compare-data';
 	import BrochureButton from '$lib/components/www/BrochureButton.svelte';
 	import BrowserFrame from '$lib/components/www/BrowserFrame.svelte';
-	import BrandIcon, { BRAND_NAMES } from '$lib/components/www/BrandIcon.svelte';
+	import BrandIcon from '$lib/components/www/BrandIcon.svelte';
 	import { ArrowLeft, ArrowRight, Check, Mail } from 'lucide-svelte';
 
 	let { data } = $props();
