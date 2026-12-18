@@ -24,6 +24,8 @@
 	import FeatureVisual from '$lib/components/www/FeatureVisual.svelte';
 	import { assistants, builtInLive } from '$lib/marketing/ai-data';
 	import AssistantMark from '$lib/components/www/AssistantMark.svelte';
+	import BrochureButton from '$lib/components/www/BrochureButton.svelte';
+	import { industries as industryList } from '$lib/marketing/industry-pages-data';
 
 	let { data } = $props();
 	const locale = $derived.by(() => toLocale(data.locale));
@@ -221,6 +223,7 @@
 				<a href="https://app.tonbab.com/signup" class="btn-amber px-7 py-3.5 text-base">{m.mkt_start_free()}<ArrowRight class="h-4 w-4" aria-hidden="true" /></a>
 				<a href="#tour" class="btn-soft px-6 py-3.5 text-base"><Play class="h-4 w-4" aria-hidden="true" />{t({ en: 'See the real screens', th: 'ดูหน้าจอจริง' })}</a>
 			</div>
+			<div class="mt-4 flex justify-center lg:justify-start"><BrochureButton slug="main" {locale} /></div>
 			<ul class="mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm text-tnb-ink-soft lg:justify-start">
 				{#each trust as tr (tr)}
 					<li class="inline-flex items-center gap-1.5"><Check class="h-4 w-4 text-emerald-600" aria-hidden="true" />{tr()}</li>
@@ -631,6 +634,22 @@
 	</div>
 </section>
 
+<!-- ───────────────────── Industries ───────────────────── -->
+<section class="bg-tnb-paper">
+	<div class="container mx-auto max-w-6xl px-4 py-16">
+		<h2 class="text-2xl font-bold tracking-tight text-tnb-ink sm:text-3xl">{m.mkt_ind_index_title()}</h2>
+		<ul class="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+			{#each industryList as ind (ind.slug)}
+				<li class="min-w-0"><a href={localePath(locale, `/industries/${ind.slug}`)} class="flex h-full flex-col overflow-hidden rounded-xl bg-white ring-1 ring-tnb-line transition hover:shadow-[0_10px_26px_-16px_rgba(23,22,28,0.3)]">
+					<img src={ind.photos[0].src} alt="" width="1600" height="900" class="aspect-[16/10] w-full object-cover" loading="lazy" decoding="async" />
+					<span class="p-3.5"><span class="block font-semibold text-tnb-ink">{t(ind.name)}</span><span class="mt-0.5 block text-[13px] leading-snug text-tnb-ink-soft">{t(ind.line)}</span></span>
+				</a></li>
+			{/each}
+		</ul>
+		<p class="mt-6 text-center"><a href={localePath(locale, '/industries')} class="btn-soft">{m.mkt_nav_all_industries()}<ArrowRight class="h-4 w-4" aria-hidden="true" /></a></p>
+	</div>
+</section>
+
 <!-- ───────────────────── Final CTA ───────────────────── -->
 <section class="relative overflow-hidden bg-tnb-ink">
 	<div aria-hidden="true" class="blueprint-dark pointer-events-none absolute inset-0"></div>
@@ -640,6 +659,7 @@
 		<div class="mt-9 flex flex-wrap items-center justify-center gap-4">
 			<a href="https://app.tonbab.com/signup" class="btn-amber px-7 py-3.5 text-base">{m.mkt_start_free()}<ArrowRight class="h-4 w-4" aria-hidden="true" /></a>
 			<a href={localePath(locale, '/docs')} class="inline-flex items-center rounded-lg px-6 py-3 text-base font-semibold text-white ring-1 ring-white/25 transition hover:bg-white/10">{m.mkt_cta_secondary()}</a>
+			<BrochureButton slug="main" {locale} tone="dark" />
 		</div>
 	</div>
 </section>

@@ -12,7 +12,8 @@
 	import plexLatin400 from '@fontsource/ibm-plex-sans-thai/files/ibm-plex-sans-thai-latin-400-normal.woff2?url';
 	import CookieBanner from '$lib/components/consent/CookieBanner.svelte';
 	import HeaderSearch from '$lib/components/www/HeaderSearch.svelte';
-	import { Menu, X, ChevronDown } from 'lucide-svelte';
+	import { Menu, X, ChevronDown, ArrowRight, FileDown } from 'lucide-svelte';
+	import { industries as industryList, brochureHref } from '$lib/marketing/industry-pages-data';
 	import type { PageSeo } from '$lib/seo';
 	import type { Snippet } from 'svelte';
 	import type { LayoutData } from './$types';
@@ -89,12 +90,41 @@
 	];
 	const loc = $derived(toLocale(data.locale));
 
+	// Product menu: the seven modules plus the cross-cutting pages.
+	const productLinks: { href: string; label: () => string; ai?: boolean }[] = [
+		{ href: '/features', label: m.mkt_nav_features },
+		{ href: '/ai', label: m.mkt_nav_ai, ai: true },
+		{ href: '/developers', label: m.mkt_nav_developers },
+		{ href: '/migration', label: m.mkt_nav_migration }
+	];
+	const resourceLinks: { href: string; label: () => string; external?: boolean }[] = [
+		{ href: '/docs', label: m.mkt_nav_docs },
+		{ href: '/faq', label: m.mkt_nav_faq },
+		{ href: '/blog', label: m.nav_blog },
+		{ href: '/story', label: m.story_nav },
+		{ href: '/compare', label: m.mkt_nav_compare },
+		{ href: '/what-is-tonbab', label: m.mkt_nav_what_is },
+		{ href: 'https://api.tonbab.com/docs', label: m.mkt_footer_api_docs, external: true }
+	];
+
 	let mobileOpen = $state(false);
 	// Desktop dropdowns — one open at a time; outside click / Escape closes.
-	let openMenu = $state<'modules' | 'resources' | null>(null);
-	function toggleMenu(which: 'modules' | 'resources') {
+	let openMenu = $state<'product' | 'industries' | 'resources' | null>(null);
+	function toggleMenu(which: 'product' | 'industries' | 'resources') {
 		openMenu = openMenu === which ? null : which;
 	}
+	// Close menus whenever the route changes (client-side navigation keeps the layout mounted).
+	$effect(() => {
+		void page.url.pathname;
+		mobileOpen = false;
+		openMenu = null;
+	});
+	// Lock page scroll while the mobile drawer is open.
+	$effect(() => {
+		if (typeof document === 'undefined') return;
+		document.body.style.overflow = mobileOpen ? 'hidden' : '';
+		return () => { document.body.style.overflow = ''; };
+	});
 </script>
 
 <!-- Thai-first language toggle: TH always sits first; the current language
@@ -126,7 +156,7 @@
 
 <svelte:window
 	onclick={() => (openMenu = null)}
-	onkeydown={(e) => { if (e.key === 'Escape') openMenu = null; }}
+	onkeydown={(e) => { if (e.key === 'Escape') { openMenu = null; mobileOpen = false; } }}
 />
 
 <svelte:head>
@@ -140,74 +170,75 @@
 	class="min-h-screen flex flex-col"
 	style={themePrimaryColor ? `--color-primary: ${themePrimaryColor}` : undefined}
 >
-	<header class="sticky top-0 z-40 border-b border-tnb-hair bg-tnb-paper/90 backdrop-blur">
-		<div class="container mx-auto flex h-16 max-w-6xl items-center justify-between gap-6 px-4">
+	<header class="sticky top-0 z-50 border-b border-tnb-hair bg-tnb-paper/90 backdrop-blur">
+		<div class="container mx-auto flex h-16 max-w-6xl items-center gap-4 px-4">
 			<a href={`/${toLocale(data.locale)}`} class="flex shrink-0 items-center gap-2 text-xl font-bold tracking-tight text-tnb-ink" aria-label={data.siteSettings?.siteName ?? m.site_name()}>
 				{#if themeLogoMediaId}
 					<!-- A logo uploaded in the CMS (Design settings) overrides the built-in one. -->
-					<img
-						src={`/api/media/${themeLogoMediaId}`}
-						alt=""
-						class="h-8 w-auto"
-						height="32"
-					/>
+					<img src={`/api/media/${themeLogoMediaId}`} alt="" class="h-8 w-auto" height="32" />
 				{:else}
 					<TonbabLogo compact height={30} />
 				{/if}
 			</a>
-			<nav class="hidden flex-1 items-center gap-1 whitespace-nowrap text-[15px] lg:flex">
-				<!-- Marketing nav: this fork removes the shop/cart/account surface —
-				     tonbab.com sells a demo, not a catalog. CMS-managed nav.primary
-				     items still render so editors can add links without a deploy. -->
+			<!-- Desktop: Product ▾ · Industries ▾ · Pricing · Customers · Resources ▾ ... search · language · Log in · Start. -->
+			<nav class="hidden min-w-0 flex-1 items-center gap-0.5 whitespace-nowrap text-[15px] lg:flex" aria-label={m.mkt_nav_main_menu()}>
 				<div class="relative">
-					<button
-						type="button"
-						class="inline-flex items-center gap-1 rounded-md px-3 py-1.5 text-tnb-ink hover:bg-tnb-mist"
-						aria-expanded={openMenu === 'modules'}
-						onclick={(e) => { e.stopPropagation(); toggleMenu('modules'); }}
-					>
-						{m.mkt_nav_modules()}<ChevronDown class="h-4 w-4 transition {openMenu === 'modules' ? 'rotate-180' : ''}" aria-hidden="true" />
+					<button type="button" class="inline-flex items-center gap-1 rounded-md px-3 py-1.5 text-tnb-ink hover:bg-tnb-mist" aria-expanded={openMenu === 'product'} aria-haspopup="true" onclick={(e) => { e.stopPropagation(); toggleMenu('product'); }}>
+						{m.mkt_nav_product()}<ChevronDown class="h-4 w-4 transition {openMenu === 'product' ? 'rotate-180' : ''}" aria-hidden="true" />
 					</button>
-					{#if openMenu === 'modules'}
-						<div class="absolute left-0 top-full z-50 mt-2 w-64 rounded-xl border border-tnb-line bg-tnb-paper p-2 shadow-[0_10px_30px_rgba(23,22,28,0.12)]">
-							{#each navModules as nm (nm.key)}
-								<a href={localePath(loc, `/modules/${nm.key}`)} onclick={() => (openMenu = null)} class="flex items-center justify-between gap-2 rounded-lg px-3 py-2 font-medium text-tnb-ink hover:bg-tnb-mist">{nm.label()}</a>
-							{/each}
-							<a href={localePath(toLocale(data.locale), '/modules')} onclick={() => (openMenu = null)} class="mt-1 block rounded-lg border-t border-tnb-line px-3 py-2 pt-2.5 font-semibold text-tnb-blue hover:bg-tnb-mist">{m.mkt_nav_all_modules()} →</a>
+					{#if openMenu === 'product'}
+						<div class="absolute left-0 top-full z-50 mt-2 grid w-[34rem] grid-cols-[1.15fr_1fr] gap-2 rounded-xl border border-tnb-line bg-tnb-paper p-3 shadow-[0_10px_30px_rgba(23,22,28,0.12)]" onclick={(e) => e.stopPropagation()} role="presentation">
+							<div>
+								<p class="px-3 pb-1 pt-1 text-xs font-semibold uppercase tracking-wide text-tnb-ink-soft">{m.mkt_footer_modules()}</p>
+								{#each navModules as nm (nm.key)}
+									<a href={localePath(loc, `/modules/${nm.key}`)} class="block rounded-lg px-3 py-2 font-medium text-tnb-ink hover:bg-tnb-mist">{nm.label()}</a>
+								{/each}
+								<a href={localePath(loc, '/modules')} class="mt-1 block rounded-lg border-t border-tnb-line px-3 pb-2 pt-2.5 font-semibold text-tnb-blue hover:bg-tnb-mist">{m.mkt_nav_all_modules()} →</a>
+							</div>
+							<div class="rounded-lg bg-tnb-wash p-1">
+								<p class="px-3 pb-1 pt-2 text-xs font-semibold uppercase tracking-wide text-tnb-ink-soft">{m.mkt_nav_product()}</p>
+								{#each productLinks as pl (pl.href)}
+									<a href={localePath(loc, pl.href)} class="block rounded-lg px-3 py-2 font-medium text-tnb-ink hover:bg-white">{#if pl.ai}<span class="mr-1 text-violet-600" aria-hidden="true">✦</span>{/if}{pl.label()}</a>
+								{/each}
+							</div>
 						</div>
 					{/if}
 				</div>
-				<a href={localePath(loc, '/features')} class="rounded-md px-3 py-1.5 text-tnb-ink hover:bg-tnb-mist">{m.mkt_nav_features()}</a>
-				<a href={localePath(loc, '/ai')} class="inline-flex items-center gap-1 rounded-md px-3 py-1.5 text-tnb-ink hover:bg-tnb-mist"><span class="text-violet-600" aria-hidden="true">✦</span>{m.mkt_nav_ai()}</a>
-				<a href={localePath(toLocale(data.locale), '/compare')} class="rounded-md px-3 py-1.5 text-tnb-ink hover:bg-tnb-mist">{m.mkt_nav_compare()}</a>
-				<a href={localePath(toLocale(data.locale), '/pricing')} class="rounded-md px-3 py-1.5 text-tnb-ink hover:bg-tnb-mist">{m.mkt_nav_pricing()}</a>
 				<div class="relative">
-					<button
-						type="button"
-						class="inline-flex items-center gap-1 rounded-md px-3 py-1.5 text-tnb-ink hover:bg-tnb-mist"
-						aria-expanded={openMenu === 'resources'}
-						onclick={(e) => { e.stopPropagation(); toggleMenu('resources'); }}
-					>
+					<button type="button" class="inline-flex items-center gap-1 rounded-md px-3 py-1.5 text-tnb-ink hover:bg-tnb-mist" aria-expanded={openMenu === 'industries'} aria-haspopup="true" onclick={(e) => { e.stopPropagation(); toggleMenu('industries'); }}>
+						{m.mkt_nav_industries()}<ChevronDown class="h-4 w-4 transition {openMenu === 'industries' ? 'rotate-180' : ''}" aria-hidden="true" />
+					</button>
+					{#if openMenu === 'industries'}
+						<div class="absolute left-0 top-full z-50 mt-2 w-[22rem] rounded-xl border border-tnb-line bg-tnb-paper p-2 shadow-[0_10px_30px_rgba(23,22,28,0.12)]" onclick={(e) => e.stopPropagation()} role="presentation">
+							{#each industryList as ind (ind.slug)}
+								<a href={localePath(loc, `/industries/${ind.slug}`)} class="block rounded-lg px-3 py-2 hover:bg-tnb-mist">
+									<span class="block font-medium text-tnb-ink">{loc === 'th' ? ind.name.th : ind.name.en}</span>
+									<span class="block text-[13px] leading-snug text-tnb-ink-soft">{loc === 'th' ? ind.line.th : ind.line.en}</span>
+								</a>
+							{/each}
+							<a href={localePath(loc, '/industries')} class="mt-1 block rounded-lg border-t border-tnb-line px-3 pb-2 pt-2.5 font-semibold text-tnb-blue hover:bg-tnb-mist">{m.mkt_nav_all_industries()} →</a>
+						</div>
+					{/if}
+				</div>
+				<a href={localePath(loc, '/pricing')} class="rounded-md px-3 py-1.5 text-tnb-ink hover:bg-tnb-mist">{m.mkt_nav_pricing()}</a>
+				<a href={localePath(loc, '/customers')} class="rounded-md px-3 py-1.5 text-tnb-ink hover:bg-tnb-mist">{m.mkt_nav_customers()}</a>
+				<div class="relative">
+					<button type="button" class="inline-flex items-center gap-1 rounded-md px-3 py-1.5 text-tnb-ink hover:bg-tnb-mist" aria-expanded={openMenu === 'resources'} aria-haspopup="true" onclick={(e) => { e.stopPropagation(); toggleMenu('resources'); }}>
 						{m.mkt_nav_resources()}<ChevronDown class="h-4 w-4 transition {openMenu === 'resources' ? 'rotate-180' : ''}" aria-hidden="true" />
 					</button>
 					{#if openMenu === 'resources'}
-						<div class="absolute left-0 top-full z-50 mt-2 w-56 rounded-xl border border-tnb-line bg-tnb-paper p-2 shadow-[0_10px_30px_rgba(23,22,28,0.12)]">
-							<a href={localePath(toLocale(data.locale), '/docs')} onclick={() => (openMenu = null)} class="block rounded-lg px-3 py-2 font-medium text-tnb-ink hover:bg-tnb-mist">{m.mkt_nav_docs()}</a>
-							<a href={localePath(loc, '/developers')} onclick={() => (openMenu = null)} class="block rounded-lg px-3 py-2 font-medium text-tnb-ink hover:bg-tnb-mist">{m.mkt_nav_developers()}</a>
-							<a href="https://api.tonbab.com/docs" onclick={() => (openMenu = null)} class="block rounded-lg px-3 py-2 font-medium text-tnb-ink hover:bg-tnb-mist">{m.mkt_footer_api_docs()} ↗</a>
-							<a href={localePath(toLocale(data.locale), '/faq')} onclick={() => (openMenu = null)} class="block rounded-lg px-3 py-2 font-medium text-tnb-ink hover:bg-tnb-mist">{m.mkt_nav_faq()}</a>
-							<a href={localePath(toLocale(data.locale), '/blog')} onclick={() => (openMenu = null)} class="block rounded-lg px-3 py-2 font-medium text-tnb-ink hover:bg-tnb-mist">{m.nav_blog()}</a>
-							<a href={localePath(toLocale(data.locale), '/story')} onclick={() => (openMenu = null)} class="block rounded-lg px-3 py-2 font-medium text-tnb-ink hover:bg-tnb-mist">{m.story_nav()}</a>
-							<a href={localePath(loc, '/customers')} onclick={() => (openMenu = null)} class="block rounded-lg px-3 py-2 font-medium text-tnb-ink hover:bg-tnb-mist">{m.mkt_nav_customers()}</a>
-							<a href={localePath(loc, '/migration')} onclick={() => (openMenu = null)} class="block rounded-lg px-3 py-2 font-medium text-tnb-ink hover:bg-tnb-mist">{m.mkt_nav_migration()}</a>
-							<a href={localePath(loc, '/what-is-tonbab')} onclick={() => (openMenu = null)} class="block rounded-lg px-3 py-2 font-medium text-tnb-ink hover:bg-tnb-mist">{m.mkt_nav_what_is()}</a>
+						<div class="absolute left-0 top-full z-50 mt-2 w-60 rounded-xl border border-tnb-line bg-tnb-paper p-2 shadow-[0_10px_30px_rgba(23,22,28,0.12)]" onclick={(e) => e.stopPropagation()} role="presentation">
+							{#each resourceLinks as rl (rl.href)}
+								<a href={rl.external ? rl.href : localePath(loc, rl.href)} class="block rounded-lg px-3 py-2 font-medium text-tnb-ink hover:bg-tnb-mist">{rl.label()}{rl.external ? ' ↗' : ''}</a>
+							{/each}
+							<a href={brochureHref('main', loc)} download class="mt-1 flex items-center gap-2 rounded-lg border-t border-tnb-line px-3 pb-2 pt-2.5 font-semibold text-tnb-blue hover:bg-tnb-mist"><FileDown class="h-4 w-4" aria-hidden="true" />{m.mkt_nav_brochure()}</a>
 						</div>
 					{/if}
 				</div>
 				{#each data.nav.primary as item (item.id)}
 					<a href={item.href} class="rounded-md px-3 py-1.5 text-tnb-ink hover:bg-tnb-mist">{item.label}</a>
 				{/each}
-				<div class="ml-auto flex items-center gap-1.5">
+				<div class="ml-auto flex shrink-0 items-center gap-1.5">
 					<HeaderSearch locale={toLocale(data.locale)} />
 					{@render langToggle()}
 					<!-- Login is a plain link: app.tonbab.com routes signed-in/out itself. -->
@@ -215,59 +246,69 @@
 					<a href="https://app.tonbab.com/signup" class="btn-primary px-4 py-2 text-[15px]">{m.mkt_start_free()}</a>
 				</div>
 			</nav>
-			<!-- Mobile: login stays visible; everything else folds into the panel. -->
-			<div class="flex items-center gap-2 lg:hidden">
-				<a href="https://app.tonbab.com/signup" class="btn-primary px-3.5 py-2 text-sm">{m.mkt_start_free()}</a>
+			<!-- Mobile: logo + one menu button; everything else lives in the drawer. -->
+			<div class="ml-auto flex items-center gap-1 lg:hidden">
 				<button
 					type="button"
-					class="inline-flex h-10 w-10 items-center justify-center rounded-lg text-tnb-ink hover:bg-tnb-mist"
+					class="inline-flex h-11 w-11 items-center justify-center rounded-lg text-tnb-ink hover:bg-tnb-mist"
 					aria-expanded={mobileOpen}
+					aria-controls="mobile-drawer"
 					aria-label={mobileOpen ? m.mkt_menu_close() : m.mkt_menu_open()}
 					onclick={() => (mobileOpen = !mobileOpen)}
 				>
-					{#if mobileOpen}<X class="h-5 w-5" aria-hidden="true" />{:else}<Menu class="h-5 w-5" aria-hidden="true" />{/if}
+					{#if mobileOpen}<X class="h-6 w-6" aria-hidden="true" />{:else}<Menu class="h-6 w-6" aria-hidden="true" />{/if}
 				</button>
 			</div>
 		</div>
-		{#if mobileOpen}
-			<!-- Scrolls inside itself: the header is sticky, so a panel taller than
-			     the screen would otherwise hide its last rows (language, Log in). -->
-			<nav class="max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain border-t border-tnb-hair bg-tnb-paper px-4 pb-5 pt-3 lg:hidden">
-				<p class="px-3 pb-1 pt-2 text-xs font-semibold uppercase tracking-wide text-tnb-ink-soft">{m.mkt_footer_modules()}</p>
-				<div class="flex flex-col gap-1 text-base">
+	</header>
+	{#if mobileOpen}
+		<!-- Full-height drawer under the header: grouped sections scroll, Log in + Start free stay pinned. -->
+		<div id="mobile-drawer" role="dialog" aria-modal="true" aria-label={m.mkt_nav_main_menu()} class="fixed inset-x-0 top-16 bottom-0 z-40 flex flex-col bg-tnb-paper lg:hidden">
+			<nav class="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 pb-6 pt-2" aria-label={m.mkt_nav_main_menu()}>
+				{#snippet group(title: string)}
+					<p class="px-3 pb-1 pt-5 text-xs font-semibold uppercase tracking-wide text-tnb-ink-soft">{title}</p>
+				{/snippet}
+				{@render group(m.mkt_nav_product())}
+				<div class="grid grid-cols-2 gap-x-1">
 					{#each navModules as nm (nm.key)}
-						<a href={localePath(loc, `/modules/${nm.key}`)} onclick={() => (mobileOpen = false)} class="flex items-center justify-between gap-2 rounded-lg px-3 py-2.5 font-medium text-tnb-ink hover:bg-tnb-mist">{nm.label()}</a>
-					{/each}
-					<a href={localePath(toLocale(data.locale), '/modules')} onclick={() => (mobileOpen = false)} class="rounded-lg px-3 py-2.5 font-semibold text-tnb-blue hover:bg-tnb-mist">{m.mkt_nav_all_modules()} →</a>
-				</div>
-				<div class="mt-2 flex flex-col gap-1 border-t border-tnb-line pt-2 text-base">
-					<a href={localePath(loc, '/features')} onclick={() => (mobileOpen = false)} class="rounded-lg px-3 py-2.5 font-medium text-tnb-ink hover:bg-tnb-mist">{m.mkt_nav_features()}</a>
-					<a href={localePath(loc, '/ai')} onclick={() => (mobileOpen = false)} class="rounded-lg px-3 py-2.5 font-medium text-tnb-ink hover:bg-tnb-mist"><span class="text-violet-600" aria-hidden="true">✦ </span>{m.mkt_nav_ai()}</a>
-					<a href={localePath(toLocale(data.locale), '/compare')} onclick={() => (mobileOpen = false)} class="rounded-lg px-3 py-2.5 font-medium text-tnb-ink hover:bg-tnb-mist">{m.mkt_nav_compare()}</a>
-					<a href={localePath(toLocale(data.locale), '/pricing')} onclick={() => (mobileOpen = false)} class="rounded-lg px-3 py-2.5 font-medium text-tnb-ink hover:bg-tnb-mist">{m.mkt_nav_pricing()}</a>
-				</div>
-				<p class="px-3 pb-1 pt-3 text-xs font-semibold uppercase tracking-wide text-tnb-ink-soft">{m.mkt_footer_resources()}</p>
-				<div class="flex flex-col gap-1 text-base">
-					<a href={localePath(toLocale(data.locale), '/docs')} onclick={() => (mobileOpen = false)} class="rounded-lg px-3 py-2.5 font-medium text-tnb-ink hover:bg-tnb-mist">{m.mkt_nav_docs()}</a>
-					<a href={localePath(loc, '/developers')} onclick={() => (mobileOpen = false)} class="rounded-lg px-3 py-2.5 font-medium text-tnb-ink hover:bg-tnb-mist">{m.mkt_nav_developers()}</a>
-					<a href="https://api.tonbab.com/docs" onclick={() => (mobileOpen = false)} class="rounded-lg px-3 py-2.5 font-medium text-tnb-ink hover:bg-tnb-mist">{m.mkt_footer_api_docs()} ↗</a>
-					<a href={localePath(toLocale(data.locale), '/faq')} onclick={() => (mobileOpen = false)} class="rounded-lg px-3 py-2.5 font-medium text-tnb-ink hover:bg-tnb-mist">{m.mkt_nav_faq()}</a>
-					<a href={localePath(toLocale(data.locale), '/blog')} onclick={() => (mobileOpen = false)} class="rounded-lg px-3 py-2.5 font-medium text-tnb-ink hover:bg-tnb-mist">{m.nav_blog()}</a>
-					<a href={localePath(toLocale(data.locale), '/story')} onclick={() => (mobileOpen = false)} class="rounded-lg px-3 py-2.5 font-medium text-tnb-ink hover:bg-tnb-mist">{m.story_nav()}</a>
-					<a href={localePath(loc, '/customers')} onclick={() => (mobileOpen = false)} class="rounded-lg px-3 py-2.5 font-medium text-tnb-ink hover:bg-tnb-mist">{m.mkt_nav_customers()}</a>
-					<a href={localePath(loc, '/migration')} onclick={() => (mobileOpen = false)} class="rounded-lg px-3 py-2.5 font-medium text-tnb-ink hover:bg-tnb-mist">{m.mkt_nav_migration()}</a>
-					{#each data.nav.primary as item (item.id)}
-						<a href={item.href} onclick={() => (mobileOpen = false)} class="rounded-lg px-3 py-2.5 font-medium text-tnb-ink hover:bg-tnb-mist">{item.label}</a>
+						<a href={localePath(loc, `/modules/${nm.key}`)} class="flex min-h-11 items-center rounded-lg px-3 text-[15px] font-medium text-tnb-ink hover:bg-tnb-mist">{nm.label()}</a>
 					{/each}
 				</div>
-				<div class="mt-3 flex items-center gap-3 border-t border-tnb-line pt-4">
+				{#each productLinks as pl (pl.href)}
+					<a href={localePath(loc, pl.href)} class="flex min-h-11 items-center rounded-lg px-3 font-medium text-tnb-ink hover:bg-tnb-mist">{#if pl.ai}<span class="mr-1 text-violet-600" aria-hidden="true">✦</span>{/if}{pl.label()}</a>
+				{/each}
+				{@render group(m.mkt_nav_industries())}
+				{#each industryList as ind (ind.slug)}
+					<a href={localePath(loc, `/industries/${ind.slug}`)} class="flex min-h-11 flex-col justify-center rounded-lg px-3 py-1.5 hover:bg-tnb-mist">
+						<span class="font-medium text-tnb-ink">{loc === 'th' ? ind.name.th : ind.name.en}</span>
+						<span class="text-[13px] leading-snug text-tnb-ink-soft">{loc === 'th' ? ind.line.th : ind.line.en}</span>
+					</a>
+				{/each}
+				<a href={localePath(loc, '/industries')} class="flex min-h-11 items-center gap-1 rounded-lg px-3 font-semibold text-tnb-blue hover:bg-tnb-mist">{m.mkt_nav_all_industries()}<ArrowRight class="h-4 w-4" aria-hidden="true" /></a>
+				<div class="mt-3 border-t border-tnb-line"></div>
+				<a href={localePath(loc, '/pricing')} class="flex min-h-11 items-center rounded-lg px-3 font-medium text-tnb-ink hover:bg-tnb-mist">{m.mkt_nav_pricing()}</a>
+				<a href={localePath(loc, '/customers')} class="flex min-h-11 items-center rounded-lg px-3 font-medium text-tnb-ink hover:bg-tnb-mist">{m.mkt_nav_customers()}</a>
+				{@render group(m.mkt_nav_resources())}
+				{#each resourceLinks as rl (rl.href)}
+					<a href={rl.external ? rl.href : localePath(loc, rl.href)} class="flex min-h-11 items-center rounded-lg px-3 font-medium text-tnb-ink hover:bg-tnb-mist">{rl.label()}{rl.external ? ' ↗' : ''}</a>
+				{/each}
+				<a href={brochureHref('main', loc)} download class="flex min-h-11 items-center gap-2 rounded-lg px-3 font-semibold text-tnb-blue hover:bg-tnb-mist"><FileDown class="h-4 w-4" aria-hidden="true" />{m.mkt_nav_brochure()}</a>
+				{#each data.nav.primary as item (item.id)}
+					<a href={item.href} class="flex min-h-11 items-center rounded-lg px-3 font-medium text-tnb-ink hover:bg-tnb-mist">{item.label}</a>
+				{/each}
+			</nav>
+			<div class="flex flex-col gap-3 border-t border-tnb-hair bg-tnb-paper px-4 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))]">
+				<div class="flex items-center justify-between gap-3">
 					<HeaderSearch locale={toLocale(data.locale)} />
 					{@render langToggle()}
-					<a href="https://app.tonbab.com" class="btn-ghost ml-auto">{m.mkt_login()}</a>
 				</div>
-			</nav>
-		{/if}
-	</header>
+				<div class="grid grid-cols-[1fr_1.4fr] gap-3">
+					<a href="https://app.tonbab.com" class="btn-ghost justify-center border border-tnb-line py-3">{m.mkt_login()}</a>
+					<a href="https://app.tonbab.com/signup" class="btn-primary justify-center py-3">{m.mkt_start_free()}</a>
+				</div>
+			</div>
+		</div>
+	{/if}
 
 	<main class="flex-1">
 		{@render children()}
@@ -307,6 +348,7 @@
 				<p class="text-sm font-medium text-tnb-ink-soft">{m.mkt_footer_company()}</p>
 				<ul class="mt-2 space-y-0.5">
 					<li><a href={localePath(loc, '/what-is-tonbab')} class="inline-block py-1 text-tnb-ink hover:underline">{m.mkt_nav_what_is()}</a></li>
+					<li><a href={localePath(loc, '/industries')} class="inline-block py-1 text-tnb-ink hover:underline">{m.mkt_nav_industries()}</a></li>
 					<li><a href={localePath(loc, '/features')} class="inline-block py-1 text-tnb-ink hover:underline">{m.mkt_nav_features()}</a></li>
 					<li><a href={localePath(loc, '/ai')} class="inline-block py-1 text-tnb-ink hover:underline">{m.mkt_nav_ai()}</a></li>
 					<li><a href={localePath(toLocale(data.locale), '/compare')} class="inline-block py-1 text-tnb-ink hover:underline">{m.mkt_nav_compare()}</a></li>
