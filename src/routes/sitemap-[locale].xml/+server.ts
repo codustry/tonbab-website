@@ -3,6 +3,7 @@ import { resolveOrigin } from "$lib/seo";
 import { ShopService } from "$plugins/shop/service";
 import { SUPPORTED_LOCALES } from "$lib/i18n";
 import { modulesContent } from "$lib/marketing/modules-data";
+import { industries as industryPages } from "$lib/marketing/industry-pages-data";
 import { features } from "$lib/marketing/features-data";
 import { vendorCompares } from "$lib/marketing/compare-vendors";
 import { SITE_UPDATED } from "$lib/seo/site";
@@ -56,6 +57,8 @@ export const GET: RequestHandler = async ({
     "",
     "/what-is-tonbab",
     "/modules",
+    "/industries",
+    ...industryPages.map((i) => `/industries/${i.slug}`),
     ...modulesContent.map((mc) => `/modules/${mc.key}`),
     "/features",
     ...features.map((f) => `/features/${f.key}`),

@@ -11,14 +11,14 @@
 </script>
 
 <section class="bg-tnb-wash">
-	<div class="container mx-auto px-4 py-16 text-center">
+	<div class="container mx-auto max-w-6xl px-4 py-16 text-center">
 		<h1 class="text-4xl font-bold tracking-tight text-tnb-blue-deep sm:text-5xl">{m.mods_title()}</h1>
 		<p class="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-tnb-ink-soft">{m.mods_lede()}</p>
 	</div>
 </section>
 
 <section class="bg-tnb-paper">
-	<div class="container mx-auto px-4 py-16">
+	<div class="container mx-auto max-w-6xl px-4 py-16">
 		<div class="grid gap-6 sm:grid-cols-2">
 			{#each modulesContent as mod (mod.key)}
 				{@const Icon = icons[mod.key]}
@@ -49,7 +49,7 @@
 </section>
 
 <section class="bg-tnb-ink">
-	<div class="container mx-auto px-4 py-16 text-center">
+	<div class="container mx-auto max-w-6xl px-4 py-16 text-center">
 		<h2 class="text-3xl font-bold tracking-tight text-white">{m.mod_cta_title()}</h2>
 		<p class="mx-auto mt-4 max-w-xl leading-relaxed text-white/70">{m.mod_cta_body()}</p>
 		<div class="mt-8 flex flex-wrap items-center justify-center gap-3">

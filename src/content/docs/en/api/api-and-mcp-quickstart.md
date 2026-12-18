@@ -1,9 +1,9 @@
 ---
 title: "Tonbab API and MCP AI Connector Quickstart"
-description: "Connect Tonbab to Claude, ChatGPT or Gemini CLI via MCP (219 tools, several companies in one connection), or your systems via REST API: keys, permissions, webhooks and limits."
+description: "Connect Tonbab to Claude, ChatGPT or Gemini CLI via MCP (275 tools, several companies in one connection), or your systems via REST API: keys, permissions, webhooks and limits."
 section: api
 order: 1
-updated: 2026-11-20
+updated: 2026-12-18
 ---
 
 Tonbab connects in two ways. The **AI connector (MCP)** lets assistants like Claude or ChatGPT read your company's data and prepare drafts and requests for a person to approve. The **REST API** is for your own systems and scripts. Every plan can use them; the Free plan is read-only.
@@ -42,7 +42,7 @@ Each connection acts as the person who connected it, within their role's permiss
 
 ### What the assistant can reach
 
-219 tools: 136 that read, 50 that create drafts, requests or records, and 33 for moving from a previous system. The writes cover drafts of purchase requests and orders, goods receipts, stock counts, adjustments and transfers, expense claims, quotations, invoices, supplier bills, journal vouchers, delivery notes, returns, trips, service acceptances and progress claims; leave requests; CRM updates; products and warehouses (create, edit, product photo); and a few records inside your own permissions (job hours, asset meter readings and problem reports, shipment tracking events, Docs pages, department allocation rules). A person still posts, issues or approves: nothing is posted or paid through the API. An area only shows up if the module is on and your role can open it.
+275 tools: 171 that read, 71 that create drafts, requests or records, and 33 for moving from a previous system. Reads now also cover members and loyalty (find a member by phone, points, claims, rewards, coupons), the shared chat inbox (chats and saved replies) and marketplace payouts. The writes cover drafts of purchase requests and orders, goods receipts, stock counts, adjustments and transfers, expense claims, quotations, invoices, supplier bills, journal vouchers, delivery notes, returns, trips, service acceptances and progress claims; leave requests; CRM updates; products and warehouses (create, edit, product photo); and a few records inside your own permissions (job hours, asset meter readings and problem reports, shipment tracking events, Docs pages, department allocation rules). Two kinds of write act only when you confirm: approving or rejecting a members' points claim, and replying to, assigning or closing a customer chat (only in chats the customer started). A person still posts, issues or approves: nothing is posted or paid through the API. An area only shows up if the module is on and your role can open it.
 
 - **Accounting and cost control**: sales summary, receivables and payables aging, profit and loss (also by department and by profit center, with spend not yet assigned to a department), balance sheet, trial balance, VAT report, general ledger, vouchers, invoices, bills, quotations, receipts and payments, chart of accounts, bank accounts (last 4 digits only), fixed assets and book value, VAT codes and withholding-tax rates, fiscal years and period locks, retention and advance balances, and the document trail from quotation to receipt
 - **Products and stock**: products, units of measure, stock levels, warehouses, movements, stock adjustments and their reason codes, transfers, lots, serials, stock valuation (only if you can see costs)

@@ -48,7 +48,7 @@
 
 	const canRead: Bi[] = [
 		{ en: 'Your approvals inbox — what is waiting for you to approve, how long it has waited, and a link to decide it in Tonbab', th: 'งานรออนุมัติ — มีอะไรรอคุณอนุมัติ รอมานานเท่าไหร่ พร้อมลิงก์ไปตัดสินใจใน Tonbab' },
-		{ en: 'Accounting and cost control — sales summary, receivables and payables aging, profit and loss (also by department and profit center), balance sheet, trial balance, ledger, invoices, bills, payments, retention balances', th: 'บัญชีและควบคุมต้นทุน — สรุปยอดขาย ลูกหนี้/เจ้าหนี้ตามอายุ กำไรขาดทุน (แยกตามแผนกและศูนย์กำไรได้) งบดุล งบทดลอง บัญชีแยกประเภท ใบแจ้งหนี้ บิลซื้อ รับ-จ่ายเงิน เงินประกันผลงานคงค้าง' },
+		{ en: 'Accounting and cost control — sales summary, receivables and payables aging, profit and loss (also by department and profit center), balance sheet, trial balance, ledger, invoices, bills, payments, retention balances, marketplace payouts', th: 'บัญชีและควบคุมต้นทุน — สรุปยอดขาย ลูกหนี้/เจ้าหนี้ตามอายุ กำไรขาดทุน (แยกตามแผนกและศูนย์กำไรได้) งบดุล งบทดลอง บัญชีแยกประเภท ใบแจ้งหนี้ บิลซื้อ รับ-จ่ายเงิน เงินประกันผลงานคงค้าง ยอดโอนจากมาร์เก็ตเพลส' },
 		{ en: 'Products and stock — levels, movements, lots, serials, valuation (cost-gated)', th: 'สินค้าและสต็อก — ยอดคงเหลือ ความเคลื่อนไหว ล็อต ซีเรียล มูลค่า (เฉพาะคนที่เห็นต้นทุน)' },
 		{ en: 'Purchasing and contracts — PRs, POs, goods receipts, import cost cards, service acceptances, progress claims', th: 'จัดซื้อและสัญญา — PR, PO, ใบรับสินค้า บัตรต้นทุนนำเข้า ใบตรวจรับงานบริการ ใบเบิกงวดงาน' },
 		{ en: 'Sales and logistics — orders, delivery notes, returns, shipments and tracking, trips', th: 'งานขายและการขนส่ง — ออเดอร์ ใบส่งของ การคืนสินค้า พัสดุและการติดตาม เที่ยววิ่ง' },
@@ -56,6 +56,8 @@
 		{ en: 'People — my leave balance, leave requests, expense claims, attendance, probation and offboarding checklists', th: 'บุคลากร — วันลาคงเหลือของฉัน ใบลา ใบเบิกค่าใช้จ่าย เวลาเข้า-ออกงาน ช่วงทดลองงาน และเช็กลิสต์การลาออก' },
 		{ en: 'Manufacturing and service — work orders, job controls with budget, cost and BOQ, BOMs, service jobs and schedule', th: 'การผลิตและงานบริการ — ใบสั่งผลิต Job Control พร้อมงบ ต้นทุน และ BOQ BOM งานซ่อมบริการและตารางงาน' },
 		{ en: 'Assets and fleet — asset register, due maintenance, expiring documents, meter readings, vehicles, fuel and toll cards', th: 'ทรัพย์สินและยานพาหนะ — ทะเบียนทรัพย์สิน งานบำรุงรักษาที่ถึงกำหนด เอกสารใกล้หมดอายุ เลขไมล์ รถ บัตรน้ำมันและทางด่วน' },
+		{ en: 'Members and loyalty — find a member by phone, points and their history, points claims, rewards, coupons', th: 'สมาชิกและแต้มสะสม — ค้นสมาชิกจากเบอร์โทร แต้มและประวัติแต้ม คำขอแต้ม ของรางวัล คูปอง' },
+		{ en: 'Shared chat inbox — customer chats from LINE, Facebook, Instagram and online shops, and saved replies', th: 'กล่องแชทรวมของทีม — แชทลูกค้าจาก LINE, Facebook, Instagram และร้านออนไลน์ และข้อความตอบกลับที่บันทึกไว้' },
 		{ en: 'Docs — search pages, read database rows', th: 'Docs — ค้นหน้าเอกสาร อ่านแถวในฐานข้อมูล' },
 		{ en: 'Lookups — company members, CRM pipelines and stages, units of measure, VAT and withholding-tax rates', th: 'ข้อมูลอ้างอิง — สมาชิกในบริษัท ไปป์ไลน์และขั้นตอนการขาย หน่วยนับ อัตรา VAT และภาษีหัก ณ ที่จ่าย' }
 	];
@@ -68,7 +70,9 @@
 		{ en: 'A leave request for yourself — your approver decides', th: 'ใบลาของตัวเอง — ผู้อนุมัติเป็นคนตัดสิน' },
 		{ en: 'A CRM lead, deal, activity or work update', th: 'ลีด ดีล กิจกรรม หรืออัปเดตงานใน CRM' },
 		{ en: 'Moving a deal you are responsible for to the next stage, or closing it won or lost', th: 'ย้ายขั้นตอนดีลที่คุณดูแล หรือปิดดีลเป็นได้หรือแพ้' },
-		{ en: 'A customer or vendor record', th: 'ข้อมูลลูกค้าหรือผู้ขาย' }
+		{ en: 'A customer or vendor record', th: 'ข้อมูลลูกค้าหรือผู้ขาย' },
+		{ en: 'Approve or reject a members’ points claim — only when you confirm', th: 'อนุมัติหรือปฏิเสธคำขอแต้มของสมาชิก — เมื่อคุณยืนยันเท่านั้น' },
+		{ en: 'Reply to, assign or close a customer chat — only when you confirm, and only in chats the customer started', th: 'ตอบ มอบหมาย หรือปิดแชทลูกค้า — เมื่อคุณยืนยันเท่านั้น และเฉพาะแชทที่ลูกค้าทักมาก่อน' }
 	];
 	const guards: { icon: typeof Bot; title: Bi; body: Bi }[] = [
 		{
@@ -259,7 +263,7 @@
 				</ul>
 			</div>
 			<div class="rounded-2xl bg-tnb-paper p-6">
-				<h3 class="flex items-center gap-2 font-semibold text-tnb-ink"><FilePen class="h-4 w-4 text-tnb-ink-soft" aria-hidden="true" />{t({ en: 'What it can create — drafts and requests', th: 'สร้างอะไรได้บ้าง — ฉบับร่างและคำขอ' })}</h3>
+				<h3 class="flex items-center gap-2 font-semibold text-tnb-ink"><FilePen class="h-4 w-4 text-tnb-ink-soft" aria-hidden="true" />{t({ en: 'What it can create or do — drafts, requests, and actions you confirm', th: 'สร้างหรือทำอะไรได้บ้าง — ฉบับร่าง คำขอ และงานที่คุณยืนยัน' })}</h3>
 				<ul class="mt-3 space-y-2">
 					{#each canDraft as r (r.en)}
 						<li class="flex gap-2.5 text-[15px] leading-snug text-tnb-ink"><Check class="mt-0.5 h-4 w-4 shrink-0 text-tnb-ink-soft" aria-hidden="true" />{t(r)}</li>

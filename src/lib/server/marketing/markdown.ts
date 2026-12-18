@@ -212,12 +212,12 @@ export function aiMd(l: Locale): string {
       `\n\n${th ? "งาน AI ส่วนใหญ่ใช้ 1 เครดิต งานที่หนักกว่าใช้มากกว่านั้น สแกนใบเสร็จ 1 เครดิต AI Count 1–2 เครดิตต่อรูป" : "Most AI actions use 1 credit, heavier ones more: receipt scan 1, AI Count 1–2 per photo."} ${url(l, "/pricing")}`,
     `## ${th ? "ใช้ Tonbab ผ่าน AI ที่คุณใช้อยู่ (ทางเลือกเสริม)" : "Use Tonbab from the AI you already use (optional)"}`,
     th
-      ? `MCP server ของ Tonbab: ${MCP_URL} เข้าสู่ระบบด้วย OAuth เลือกบริษัทหลักและติ๊กบริษัทอื่นที่ให้ใช้ได้ พร้อมเลือกสิทธิ์เอง ทุกเครื่องมือรับอาร์กิวเมนต์ company และตรวจสิทธิ์ใหม่ตามบทบาทของคุณในบริษัทนั้นทุกครั้ง ผู้ช่วยเห็นเท่าที่คุณมีสิทธิ์เห็น สร้างได้แค่ฉบับร่าง คำขอที่คนอนุมัติ หรืองาน CRM ของคุณเอง ไม่มีการอนุมัติ ลงบัญชี หรือจ่ายเงินให้ ทุกการเขียนส่งซ้ำได้โดยบันทึกเพียงครั้งเดียว ไม่ใช้เครดิต AI ของ Tonbab การดึงข้อมูลนับตามโควตา API ของแพ็กเกจ แพ็กเกจฟรีอ่านได้อย่างเดียว`
-      : `Tonbab's MCP server: ${MCP_URL}. Sign in with OAuth, pick your default company, tick any other companies it may use, and choose permissions. Every tool takes a company argument and is re-checked against your role in that company on every call. The assistant sees only what you're allowed to see and creates only drafts, requests a person approves, or your own CRM work; nothing is approved, posted or paid, and every write is safe to retry (saved once). It doesn't use Tonbab AI credits; data calls count toward the plan's API quota. Free is read-only.`,
+      ? `MCP server ของ Tonbab: ${MCP_URL} เข้าสู่ระบบด้วย OAuth เลือกบริษัทหลักและติ๊กบริษัทอื่นที่ให้ใช้ได้ พร้อมเลือกสิทธิ์เอง ทุกเครื่องมือรับอาร์กิวเมนต์ company และตรวจสิทธิ์ใหม่ตามบทบาทของคุณในบริษัทนั้นทุกครั้ง ผู้ช่วยเห็นเท่าที่คุณมีสิทธิ์เห็น สร้างได้แค่ฉบับร่าง คำขอที่คนอนุมัติ หรืองาน CRM ของคุณเอง ตัดสินคำขอแต้มสมาชิกและตอบแชทลูกค้าได้เฉพาะเมื่อคุณยืนยัน ไม่มีการอนุมัติเอกสาร ลงบัญชี หรือจ่ายเงินให้ ทุกการเขียนส่งซ้ำได้โดยบันทึกเพียงครั้งเดียว ไม่ใช้เครดิต AI ของ Tonbab การดึงข้อมูลนับตามโควตา API ของแพ็กเกจ แพ็กเกจฟรีอ่านได้อย่างเดียว`
+      : `Tonbab's MCP server: ${MCP_URL}. Sign in with OAuth, pick your default company, tick any other companies it may use, and choose permissions. Every tool takes a company argument and is re-checked against your role in that company on every call. The assistant sees only what you're allowed to see and creates only drafts, requests a person approves, or your own CRM work; it decides a members' points claim or answers a customer chat only when you confirm; no document is approved, posted or paid, and every write is safe to retry (saved once). It doesn't use Tonbab AI credits; data calls count toward the plan's API quota. Free is read-only.`,
     `### ${th ? "เข้าถึงอะไรได้บ้าง" : "What it can reach"}`,
     (th
-      ? `${MCP_TOOL_TOTAL} เครื่องมือ: อ่านข้อมูล ${MCP_READ_TOTAL} ตัว สร้างฉบับร่างหรือคำขอ ${MCP_WRITE_TOTAL} ตัว (รวมอัปเดต CRM เพิ่มหรือแก้ไขสินค้าและคลัง และบันทึกงาน ทรัพย์สิน และ Docs) และย้ายข้อมูลจากระบบเดิม ${MCP_MIGRATION_TOTAL} ตัว`
-      : `${MCP_TOOL_TOTAL} tools: ${MCP_READ_TOTAL} that read, ${MCP_WRITE_TOTAL} that create drafts or requests (plus CRM updates, new or edited products and warehouses, and job, asset and Docs records), and ${MCP_MIGRATION_TOTAL} for moving from your previous system.`) +
+      ? `${MCP_TOOL_TOTAL} เครื่องมือ: อ่านข้อมูล ${MCP_READ_TOTAL} ตัว สร้างฉบับร่างหรือคำขอ ${MCP_WRITE_TOTAL} ตัว (รวมอัปเดต CRM เพิ่มหรือแก้ไขสินค้าและคลัง บันทึกงาน ทรัพย์สิน และ Docs ตัดสินคำขอแต้มสมาชิก และตอบ มอบหมาย หรือปิดแชทลูกค้าเมื่อคุณยืนยัน) และย้ายข้อมูลจากระบบเดิม ${MCP_MIGRATION_TOTAL} ตัว`
+      : `${MCP_TOOL_TOTAL} tools: ${MCP_READ_TOTAL} that read, ${MCP_WRITE_TOTAL} that create drafts or requests (plus CRM updates, new or edited products and warehouses, job, asset and Docs records, deciding members' points claims, and replying to, assigning or closing customer chats when you confirm), and ${MCP_MIGRATION_TOTAL} for moving from your previous system.`) +
       "\n\n" +
       mcpCoverage
         .map(
@@ -266,7 +266,7 @@ export function connectClaudeMd(l: Locale): string {
           g.prompts
             .map(
               (p) =>
-                `- “${tr(p.prompt, l)}” → ${p.tools.map((x) => `\`${x}\``).join(", ")}${p.draft ? (th ? " (ฉบับร่าง)" : " (draft)") : ""}${p.request ? (th ? " (คำขอให้อนุมัติ)" : " (request for approval)") : ""}`,
+                `- “${tr(p.prompt, l)}” → ${p.tools.map((x) => `\`${x}\``).join(", ")}${p.draft ? (th ? " (ฉบับร่าง)" : " (draft)") : ""}${p.request ? (th ? " (คำขอให้อนุมัติ)" : " (request for approval)") : ""}${p.confirm ? (th ? " (ทำเมื่อคุณยืนยัน)" : " (only after you confirm)") : ""}`,
             )
             .join("\n"),
       )
@@ -325,9 +325,9 @@ ${modulesContent.map((m) => link("en", `/modules/${m.key}`, m.name.en, m.tagline
 
 ## Features
 ${features.map((f) => link("en", `/features/${f.key}`, f.keyword.en, f.lede.en)).join("\n")}
-${link("en", "/ai", "AI in Tonbab", "Tonbab AI built in (receipt scan, AI Count), included through monthly AI credits; connect Claude, ChatGPT or Gemini CLI over MCP (219 tools incl. accounting and department profit and loss, stock, import costs, contracts, assets and fleet, approvals inbox, CRM pipeline, multi-company; drafts and requests only)")}
+${link("en", "/ai", "AI in Tonbab", "Tonbab AI built in (receipt scan, AI Count), included through monthly AI credits; connect Claude, ChatGPT or Gemini CLI over MCP (${MCP_TOOL_TOTAL} tools incl. accounting and department profit and loss, marketplace payouts, stock, import costs, contracts, assets and fleet, approvals inbox, CRM pipeline, members and loyalty, the shared chat inbox, multi-company; drafts and requests, chat replies only when you confirm)")}
 ${link("en", "/connect/claude", "Connect Tonbab to Claude", "add Tonbab to Claude (Connectors Directory or custom connector), example questions per module, permissions, drafts and requests only, revoke any time")}
-${link("en", "/developers", "API and MCP", "REST API, signed webhooks and an MCP server (219 tools: 136 reads, 50 that create drafts, requests or records, 33 for moving from a previous system; safe retries; writes include products, warehouses and drafts of quotations, invoices, bills, journal vouchers, purchase orders, goods receipts, stock transfers, delivery notes and more) for Claude, ChatGPT, Gemini CLI and other MCP clients; one connection can cover several companies, each permission-checked")}
+${link("en", "/developers", "API and MCP", "REST API, signed webhooks and an MCP server (${MCP_TOOL_TOTAL} tools: ${MCP_READ_TOTAL} reads, ${MCP_WRITE_TOTAL} that create drafts, requests or records, ${MCP_MIGRATION_TOTAL} for moving from a previous system; safe retries; writes include products, warehouses and drafts of quotations, invoices, bills, journal vouchers, purchase orders, goods receipts, stock transfers, delivery notes and more) for Claude, ChatGPT, Gemini CLI and other MCP clients; one connection can cover several companies, each permission-checked")}
 ${link("en", "/migration", "Data migration", "from FlowAccount, PEAK, Express, Xero, QuickBooks and others via Excel")}
 
 ## Help docs

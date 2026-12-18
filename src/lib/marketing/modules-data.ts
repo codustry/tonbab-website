@@ -499,8 +499,8 @@ export const modulesContent: ModuleContent[] = [
         th: "ธุรกิจรับทำตามสั่งหรือรายโปรเจกต์ ที่เสนอราคางานแล้วต้องรู้ว่างานนั้นกำไรหรือขาดทุน",
       },
       {
-        en: "Teams graduating from spreadsheets who want approvals and traceability without SAP-scale pain.",
-        th: "ทีมที่โตเกินสเปรดชีต อยากได้การอนุมัติและการตรวจสอบย้อนกลับ โดยไม่ต้องเจ็บตัวระดับ SAP",
+        en: "Teams graduating from spreadsheets who want approvals and traceability without the cost and setup of a big-enterprise ERP.",
+        th: "ทีมที่โตเกินสเปรดชีต อยากได้การอนุมัติและการตรวจสอบย้อนกลับ โดยไม่ต้องลงทุนและตั้งค่าแบบ ERP องค์กรใหญ่",
       },
     ],
     faq: [

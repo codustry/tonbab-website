@@ -36,9 +36,11 @@
  *   - Tools = the operation registry (ops-read.ts / ops-read-more.ts /
  *     ops-write.ts / ops-phase1.ts / ops-phase2.ts / ops-sales.ts /
  *     ops-migration.ts and the ops-*.ts files listed in executor.ts OPS):
- *     219 tools = 136 reads + 50 writes + 33 migration writes (recounted
- *     2026-11-29 by running OPS on codustry/tonbab main after #1731; was 107
- *     = 70 + 21 + 16 on 2026-11-21). Writes
+ *     275 tools = 171 reads + 71 writes + 33 migration writes (recounted
+ *     2026-12-18 by running OPS on codustry/tonbab main @ 39bfa9385, after
+ *     #2149 added members, loyalty, chat inbox, lead campaigns and
+ *     marketplace payouts; was 219 = 136 + 50 + 33 on 2026-11-29 and 107 =
+ *     70 + 21 + 16 on 2026-11-21). Writes
  *     create drafts (PR, stock count, expense claim, quotation, stock
  *     adjustment, stock transfer, delivery note), requests a person approves
  *     (leave), CRM records / updates within the person's CRM scope (company,
@@ -228,11 +230,11 @@ export const aiSafety: { key: string; title: Bi; body: Bi }[] = [
   },
 ];
 
-/** Real counts from the registry (see header): 136 reads + 50 writes + 33 migration writes = 219. */
-export const MCP_TOOL_TOTAL = 219;
-export const MCP_READ_TOTAL = 136;
+/** Real counts from the registry (see header): 171 reads + 71 writes + 33 migration writes = 275. */
+export const MCP_TOOL_TOTAL = 275;
+export const MCP_READ_TOTAL = 171;
 /** Everyday writes: drafts, requests a person approves, records inside a person's own scope. */
-export const MCP_WRITE_TOTAL = 50;
+export const MCP_WRITE_TOTAL = 71;
 /** Writes that move history from the previous system, inside a migration job a person opens. */
 export const MCP_MIGRATION_TOTAL = 33;
 
@@ -243,7 +245,7 @@ export const MCP_MIGRATION_TOTAL = 33;
  * Commerce joins "sales", Parties joins "crm", Products joins "stock",
  * Documents (document flow) joins "accounting", Import issues joins
  * "migration", Workshop joins "make-service", vehicle tools (Logistics tag)
- * join "assets-fleet".
+ * join "assets-fleet". Members and Chat are their own areas.
  */
 export const mcpCoverage: {
   key: string;
@@ -256,14 +258,14 @@ export const mcpCoverage: {
     key: "accounting",
     area: { th: "บัญชีและควบคุมต้นทุน", en: "Accounting and cost control" },
     reads: {
-      th: "สรุปยอดขาย ลูกหนี้และเจ้าหนี้ค้างชำระตามอายุ กำไรขาดทุน งบทดลอง งบดุล รายงาน VAT บัญชีแยกประเภท ใบสำคัญ ใบแจ้งหนี้ บิลซื้อ ใบเสนอราคา รับ-จ่ายเงิน ผังบัญชี บัญชีธนาคาร (แสดงเลข 4 ตัวท้าย) สินทรัพย์ถาวรและมูลค่าตามบัญชี รหัส VAT และอัตราภาษีหัก ณ ที่จ่าย ปีบัญชีและสถานะการล็อกงวด เงินประกันผลงานคงค้าง เส้นทางเอกสารตั้งแต่ใบเสนอราคาถึงใบเสร็จ และกำไรขาดทุนแยกตามแผนกและศูนย์กำไร พร้อมรายการที่ยังไม่ได้ระบุแผนก",
-      en: "Sales summary, receivables and payables aging, profit and loss, trial balance, balance sheet, VAT report, general ledger, vouchers, invoices, bills, quotations, receipts and payments, chart of accounts, bank accounts (last 4 digits only), fixed assets and book value, VAT codes and withholding-tax rates, fiscal years and period locks, retention balances, the document trail from quotation to receipt, and profit and loss by department and by profit center, with spend not yet assigned to a department",
+      th: "สรุปยอดขาย ลูกหนี้และเจ้าหนี้ค้างชำระตามอายุ กำไรขาดทุน งบทดลอง งบดุล รายงาน VAT บัญชีแยกประเภท ใบสำคัญ ใบแจ้งหนี้ บิลซื้อ ใบเสนอราคา รับ-จ่ายเงิน ผังบัญชี บัญชีธนาคาร (แสดงเลข 4 ตัวท้าย) สินทรัพย์ถาวรและมูลค่าตามบัญชี รหัส VAT และอัตราภาษีหัก ณ ที่จ่าย ปีบัญชีและสถานะการล็อกงวด เงินประกันผลงานคงค้าง เส้นทางเอกสารตั้งแต่ใบเสนอราคาถึงใบเสร็จ และกำไรขาดทุนแยกตามแผนกและศูนย์กำไร พร้อมรายการที่ยังไม่ได้ระบุแผนก และยอดโอนจากมาร์เก็ตเพลส (ยอดขาย ค่าธรรมเนียม และยอดที่ได้รับจริง)",
+      en: "Sales summary, receivables and payables aging, profit and loss, trial balance, balance sheet, VAT report, general ledger, vouchers, invoices, bills, quotations, receipts and payments, chart of accounts, bank accounts (last 4 digits only), fixed assets and book value, VAT codes and withholding-tax rates, fiscal years and period locks, retention balances, the document trail from quotation to receipt, profit and loss by department and by profit center, with spend not yet assigned to a department, and marketplace payouts (sales, fees and what actually arrived)",
     },
     writes: {
       th: "ฉบับร่างใบเสนอราคา ใบแจ้งหนี้ บิลซื้อ และใบสำคัญรายวัน (คนตรวจและลงบัญชีเอง) และบันทึกกฎจัดสรรค่าใช้จ่ายเข้าแผนก",
       en: "Draft quotations, invoices, bills and journal vouchers (a person reviews and posts them); save a cost-center allocation rule",
     },
-    tools: 38,
+    tools: 42,
   },
   {
     key: "stock",
@@ -276,7 +278,7 @@ export const mcpCoverage: {
       th: "เพิ่มและแก้ไขสินค้า (พร้อมรูปสินค้า) และคลัง ฉบับร่างใบตรวจนับ ใบปรับยอด และใบโอนย้ายสต็อก (คนกดบันทึกเอง)",
       en: "Add and edit products (with a product photo) and warehouses; draft stock counts, stock adjustments and stock transfers (a person posts them)",
     },
-    tools: 20,
+    tools: 26,
   },
   {
     key: "procurement",
@@ -289,7 +291,7 @@ export const mcpCoverage: {
       th: "ฉบับร่างใบขอซื้อ ใบสั่งซื้อ ใบรับสินค้า ใบตรวจรับงานบริการ และใบเบิกงวดงาน แก้ใบขอซื้อ และแนบไฟล์เข้ากับเอกสารที่คุณแก้ไขได้ (คนอนุมัติและบันทึกเอง)",
       en: "Draft purchase requests, purchase orders, goods receipts, service acceptances and progress claims; edit a purchase request; attach a file to a record you can edit (a person approves and posts)",
     },
-    tools: 19,
+    tools: 32,
   },
   {
     key: "sales",
@@ -321,14 +323,14 @@ export const mcpCoverage: {
     key: "crm",
     area: { th: "ลูกค้า ผู้ขาย และ CRM", en: "Customers, vendors and CRM" },
     reads: {
-      th: "บริษัทคู่ค้าและสาขา ผู้ติดต่อ ลีด ดีล ไปป์ไลน์และขั้นตอนการขาย กิจกรรม ประกาศประมูลภาครัฐ (e-GP) และรายงานไปป์ไลน์ ทั้งมูลค่าดีลที่เปิดอยู่ ยอดคาดการณ์ อัตราปิดการขาย และเหตุผลที่แพ้ดีล (ดีลและลีดเห็นตามสายงานเหมือนในแอป)",
-      en: "Companies and their branches, contacts, leads, deals, pipelines and stages, activities, public-tender notices (e-GP), and the pipeline report: open value, forecast, win rate and lost reasons (deals and leads follow your reporting line, like the app)",
+      th: "บริษัทคู่ค้าและสาขา ผู้ติดต่อ ลีด ดีล ไปป์ไลน์และขั้นตอนการขาย กิจกรรม แคมเปญหาลีด ประกาศประมูลภาครัฐ (e-GP) และรายงานไปป์ไลน์ ทั้งมูลค่าดีลที่เปิดอยู่ ยอดคาดการณ์ อัตราปิดการขาย และเหตุผลที่แพ้ดีล (ดีลและลีดเห็นตามสายงานเหมือนในแอป)",
+      en: "Companies and their branches, contacts, leads, deals, pipelines and stages, activities, lead campaigns, public-tender notices (e-GP), and the pipeline report: open value, forecast, win rate and lost reasons (deals and leads follow your reporting line, like the app)",
     },
     writes: {
       th: "ลูกค้า/ผู้ขาย ลีด ดีล กิจกรรม อัปเดตงาน ย้ายขั้นตอนหรือปิดดีลที่คุณดูแลเป็นได้หรือแพ้",
       en: "Customer/vendor, lead, deal, activity, work update; move a deal you're responsible for to another stage, or close it won or lost",
     },
-    tools: 18,
+    tools: 31,
   },
   {
     key: "people",
@@ -354,7 +356,7 @@ export const mcpCoverage: {
       th: "บันทึกชั่วโมงทำงานของตัวเองในงาน (ผู้จัดการงานอนุมัติ) บันทึกความคืบหน้า แก้ฉบับร่าง BOQ และงวดวางบิล สร้างและแก้ไขงานซ่อมบริการ (พร้อมรูป)",
       en: "Log your own hours on a job (the job's manager approves), record job progress, edit the draft BOQ and billing milestones, create and update service jobs (with photos)",
     },
-    tools: 22,
+    tools: 23,
   },
   {
     key: "assets-fleet",
@@ -367,7 +369,7 @@ export const mcpCoverage: {
       th: "แจ้งปัญหาของทรัพย์สิน และบันทึกเลขไมล์หรือชั่วโมงใช้งาน",
       en: "Report an asset problem; add a meter reading",
     },
-    tools: 13,
+    tools: 16,
   },
   {
     key: "docs",
@@ -391,6 +393,32 @@ export const mcpCoverage: {
     reads: {
       th: "งานที่รอคุณอนุมัติ (ใบขอซื้อ ใบเบิกค่าใช้จ่าย ใบลา โอที และอื่น ๆ) รอนานสุดกี่วันพร้อมลิงก์ไปตัดสินใจใน Tonbab ฉันเป็นใคร บริษัทที่เชื่อมไว้และบทบาทในแต่ละบริษัท สมาชิกในบริษัท (ให้ผู้ช่วยเรียกชื่อคนได้ถูก) ประกาศของบริษัท เหตุการณ์ล่าสุด",
       en: "What's waiting for your approval (purchase requests, expense claims, leave, overtime and more), how long the oldest has waited and a link to decide it in Tonbab; who am I, the companies connected and your role in each, company members (so the assistant can name people), company announcements, recent events",
+    },
+    tools: 6,
+  },
+  {
+    key: "members",
+    area: { th: "สมาชิกและแต้มสะสม", en: "Members and loyalty" },
+    reads: {
+      th: "ค้นหาสมาชิกจากเบอร์โทร แต้มคงเหลือและประวัติแต้ม คำขอแต้มที่รอตรวจ ของรางวัล คูปอง แคมเปญการตลาด และฟอร์มกับคำตอบที่ส่งเข้ามา",
+      en: "Find a member by phone, points balance and history, points claims waiting for review, rewards, coupons, marketing campaigns, and forms with their submissions",
+    },
+    writes: {
+      th: "อนุมัติหรือปฏิเสธคำขอแต้ม",
+      en: "Approve or reject a points claim",
+    },
+    tools: 10,
+  },
+  {
+    key: "chat",
+    area: { th: "กล่องแชทรวมของทีม", en: "Shared chat inbox" },
+    reads: {
+      th: "แชทลูกค้าจาก LINE, Facebook, Instagram และร้านออนไลน์ ข้อความในแต่ละแชท และข้อความตอบกลับที่บันทึกไว้",
+      en: "Customer chats from LINE, Facebook, Instagram and online shops, the messages in each chat, and saved replies",
+    },
+    writes: {
+      th: "ตอบแชท มอบหมายแชทให้คนในทีม และปิดแชท เฉพาะเมื่อคุณยืนยัน และตอบได้เฉพาะแชทที่ลูกค้าทักมาก่อน",
+      en: "Reply, assign a chat to a teammate and close it — only when you confirm, and only in chats the customer started",
     },
     tools: 6,
   },
