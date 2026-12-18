@@ -24,6 +24,8 @@
 	import FeatureVisual from '$lib/components/www/FeatureVisual.svelte';
 	import { assistants, builtInLive } from '$lib/marketing/ai-data';
 	import AssistantMark from '$lib/components/www/AssistantMark.svelte';
+	import BrochureButton from '$lib/components/www/BrochureButton.svelte';
+	import { industries as industryList } from '$lib/marketing/industry-pages-data';
 
 	let { data } = $props();
 	const locale = $derived.by(() => toLocale(data.locale));
@@ -199,7 +201,7 @@
 <section class="hero relative overflow-hidden bg-tnb-paper">
 	<div aria-hidden="true" class="blueprint pointer-events-none absolute inset-0"></div>
 	<div aria-hidden="true" class="hero-glow pointer-events-none absolute inset-0"></div>
-	<div class="relative container mx-auto grid items-center gap-12 px-4 pt-12 pb-16 sm:pt-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] lg:gap-10 lg:pb-24">
+	<div class="relative container mx-auto max-w-6xl grid items-center gap-12 px-4 pt-12 pb-16 sm:pt-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] lg:gap-10 lg:pb-24">
 		<div class="text-center lg:text-left">
 			<p class="mb-5 inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-1.5 text-sm font-medium text-tnb-ink-soft shadow-sm ring-1 ring-tnb-line">
 				<span class="flex gap-0.5" aria-hidden="true">
@@ -221,6 +223,7 @@
 				<a href="https://app.tonbab.com/signup" class="btn-amber px-7 py-3.5 text-base">{m.mkt_start_free()}<ArrowRight class="h-4 w-4" aria-hidden="true" /></a>
 				<a href="#tour" class="btn-soft px-6 py-3.5 text-base"><Play class="h-4 w-4" aria-hidden="true" />{t({ en: 'See the real screens', th: 'ดูหน้าจอจริง' })}</a>
 			</div>
+			<div class="mt-4 flex justify-center lg:justify-start"><BrochureButton slug="main" {locale} /></div>
 			<ul class="mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm text-tnb-ink-soft lg:justify-start">
 				{#each trust as tr (tr)}
 					<li class="inline-flex items-center gap-1.5"><Check class="h-4 w-4 text-emerald-600" aria-hidden="true" />{tr()}</li>
@@ -260,7 +263,7 @@
 
 <!-- ───────────────────── Module strip: what runs in one app ───────────────────── -->
 <section class="border-y border-tnb-hair bg-white" aria-labelledby="strip-title">
-	<div class="container mx-auto px-4 py-10">
+	<div class="container mx-auto max-w-6xl px-4 py-10">
 		<h2 id="strip-title" class="text-center text-sm font-semibold text-tnb-ink-soft">{t({ en: 'Seven modules, one database — switch on what you need', th: '7 ระบบ ข้อมูลชุดเดียว เลือกเปิดเฉพาะที่ใช้' })}</h2>
 		<ul class="no-scrollbar -mx-4 mt-6 flex snap-x gap-3 overflow-x-auto px-4 pb-2 lg:mx-0 lg:grid lg:grid-cols-7 lg:overflow-visible lg:px-0">
 			{#each suiteModules as sm (sm.key)}
@@ -280,7 +283,7 @@
 
 <!-- ───────────────────── Product tour: real screens, three points each ───────────────────── -->
 <section id="tour" class="scroll-mt-20 bg-tnb-mist" aria-labelledby="tour-title">
-	<div class="container mx-auto px-4 py-20">
+	<div class="container mx-auto max-w-6xl px-4 py-20">
 		<h2 id="tour-title" class="section-title">{t({ en: 'See it before you sign up', th: 'ดูหน้าจอจริง ก่อนสมัคร' })}</h2>
 		<p class="section-lede">{t({ en: 'Real screens from a demo shop. Pick one.', th: 'หน้าจอจริงจากร้านตัวอย่าง เลือกดูได้เลย' })}</p>
 		<div role="tablist" aria-label={t({ en: 'Product tour', th: 'ทัวร์หน้าจอ' })} class="no-scrollbar -mx-4 mt-10 flex gap-2 overflow-x-auto px-4 pb-1 sm:justify-center">
@@ -335,7 +338,7 @@
 
 <!-- ───────────────────── Real numbers ───────────────────── -->
 <section class="bg-tnb-mist">
-	<div class="container mx-auto px-4 pt-4 pb-16">
+	<div class="container mx-auto max-w-6xl px-4 pt-4 pb-16">
 		<div class="grid grid-cols-2 gap-8 text-center sm:grid-cols-4">
 			{#each realStats as s (s.value)}
 				<div>
@@ -434,7 +437,7 @@
 
 <!-- ───────────────────── One platform: every app ───────────────────── -->
 <section id="apps" class="scroll-mt-20 bg-tnb-mist" aria-labelledby="apps-title">
-	<div class="container mx-auto px-4 py-20">
+	<div class="container mx-auto max-w-6xl px-4 py-20">
 		<h2 id="apps-title" class="section-title">{t({ en: 'One platform. Every app your business runs on.', th: 'แพลตฟอร์มเดียว ครบทุกแอปที่ธุรกิจต้องใช้' })}</h2>
 		<p class="section-lede">{t({ en: 'Turn modules on as you grow. They share one customer list, one product catalogue and one stock ledger.', th: 'เปิดโมดูลเพิ่มได้ตามการเติบโต ทุกโมดูลใช้รายชื่อลูกค้า แคตตาล็อกสินค้า และบัญชีสต็อกชุดเดียวกัน' })}</p>
 
@@ -474,7 +477,7 @@
 
 <!-- ───────────────────── Connected loop ───────────────────── -->
 <section class="bg-white">
-	<div class="container mx-auto px-4 py-20">
+	<div class="container mx-auto max-w-6xl px-4 py-20">
 		<h2 class="section-title">{t({ en: 'Follow one order through the whole business', th: 'ตามออเดอร์หนึ่งใบผ่านทั้งธุรกิจ' })}</h2>
 		<p class="section-lede">{t({ en: 'Because every module shares one database, each step picks up where the last one left off.', th: 'เพราะทุกโมดูลใช้ฐานข้อมูลเดียวกัน ทุกขั้นตอนจึงรับช่วงต่อจากขั้นก่อนหน้าได้ทันที' })}</p>
 
@@ -527,7 +530,7 @@
 
 <!-- ───────────────────── Thai-first — ink band ───────────────────── -->
 <section class="bg-tnb-ink">
-	<div class="container mx-auto px-4 py-20">
+	<div class="container mx-auto max-w-6xl px-4 py-20">
 		<p class="text-center text-sm font-semibold tracking-wider text-tnb-amber uppercase">{t({ en: 'Made in Thailand, for Thailand', th: 'สร้างในไทย เพื่อธุรกิจไทย' })}</p>
 		<h2 class="mt-3 text-center text-3xl font-bold tracking-tight text-balance text-white sm:text-4xl">{t({ en: 'Built for how Thai businesses actually work', th: 'ออกแบบตามวิธีทำงานจริงของธุรกิจไทย' })}</h2>
 		<div class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -545,7 +548,7 @@
 
 <!-- ───────────────────── Standout features ───────────────────── -->
 <section class="bg-tnb-mist">
-	<div class="container mx-auto px-4 py-20">
+	<div class="container mx-auto max-w-6xl px-4 py-20">
 		<h2 class="section-title">{t({ en: 'What other systems leave out', th: 'สิ่งที่ระบบทั่วไปไม่มี' })}</h2>
 		<p class="section-lede">{t({ en: 'Each one has its own page with the real status — live, in development or coming soon.', th: 'แต่ละเรื่องมีหน้าอธิบายพร้อมสถานะตามจริง — ใช้งานได้ กำลังพัฒนา หรือเร็ว ๆ นี้' })}</p>
 		<ul class="mt-12 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
@@ -565,7 +568,7 @@
 
 <!-- ───────────────────── Kiosks & mobile ───────────────────── -->
 <section class="overflow-hidden bg-white">
-	<div class="container mx-auto grid items-center gap-14 px-4 py-20 lg:grid-cols-2">
+	<div class="container mx-auto max-w-6xl grid items-center gap-14 px-4 py-20 lg:grid-cols-2">
 		<div>
 			<p class="text-sm font-semibold tracking-wider text-tnb-blue uppercase">{t({ en: 'On the floor, not just the office', th: 'ใช้ได้ถึงหน้างาน ไม่ใช่แค่ในออฟฟิศ' })}</p>
 			<h2 class="mt-3 text-3xl font-bold tracking-tight text-tnb-ink sm:text-4xl">{t({ en: 'Kiosk apps for every station', th: 'แอปคีออสก์สำหรับทุกสถานี' })}</h2>
@@ -631,15 +634,32 @@
 	</div>
 </section>
 
+<!-- ───────────────────── Industries ───────────────────── -->
+<section class="bg-tnb-paper">
+	<div class="container mx-auto max-w-6xl px-4 py-16">
+		<h2 class="text-2xl font-bold tracking-tight text-tnb-ink sm:text-3xl">{m.mkt_ind_index_title()}</h2>
+		<ul class="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+			{#each industryList as ind (ind.slug)}
+				<li class="min-w-0"><a href={localePath(locale, `/industries/${ind.slug}`)} class="flex h-full flex-col overflow-hidden rounded-xl bg-white ring-1 ring-tnb-line transition hover:shadow-[0_10px_26px_-16px_rgba(23,22,28,0.3)]">
+					<img src={ind.photos[0].src} alt="" width="1600" height="900" class="aspect-[16/10] w-full object-cover" loading="lazy" decoding="async" />
+					<span class="p-3.5"><span class="block font-semibold text-tnb-ink">{t(ind.name)}</span><span class="mt-0.5 block text-[13px] leading-snug text-tnb-ink-soft">{t(ind.line)}</span></span>
+				</a></li>
+			{/each}
+		</ul>
+		<p class="mt-6 text-center"><a href={localePath(locale, '/industries')} class="btn-soft">{m.mkt_nav_all_industries()}<ArrowRight class="h-4 w-4" aria-hidden="true" /></a></p>
+	</div>
+</section>
+
 <!-- ───────────────────── Final CTA ───────────────────── -->
 <section class="relative overflow-hidden bg-tnb-ink">
 	<div aria-hidden="true" class="blueprint-dark pointer-events-none absolute inset-0"></div>
-	<div class="relative container mx-auto px-4 py-20 text-center">
+	<div class="relative container mx-auto max-w-6xl px-4 py-20 text-center">
 		<h2 class="text-3xl font-bold tracking-tight text-white sm:text-4xl">{m.mkt_cta_title()}</h2>
 		<p class="mx-auto mt-4 max-w-xl leading-relaxed text-white/70">{m.mkt_cta_subtitle()}</p>
 		<div class="mt-9 flex flex-wrap items-center justify-center gap-4">
 			<a href="https://app.tonbab.com/signup" class="btn-amber px-7 py-3.5 text-base">{m.mkt_start_free()}<ArrowRight class="h-4 w-4" aria-hidden="true" /></a>
 			<a href={localePath(locale, '/docs')} class="inline-flex items-center rounded-lg px-6 py-3 text-base font-semibold text-white ring-1 ring-white/25 transition hover:bg-white/10">{m.mkt_cta_secondary()}</a>
+			<BrochureButton slug="main" {locale} tone="dark" />
 		</div>
 	</div>
 </section>

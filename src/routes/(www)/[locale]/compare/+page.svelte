@@ -25,14 +25,14 @@
 {/snippet}
 
 <section class="bg-tnb-wash">
-	<div class="container mx-auto px-4 py-16 text-center">
+	<div class="container mx-auto max-w-6xl px-4 py-16 text-center">
 		<h1 class="mx-auto max-w-3xl text-4xl font-bold leading-tight tracking-tight text-tnb-blue-deep sm:text-5xl">{m.cmp_title()}</h1>
 		<p class="mx-auto mt-5 max-w-3xl text-lg leading-relaxed text-tnb-ink-soft">{m.cmp_lede()}</p>
 	</div>
 </section>
 
 <section class="bg-tnb-paper" aria-labelledby="h2h">
-	<div class="container mx-auto px-4 pt-14">
+	<div class="container mx-auto max-w-6xl px-4 pt-14">
 		<h2 id="h2h" class="text-2xl font-bold tracking-tight text-tnb-ink">{locale === 'th' ? 'เทียบแบบตัวต่อตัว' : 'Head-to-head comparisons'}</h2>
 		<p class="mt-2 text-tnb-ink-soft">{locale === 'th' ? 'ราคาแต่ละแพ็กเกจ ตัวอย่างค่าใช้จ่ายต่อปี และกรณีที่อีกฝ่ายเหมาะกว่า' : "Every plan's price, a worked yearly cost, and when the other product is the better fit"}</p>
 		<div class="mt-6 grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -54,7 +54,7 @@
 </section>
 
 <section class="bg-tnb-paper">
-	<div class="container mx-auto px-4 py-14">
+	<div class="container mx-auto max-w-6xl px-4 py-14">
 		<h2 class="text-2xl font-bold tracking-tight text-tnb-ink">{m.cmp_thai_heading()}</h2>
 		<div class="mt-6 overflow-x-auto rounded-xl border border-tnb-line shadow-[0_1px_3px_rgba(23,22,28,0.06)]">
 			<table class="w-full min-w-[820px] text-sm">
@@ -87,7 +87,7 @@
 </section>
 
 <section class="bg-tnb-wash">
-	<div class="container mx-auto px-4 py-14">
+	<div class="container mx-auto max-w-6xl px-4 py-14">
 		<h2 class="text-2xl font-bold tracking-tight text-tnb-blue-deep">{m.cmp_global_heading()}</h2>
 		<div class="mt-6 overflow-x-auto rounded-xl border border-tnb-line bg-tnb-paper shadow-[0_1px_3px_rgba(23,22,28,0.06)]">
 			<table class="w-full min-w-[900px] text-sm">
@@ -120,7 +120,7 @@
 </section>
 
 <section class="bg-tnb-ink">
-	<div class="container mx-auto px-4 py-16 text-center">
+	<div class="container mx-auto max-w-6xl px-4 py-16 text-center">
 		<h2 class="text-3xl font-bold tracking-tight text-white">{m.cmp_split_title()}</h2>
 		<p class="mx-auto mt-4 max-w-2xl leading-relaxed text-white/70">{m.cmp_split_body()}</p>
 		<div class="mt-8 flex flex-wrap items-center justify-center gap-3">

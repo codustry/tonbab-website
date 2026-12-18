@@ -9,6 +9,7 @@
 	import type { Bi } from '$lib/marketing/compare-data';
 	import type { FeatureVisual } from '$lib/marketing/features-data';
 	import ProductMock from './ProductMock.svelte';
+	import BrandIcon, { brandKeyFor } from './BrandIcon.svelte';
 
 	let { visual, locale }: { visual: FeatureVisual; locale: 'en' | 'th' } = $props();
 	const t = (b: Bi) => (locale === 'th' ? b.th : b.en);
@@ -118,12 +119,12 @@
 			<div class="grid gap-3 rounded-xl border border-tnb-line bg-white p-4 shadow-[0_10px_30px_-12px_rgba(23,22,28,0.2)] sm:grid-cols-[1fr_auto_1fr] sm:items-center">
 				<div class="space-y-1.5">
 					<p class="text-[11px] font-semibold uppercase tracking-wider text-tnb-ink-soft">{t({ en: 'Sales channels', th: 'ช่องทางขาย' })}</p>
-					{#each channels as c (c.name)}<div class="flex items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-[13px] ring-1 {stateStyle[c.s]}"><span class="font-medium">{c.name}</span><span class="text-[10.5px]">{t(stateLabel[c.s])}</span></div>{/each}
+					{#each channels as c (c.name)}<div class="flex items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-[13px] ring-1 {stateStyle[c.s]}"><span class="flex items-center gap-2 font-medium">{#if brandKeyFor(c.name)}<BrandIcon brand={brandKeyFor(c.name)!} size={20} />{/if}{c.name}</span><span class="text-[10.5px]">{t(stateLabel[c.s])}</span></div>{/each}
 				</div>
 				<div class="mx-auto rounded-xl bg-orange-700 px-3 py-4 text-center text-xs font-semibold text-white">Tonbab<br />Commerce</div>
 				<div class="space-y-1.5">
 					<p class="text-[11px] font-semibold uppercase tracking-wider text-tnb-ink-soft">{t({ en: 'Counter & couriers', th: 'หน้าร้านและขนส่ง' })}</p>
-					{#each chats as c (c.name)}<div class="flex items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-[13px] ring-1 {stateStyle[c.s]}"><span class="font-medium">{c.name}</span><span class="text-[10.5px]">{t(stateLabel[c.s])}</span></div>{/each}
+					{#each chats as c (c.name)}<div class="flex items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-[13px] ring-1 {stateStyle[c.s]}"><span class="flex items-center gap-2 font-medium">{#if brandKeyFor(c.name)}<BrandIcon brand={brandKeyFor(c.name)!} size={20} />{/if}{c.name}</span><span class="text-[10.5px]">{t(stateLabel[c.s])}</span></div>{/each}
 				</div>
 			</div>
 		{:else if visual === 'wht'}
@@ -182,7 +183,7 @@
 					<p class="border-b border-tnb-line bg-tnb-mist px-3 py-2 text-xs font-semibold text-tnb-ink">{t({ en: 'Inbox · 3 open', th: 'กล่องแชท · เปิดอยู่ 3' })}</p>
 					{#each inbox as c (c.name.en)}
 						<div class="flex gap-2 border-b border-tnb-line px-3 py-2 last:border-b-0 {c.open ? 'bg-tnb-wash' : ''}">
-							<span class="mt-0.5 h-fit shrink-0 rounded px-1 py-px text-[9.5px] font-bold text-white {c.color}">{c.ch}</span>
+							<span class="mt-0.5 shrink-0"><BrandIcon brand={brandKeyFor(c.ch)!} size={22} /></span>
 							<div class="min-w-0"><p class="truncate font-semibold text-tnb-ink">{t(c.name)}</p><p class="truncate text-tnb-ink-soft">{t(c.msg)}</p><p class="text-[10.5px] text-tnb-ink-soft">→ {t(c.who)}</p></div>
 						</div>
 					{/each}

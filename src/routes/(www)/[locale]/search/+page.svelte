@@ -13,7 +13,7 @@
 
 <!-- SEO (incl. noindex,follow) is handled by the layout's <Seo />. -->
 
-<section class="container mx-auto px-4 py-12">
+<section class="container mx-auto max-w-6xl px-4 py-12">
   <h1 class="text-3xl font-bold mb-4">{m.shop_search_page_title()}</h1>
 
   <!-- Plain GET so the URL is shareable — same rationale as /blog?q=. -->

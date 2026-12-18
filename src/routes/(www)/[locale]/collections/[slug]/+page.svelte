@@ -28,7 +28,7 @@
 	{@html '<script type="application/ld+json">' + data.jsonLd + '<' + '/script>'}
 </svelte:head>
 
-<section class="container mx-auto px-4 py-12">
+<section class="container mx-auto max-w-6xl px-4 py-12">
 	<header class="mb-8 space-y-2">
 		<div class="flex flex-wrap items-end justify-between gap-4">
 			<div>
