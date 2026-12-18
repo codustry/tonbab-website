@@ -7,6 +7,7 @@ import { features } from "$lib/marketing/features-data";
 import { vendorCompares } from "$lib/marketing/compare-vendors";
 import { SITE_UPDATED } from "$lib/seo/site";
 import { listDocs } from "$lib/server/docs";
+import { LEGAL_SLUGS, getLegalPage } from "$lib/server/legal";
 import type { Locale } from "$lib/server/content/types";
 import type { RequestHandler } from "./$types";
 
@@ -74,6 +75,13 @@ export const GET: RequestHandler = async ({
     listDocs(locale).map((d) => [`/docs${d.path}`, d.updated]),
   );
   staticPaths.push(...docUpdated.keys());
+  // Legal pages (code-owned Markdown, src/content/legal) — they shadow the
+  // CMS pages with the same slugs, which are skipped below.
+  for (const slug of LEGAL_SLUGS) {
+    const lp = getLegalPage(locale, slug);
+    if (lp) docUpdated.set(`/${slug}`, lp.updated);
+  }
+  staticPaths.push(...LEGAL_SLUGS.map((s) => `/${s}`));
   const staticUrls = staticPaths.map((p) => ({
     path: `/${locale}${p}`,
     lastmod: docUpdated.get(p) || SITE_UPDATED,
@@ -95,6 +103,7 @@ export const GET: RequestHandler = async ({
   // Include pages that have a localization in this locale (or fall back
   // to EN). Hreflang siblings only for locales with real content.
   const pageUrls = pages
+    .filter((p) => !(LEGAL_SLUGS as readonly string[]).includes(p.slug))
     .filter((p) => p.localizations[locale] || p.localizations.en)
     .map((p) => ({
       path: `/${locale}/${p.slug}`,

@@ -15,6 +15,7 @@ import {
 } from "$lib/marketing/compare-vendors";
 import { customers } from "$lib/marketing/customers-data";
 import { getDoc, listDocs } from "$lib/server/docs";
+import { getLegalPage } from "$lib/server/legal";
 import { migrationFaq } from "$lib/marketing/migration-data";
 import { whatFaq } from "$lib/marketing/about-data";
 import {
@@ -408,6 +409,10 @@ export function pageMarkdown(l: Locale, path: string): string | null {
       `# ${l === "th" ? "ย้ายข้อมูลมา Tonbab" : "Migrating to Tonbab"}\n\n` +
       migrationFaq.map((q) => `**${tr(q.q, l)}**\n${tr(q.a, l)}`).join("\n\n")
     );
+  if (p === "terms" || p === "privacy") {
+    const lp = getLegalPage(l, p);
+    return lp ? `# ${lp.title}\n\n${lp.body.trim()}` : null;
+  }
   if (p === "docs" || p.startsWith("docs/")) {
     const d = getDoc(l, p.slice(5));
     return d ? `# ${d.title}\n\n${d.description}\n\n${d.body.trim()}` : null;
