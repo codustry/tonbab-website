@@ -269,11 +269,9 @@
 					<p class="px-3 pb-1 pt-5 text-xs font-semibold uppercase tracking-wide text-tnb-ink-soft">{title}</p>
 				{/snippet}
 				{@render group(m.mkt_nav_product())}
-				<div class="grid grid-cols-2 gap-x-1">
-					{#each navModules as nm (nm.key)}
-						<a href={localePath(loc, `/modules/${nm.key}`)} class="flex min-h-11 items-center rounded-lg px-3 text-[15px] font-medium text-tnb-ink hover:bg-tnb-mist">{nm.label()}</a>
-					{/each}
-				</div>
+				{#each navModules as nm (nm.key)}
+					<a href={localePath(loc, `/modules/${nm.key}`)} class="flex min-h-11 items-center rounded-lg px-3 font-medium text-tnb-ink hover:bg-tnb-mist">{nm.label()}</a>
+				{/each}
 				{#each productLinks as pl (pl.href)}
 					<a href={localePath(loc, pl.href)} class="flex min-h-11 items-center rounded-lg px-3 font-medium text-tnb-ink hover:bg-tnb-mist">{#if pl.ai}<span class="mr-1 text-violet-600" aria-hidden="true">✦</span>{/if}{pl.label()}</a>
 				{/each}
@@ -298,8 +296,9 @@
 				{/each}
 			</nav>
 			<div class="flex flex-col gap-3 border-t border-tnb-hair bg-tnb-paper px-4 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))]">
+				<HeaderSearch locale={toLocale(data.locale)} wide />
 				<div class="flex items-center justify-between gap-3">
-					<HeaderSearch locale={toLocale(data.locale)} />
+					<span class="text-sm text-tnb-ink-soft">ภาษา / Language</span>
 					{@render langToggle()}
 				</div>
 				<div class="grid grid-cols-[1fr_1.4fr] gap-3">

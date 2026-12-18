@@ -19,7 +19,7 @@
   // $lib/i18n doesn't re-export the (server-typed) Locale; derive it.
   type Locale = ReturnType<typeof toLocale>;
 
-  let { locale }: { locale: Locale } = $props();
+  let { locale, wide = false }: { locale: Locale; wide?: boolean } = $props();
 
   type Hit = { slug: string; title: string; priceFromSatang: number | null };
 
@@ -96,7 +96,7 @@
   method="GET"
   action={localePath(locale, "/search")}
   role="search"
-  class="relative"
+  class="relative {wide ? 'w-full' : ''}"
 >
   <input
     type="search"
@@ -118,7 +118,7 @@
       if (results.length > 0) open = true;
     }}
     onblur={() => (open = false)}
-    class="w-32 sm:w-44 px-2 py-1 border border-input rounded text-xs bg-background focus:w-44 sm:focus:w-56 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+    class="{wide ? 'w-full px-3 py-2.5 text-sm' : 'w-32 sm:w-44 px-2 py-1 text-xs focus:w-44 sm:focus:w-56'} border border-input rounded bg-background transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
   />
 
   {#if open && results.length > 0}

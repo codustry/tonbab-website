@@ -16,7 +16,7 @@
 
 <!-- SEO is rendered by the layout via page.data.seo. -->
 
-<section class="container mx-auto px-4 py-12">
+<section class="container mx-auto max-w-6xl px-4 py-12">
 	<header class="mb-8 flex flex-wrap items-end justify-between gap-4">
 		<div>
 			<h1 class="text-3xl font-bold">{m.shop_browse_all_products()}</h1>

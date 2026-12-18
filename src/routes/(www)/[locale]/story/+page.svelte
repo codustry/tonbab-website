@@ -17,7 +17,7 @@
 </script>
 
 <section class="bg-tnb-wash">
-	<div class="container mx-auto px-4 py-20 text-center">
+	<div class="container mx-auto max-w-6xl px-4 py-20 text-center">
 		<h1 class="mx-auto max-w-3xl text-4xl font-bold leading-tight tracking-tight text-tnb-blue-deep sm:text-5xl">{m.story_title()}</h1>
 		<p class="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-tnb-ink-soft">{m.story_lede()}</p>
 		<img
@@ -48,7 +48,7 @@
 </section>
 
 <section class="bg-tnb-wash">
-	<div class="container mx-auto px-4 py-16">
+	<div class="container mx-auto max-w-6xl px-4 py-16">
 		<h2 class="text-center text-3xl font-bold tracking-tight text-tnb-blue-deep">{m.story_industries_title()}</h2>
 		<p class="mx-auto mt-4 max-w-2xl text-center leading-relaxed text-tnb-ink-soft">{m.story_industries_body()}</p>
 		<div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">

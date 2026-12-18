@@ -33,7 +33,7 @@
 <!-- Hero: one line of promise + the real screen -->
 <section class="relative overflow-hidden bg-tnb-wash">
 	<div aria-hidden="true" class="mod-glow pointer-events-none absolute inset-0"></div>
-	<div class="relative container mx-auto px-4 pt-10 pb-16 sm:pt-14">
+	<div class="relative container mx-auto max-w-6xl px-4 pt-10 pb-16 sm:pt-14">
 		<a href={localePath(locale, '/modules')} class="inline-flex items-center gap-1.5 text-sm font-medium text-tnb-blue hover:underline">
 			<ArrowLeft class="h-4 w-4" aria-hidden="true" />{m.mod_back()}
 		</a>
@@ -65,7 +65,7 @@
 
 <!-- Document-flow diagram -->
 <section class="bg-tnb-paper">
-	<div class="container mx-auto px-4 py-16">
+	<div class="container mx-auto max-w-6xl px-4 py-16">
 		<h2 class="text-2xl font-bold tracking-tight text-tnb-ink">{m.mod_diagram_title()}</h2>
 		<div class="mt-8 overflow-x-auto rounded-xl border border-tnb-line bg-tnb-wash p-6">
 			<div class="mx-auto max-w-4xl">
@@ -77,7 +77,7 @@
 
 <!-- How it works: numbered step flow -->
 <section class="bg-tnb-wash">
-	<div class="container mx-auto px-4 py-16">
+	<div class="container mx-auto max-w-6xl px-4 py-16">
 		<h2 class="text-2xl font-bold tracking-tight text-tnb-ink sm:text-3xl">{m.mod_how_title()}</h2>
 		<p class="mt-3 max-w-3xl leading-relaxed text-tnb-ink-soft">{t(mod.intro)}</p>
 		<ol class="steps no-scrollbar -mx-4 mt-10 flex snap-x gap-4 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 lg:grid-cols-4">
@@ -100,7 +100,7 @@
 
 <!-- Feature groups: scan the titles, open a row for the detail -->
 <section class="bg-tnb-paper">
-	<div class="container mx-auto px-4 py-16">
+	<div class="container mx-auto max-w-6xl px-4 py-16">
 		<h2 class="text-2xl font-bold tracking-tight text-tnb-ink sm:text-3xl">{m.mod_features_title()}</h2>
 		<p class="mt-2 text-tnb-ink-soft">{locale === 'th' ? 'แตะหัวข้อเพื่อดูรายละเอียด' : 'Tap a row for the detail.'}</p>
 		<div class="mt-8 grid gap-6 lg:grid-cols-2">
@@ -132,7 +132,7 @@
 
 <!-- Who it's for -->
 <section class="bg-tnb-wash">
-	<div class="container mx-auto px-4 py-16">
+	<div class="container mx-auto max-w-6xl px-4 py-16">
 		<h2 class="text-2xl font-bold tracking-tight text-tnb-blue-deep">{m.mod_whofor_title()}</h2>
 		<ul class="mt-8 grid gap-3 sm:grid-cols-2">
 			{#each mod.whoFor as who, i (i)}
@@ -147,7 +147,7 @@
 
 <!-- FAQ -->
 <section class="bg-tnb-paper">
-	<div class="container mx-auto px-4 py-16">
+	<div class="container mx-auto max-w-6xl px-4 py-16">
 		<h2 class="text-2xl font-bold tracking-tight text-tnb-ink">{m.mod_faq_title()}</h2>
 		<div class="mt-8 max-w-3xl space-y-3">
 			{#each mod.faq as entry (entry.q.en)}
@@ -164,7 +164,7 @@
 
 <!-- Related modules + docs -->
 <section class="bg-tnb-wash">
-	<div class="container mx-auto px-4 py-16">
+	<div class="container mx-auto max-w-6xl px-4 py-16">
 		<h2 class="text-2xl font-bold tracking-tight text-tnb-blue-deep">{m.mod_related_title()}</h2>
 		<div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
 			{#each relatedMods as rel (rel.key)}
@@ -195,7 +195,7 @@
 
 <!-- CTA -->
 <section class="bg-tnb-ink">
-	<div class="container mx-auto px-4 py-16 text-center">
+	<div class="container mx-auto max-w-6xl px-4 py-16 text-center">
 		<h2 class="text-3xl font-bold tracking-tight text-white">{m.mod_cta_title()}</h2>
 		<p class="mx-auto mt-4 max-w-xl leading-relaxed text-white/70">{m.mod_cta_body()}</p>
 		<div class="mt-8 flex flex-wrap items-center justify-center gap-3">

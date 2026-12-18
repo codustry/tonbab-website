@@ -201,7 +201,7 @@
 <section class="hero relative overflow-hidden bg-tnb-paper">
 	<div aria-hidden="true" class="blueprint pointer-events-none absolute inset-0"></div>
 	<div aria-hidden="true" class="hero-glow pointer-events-none absolute inset-0"></div>
-	<div class="relative container mx-auto grid items-center gap-12 px-4 pt-12 pb-16 sm:pt-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] lg:gap-10 lg:pb-24">
+	<div class="relative container mx-auto max-w-6xl grid items-center gap-12 px-4 pt-12 pb-16 sm:pt-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] lg:gap-10 lg:pb-24">
 		<div class="text-center lg:text-left">
 			<p class="mb-5 inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-1.5 text-sm font-medium text-tnb-ink-soft shadow-sm ring-1 ring-tnb-line">
 				<span class="flex gap-0.5" aria-hidden="true">
@@ -263,7 +263,7 @@
 
 <!-- ───────────────────── Module strip: what runs in one app ───────────────────── -->
 <section class="border-y border-tnb-hair bg-white" aria-labelledby="strip-title">
-	<div class="container mx-auto px-4 py-10">
+	<div class="container mx-auto max-w-6xl px-4 py-10">
 		<h2 id="strip-title" class="text-center text-sm font-semibold text-tnb-ink-soft">{t({ en: 'Seven modules, one database — switch on what you need', th: '7 ระบบ ข้อมูลชุดเดียว เลือกเปิดเฉพาะที่ใช้' })}</h2>
 		<ul class="no-scrollbar -mx-4 mt-6 flex snap-x gap-3 overflow-x-auto px-4 pb-2 lg:mx-0 lg:grid lg:grid-cols-7 lg:overflow-visible lg:px-0">
 			{#each suiteModules as sm (sm.key)}
@@ -283,7 +283,7 @@
 
 <!-- ───────────────────── Product tour: real screens, three points each ───────────────────── -->
 <section id="tour" class="scroll-mt-20 bg-tnb-mist" aria-labelledby="tour-title">
-	<div class="container mx-auto px-4 py-20">
+	<div class="container mx-auto max-w-6xl px-4 py-20">
 		<h2 id="tour-title" class="section-title">{t({ en: 'See it before you sign up', th: 'ดูหน้าจอจริง ก่อนสมัคร' })}</h2>
 		<p class="section-lede">{t({ en: 'Real screens from a demo shop. Pick one.', th: 'หน้าจอจริงจากร้านตัวอย่าง เลือกดูได้เลย' })}</p>
 		<div role="tablist" aria-label={t({ en: 'Product tour', th: 'ทัวร์หน้าจอ' })} class="no-scrollbar -mx-4 mt-10 flex gap-2 overflow-x-auto px-4 pb-1 sm:justify-center">
@@ -338,7 +338,7 @@
 
 <!-- ───────────────────── Real numbers ───────────────────── -->
 <section class="bg-tnb-mist">
-	<div class="container mx-auto px-4 pt-4 pb-16">
+	<div class="container mx-auto max-w-6xl px-4 pt-4 pb-16">
 		<div class="grid grid-cols-2 gap-8 text-center sm:grid-cols-4">
 			{#each realStats as s (s.value)}
 				<div>
@@ -437,7 +437,7 @@
 
 <!-- ───────────────────── One platform: every app ───────────────────── -->
 <section id="apps" class="scroll-mt-20 bg-tnb-mist" aria-labelledby="apps-title">
-	<div class="container mx-auto px-4 py-20">
+	<div class="container mx-auto max-w-6xl px-4 py-20">
 		<h2 id="apps-title" class="section-title">{t({ en: 'One platform. Every app your business runs on.', th: 'แพลตฟอร์มเดียว ครบทุกแอปที่ธุรกิจต้องใช้' })}</h2>
 		<p class="section-lede">{t({ en: 'Turn modules on as you grow. They share one customer list, one product catalogue and one stock ledger.', th: 'เปิดโมดูลเพิ่มได้ตามการเติบโต ทุกโมดูลใช้รายชื่อลูกค้า แคตตาล็อกสินค้า และบัญชีสต็อกชุดเดียวกัน' })}</p>
 
@@ -477,7 +477,7 @@
 
 <!-- ───────────────────── Connected loop ───────────────────── -->
 <section class="bg-white">
-	<div class="container mx-auto px-4 py-20">
+	<div class="container mx-auto max-w-6xl px-4 py-20">
 		<h2 class="section-title">{t({ en: 'Follow one order through the whole business', th: 'ตามออเดอร์หนึ่งใบผ่านทั้งธุรกิจ' })}</h2>
 		<p class="section-lede">{t({ en: 'Because every module shares one database, each step picks up where the last one left off.', th: 'เพราะทุกโมดูลใช้ฐานข้อมูลเดียวกัน ทุกขั้นตอนจึงรับช่วงต่อจากขั้นก่อนหน้าได้ทันที' })}</p>
 
@@ -530,7 +530,7 @@
 
 <!-- ───────────────────── Thai-first — ink band ───────────────────── -->
 <section class="bg-tnb-ink">
-	<div class="container mx-auto px-4 py-20">
+	<div class="container mx-auto max-w-6xl px-4 py-20">
 		<p class="text-center text-sm font-semibold tracking-wider text-tnb-amber uppercase">{t({ en: 'Made in Thailand, for Thailand', th: 'สร้างในไทย เพื่อธุรกิจไทย' })}</p>
 		<h2 class="mt-3 text-center text-3xl font-bold tracking-tight text-balance text-white sm:text-4xl">{t({ en: 'Built for how Thai businesses actually work', th: 'ออกแบบตามวิธีทำงานจริงของธุรกิจไทย' })}</h2>
 		<div class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -548,7 +548,7 @@
 
 <!-- ───────────────────── Standout features ───────────────────── -->
 <section class="bg-tnb-mist">
-	<div class="container mx-auto px-4 py-20">
+	<div class="container mx-auto max-w-6xl px-4 py-20">
 		<h2 class="section-title">{t({ en: 'What other systems leave out', th: 'สิ่งที่ระบบทั่วไปไม่มี' })}</h2>
 		<p class="section-lede">{t({ en: 'Each one has its own page with the real status — live, in development or coming soon.', th: 'แต่ละเรื่องมีหน้าอธิบายพร้อมสถานะตามจริง — ใช้งานได้ กำลังพัฒนา หรือเร็ว ๆ นี้' })}</p>
 		<ul class="mt-12 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
@@ -568,7 +568,7 @@
 
 <!-- ───────────────────── Kiosks & mobile ───────────────────── -->
 <section class="overflow-hidden bg-white">
-	<div class="container mx-auto grid items-center gap-14 px-4 py-20 lg:grid-cols-2">
+	<div class="container mx-auto max-w-6xl grid items-center gap-14 px-4 py-20 lg:grid-cols-2">
 		<div>
 			<p class="text-sm font-semibold tracking-wider text-tnb-blue uppercase">{t({ en: 'On the floor, not just the office', th: 'ใช้ได้ถึงหน้างาน ไม่ใช่แค่ในออฟฟิศ' })}</p>
 			<h2 class="mt-3 text-3xl font-bold tracking-tight text-tnb-ink sm:text-4xl">{t({ en: 'Kiosk apps for every station', th: 'แอปคีออสก์สำหรับทุกสถานี' })}</h2>
@@ -653,7 +653,7 @@
 <!-- ───────────────────── Final CTA ───────────────────── -->
 <section class="relative overflow-hidden bg-tnb-ink">
 	<div aria-hidden="true" class="blueprint-dark pointer-events-none absolute inset-0"></div>
-	<div class="relative container mx-auto px-4 py-20 text-center">
+	<div class="relative container mx-auto max-w-6xl px-4 py-20 text-center">
 		<h2 class="text-3xl font-bold tracking-tight text-white sm:text-4xl">{m.mkt_cta_title()}</h2>
 		<p class="mx-auto mt-4 max-w-xl leading-relaxed text-white/70">{m.mkt_cta_subtitle()}</p>
 		<div class="mt-9 flex flex-wrap items-center justify-center gap-4">

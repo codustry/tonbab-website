@@ -9,7 +9,7 @@
 
 <!-- SEO is rendered by the layout via page.data.seo. -->
 
-<section class="container mx-auto px-4 py-12">
+<section class="container mx-auto max-w-6xl px-4 py-12">
 	<h1 class="mb-8 text-3xl font-bold">{m.shop_browse_collections()}</h1>
 
 	{#if data.collections.length === 0}
