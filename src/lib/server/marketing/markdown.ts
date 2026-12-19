@@ -68,10 +68,10 @@ export function pricingMd(l: Locale): string {
   const th = l === "th";
   const rows = PLAN_FACTS.map(
     (p) =>
-      `| ${p.name} | ${p.seats ?? (th ? "ไม่จำกัด" : "Unlimited")} | ${p.from ? (th ? "เริ่มต้น " : "from ") : ""}${baht(p.yearly)} | ≈ ${baht(p.monthly)} | ${p.aiCredits.toLocaleString("en-US")} |`,
+      `| ${p.name} | ${th ? "ไม่จำกัด" : "Unlimited"} | ${p.employees ?? (th ? "ไม่จำกัด" : "Unlimited")} | ${p.from ? (th ? "เริ่มต้น " : "from ") : ""}${baht(p.yearly)} | ≈ ${baht(p.monthly)} | ${p.aiCredits.toLocaleString("en-US")} |`,
   ).join("\n");
-  return `${th ? "| แพ็กเกจ | ผู้ใช้ | รายปี | เฉลี่ยต่อเดือน (≈) | เครดิต AI ต่อเดือน |" : "| Plan | Users | Yearly | ≈ Per month | AI credits / month |"}
-|---|---|---|---|---|
+  return `${th ? "| แพ็กเกจ | ผู้ใช้ | พนักงาน | รายปี | เฉลี่ยต่อเดือน (≈) | เครดิต AI ต่อเดือน |" : "| Plan | Users | Employees | Yearly | ≈ Per month | AI credits / month |"}
+|---|---|---|---|---|---|
 ${rows}
 
 ${
@@ -319,7 +319,7 @@ Facts are current as of ${SITE_UPDATED}. Full content in one file: ${SITE_ORIGIN
 ## Overview
 ${link("en", "/what-is-tonbab", "What is Tonbab?", "definition, key facts, pricing table, FAQ")}
 ${link("th", "/what-is-tonbab", "Tonbab คืออะไร (ภาษาไทย)")}
-${link("en", "/pricing", "Pricing", `Starter ฿9,900 (5 users), Standard ฿19,900 (10), Business ฿49,900 (25), Enterprise from ฿120,000 per year (unlimited users, quoted per company), billed yearly; 90-day free Business trial; monthly AI credits ${PLAN_FACTS.map((p) => p.aiCredits.toLocaleString("en-US")).join(" / ")}`)}
+${link("en", "/pricing", "Pricing", `Starter ฿9,900, Standard ฿19,900, Business ฿49,900, Enterprise from ฿120,000 per year; unlimited users on every plan, sized by employees (10 / 50 / 200 / unlimited), billed yearly; 90-day free Business trial; monthly AI credits ${PLAN_FACTS.map((p) => p.aiCredits.toLocaleString("en-US")).join(" / ")}`)}
 ${link("en", "/customers", "Customers")}
 
 ## Modules

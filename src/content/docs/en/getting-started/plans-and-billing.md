@@ -1,6 +1,6 @@
 ---
 title: "Tonbab Plans and Billing"
-description: "Compare Tonbab's 4 plans, Starter, Standard, Business and Enterprise, plus the 90-day free Business trial: every feature on every plan, yearly prices before VAT, users, storage, AI credits, limits and add-ons."
+description: "Compare Tonbab's 4 plans, Starter, Standard, Business and Enterprise, plus the 90-day free Business trial: every feature on every plan, yearly prices before VAT, unlimited users, employees, storage, AI credits, limits and add-ons."
 section: getting-started
 order: 5
 updated: 2026-12-19
@@ -10,12 +10,12 @@ Tonbab has 4 plans: Starter, Standard, Business and Enterprise. There is no free
 
 ## Prices and what you get
 
-| Plan | Per year | About per month | Users | Storage / per file | AI credits / month |
-|---|---|---|---|---|---|
-| Starter | ฿9,900 | ≈ ฿825 | 5 | 15 GB / 200 MB | 300 |
-| Standard | ฿19,900 | ≈ ฿1,658 | 10 | 50 GB / 1 GB | 1,000 |
-| Business | ฿49,900 | ≈ ฿4,158 | 25 | 100 GB / 5 GB | 3,000 |
-| Enterprise | from ฿120,000 | ≈ ฿10,000 | Unlimited | 1 TB / 20 GB | 10,000 |
+| Plan | Per year | About per month | Users | Employees | Storage / per file | AI credits / month |
+|---|---|---|---|---|---|---|
+| Starter | ฿9,900 | ≈ ฿825 | Unlimited | Up to 10 | 15 GB / 200 MB | 300 |
+| Standard | ฿19,900 | ≈ ฿1,658 | Unlimited | Up to 50 | 50 GB / 1 GB | 1,000 |
+| Business | ฿49,900 | ≈ ฿4,158 | Unlimited | Up to 200 | 100 GB / 5 GB | 3,000 |
+| Enterprise | from ฿120,000 | ≈ ฿10,000 | Unlimited | Unlimited | 1 TB / 20 GB | 10,000 |
 
 Every plan is paid once a year. The "about per month" column is the yearly price divided by 12, shown only to give you a sense of scale; you can't pay monthly. Each plan includes everything in the cheaper plans.
 
@@ -27,7 +27,7 @@ When the trial ends, the account becomes **read-only** until you choose a plan: 
 
 ## Every feature on every plan
 
-Every plan, and the free trial, has every module and feature. Plans differ by size: users, storage, AI credits and the limits below. This includes:
+Every plan, and the free trial, has every module and feature. Users are unlimited on every plan, so add your whole team at no extra cost. Plans differ by size: employees, storage, AI credits and the limits below. This includes:
 
 - Accounting (tax invoices, VAT and withholding tax, ledger) and the connector for FlowAccount, PEAK or Express
 - Payroll and recruitment
@@ -66,7 +66,7 @@ Every plan, and the free trial, has every module and feature. Plans differ by si
 
 Monthly order and purchase-order limits never block work: an admin gets a warning at 80% and at 100% of the limit, and the company can upgrade.
 
-Need more users? Move to the next plan; there's no extra-user add-on. Enterprise has unlimited users and is quoted per company. API quotas per plan are in [API and MCP quickstart](/en/docs/api/api-and-mcp-quickstart).
+Users are unlimited on every plan, so there's no extra-user add-on. Enterprise is a yearly contract for groups of companies, more than 200 employees, or more than 1 TB, quoted per company. API quotas per plan are in [API and MCP quickstart](/en/docs/api/api-and-mcp-quickstart).
 
 ## AI credits
 

@@ -14,9 +14,9 @@
 	const others = $derived(relatedCompares(v));
 	const baht = (n: number) => '฿' + n.toLocaleString('en-US');
 	const tonbabPlans = $derived([
-		{ name: 'Starter', price: baht(TONBAB_YEARLY.starter), note: th ? '5 ผู้ใช้ · สินค้า 1,000 รายการ · ออเดอร์ 1,000/เดือน' : '5 users · 1,000 products · 1,000 orders/mo' },
-		{ name: 'Standard', price: baht(TONBAB_YEARLY.standard), note: th ? '10 ผู้ใช้ · สินค้า 5,000 รายการ · พนักงาน 50 คน' : '10 users · 5,000 products · 50 employees' },
-		{ name: 'Business', price: baht(TONBAB_YEARLY.business), note: th ? '25 ผู้ใช้ · ไม่จำกัดสินค้าและออเดอร์ · พนักงาน 200 คน' : '25 users · unlimited products and orders · 200 employees' },
+		{ name: 'Starter', price: baht(TONBAB_YEARLY.starter), note: th ? 'ผู้ใช้ไม่จำกัด · พนักงาน 10 คน · สินค้า 1,000 รายการ · ออเดอร์ 1,000/เดือน' : 'Unlimited users · 10 employees · 1,000 products · 1,000 orders/mo' },
+		{ name: 'Standard', price: baht(TONBAB_YEARLY.standard), note: th ? 'ผู้ใช้ไม่จำกัด · สินค้า 5,000 รายการ · พนักงาน 50 คน' : 'Unlimited users · 5,000 products · 50 employees' },
+		{ name: 'Business', price: baht(TONBAB_YEARLY.business), note: th ? 'ผู้ใช้ไม่จำกัด · ไม่จำกัดสินค้าและออเดอร์ · พนักงาน 200 คน' : 'Unlimited users · unlimited products and orders · 200 employees' },
 		{ name: 'Enterprise', price: (th ? 'เริ่ม ' : 'from ') + baht(TONBAB_YEARLY.enterprise), note: th ? 'ไม่จำกัดผู้ใช้ · หลายบริษัท' : 'Unlimited users · several companies' }
 	]);
 </script>

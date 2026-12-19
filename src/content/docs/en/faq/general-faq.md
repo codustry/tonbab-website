@@ -1,6 +1,6 @@
 ---
 title: "Tonbab Frequently Asked Questions"
-description: "Short answers about Tonbab pricing, the free trial, users per plan, accounting, data migration, Shopee and Lazada, mobile and security."
+description: "Short answers about Tonbab pricing, the free trial, unlimited users, accounting, data migration, Shopee and Lazada, mobile and security."
 section: faq
 order: 1
 updated: 2026-12-17
@@ -22,11 +22,11 @@ Starter ฿9,900/year, Standard ฿19,900/year, Business ฿49,900/year and Ente
 
 ### How many users does each plan include?
 
-Starter has 5, Standard 10, Business 25, and Enterprise has unlimited users, quoted per company. Staff who sign in with a PIN on a POS or pack station device don't count as users.
+Every plan has unlimited users. Plans are sized by employees (Starter up to 10, Standard 50, Business 200, Enterprise unlimited), storage and volume limits. Staff who sign in with a PIN on a POS or pack station device don't count as users.
 
 ### Can I use accounting right away?
 
-Yes, on every plan and during the free trial. Plans differ by size (users, storage, documents), not by features. See [Accounting overview](/en/docs/accounting/accounting-overview).
+Yes, on every plan and during the free trial. Plans differ by size (employees, storage, documents), not by features. See [Accounting overview](/en/docs/accounting/accounting-overview).
 
 ### Can I move my data from my current software?
 

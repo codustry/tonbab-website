@@ -52,7 +52,7 @@
 		{
 			key: 'core', title: m.pr_g_core, tone: 'slate', icon: LayoutGrid,
 			rows: [
-				{ label: m.pr_r_members, v: ['5', '10', '25', U()] },
+				{ label: m.pr_r_members, v: [U(), U(), U(), U()] },
 				{ label: m.pr_r_storage, v: ['15 GB', '50 GB', '100 GB', '1 TB'] },
 				{ label: m.pr_r_file, v: ['200 MB', '1 GB', '5 GB', '20 GB'] },
 				{ label: m.pr_r_ai_credits, v: ['300', '1,000', '3,000', '10,000'] },
@@ -251,6 +251,7 @@
 
 <!-- Plans, after notion.com/pricing: the two entry plans on a plain panel, the three growth plans together on a tinted one -->
 <section class="container mx-auto max-w-7xl px-4">
+	<p class="mb-4 inline-flex items-center gap-2 rounded-full bg-tnb-wash px-4 py-1.5 text-sm font-semibold text-tnb-blue-deep"><Users class="h-4 w-4" aria-hidden="true" />{m.pr_unlimited_users()}</p>
 	<div class="grid gap-4 xl:grid-cols-2">
 		<div class="rounded-2xl border border-tnb-hair bg-tnb-paper p-6 sm:p-8">
 			<p class="text-xl font-semibold leading-snug text-tnb-ink">{m.pr_panel_start()}</p>
