@@ -59,6 +59,24 @@ export const ENTITY = {
 } as const;
 
 /**
+ * Branch (สาขา) pricing, owner-approved 2026-12-20, yearly THB before VAT.
+ * NOT built in the app yet: marketing says "coming soon". Mirrors the
+ * pricing page "Branches" section and its FAQ.
+ */
+export const BRANCH_FACTS = {
+  standardMax: 1,
+  businessMax: 3,
+  perBranch: 12000,
+  enterpriseIncluded: 5,
+  enterpriseTier1: 10000, // branches 6–20
+  enterpriseTier2: 6000, // from branch 21
+  extraWarehouse: 3000,
+  extraPosDevice: 3000,
+  extraPosShop: 6000, // includes 1 device
+  onSiteDay: 15000,
+};
+
+/**
  * Plans (THB per year, before VAT). Annual billing only — there is no monthly
  * plan and no Free plan (owner, 2026-12-19); new companies get a 90-day
  * Business trial. `monthly` is only the "≈ per month" hint (yearly ÷ 12,

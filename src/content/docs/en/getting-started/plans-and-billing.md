@@ -3,7 +3,7 @@ title: "Tonbab Plans and Billing"
 description: "Compare Tonbab's 4 plans, Starter, Standard, Business and Enterprise, plus the 90-day free Business trial: every feature on every plan, yearly prices before VAT, unlimited users, employees, storage, AI credits, limits and add-ons."
 section: getting-started
 order: 5
-updated: 2026-12-19
+updated: 2026-12-20
 ---
 
 Tonbab has 4 plans: Starter, Standard, Business and Enterprise. There is no free plan and no monthly billing; every plan is billed yearly. Every new company gets a free 90-day trial of Business, no card needed. All prices below are before 7% VAT.
@@ -91,6 +91,23 @@ Add-ons are sold on Business and Enterprise only; on smaller plans, upgrade inst
 - Priority support (any plan, Enterprise included): ฿60,000/year, about ฿5,000/month, billed yearly
 
 Enterprise already includes all sales channels and HikCentral.
+
+## Branches (coming soon)
+
+A branch is one more place of business (a shop, office or warehouse) under the same company and tax ID. Each branch has its own VAT branch code on tax invoices, its own document numbers, its own stock and stock cost, its own reports (sales, profit and loss, VAT), and payroll and social-security filing per branch or combined. Branches are not available in the app yet.
+
+| Plan | Branches | Price per year, before VAT |
+|---|---|---|
+| Starter | Head office only | n/a |
+| Standard | 1 extra branch | ฿12,000 |
+| Business | Up to 3 extra branches | ฿12,000 each |
+| Enterprise | 5 branches included | ฿10,000 each for branches 6–20, ฿6,000 each from branch 21 |
+
+Example: 30 branches on Enterprise = ฿120,000 + 15 × ฿10,000 + 10 × ฿6,000 = ฿330,000 a year.
+
+Each paid branch includes its VAT branch code and social-security branch number, its own document numbers and reports, its own stock cost, 3 warehouses, 1 POS shop and 2 POS devices, payroll and social-security filing per branch or combined, a checklist for opening a branch (DBD, ภ.พ.09 at least 15 days before opening, social security, signboard tax) and online setup help. Users stay unlimited, and the employee limit stays company-wide.
+
+Extras for Standard and Business (Enterprise already has unlimited warehouses, shops and POS devices): extra warehouse ฿3,000/year, extra POS device ฿3,000/year, extra POS shop ฿6,000/year including 1 device. On-site go-live at a branch (stock count, POS setup and staff training) is optional at ฿15,000 per day.
 
 ## See usage and pay
 
