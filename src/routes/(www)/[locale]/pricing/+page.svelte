@@ -152,6 +152,7 @@
 				{ label: m.pr_r_sso, v: from(0) },
 				{ label: m.pr_r_audit, v: [false, false, m.pr_r_audit_1y(), m.pr_r_audit_3y()] },
 				{ label: m.pr_r_support, v: from(2) },
+				{ label: m.pr_r_line_team, v: from(3) },
 				{ label: m.pr_r_scim, v: from(3) }
 			]
 		}
@@ -202,7 +203,7 @@
 		{ key: 'starter', name: m.pr_plan_starter, yearly: 9900, monthly: 825, desc: m.pr_starter_desc, lead: m.pr_includes, bullets: [m.pr_b_sta_1, ai('300'), m.pr_b_base_all, m.pr_b_sta_2, m.pr_b_sta_3, m.pr_b_base_pay, m.pr_b_base_app, m.pr_b_sta_5] },
 		{ key: 'standard', name: m.pr_plan_standard, yearly: 19900, monthly: 1658, desc: m.pr_standard_desc, lead: m.pr_everything_starter, bullets: [m.pr_b_std_1, ai('1,000'), m.pr_b_std_2, m.pr_b_std_3, m.pr_b_std_5] },
 		{ key: 'business', name: m.pr_plan_business, yearly: 49900, monthly: 4158, desc: m.pr_business_desc, lead: m.pr_everything_standard, bullets: [m.pr_b_bus_1, m.pr_b_bus_2, ai('3,000'), m.pr_b_bus_3, m.pr_b_bus_5, m.pr_b_bus_6, m.pr_b_bus_7, m.pr_b_bus_9], best: true },
-		{ key: 'enterprise', name: m.pr_plan_enterprise, yearly: 120000, monthly: 10000, desc: m.pr_enterprise_desc, lead: m.pr_everything_business, bullets: [m.pr_b_ent_1, m.pr_b_ent_2, ai('10,000'), m.pr_b_ent_3, m.pr_b_ent_4, m.pr_b_ent_5, m.pr_b_ent_7, m.pr_b_ent_6], quoted: true }
+		{ key: 'enterprise', name: m.pr_plan_enterprise, yearly: 120000, monthly: 10000, desc: m.pr_enterprise_desc, lead: m.pr_everything_business, bullets: [m.pr_b_ent_1, m.pr_b_ent_2, ai('10,000'), m.pr_b_ent_3, m.pr_b_ent_4, m.pr_b_ent_5, m.pr_b_ent_7, m.pr_b_ent_8, m.pr_b_ent_6], quoted: true }
 	];
 </script>
 

@@ -44,7 +44,8 @@ Every plan, and the free trial, has every module and feature. Plans differ by si
 
 | Item | Plan |
 |---|---|
-| 1-year audit history, priority support on LINE | Business and Enterprise |
+| 1-year audit history, faster replies on LINE | Business and Enterprise |
+| Dedicated LINE support team (a channel, not a response-time promise; response times come with the support packages) | Enterprise |
 | Several companies with consolidated reports, SCIM, IP allow-list, enforced two-factor sign-in, 3-year audit history | Enterprise |
 | All sales channels, HikCentral attendance devices | Enterprise (add-on for Business) |
 

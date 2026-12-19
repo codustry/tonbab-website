@@ -40,7 +40,7 @@ These Terms of Use (the "**Terms**") are an agreement between **Codustry (Thaila
 
 4.1 **Prices** are in Thai baht and **exclude 7% VAT**, which is added to each invoice. We issue a tax invoice for every payment. At the effective date the yearly list prices are: Starter ฿9,900; Standard ฿19,900; Business ฿49,900; Enterprise from ฿120,000 (quoted). Plans are billed yearly; there is no monthly billing. The pricing page shows current prices.
 
-4.2 **Trial.** A new company receives the Business plan free for 90 days, without a card. There is no free plan. When the trial ends the company becomes read-only until you buy a plan: you can still view your data, but cannot add or change it. Nothing is deleted when a trial ends.
+4.2 **Trial.** A new company receives the Business plan free for 90 days, without a card. There is no free plan. When the trial ends the company becomes read-only until you buy a plan: you can still view and export your data, but cannot add or change it. Nothing is deleted when a trial ends.
 
 4.3 **Add-ons and services.** Add-ons (for example extra sales channels or the time-attendance connector) and the optional Support package and Enterprise support package are priced on the pricing page; what each includes is described there. The setup service below is separate from the support packages. An optional setup service (company setup, data import and training) is quoted in writing by scope before work starts.
 
@@ -116,7 +116,7 @@ The Service, its software, design and documentation, and the **Tonbab** and **�
 
 12.1 We work to keep the Service available and to fix problems promptly, but the Service is provided **"as available"** and, unless you have bought a support package or a signed Enterprise order says otherwise, without an uptime guarantee. We may carry out maintenance and will try to give notice of planned downtime.
 
-12.2 Help articles are at www.tonbab.com/docs. Support is by email and, on plans that include it, priority LINE support. Response times and uptime commitments apply only if you have bought a support package or your order sets them.
+12.2 Help articles are at www.tonbab.com/docs. Support is by email and, on plans that include it, faster replies on LINE. Response times and uptime commitments apply only if you have bought a support package or your order sets them.
 
 12.3 We keep backups for our own recovery. You remain responsible for exporting records you must keep for legal or business reasons.
 

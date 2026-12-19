@@ -68,7 +68,7 @@ accent only, never the button colour. Demo-booking runs on Khao Pad Forms.
   on every plan — never write "Standard and up", "Business ขึ้นไป" etc. for
   them. Still tiered: several companies + consolidated reports, SCIM, IP
   allow-list, enforced 2FA, 3-year audit history → Enterprise; 1-year audit
-  history + priority LINE support → Business; the two support packages are paid add-ons.
+  history + faster replies on LINE (no response-time promise) → Business; the two support packages are paid add-ons.
   We sell no slip checks (shops connect their own EasySlip/Thunder/SlipOK key)
   and no priority-SLA add-on (removed 2026-11-18). Add-ons: all sales
   channels and HikCentral (฿2,400/yr each for Business; included in

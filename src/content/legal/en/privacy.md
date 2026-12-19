@@ -78,7 +78,7 @@ We keep personal data only as long as the purpose needs, or as the law requires,
 - **Security and traffic logs:** at least 90 days, as the Computer-Related Crime Act requires, and longer if an authority orders it. In-app audit history follows your plan.
 - **Cookie consent:** 1 year in your browser, then we ask again.
 - **Marketing:** until you unsubscribe; we then keep your address on a suppression list so we do not email you again.
-- **Customer workspace data:** see section 11 and the Terms of Use (section 14).
+- **Customer workspace data:** see section 11 and the Terms of Use (section 14). A company that is read-only (its trial ended or a paid term lapsed) is still an open account: its data is kept and can be viewed and exported until the company is closed.
 
 ## 7. Who receives it
 
