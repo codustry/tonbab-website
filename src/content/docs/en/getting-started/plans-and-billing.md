@@ -104,7 +104,7 @@ For plan questions or an Enterprise quote, contact sales@codustry.com or 02-873-
 
 ## Support
 
-Support is included in every plan, the free trial and Enterprise too: email, phone, chat and LINE Monday to Friday 8:00–17:00, and chat and LINE on Saturday and Sunday 8:00–17:00. We do not promise response times.
+Support is included in every plan, the free trial and Enterprise too: email, phone, chat and LINE Monday to Friday 8:00–17:00, and chat and LINE on Saturday and Sunday 8:00–17:00. We do not promise response times. Support is closed on Thai public holidays, Priority support included.
 
 **Priority support** is an optional add-on for any plan, Enterprise included, at ฿60,000 a year (about ฿5,000 a month, billed yearly, before VAT). It adds a dedicated phone line and LINE every day, weekdays and weekends, 8:00–17:00; 2 hours a month of setup help (reports, approval steps, configuration changes); a remote check-up every 3 months; 1 online training session a year; and a 99.5% uptime promise.
 

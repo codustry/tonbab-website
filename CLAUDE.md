@@ -50,7 +50,8 @@ accent only, never the button colour. Demo-booking runs on Khao Pad Forms.
   price, never as a payable price. Every new company gets a **90-day free
   Business trial**; afterwards the account is **read-only until a plan is
   chosen**. **Support is included in every plan** (trial and Enterprise too): email,
-  phone, chat and LINE Mon–Fri 8:00–17:00; Sat–Sun chat and LINE 8:00–17:00.
+  phone, chat and LINE Mon–Fri 8:00–17:00; Sat–Sun chat and LINE 8:00–17:00;
+  **closed on Thai public holidays, for everyone incl. Priority support**.
   **No response-time numbers anywhere.** One paid add-on, **Priority support
   ฿60,000/yr** (any plan incl. Enterprise): dedicated phone + LINE every day
   8–17, 2 h/month setup help, quarterly remote check-up, 1 online training a
