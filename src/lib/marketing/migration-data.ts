@@ -22,8 +22,8 @@ export const migrationFaq: { q: Bi; a: Bi }[] = [
   {
     q: { th: "มีค่าใช้จ่ายไหม?", en: "Does it cost anything?" },
     a: {
-      th: "นำเข้าจาก Excel ด้วยตัวเองได้ฟรี ถ้าต้องการให้ทีมเราตั้งค่าและย้ายข้อมูลให้ มีบริการตั้งค่าและย้ายข้อมูล ฿30,000–100,000 ครั้งเดียว (ประเมินตามขอบเขตงาน ก่อน VAT) ติดต่อทีมงานได้เลยครับ บริการนี้แยกจากแพ็กเกจซัพพอร์ต",
-      en: "Self-service Excel import is free. If you want our team to set up and migrate for you, our setup service is ฿30,000–100,000 once (quoted by scope, before VAT) — contact us. It is separate from the support packages.",
+      th: "นำเข้าจาก Excel ด้วยตัวเองได้ฟรี ถ้าต้องการให้ทีมเราตั้งค่าและย้ายข้อมูลให้ มีบริการตั้งค่าและย้ายข้อมูล ฿30,000–100,000 ครั้งเดียว (ประเมินตามขอบเขตงาน ก่อน VAT) ติดต่อทีมงานได้เลยครับ บริการนี้แยกจาก Priority support",
+      en: "Self-service Excel import is free. If you want our team to set up and migrate for you, our setup service is ฿30,000–100,000 once (quoted by scope, before VAT) — contact us. It is separate from Priority support.",
     },
   },
   {

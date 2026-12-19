@@ -42,7 +42,7 @@ These Terms of Use (the "**Terms**") are an agreement between **Codustry (Thaila
 
 4.2 **Trial.** A new company receives the Business plan free for 90 days, without a card. There is no free plan. When the trial ends the company becomes read-only until you buy a plan: you can still view and export your data, but cannot add or change it. Nothing is deleted when a trial ends.
 
-4.3 **Add-ons and services.** Add-ons (for example extra sales channels or the time-attendance connector) and the optional Support package and Enterprise support package are priced on the pricing page; what each includes is described there. The setup service below is separate from the support packages. An optional setup service (company setup, data import and training) is quoted in writing by scope before work starts.
+4.3 **Add-ons and services.** Add-ons (for example extra sales channels or the time-attendance connector) and the optional Priority support add-on (section 12.2) are priced on the pricing page. The setup service below is separate from Priority support. An optional setup service (company setup, data import and training) is quoted in writing by scope before work starts.
 
 4.4 **Payment.** You pay by PromptPay QR, card or another method we offer, through our payment provider; Enterprise customers may pay by bank transfer. Where the law requires, you may deduct withholding tax and must send us the certificate.
 
@@ -114,9 +114,9 @@ The Service, its software, design and documentation, and the **Tonbab** and **�
 
 ## 12. Availability and support
 
-12.1 We work to keep the Service available and to fix problems promptly, but the Service is provided **"as available"** and, unless you have bought a support package or a signed Enterprise order says otherwise, without an uptime guarantee. We may carry out maintenance and will try to give notice of planned downtime.
+12.1 We work to keep the Service available and to fix problems promptly, but the Service is provided **"as available"** and, unless you have bought Priority support or a signed order says otherwise, without an uptime guarantee. We may carry out maintenance and will try to give notice of planned downtime.
 
-12.2 Help articles are at www.tonbab.com/docs. Support is by email and, on plans that include it, faster replies on LINE. Response times and uptime commitments apply only if you have bought a support package or your order sets them.
+12.2 Help articles are at www.tonbab.com/docs. **Support** is included in every plan, including the trial and Enterprise: email, phone, chat and LINE Monday to Friday 8:00–17:00 (Thailand time), and chat and LINE on Saturday and Sunday 8:00–17:00. We do not promise response times. **Priority support** is an optional add-on for any plan, including Enterprise, at the price on the pricing page (currently ฿60,000 a year, billed yearly). It adds a dedicated phone line and LINE every day, weekdays and weekends, 8:00–17:00; 2 hours a month of setup help; a remote check-up every 3 months; 1 online training session a year; and a **99.5% uptime promise**. Onboarding and go-live is a separate service and is not part of Priority support.
 
 12.3 We keep backups for our own recovery. You remain responsible for exporting records you must keep for legal or business reasons.
 

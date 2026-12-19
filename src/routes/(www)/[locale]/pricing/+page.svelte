@@ -151,8 +151,7 @@
 				{ label: m.pr_r_roles, v: from(0) },
 				{ label: m.pr_r_sso, v: from(0) },
 				{ label: m.pr_r_audit, v: [false, false, m.pr_r_audit_1y(), m.pr_r_audit_3y()] },
-				{ label: m.pr_r_support, v: from(2) },
-				{ label: m.pr_r_line_team, v: from(3) },
+				{ label: m.pr_r_support, v: from(0) },
 				{ label: m.pr_r_scim, v: from(3) }
 			]
 		}
@@ -165,22 +164,18 @@
 		{ name: m.pr_ao_channels, detail: m.pr_ao_channels_d, price: 2400, business: true, inEnterprise: true },
 		{ name: m.pr_ao_hik, price: 2400, business: true, inEnterprise: true },
 		{ name: m.pr_ao_onboarding, detail: m.pr_ao_onboarding_d, price: 30000, priceText: m.pr_ao_onboarding_price, unitText: m.pr_ao_onboarding_unit, once: true },
-		{ name: m.pr_ao_support, detail: m.pr_ao_support_d, price: 60000, supportTag: true },
-		{ name: m.pr_ao_support_ent, detail: m.pr_ao_support_ent_d, price: 120000, enterprise: true }
+		{ name: m.pr_ao_support, detail: m.pr_ao_support_d, price: 60000, supportTag: true }
 	];
 
-	/** Support packages vs the free help every plan has: [label, free, support, enterprise]. */
-	const supportRows: { label: () => string; v: [Cell, Cell, Cell] }[] = [
-		{ label: m.pr_sp_r_for, v: [m.pr_sp_for_free(), m.pr_sp_for_sup(), m.pr_sp_for_ent()] },
-		{ label: m.pr_sp_r_who, v: [m.pr_sp_who_free(), m.pr_sp_who_sup(), m.pr_sp_who_ent()] },
-		{ label: m.pr_sp_r_hours, v: [m.pr_sp_hours_free(), m.pr_sp_hours_sup(), m.pr_sp_hours_ent()] },
-		{ label: m.pr_sp_r_resp, v: [m.pr_sp_resp_free(), m.pr_sp_resp_sup(), m.pr_sp_resp_ent()] },
-		{ label: m.pr_sp_r_uptime, v: [false, m.pr_sp_uptime_sup(), m.pr_sp_uptime_ent()] },
-		{ label: m.pr_sp_r_setup, v: [false, m.pr_sp_setup_sup(), m.pr_sp_setup_ent()] },
-		{ label: m.pr_sp_r_review, v: [false, m.pr_sp_review_sup(), m.pr_sp_review_ent()] },
-		{ label: m.pr_sp_r_training, v: [false, m.pr_sp_training_sup(), m.pr_sp_training_ent()] },
-		{ label: m.pr_sp_r_bugs, v: [false, false, true] },
-		{ label: m.pr_sp_r_test, v: [false, false, true] }
+	/** Included support vs the Priority support add-on: [label, included, priority]. */
+	const supportRows: { label: () => string; v: [Cell, Cell] }[] = [
+		{ label: m.pr_sp_r_for, v: [m.pr_sp_for_free(), m.pr_sp_for_sup()] },
+		{ label: m.pr_sp_r_channels, v: [m.pr_sp_channels_free(), m.pr_sp_channels_sup()] },
+		{ label: m.pr_sp_r_hours, v: [m.pr_sp_hours_free(), m.pr_sp_hours_sup()] },
+		{ label: m.pr_sp_r_setup, v: [false, m.pr_sp_setup_sup()] },
+		{ label: m.pr_sp_r_review, v: [false, m.pr_sp_review_sup()] },
+		{ label: m.pr_sp_r_training, v: [false, m.pr_sp_training_sup()] },
+		{ label: m.pr_sp_r_uptime, v: [false, m.pr_sp_uptime_sup()] }
 	];
 
 	const faqs: [() => string, () => string][] = [
@@ -200,10 +195,10 @@
 	/** `monthly` is the "≈ per month" hint only (yearly ÷ 12, rounded); every plan is billed yearly. */
 	type Plan = { key: string; name: () => string; yearly: number; monthly: number; desc: () => string; lead: () => string; bullets: (() => string)[]; best?: boolean; quoted?: boolean };
 	const plans: Plan[] = [
-		{ key: 'starter', name: m.pr_plan_starter, yearly: 9900, monthly: 825, desc: m.pr_starter_desc, lead: m.pr_includes, bullets: [m.pr_b_sta_1, ai('300'), m.pr_b_base_all, m.pr_b_sta_2, m.pr_b_sta_3, m.pr_b_base_pay, m.pr_b_base_app, m.pr_b_sta_5] },
+		{ key: 'starter', name: m.pr_plan_starter, yearly: 9900, monthly: 825, desc: m.pr_starter_desc, lead: m.pr_includes, bullets: [m.pr_b_sta_1, ai('300'), m.pr_b_base_all, m.pr_b_sta_2, m.pr_b_sta_3, m.pr_b_base_pay, m.pr_b_base_app, m.pr_b_base_support, m.pr_b_sta_5] },
 		{ key: 'standard', name: m.pr_plan_standard, yearly: 19900, monthly: 1658, desc: m.pr_standard_desc, lead: m.pr_everything_starter, bullets: [m.pr_b_std_1, ai('1,000'), m.pr_b_std_2, m.pr_b_std_3, m.pr_b_std_5] },
-		{ key: 'business', name: m.pr_plan_business, yearly: 49900, monthly: 4158, desc: m.pr_business_desc, lead: m.pr_everything_standard, bullets: [m.pr_b_bus_1, m.pr_b_bus_2, ai('3,000'), m.pr_b_bus_3, m.pr_b_bus_5, m.pr_b_bus_6, m.pr_b_bus_7, m.pr_b_bus_9], best: true },
-		{ key: 'enterprise', name: m.pr_plan_enterprise, yearly: 120000, monthly: 10000, desc: m.pr_enterprise_desc, lead: m.pr_everything_business, bullets: [m.pr_b_ent_1, m.pr_b_ent_2, ai('10,000'), m.pr_b_ent_3, m.pr_b_ent_4, m.pr_b_ent_5, m.pr_b_ent_7, m.pr_b_ent_8, m.pr_b_ent_6], quoted: true }
+		{ key: 'business', name: m.pr_plan_business, yearly: 49900, monthly: 4158, desc: m.pr_business_desc, lead: m.pr_everything_standard, bullets: [m.pr_b_bus_1, m.pr_b_bus_2, ai('3,000'), m.pr_b_bus_3, m.pr_b_bus_5, m.pr_b_bus_6, m.pr_b_bus_7], best: true },
+		{ key: 'enterprise', name: m.pr_plan_enterprise, yearly: 120000, monthly: 10000, desc: m.pr_enterprise_desc, lead: m.pr_everything_business, bullets: [m.pr_b_ent_1, m.pr_b_ent_2, ai('10,000'), m.pr_b_ent_3, m.pr_b_ent_4, m.pr_b_ent_5, m.pr_b_ent_7], quoted: true }
 	];
 </script>
 
@@ -355,13 +350,13 @@
 	</ul>
 </section>
 
-<!-- Support packages: free help vs Support vs Enterprise support -->
+<!-- Support: included vs Priority support add-on -->
 <section class="container mx-auto max-w-7xl px-4 pt-24">
 	<h2 class="text-3xl font-bold tracking-tight text-tnb-ink sm:text-4xl">{m.pr_sp_title()}</h2>
 	<p class="mt-3 max-w-3xl text-tnb-ink-soft">{m.pr_sp_sub()}</p>
 	<div class="mt-8 overflow-x-auto">
 		<table class="w-full min-w-[640px] table-fixed border-separate border-spacing-0 text-left">
-			<colgroup><col class="w-[150px] sm:w-[25%]" /><col /><col /><col /></colgroup>
+			<colgroup><col class="w-[150px] sm:w-[30%]" /><col /><col /></colgroup>
 			<thead>
 				<tr>
 					<th class="border-b border-tnb-hair py-3"><span class="sr-only">{m.pr_sp_title()}</span></th>
@@ -373,11 +368,6 @@
 						<div class="text-sm font-semibold text-tnb-blue">{m.pr_sp_col_sup()}</div>
 						<div class="text-xs font-normal tabular-nums text-tnb-ink-soft">{m.pr_sp_price_sup()}</div>
 						<div class="text-xs font-normal text-tnb-ink-soft">{m.pr_sp_price_sup_m()}</div>
-					</th>
-					<th class="border-b border-tnb-hair px-2 py-3 align-bottom">
-						<div class="text-sm font-semibold text-tnb-ink">{m.pr_sp_col_ent()}</div>
-						<div class="text-xs font-normal tabular-nums text-tnb-ink-soft">{m.pr_sp_price_ent()}</div>
-						<div class="text-xs font-normal text-tnb-ink-soft">{m.pr_sp_price_ent_m()}</div>
 					</th>
 				</tr>
 			</thead>

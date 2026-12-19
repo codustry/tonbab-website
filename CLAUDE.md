@@ -49,13 +49,13 @@ accent only, never the button colour. Demo-booking runs on Khao Pad Forms.
   plan.** A small "≈ ฿825 / month" hint (yearly ÷ 12, rounded) sits under each
   price, never as a payable price. Every new company gets a **90-day free
   Business trial**; afterwards the account is **read-only until a plan is
-  chosen**. Two support packages: **Support package ฿60,000/yr** (Starter, Standard,
-  Business; Mon–Fri 9–18, urgent 4 office hours, 99.5% uptime, 2 h/month setup
-  help, quarterly remote health check, 1 online training) and **Enterprise
-  support package ฿120,000/yr** (Enterprise only; named success manager,
-  Mon–Sat 8–20 + 24/7 when down, urgent 1 h, 99.9% uptime + credit, 8 h/month,
-  on-site quarterly review, 4 trainings, priority bug fixes, test company).
-  Everyone else: help docs + LINE/email, best effort, no response-time promise.
+  chosen**. **Support is included in every plan** (trial and Enterprise too): email,
+  phone, chat and LINE Mon–Fri 8:00–17:00; Sat–Sun chat and LINE 8:00–17:00.
+  **No response-time numbers anywhere.** One paid add-on, **Priority support
+  ฿60,000/yr** (any plan incl. Enterprise): dedicated phone + LINE every day
+  8–17, 2 h/month setup help, quarterly remote check-up, 1 online training a
+  year, 99.5% uptime promise. (No success manager, 99.9%, 24/7 or Enterprise
+  support package — removed 2026-12-19.)
   **Onboarding / go-live is separate**: ฿30,000–100,000 one-time, quoted by
   scope — all prices **excl. 7% VAT**.
   **Every feature on every plan — plans differ by SIZE only**
@@ -68,9 +68,9 @@ accent only, never the button colour. Demo-booking runs on Khao Pad Forms.
   on every plan — never write "Standard and up", "Business ขึ้นไป" etc. for
   them. Still tiered: several companies + consolidated reports, SCIM, IP
   allow-list, enforced 2FA, 3-year audit history → Enterprise; 1-year audit
-  history + faster replies on LINE (no response-time promise) → Business; the two support packages are paid add-ons.
+  history → Business.
   We sell no slip checks (shops connect their own EasySlip/Thunder/SlipOK key)
-  and no priority-SLA add-on (removed 2026-11-18). Add-ons: all sales
+  and no response-time SLA. Add-ons: all sales
   channels and HikCentral (฿2,400/yr each for Business; included in
   Enterprise). API: every plan can read and create drafts. **No extra-user
   add-on** — more users means the next plan. The single

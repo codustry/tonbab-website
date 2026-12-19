@@ -116,9 +116,8 @@ export const PLAN_FACTS: {
     from: true,
   },
 ];
-/** Support package (Starter, Standard, Business) and Enterprise support package, per year before VAT. */
+/** Priority support add-on (any plan, Enterprise included), per year before VAT. Support itself is included in every plan. */
 export const SUPPORT_YEARLY = 60000;
-export const ENTERPRISE_SUPPORT_YEARLY = 120000;
 /** One-time setup & go-live service, quoted by scope (before VAT). */
 export const SETUP_SERVICE_MIN = 30000;
 export const SETUP_SERVICE_MAX = 100000;

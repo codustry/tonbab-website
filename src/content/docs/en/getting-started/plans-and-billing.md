@@ -44,8 +44,7 @@ Every plan, and the free trial, has every module and feature. Plans differ by si
 
 | Item | Plan |
 |---|---|
-| 1-year audit history, faster replies on LINE | Business and Enterprise |
-| Dedicated LINE support team (a channel, not a response-time promise; response times come with the support packages) | Enterprise |
+| 1-year audit history | Business and Enterprise |
 | Several companies with consolidated reports, SCIM, IP allow-list, enforced two-factor sign-in, 3-year audit history | Enterprise |
 | All sales channels, HikCentral attendance devices | Enterprise (add-on for Business) |
 
@@ -88,9 +87,8 @@ Add-ons are sold on Business and Enterprise only; on smaller plans, upgrade inst
 - One extra POS device: ฿900/year
 - All sales channels (Shopee, Lazada and more) for Business: ฿2,400/year
 - HikCentral connector for Business: ฿2,400/year
-- Onboarding and setup service (setup, data migration and training): ฿30,000–100,000 one-time before VAT, quoted by scope (number of companies, data volume, training). Contact us. Self-serve setup with the import tools stays free. Onboarding is separate from the support packages below.
-- Support package (Starter, Standard, Business): ฿60,000/year, about ฿5,000/month, billed yearly
-- Enterprise support package (Enterprise only): ฿120,000/year, about ฿10,000/month, billed yearly
+- Onboarding and setup service (setup, data migration and training): ฿30,000–100,000 one-time before VAT, quoted by scope (number of companies, data volume, training). Contact us. Self-serve setup with the import tools stays free. Onboarding is separate from Priority support below.
+- Priority support (any plan, Enterprise included): ฿60,000/year, about ฿5,000/month, billed yearly
 
 Enterprise already includes all sales channels and HikCentral.
 
@@ -103,3 +101,11 @@ Go to **Billing** in the settings menu. It shows your current plan, usage agains
 - **Renewal:** a paid plan keeps working for 7 days after its end date while the renewal is paid.
 
 For plan questions or an Enterprise quote, contact sales@codustry.com or 02-873-4448.
+
+## Support
+
+Support is included in every plan, the free trial and Enterprise too: email, phone, chat and LINE Monday to Friday 8:00–17:00, and chat and LINE on Saturday and Sunday 8:00–17:00. We do not promise response times.
+
+**Priority support** is an optional add-on for any plan, Enterprise included, at ฿60,000 a year (about ฿5,000 a month, billed yearly, before VAT). It adds a dedicated phone line and LINE every day, weekdays and weekends, 8:00–17:00; 2 hours a month of setup help (reports, approval steps, configuration changes); a remote check-up every 3 months; 1 online training session a year; and a 99.5% uptime promise.
+
+Onboarding and go-live (฿30,000–100,000, one-time) is a separate service and is not part of Priority support.
