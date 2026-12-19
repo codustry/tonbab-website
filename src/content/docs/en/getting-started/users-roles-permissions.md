@@ -8,16 +8,9 @@ updated: 2026-11-18
 
 Admins add users in **User Settings** and give each person one or more **Roles**. A role is a baseline set of permissions. If someone needs more than their role allows, you can grant extra permissions to that one person under **Custom Access**.
 
-## Users included in each plan
+## Users on every plan
 
-| Plan | Users included |
-|---|---|
-| Starter | 5 |
-| Standard | 10 |
-| Business | 25 |
-| Enterprise | Unlimited (quoted per company) |
-
-The **Users** page shows how many of your users are in use. When you reach the limit, an **Upgrade plan** button appears. Shop and warehouse staff who sign in with a PIN on a kiosk device (POS and pack station) **don't count as users**.
+Users are unlimited on every plan, so you can add everyone who needs to sign in. Plans are sized by employees, storage and volume limits, not by user logins. Shop and warehouse staff who sign in with a PIN on a kiosk device (POS and pack station) **don't count as users**.
 
 ## Add a user
 

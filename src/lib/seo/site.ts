@@ -70,8 +70,11 @@ export const PLAN_FACTS: {
   yearly: number;
   /** Display hint only: yearly ÷ 12, rounded. */
   monthly: number;
-  /** Included user seats. `null` = unlimited (Enterprise, owner 2026-11-21). */
-  seats: number | null;
+  /**
+   * Company size the plan is sized for, in employees. `null` = unlimited
+   * (Enterprise). Users (logins) are unlimited on every plan (owner 2026-12-19).
+   */
+  employees: number | null;
   /**
    * Monthly AI credits (plans.ts `ai_credits`, AI-1, 2026-11-19). Weighted
    * (owner, 2026-11-19): most AI actions use 1 credit, heavier ones more — an
@@ -87,7 +90,7 @@ export const PLAN_FACTS: {
     name: "Starter",
     yearly: 9900,
     monthly: 825,
-    seats: 5,
+    employees: 10,
     aiCredits: 300,
   },
   {
@@ -95,7 +98,7 @@ export const PLAN_FACTS: {
     name: "Standard",
     yearly: 19900,
     monthly: 1658,
-    seats: 10,
+    employees: 50,
     aiCredits: 1000,
   },
   {
@@ -103,7 +106,7 @@ export const PLAN_FACTS: {
     name: "Business",
     yearly: 49900,
     monthly: 4158,
-    seats: 25,
+    employees: 200,
     aiCredits: 3000,
   },
   {
@@ -111,7 +114,7 @@ export const PLAN_FACTS: {
     name: "Enterprise",
     yearly: 120000,
     monthly: 10000,
-    seats: null,
+    employees: null,
     aiCredits: 10000,
     from: true,
   },
@@ -180,7 +183,7 @@ export function softwareJsonLd(locale: Locale): Record<string, unknown> {
     offers: PLAN_FACTS.map((p) => ({
       "@type": "Offer",
       name: p.name,
-      description: `${p.seats === null ? "Unlimited users" : `${p.seats} ${p.seats === 1 ? "user" : "users"}`}, every module and feature, ${p.aiCredits.toLocaleString("en-US")} AI credits a month, billed yearly`,
+      description: `Unlimited users, ${p.employees === null ? "unlimited employees" : `up to ${p.employees} employees`}, every module and feature, ${p.aiCredits.toLocaleString("en-US")} AI credits a month, billed yearly`,
       price: p.yearly,
       priceCurrency: "THB",
       url: `${SITE_ORIGIN}/${locale}/pricing`,

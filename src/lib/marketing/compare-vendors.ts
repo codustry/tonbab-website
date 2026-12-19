@@ -345,8 +345,8 @@ export const vendorCompares: VendorCompare[] = [
         "≈ ฿8,480 per year + a separate CRM",
       ),
       tonbab: bi(
-        `Standard ${B.standard} — บัญชี สต็อก 5 คลัง ล็อต เงินเดือน 50 คน ผู้ใช้ 10 คน พร้อม CRM และ POS`,
-        `Standard ${B.standard} — accounting, stock in 5 warehouses, lots, payroll for 50, 10 users, with CRM and POS`,
+        `Standard ${B.standard} — บัญชี สต็อก 5 คลัง ล็อต เงินเดือน 50 คน ผู้ใช้ไม่จำกัด พร้อม CRM และ POS`,
+        `Standard ${B.standard} — accounting, stock in 5 warehouses, lots, payroll for 50, unlimited users, with CRM and POS`,
       ),
       tonbabTotal: bi(`${B.standard} ต่อปี`, `${B.standard} per year`),
       note: bi(
@@ -586,8 +586,8 @@ export const vendorCompares: VendorCompare[] = [
         "฿9,000 per year + PEAK Payroll",
       ),
       tonbab: bi(
-        `Standard ${B.standard} — 10 ผู้ใช้ บัญชี ล็อตและซีเรียล เงินเดือนรวมแล้ว พร้อม CRM และ POS`,
-        `Standard ${B.standard} — 10 users, accounting, lots and serials, payroll included, plus CRM and POS`,
+        `Standard ${B.standard} — ผู้ใช้ไม่จำกัด บัญชี ล็อตและซีเรียล เงินเดือนรวมแล้ว พร้อม CRM และ POS`,
+        `Standard ${B.standard} — unlimited users, accounting, lots and serials, payroll included, plus CRM and POS`,
       ),
       tonbabTotal: bi(`${B.standard} ต่อปี`, `${B.standard} per year`),
       note: bi(
@@ -646,8 +646,8 @@ export const vendorCompares: VendorCompare[] = [
           "Which is cheaper, Tonbab or PEAK?",
         ),
         a: bi(
-          `สำหรับ 10 ผู้ใช้ PEAK PRO ราคา ฿9,000/ปี (บัญชี) ส่วน Tonbab Standard ${B.standard}/ปี รวมบัญชี สต็อก เงินเดือน CRM และ POS สำหรับ 20 ผู้ใช้ PEAK PREMIUM ฿35,000/ปี ส่วน Tonbab Business ${B.business}/ปี สำหรับ 25 ผู้ใช้ (ราคาก่อน VAT ณ 18 พ.ย. 2569)`,
-          `For 10 users, PEAK PRO is ฿9,000/yr for accounting; Tonbab Standard is ${B.standard}/yr including accounting, stock, payroll, CRM and POS. For 20 users, PEAK PREMIUM is ฿35,000/yr; Tonbab Business is ${B.business}/yr for 25 users (before VAT, 18 Nov 2026).`,
+          `สำหรับ 10 ผู้ใช้ PEAK PRO ราคา ฿9,000/ปี (บัญชี) ส่วน Tonbab Standard ${B.standard}/ปี รวมบัญชี สต็อก เงินเดือน CRM และ POS สำหรับ 20 ผู้ใช้ PEAK PREMIUM ฿35,000/ปี ส่วน Tonbab Business ${B.business}/ปี โดยไม่จำกัดผู้ใช้ (ราคาก่อน VAT ณ 18 พ.ย. 2569)`,
+          `For 10 users, PEAK PRO is ฿9,000/yr for accounting; Tonbab Standard is ${B.standard}/yr including accounting, stock, payroll, CRM and POS. For 20 users, PEAK PREMIUM is ฿35,000/yr; Tonbab Business is ${B.business}/yr with unlimited users (before VAT, 18 Nov 2026).`,
         ),
       },
       faqMigrate("PEAK"),
@@ -788,8 +788,8 @@ export const vendorCompares: VendorCompare[] = [
         "≈ ฿177,000 first year (accounting not included)",
       ),
       tonbab: bi(
-        `Standard ${B.standard} (10 ผู้ใช้ การผลิต บัญชี เงินเดือน ทุกฟีเจอร์) + บริการตั้งค่า ${B.setup} (ประเมินตามขอบเขต) ถ้าต้องการ`,
-        `Standard ${B.standard} (10 users, manufacturing, accounting, payroll — every feature) + optional setup service ${B.setup} (quoted by scope)`,
+        `Standard ${B.standard} (ผู้ใช้ไม่จำกัด การผลิต บัญชี เงินเดือน ทุกฟีเจอร์) + บริการตั้งค่า ${B.setup} (ประเมินตามขอบเขต) ถ้าต้องการ`,
+        `Standard ${B.standard} (unlimited users, manufacturing, accounting, payroll — every feature) + optional setup service ${B.setup} (quoted by scope)`,
       ),
       tonbabTotal: bi(
         `${baht(TONBAB_YEARLY.standard)} (ตั้งค่าเอง) หรือเริ่มที่ ${baht(TONBAB_YEARLY.standard + TONBAB_YEARLY.setup)} ปีแรก เมื่อใช้บริการตั้งค่า`,
@@ -818,8 +818,8 @@ export const vendorCompares: VendorCompare[] = [
         h: bi("ราคาและวิธีเริ่มต้น", "Price and how you start"),
         p: [
           bi(
-            `MineERP คิดตามจำนวนผู้ใช้ เริ่ม ฿46,800/ปี บวกค่าวางระบบ ฿50,000 ขึ้นไป Tonbab คิดต่อบริษัท ทุกแพ็กเกจได้ทุกฟีเจอร์ ต่างกันแค่ขนาด เช่น Standard ${B.standard}/ปี สำหรับ 10 ผู้ใช้ หรือ Business ${B.business}/ปี สำหรับ 25 ผู้ใช้ สมัครแล้วใช้ได้ทันทีพร้อมทดลอง 90 วัน`,
-            `MineERP prices by user tier from ฿46,800/yr plus onboarding from ฿50,000. Tonbab prices per company with every feature on every plan — e.g. Standard at ${B.standard}/yr for 10 users or Business at ${B.business}/yr for 25 — and you can start today with a 90-day trial.`,
+            `MineERP คิดตามจำนวนผู้ใช้ เริ่ม ฿46,800/ปี บวกค่าวางระบบ ฿50,000 ขึ้นไป Tonbab คิดต่อบริษัท ทุกแพ็กเกจได้ทุกฟีเจอร์ ต่างกันแค่ขนาด เช่น Standard ${B.standard}/ปี หรือ Business ${B.business}/ปี โดยทุกแพ็กเกจไม่จำกัดผู้ใช้ สมัครแล้วใช้ได้ทันทีพร้อมทดลอง 90 วัน`,
+            `MineERP prices by user tier from ฿46,800/yr plus onboarding from ฿50,000. Tonbab prices per company with every feature on every plan — e.g. Standard at ${B.standard}/yr or Business at ${B.business}/yr, with unlimited users on every plan — and you can start today with a 90-day trial.`,
           ),
         ],
       },
@@ -1004,8 +1004,8 @@ export const vendorCompares: VendorCompare[] = [
         "≈ ฿22,800 per year (accounting not included)",
       ),
       tonbab: bi(
-        `Business ${B.business} + ทุกช่องทางขาย ${B.channels} — 25 ผู้ใช้ ออเดอร์ไม่จำกัด บัญชี POS`,
-        `Business ${B.business} + all sales channels ${B.channels} — 25 users, unlimited orders, accounting, POS`,
+        `Business ${B.business} + ทุกช่องทางขาย ${B.channels} — ผู้ใช้ไม่จำกัด ออเดอร์ไม่จำกัด บัญชี POS`,
+        `Business ${B.business} + all sales channels ${B.channels} — unlimited users, unlimited orders, accounting, POS`,
       ),
       tonbabTotal: bi(
         `${baht(TONBAB_YEARLY.business + TONBAB_YEARLY.channels)} ต่อปี`,
@@ -1025,8 +1025,8 @@ export const vendorCompares: VendorCompare[] = [
             "ZORT does one thing well: gathering orders from many channels and keeping stock in sync. Tonbab covers the whole company — buying from suppliers, producing, storing, selling in store and online, through to accounting and payroll.",
           ),
           bi(
-            "ZORT คิดราคาตามผู้ใช้ คลัง และช่องทาง ซึ่งเพิ่มขึ้นเร็วเมื่อทีมโต Tonbab คิดต่อบริษัท Business ได้ 25 ผู้ใช้และคลัง 10 แห่งในราคาเดียว",
-            "ZORT prices by user, warehouse and channel, which climbs quickly as the team grows. Tonbab prices per company — Business includes 25 users and 10 warehouses at one price.",
+            "ZORT คิดราคาตามผู้ใช้ คลัง และช่องทาง ซึ่งเพิ่มขึ้นเร็วเมื่อทีมโต Tonbab คิดต่อบริษัท ทุกแพ็กเกจไม่จำกัดผู้ใช้ และ Business ได้คลัง 10 แห่งในราคาเดียว",
+            "ZORT prices by user, warehouse and channel, which climbs quickly as the team grows. Tonbab prices per company — every plan has unlimited users, and Business includes 10 warehouses at one price.",
           ),
         ],
       },
@@ -1450,8 +1450,8 @@ export const vendorCompares: VendorCompare[] = [
         "≈ US$4,056 per year (≈ ฿130,000 at about 33 THB/USD) + implementation",
       ),
       tonbab: bi(
-        `Business ${B.business} — 25 ผู้ใช้ ทุกโมดูล`,
-        `Business ${B.business} — 25 users, every module`,
+        `Business ${B.business} — ผู้ใช้ไม่จำกัด ทุกโมดูล`,
+        `Business ${B.business} — unlimited users, every module`,
       ),
       tonbabTotal: bi(
         `${B.business} ต่อปี ตั้งค่าเอง (บริการตั้งค่าเริ่มที่ ${baht(TONBAB_YEARLY.setup)} ถ้าต้องการ)`,
@@ -1471,8 +1471,8 @@ export const vendorCompares: VendorCompare[] = [
             "Odoo is very flexible with an app for almost everything, but Thai language and Thai tax aren't in its core — you rely on partners or community modules. Tonbab designs documents, tax and the interface in Thai from the start.",
           ),
           bi(
-            "Odoo คิดต่อผู้ใช้ ค่าใช้จ่ายจึงโตตามจำนวนคน Tonbab คิดต่อบริษัท Business ได้ 25 ผู้ใช้ในราคาเดียว",
-            "Odoo charges per user, so cost grows with headcount. Tonbab charges per company — Business includes 25 users at one price.",
+            "Odoo คิดต่อผู้ใช้ ค่าใช้จ่ายจึงโตตามจำนวนคน Tonbab คิดต่อบริษัท ผู้ใช้ไม่จำกัดในทุกแพ็กเกจ ในราคาเดียว",
+            "Odoo charges per user, so cost grows with headcount. Tonbab charges per company — every plan has unlimited users at one price.",
           ),
         ],
       },
@@ -2349,8 +2349,8 @@ export const vendorCompares: VendorCompare[] = [
         "≈ US$13,200 per year (≈ ฿435,600 at about 33 THB/USD) + partner fees",
       ),
       tonbab: bi(
-        `Standard ${B.standard} — 10 ผู้ใช้ การผลิต บัญชี ภาษีไทย เงินเดือน POS CRM`,
-        `Standard ${B.standard} — 10 users, manufacturing, accounting, Thai tax, payroll, POS, CRM`,
+        `Standard ${B.standard} — ผู้ใช้ไม่จำกัด การผลิต บัญชี ภาษีไทย เงินเดือน POS CRM`,
+        `Standard ${B.standard} — unlimited users, manufacturing, accounting, Thai tax, payroll, POS, CRM`,
       ),
       tonbabTotal: bi(
         `${B.standard} ต่อปี ตั้งค่าเอง (บริการตั้งค่าเริ่มที่ ${baht(TONBAB_YEARLY.setup)} ถ้าต้องการ)`,
@@ -2370,8 +2370,8 @@ export const vendorCompares: VendorCompare[] = [
             "Business Central is an international-standard ERP implemented through partners, and in Thailand it needs a partner's Thai-localization app. Tonbab was built on Thai documents and tax from the start, is fully Thai, and you can start yourself in a day.",
           ),
           bi(
-            "Business Central คิดต่อผู้ใช้ ทุกคนที่ทำงานในระบบเต็มรูปแบบต้องมีไลเซนส์ Essentials หรือ Premium Tonbab คิดต่อบริษัท Standard ได้ 10 ผู้ใช้ และ Business ได้ 25 ผู้ใช้ในราคาเดียว",
-            "Business Central charges per user — everyone working fully in the system needs an Essentials or Premium licence. Tonbab charges per company: Standard covers 10 users and Business 25 at one price.",
+            "Business Central คิดต่อผู้ใช้ ทุกคนที่ทำงานในระบบเต็มรูปแบบต้องมีไลเซนส์ Essentials หรือ Premium Tonbab คิดต่อบริษัท ทุกแพ็กเกจไม่จำกัดผู้ใช้ในราคาเดียว",
+            "Business Central charges per user — everyone working fully in the system needs an Essentials or Premium licence. Tonbab charges per company: every plan has unlimited users at one price.",
           ),
         ],
       },
@@ -2545,8 +2545,8 @@ export const vendorCompares: VendorCompare[] = [
         "Software and hosting from about US$240 per year + customisation and upkeep",
       ),
       tonbab: bi(
-        `Business ${B.business} — 25 ผู้ใช้ ภาษีไทย เงินเดือน 200 คน ไม่ต้องดูแลเซิร์ฟเวอร์`,
-        `Business ${B.business} — 25 users, Thai tax, payroll for 200, no servers to run`,
+        `Business ${B.business} — ผู้ใช้ไม่จำกัด ภาษีไทย เงินเดือน 200 คน ไม่ต้องดูแลเซิร์ฟเวอร์`,
+        `Business ${B.business} — unlimited users, Thai tax, payroll for 200, no servers to run`,
       ),
       tonbabTotal: bi(
         `${B.business} ต่อปี ตั้งค่าเอง (บริการตั้งค่าเริ่มที่ ${baht(TONBAB_YEARLY.setup)} ถ้าต้องการ)`,
@@ -3406,8 +3406,8 @@ export const vendorCompares: VendorCompare[] = [
       them: bi("Page365 Pro รายปี", "Page365 Pro, yearly"),
       themTotal: bi("฿8,990 ต่อปี", "฿8,990 per year"),
       tonbab: bi(
-        `Business ${B.business} + ช่องทางขายและกล่องแชท ${B.channels} — 25 ผู้ใช้ ออเดอร์ไม่จำกัด บัญชี สต็อก เงินเดือน`,
-        `Business ${B.business} + sales channels and inbox ${B.channels} — 25 users, unlimited orders, accounting, stock, payroll`,
+        `Business ${B.business} + ช่องทางขายและกล่องแชท ${B.channels} — ผู้ใช้ไม่จำกัด ออเดอร์ไม่จำกัด บัญชี สต็อก เงินเดือน`,
+        `Business ${B.business} + sales channels and inbox ${B.channels} — unlimited users, unlimited orders, accounting, stock, payroll`,
       ),
       tonbabTotal: bi(
         `${baht(TONBAB_YEARLY.business + TONBAB_YEARLY.channels)} ต่อปี`,
@@ -3594,8 +3594,8 @@ export const vendorCompares: VendorCompare[] = [
         "≈ US$6,900 first year (≈ ฿227,700 at about 33 THB/USD)",
       ),
       tonbab: bi(
-        `Standard ${B.standard} — 10 ผู้ใช้ ลูกค้า 5,000 ดีลเปิด 1,000 พร้อมใบเสนอราคา สต็อก บัญชี`,
-        `Standard ${B.standard} — 10 users, 5,000 customers, 1,000 open deals, with quotations, stock and accounting`,
+        `Standard ${B.standard} — ผู้ใช้ไม่จำกัด ลูกค้า 5,000 ดีลเปิด 1,000 พร้อมใบเสนอราคา สต็อก บัญชี`,
+        `Standard ${B.standard} — unlimited users, 5,000 customers, 1,000 open deals, with quotations, stock and accounting`,
       ),
       tonbabTotal: bi(
         `${B.standard} ต่อปี ตั้งค่าเอง (บริการตั้งค่าเริ่มที่ ${baht(TONBAB_YEARLY.setup)} ถ้าต้องการ)`,
@@ -3775,8 +3775,8 @@ export const vendorCompares: VendorCompare[] = [
         "≈ US$720 per year (≈ ฿23,760 at about 33 THB/USD) + other systems",
       ),
       tonbab: bi(
-        `Starter ${B.starter} — 5 ผู้ใช้ ลูกค้า 1,000 ดีลเปิด 200 พร้อมใบเสนอราคา สต็อก บัญชี · ถ้าลูกค้าเกิน 1,000 ราย Standard ${B.standard}`,
-        `Starter ${B.starter} — 5 users, 1,000 customers, 200 open deals, with quotations, stock and accounting · Standard ${B.standard} above 1,000 customers`,
+        `Starter ${B.starter} — ผู้ใช้ไม่จำกัด ลูกค้า 1,000 ดีลเปิด 200 พร้อมใบเสนอราคา สต็อก บัญชี · ถ้าลูกค้าเกิน 1,000 ราย Standard ${B.standard}`,
+        `Starter ${B.starter} — unlimited users, 1,000 customers, 200 open deals, with quotations, stock and accounting · Standard ${B.standard} above 1,000 customers`,
       ),
       tonbabTotal: bi(
         `${B.starter}–${B.standard} ต่อปี`,
@@ -3957,8 +3957,8 @@ export const vendorCompares: VendorCompare[] = [
         "฿52,500 per year (CRM only)",
       ),
       tonbab: bi(
-        `Standard ${B.standard} — 10 ผู้ใช้ ลูกค้า 5,000 ดีลเปิด 1,000 เยี่ยมลูกค้า พร้อมสต็อก บัญชี เงินเดือน`,
-        `Standard ${B.standard} — 10 users, 5,000 customers, 1,000 open deals, field visits, plus stock, accounting, payroll`,
+        `Standard ${B.standard} — ผู้ใช้ไม่จำกัด ลูกค้า 5,000 ดีลเปิด 1,000 เยี่ยมลูกค้า พร้อมสต็อก บัญชี เงินเดือน`,
+        `Standard ${B.standard} — unlimited users, 5,000 customers, 1,000 open deals, field visits, plus stock, accounting, payroll`,
       ),
       tonbabTotal: bi(`${B.standard} ต่อปี`, `${B.standard} per year`),
       note: bi(
