@@ -21,7 +21,7 @@
 		{ th: 'ค่าใช้จ่าย การจ่ายเงิน และภาษีหัก ณ ที่จ่าย', en: 'Expenses, payments and withholding tax' }
 	];
 	const steps: { title: Bi; body: Bi }[] = [
-		{ title: { th: 'สมัครฟรี', en: 'Sign up free' }, body: { th: 'สร้างบริษัทที่ app.tonbab.com ได้ทดลองแพ็กเกจ Business 30 วัน', en: 'Create your company at app.tonbab.com with a 30-day Business trial.' } },
+		{ title: { th: 'ทดลองใช้ฟรี', en: 'Start the free trial' }, body: { th: 'สร้างบริษัทที่ app.tonbab.com ได้ทดลองแพ็กเกจ Business 90 วัน', en: 'Create your company at app.tonbab.com with a 90-day Business trial.' } },
 		{ title: { th: 'ส่งออกจากโปรแกรมเดิม', en: 'Export from your current software' }, body: { th: 'ส่งออกรายงานและรายการเป็น Excel ตามรายการที่เราแนะนำ', en: 'Export reports and lists to Excel from the checklist we give you.' } },
 		{ title: { th: 'นำเข้าและตรวจ', en: 'Import and check' }, body: { th: 'นำเข้าเองหรือให้ทีมเราทำ แล้วตรวจยอดคงเหลือและงบทดลองให้ตรงกับระบบเดิม', en: 'Import yourself or let our team do it, then check balances and the trial balance against the old system.' } },
 		{ title: { th: 'ตั้งค่าและใช้งานจริง', en: 'Configure and go live' }, body: { th: 'ตั้งภาษี คลัง สายอนุมัติ บทบาท แล้วเปิดใช้ทีละโมดูล', en: 'Set tax, warehouses, approvals and roles, then switch on one module at a time.' } }

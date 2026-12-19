@@ -6,7 +6,7 @@ order: 4
 updated: 2026-11-18
 ---
 
-The **Government tenders** menu pulls procurement notices from the Comptroller General's e-GP system automatically, based on your keywords and the agencies you watch. Reps can move promising notices into the pipeline in one click. This feature is in every plan, Free included.
+The **Government tenders** menu pulls procurement notices from the Comptroller General's e-GP system automatically, based on your keywords and the agencies you watch. Reps can move promising notices into the pipeline in one click. This feature is in every plan.
 
 ## How notices come in
 

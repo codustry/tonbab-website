@@ -6,7 +6,7 @@ order: 2
 updated: 2026-11-18
 ---
 
-The CRM **Sales Plan** helps reps plan who to call or visit and when, and shows managers how much field work actually happens. Field sales visits are in every plan, Free included.
+The CRM **Sales Plan** helps reps plan who to call or visit and when, and shows managers how much field work actually happens. Field sales visits are in every plan.
 
 ## Sales Plan tabs
 

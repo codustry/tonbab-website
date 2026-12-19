@@ -10,7 +10,7 @@ The People module keeps every employee's details in one place, from name, positi
 
 ## Employees don't have to be users
 
-Employees in People and users of the system are separate. An employee who never signs in to Tonbab can still have a record, take leave and be paid. Employees you can record: Free 10, Starter 10, Standard 50, Business 200, Enterprise unlimited.
+Employees in People and users of the system are separate. An employee who never signs in to Tonbab can still have a record, take leave and be paid. Employees you can record: Starter 10, Standard 50, Business 200, Enterprise unlimited.
 
 ## Add an employee
 

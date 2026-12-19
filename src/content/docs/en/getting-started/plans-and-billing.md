@@ -1,28 +1,33 @@
 ---
 title: "Tonbab Plans and Billing"
-description: "Compare Tonbab's 5 plans, Free, Starter, Standard, Business and Enterprise: every feature on every plan, yearly prices before VAT, users, storage, AI credits, limits and add-ons."
+description: "Compare Tonbab's 4 plans, Starter, Standard, Business and Enterprise, plus the 90-day free Business trial: every feature on every plan, yearly prices before VAT, users, storage, AI credits, limits and add-ons."
 section: getting-started
 order: 5
-updated: 2026-11-20
+updated: 2026-12-19
 ---
 
-Tonbab has 5 plans. Free costs nothing and has no time limit. New companies get a 30-day Business trial, then move to Free automatically. All prices below are before 7% VAT.
+Tonbab has 4 plans: Starter, Standard, Business and Enterprise. There is no free plan and no monthly billing; every plan is billed yearly. Every new company gets a free 90-day trial of Business, no card needed. All prices below are before 7% VAT.
 
 ## Prices and what you get
 
-| Plan | Per year | Per month | Users | Storage / per file | AI credits / month |
+| Plan | Per year | About per month | Users | Storage / per file | AI credits / month |
 |---|---|---|---|---|---|
-| Free | ฿0 | ฿0 | 1 | 5 GB / 50 MB | 30 |
-| Starter | ฿2,990 | ฿299 | 5 | 15 GB / 200 MB | 300 |
-| Standard | ฿9,900 | ฿990 | 10 | 50 GB / 1 GB | 1,000 |
-| Business | ฿39,900 | ฿3,990 | 25 | 100 GB / 5 GB | 3,000 |
-| Enterprise | from ฿120,000 | yearly only | Unlimited | 1 TB / 20 GB | 10,000 |
+| Starter | ฿9,900 | ≈ ฿825 | 5 | 15 GB / 200 MB | 300 |
+| Standard | ฿19,900 | ≈ ฿1,658 | 10 | 50 GB / 1 GB | 1,000 |
+| Business | ฿49,900 | ≈ ฿4,158 | 25 | 100 GB / 5 GB | 3,000 |
+| Enterprise | from ฿120,000 | ≈ ฿10,000 | Unlimited | 1 TB / 20 GB | 10,000 |
 
-The monthly price is a tenth of the yearly price, so paying yearly gives you two months free. Each plan includes everything in the cheaper plans.
+Every plan is paid once a year. The "about per month" column is the yearly price divided by 12, shown only to give you a sense of scale; you can't pay monthly. Each plan includes everything in the cheaper plans.
+
+## The 90-day free trial
+
+When you sign up, your company starts on Business with every feature, free for 90 days and with no card needed. If you need longer to evaluate, contact us.
+
+When the trial ends, the account becomes **read-only** until you choose a plan: you can still open and read your data, but you can't add or change anything. Nothing is deleted. Pick Starter, Standard, Business or Enterprise on the **Billing** page and the account works normally again.
 
 ## Every feature on every plan
 
-Every plan, Free included, has every module and feature. Plans differ by size: users, storage, AI credits and the limits below. This includes:
+Every plan, and the free trial, has every module and feature. Plans differ by size: users, storage, AI credits and the limits below. This includes:
 
 - Accounting (tax invoices, VAT and withholding tax, ledger) and the connector for FlowAccount, PEAK or Express
 - Payroll and recruitment
@@ -33,31 +38,31 @@ Every plan, Free included, has every module and feature. Plans differ by size: u
 - Kitchen printing and a custom domain
 - Custom roles and SSO
 - Beam payments and your shop's own PromptPay QR
-- API and AI connectors (read-only on Free; drafts and requests from Starter)
+- API and AI connectors (read data and create drafts and requests)
 
 ## What still depends on the plan
 
 | Item | Plan |
 |---|---|
-| 1-year audit history, priority support on LINE | Business and Enterprise |
+| 1-year audit history | Business and Enterprise |
 | Several companies with consolidated reports, SCIM, IP allow-list, enforced two-factor sign-in, 3-year audit history | Enterprise |
 | All sales channels, HikCentral attendance devices | Enterprise (add-on for Business) |
 
 ## Main limits
 
-| Item | Free | Starter | Standard | Business | Enterprise |
-|---|---|---|---|---|---|
-| Products | 100 | 1,000 | 5,000 | Unlimited | Unlimited |
-| Warehouses | 2 | 3 | 5 | 10 | Unlimited |
-| Purchase orders per month | 30 | 100 | 300 | Unlimited | Unlimited |
-| Shops (POS) | 1 | 1 | 2 | 5 | Unlimited |
-| POS devices | 1 | 2 | 5 | 10 | Unlimited |
-| Orders per month | 300 | 1,000 | 3,000 | Unlimited | Unlimited |
-| CRM customers | 200 | 1,000 | 5,000 | Unlimited | Unlimited |
-| CRM open deals | 50 | 200 | 1,000 | Unlimited | Unlimited |
-| HR employees | 10 | 10 | 50 | 200 | Unlimited |
-| Service jobs per month | 20 | 50 | 200 | Unlimited | Unlimited |
-| Docs pages | 200 | 500 | 2,000 | Unlimited | Unlimited |
+| Item | Starter | Standard | Business | Enterprise |
+|---|---|---|---|---|
+| Products | 1,000 | 5,000 | Unlimited | Unlimited |
+| Warehouses | 3 | 5 | 10 | Unlimited |
+| Purchase orders per month | 100 | 300 | Unlimited | Unlimited |
+| Shops (POS) | 1 | 2 | 5 | Unlimited |
+| POS devices | 2 | 5 | 10 | Unlimited |
+| Orders per month | 1,000 | 3,000 | Unlimited | Unlimited |
+| CRM customers | 1,000 | 5,000 | Unlimited | Unlimited |
+| CRM open deals | 200 | 1,000 | Unlimited | Unlimited |
+| HR employees | 10 | 50 | 200 | Unlimited |
+| Service jobs per month | 50 | 200 | Unlimited | Unlimited |
+| Docs pages | 500 | 2,000 | Unlimited | Unlimited |
 
 Monthly order and purchase-order limits never block work: an admin gets a warning at 80% and at 100% of the limit, and the company can upgrade.
 
@@ -82,8 +87,8 @@ Add-ons are sold on Business and Enterprise only; on smaller plans, upgrade inst
 - One extra POS device: ฿900/year
 - All sales channels (Shopee, Lazada and more) for Business: ฿2,400/year
 - HikCentral connector for Business: ฿2,400/year
-- Onboarding and setup service (setup, data migration and training): ฿50,000–100,000 one-time before VAT, quoted by scope (number of companies, data volume, training). Contact us. Self-serve setup with the import tools stays free.
-- Enterprise support pack (99.9% SLA, named success manager, onboarding): ฿24,000/year
+- Onboarding and setup service (setup, data migration and training): ฿30,000–100,000 one-time before VAT, quoted by scope (number of companies, data volume, training). Contact us. Self-serve setup with the import tools stays free. Onboarding is separate from Priority support below.
+- Priority support (any plan, Enterprise included): ฿60,000/year, about ฿5,000/month, billed yearly
 
 Enterprise already includes all sales channels and HikCentral.
 
@@ -96,3 +101,11 @@ Go to **Billing** in the settings menu. It shows your current plan, usage agains
 - **Renewal:** a paid plan keeps working for 7 days after its end date while the renewal is paid.
 
 For plan questions or an Enterprise quote, contact sales@codustry.com or 02-873-4448.
+
+## Support
+
+Support is included in every plan, the free trial and Enterprise too: email, phone, chat and LINE Monday to Friday 8:00–17:00, and chat and LINE on Saturday and Sunday 8:00–17:00. We do not promise response times. Support is closed on Thai public holidays, Priority support included.
+
+**Priority support** is an optional add-on for any plan, Enterprise included, at ฿60,000 a year (about ฿5,000 a month, billed yearly, before VAT). It adds a dedicated phone line and LINE every day, weekdays and weekends, 8:00–17:00; 2 hours a month of setup help (reports, approval steps, configuration changes); a remote check-up every 3 months; 1 online training session a year; and a 99.5% uptime promise.
+
+Onboarding and go-live (฿30,000–100,000, one-time) is a separate service and is not part of Priority support.

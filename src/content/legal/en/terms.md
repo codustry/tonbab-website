@@ -22,7 +22,7 @@ These Terms of Use (the "**Terms**") are an agreement between **Codustry (Thaila
 
 2.1 Tonbab is a cloud ERP for Thai businesses: operations (purchasing, inventory, manufacturing), commerce (POS, orders, sales channels and chat), CRM, member programmes, people (HR, payroll and attendance), service, documents and accounting, with Tonbab AI, an API and an MCP connector.
 
-2.2 There are five plans: **Free, Starter, Standard, Business and Enterprise**. Every plan includes every module; plans differ by size (users, storage, products, orders, AI credits and similar limits), and some security, audit-history and support items are limited to higher plans. The current limits are on [www.tonbab.com/en/pricing](/en/pricing) and form part of these Terms for the plan you choose.
+2.2 There are four plans: **Starter, Standard, Business and Enterprise**. Every plan includes every module; plans differ by size (users, storage, products, orders, AI credits and similar limits), and some security, audit-history and support items are limited to higher plans. The current limits are on [www.tonbab.com/en/pricing](/en/pricing) and form part of these Terms for the plan you choose.
 
 2.3 When you reach a limit, existing records keep working, but you may be unable to add more until you upgrade or reduce usage. Monthly order limits warn administrators before they are reached.
 
@@ -38,15 +38,15 @@ These Terms of Use (the "**Terms**") are an agreement between **Codustry (Thaila
 
 ## 4. Fees, billing and VAT
 
-4.1 **Prices** are in Thai baht and **exclude 7% VAT**, which is added to each invoice. We issue a tax invoice for every payment. At the effective date the yearly list prices are: Free ฿0; Starter ฿2,990; Standard ฿9,900; Business ฿39,900; Enterprise from ฿120,000 (quoted). Monthly billing, where offered, is one tenth of the yearly price. The pricing page shows current prices.
+4.1 **Prices** are in Thai baht and **exclude 7% VAT**, which is added to each invoice. We issue a tax invoice for every payment. At the effective date the yearly list prices are: Starter ฿9,900; Standard ฿19,900; Business ฿49,900; Enterprise from ฿120,000 (quoted). Plans are billed yearly; there is no monthly billing. The pricing page shows current prices.
 
-4.2 **Trial.** A new company receives the Business plan free for 30 days, without a card. When the trial ends the company moves to the Free plan unless you buy a plan. Nothing is deleted when a trial ends.
+4.2 **Trial.** A new company receives the Business plan free for 90 days, without a card. There is no free plan. When the trial ends the company becomes read-only until you buy a plan: you can still view and export your data, but cannot add or change it. Nothing is deleted when a trial ends.
 
-4.3 **Add-ons and services.** Add-ons (for example extra sales channels or the time-attendance connector) and the Enterprise support pack are priced on the pricing page. An optional setup service (company setup, data import and training) is quoted in writing by scope before work starts.
+4.3 **Add-ons and services.** Add-ons (for example extra sales channels or the time-attendance connector) and the optional Priority support add-on (section 12.2) are priced on the pricing page. The setup service below is separate from Priority support. An optional setup service (company setup, data import and training) is quoted in writing by scope before work starts.
 
 4.4 **Payment.** You pay by PromptPay QR, card or another method we offer, through our payment provider; Enterprise customers may pay by bank transfer. Where the law requires, you may deduct withholding tax and must send us the certificate.
 
-4.5 **Renewal.** A paid plan runs for the term you bought (monthly or yearly). We remind administrators before the term ends, and the plan renews when you pay the renewal. A paid plan keeps working for **7 days** after its end date while the renewal is paid; after that the company moves to the Free plan and Free limits apply. Your data is not deleted.
+4.5 **Renewal.** A paid plan runs for the yearly term you bought. We remind administrators before the term ends, and the plan renews when you pay the renewal. A paid plan keeps working for **7 days** after its end date while the renewal is paid; after that the company becomes read-only until the renewal is paid. Your data is not deleted.
 
 4.6 **Changes to plans and prices.** You may upgrade at any time and downgrade at renewal. We may change prices for future terms with at least **30 days'** notice; a change never applies to a term you have already paid for.
 
@@ -54,7 +54,7 @@ These Terms of Use (the "**Terms**") are an agreement between **Codustry (Thaila
 
 ## 5. Tonbab AI and AI credits
 
-5.1 Features marked with the AI mark are **Tonbab AI**. Each company has a **monthly allowance of AI credits** set by its plan (currently Free 30, Starter 300, Standard 1,000, Business 3,000, Enterprise 10,000). The cost of each use is shown before you tap; most uses take 1 credit, heavier ones more, and a failed use returns its credits.
+5.1 Features marked with the AI mark are **Tonbab AI**. Each company has a **monthly allowance of AI credits** set by its plan (currently Starter 300, Standard 1,000, Business 3,000, Enterprise 10,000). The cost of each use is shown before you tap; most uses take 1 credit, heavier ones more, and a failed use returns its credits.
 
 5.2 Credits **reset at the start of each calendar month, Bangkok time**. Unused credits do not carry over and have no cash value. When credits run out, AI features pause until the next month; everything else keeps working. The API and MCP connector have their own usage limits and do not use AI credits.
 
@@ -114,9 +114,9 @@ The Service, its software, design and documentation, and the **Tonbab** and **�
 
 ## 12. Availability and support
 
-12.1 We work to keep the Service available and to fix problems promptly, but the Service is provided **"as available"** and, unless a signed Enterprise order says otherwise, without an uptime guarantee. We may carry out maintenance and will try to give notice of planned downtime.
+12.1 We work to keep the Service available and to fix problems promptly, but the Service is provided **"as available"** and, unless you have bought Priority support or a signed order says otherwise, without an uptime guarantee. We may carry out maintenance and will try to give notice of planned downtime.
 
-12.2 Help articles are at www.tonbab.com/docs. Support is by email and, on plans that include it, priority LINE support. Response times apply only if your order sets them.
+12.2 Help articles are at www.tonbab.com/docs. **Support** is included in every plan, including the trial and Enterprise: email, phone, chat and LINE Monday to Friday 8:00–17:00 (Thailand time), and chat and LINE on Saturday and Sunday 8:00–17:00. We do not promise response times. Support, including Priority support, is closed on Thai public holidays. **Priority support** is an optional add-on for any plan, including Enterprise, at the price on the pricing page (currently ฿60,000 a year, billed yearly). It adds a dedicated phone line and LINE every day, weekdays and weekends, 8:00–17:00; 2 hours a month of setup help; a remote check-up every 3 months; 1 online training session a year; and a **99.5% uptime promise**. Onboarding and go-live is a separate service and is not part of Priority support.
 
 12.3 We keep backups for our own recovery. You remain responsible for exporting records you must keep for legal or business reasons.
 
@@ -128,7 +128,7 @@ We may suspend access, with notice where practicable, if you do not pay after th
 
 14.1 You may stop using the Service or cancel a paid plan at any time; cancellation takes effect at the end of the term you have paid for. You may ask us to close your company.
 
-14.2 We may terminate for a breach that is not fixed after notice, or close a Free company that has been inactive for 12 months, after giving its administrators 30 days' notice.
+14.2 We may terminate for a breach that is not fixed after notice, or close a company that has been inactive for 12 months without a paid plan, after giving its administrators 30 days' notice.
 
 14.3 **Export and deletion.** When a company is closed, administrators have **30 days** to export Customer Data. After that we delete it from our live systems within **60 days**, and it is removed from backups as they expire. We keep only what the law requires us to keep (for example our own billing and tax records), and we confirm deletion on request.
 
@@ -136,7 +136,7 @@ We may suspend access, with notice where practicable, if you do not pay after th
 
 ## 15. Disclaimers
 
-15.1 We provide the Service with reasonable skill and care. Otherwise, to the extent the law allows, the Service, the Free plan and trials are provided "as is" and "as available", without other warranties.
+15.1 We provide the Service with reasonable skill and care. Otherwise, to the extent the law allows, the Service and trials are provided "as is" and "as available", without other warranties.
 
 15.2 **Tonbab is software, not professional advice.** It helps you prepare tax invoices, VAT and withholding-tax reports, payroll and statutory forms, but it is not accounting, tax, legal or HR advice. You and your advisers must check figures, rates, filings and deadlines before relying on or submitting them.
 
@@ -144,7 +144,7 @@ We may suspend access, with notice where practicable, if you do not pay after th
 
 16.1 To the extent the law allows, neither party is liable for indirect or consequential loss, or for loss of profit, revenue, goodwill or data that could have been avoided by exporting it.
 
-16.2 Our total liability for all claims arising from the Service or these Terms is limited to the **fees you paid us for the Service in the 12 months before the event** giving rise to the claim, or **฿10,000** if you are on the Free plan or a trial.
+16.2 Our total liability for all claims arising from the Service or these Terms is limited to the **fees you paid us for the Service in the 12 months before the event** giving rise to the claim, or **฿10,000** if you are on a trial.
 
 16.3 Nothing in these Terms limits liability that cannot be limited under Thai law, including for wilful misconduct, gross negligence, fraud, or death or personal injury.
 

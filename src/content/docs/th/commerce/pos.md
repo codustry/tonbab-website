@@ -71,4 +71,4 @@ POS ของ Tonbab เป็นแอปขายหน้าร้านท�
 
 ## ขีดจำกัดตามแพ็กเกจ
 
-จำนวนร้านและเครื่อง POS: Free 1/1, Starter 1/2, Standard 2/5, Business 5/10, Enterprise ไม่จำกัด ดู [แพ็กเกจและค่าบริการ](/th/docs/getting-started/plans-and-billing)
+จำนวนร้านและเครื่อง POS: Starter 1/2, Standard 2/5, Business 5/10, Enterprise ไม่จำกัด ดู [แพ็กเกจและค่าบริการ](/th/docs/getting-started/plans-and-billing)

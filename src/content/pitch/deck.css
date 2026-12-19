@@ -128,7 +128,7 @@ x-connector { color: #8A8794; border-width: 3px; }
 .layer.plat .pill { background: #FFFFFF1A; color: var(--mist); }
 
 /* Pricing */
-.plans { display: grid; grid-template-columns: repeat(5, 1fr); gap: 20px; }
+.plans { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
 .plan { background: var(--paper); border: 2px solid var(--line); border-radius: 22px; padding: 30px 26px; display: flex; flex-direction: column; gap: 10px; }
 .plan .pn { font-family: var(--disp); font-size: 32px; font-weight: 800; color: var(--ink); }
 .plan .pp { font-family: var(--disp); font-size: 56px; font-weight: 800; line-height: 1.1; color: var(--deep); letter-spacing: -1px; font-variant-numeric: tabular-nums; }
@@ -155,7 +155,7 @@ table.law th, table.law td { padding: 14px 20px; }
 section.dark .doc .ds { color: #B9B7C3; }
 
 /* Steps */
-.steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 20px; }
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
 .step { background: var(--paper); border-radius: 20px; border: 2px solid var(--line); padding: 26px; display: flex; flex-direction: column; gap: 10px; }
 .step .sn { font-family: var(--disp); font-size: 64px; font-weight: 800; color: var(--blue); line-height: 1; }
 .step .ck { font-family: var(--disp); font-size: 30px; font-weight: 700; }

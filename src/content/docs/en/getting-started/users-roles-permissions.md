@@ -12,7 +12,6 @@ Admins add users in **User Settings** and give each person one or more **Roles**
 
 | Plan | Users included |
 |---|---|
-| Free | 1 |
 | Starter | 5 |
 | Standard | 10 |
 | Business | 25 |

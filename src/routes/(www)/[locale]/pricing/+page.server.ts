@@ -30,11 +30,11 @@ export const load: PageServerLoad = async (event) => {
     locale,
     path: "/pricing",
     title: th
-      ? "ราคา Tonbab: เริ่มฟรี แพ็กเกจเริ่ม ฿2,990/ปี รวมโมดูลบัญชี"
-      : "Tonbab Pricing: Free Plan, Paid Plans from ฿2,990/yr, Accounting Included",
+      ? "ราคา Tonbab: ทดลองใช้ฟรี 90 วัน แพ็กเกจเริ่ม ฿9,900/ปี รวมโมดูลบัญชี"
+      : "Tonbab Pricing: 90-Day Free Trial, Plans from ฿9,900/yr, Accounting Included",
     description: th
-      ? "ราคาระบบ ERP Tonbab ต่อบริษัท ก่อน VAT: Free ฿0, Starter ฿2,990, Standard ฿9,900, Business ฿39,900 และ Enterprise เริ่ม ฿120,000 ต่อปี ทดลอง Business ฟรี 30 วัน"
-      : "Tonbab ERP pricing per company, before VAT: Free ฿0, Starter ฿2,990, Standard ฿9,900, Business ฿39,900 and Enterprise from ฿120,000 per year. 30-day Business trial.",
+      ? "ราคาระบบ ERP Tonbab ต่อบริษัท ก่อน VAT: Starter ฿9,900, Standard ฿19,900, Business ฿49,900 และ Enterprise เริ่ม ฿120,000 ต่อปี ชำระรายปี ทดลอง Business ฟรี 90 วัน"
+      : "Tonbab ERP pricing per company, before VAT: Starter ฿9,900, Standard ฿19,900, Business ฿49,900 and Enterprise from ฿120,000 per year, billed yearly. 90-day free Business trial.",
     breadcrumbs: [
       { name: th ? HOME_CRUMB.th : HOME_CRUMB.en, path: "" },
       { name: th ? "ราคา" : "Pricing", path: "/pricing" },

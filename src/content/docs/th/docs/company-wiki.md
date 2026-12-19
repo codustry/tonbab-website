@@ -56,7 +56,7 @@ updated: 2026-11-18
 
 ## จำนวนหน้าตามแพ็กเกจ
 
-Free 200 หน้า, Starter 500, Standard 2,000, Business ขึ้นไปไม่จำกัด
+Starter 500, Standard 2,000, Business ขึ้นไปไม่จำกัด
 
 ## ตัวอย่างการใช้งาน
 

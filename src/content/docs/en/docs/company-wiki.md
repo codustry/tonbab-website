@@ -56,7 +56,7 @@ Add a database to a page (every plan), empty or from a template such as a task t
 
 ## Pages per plan
 
-Free 200 pages, Starter 500, Standard 2,000, Business and up unlimited.
+Starter 500, Standard 2,000, Business and up unlimited.
 
 ## Ideas
 

@@ -40,7 +40,7 @@
 					<h1 class="mt-4 text-4xl leading-tight font-bold tracking-tight text-balance text-tnb-ink sm:text-5xl">{t(f.h1)}</h1>
 					<p class="mt-5 text-lg leading-relaxed text-tnb-ink-soft">{t(f.lede)}</p>
 					<div class="mt-7 flex flex-wrap gap-3">
-						<a href="https://app.tonbab.com/signup" class="btn-amber px-6 py-3">{th ? 'เริ่มใช้ฟรี' : 'Start free'}<ArrowRight class="h-4 w-4" aria-hidden="true" /></a>
+						<a href="https://app.tonbab.com/signup" class="btn-amber px-6 py-3">{th ? 'ทดลองใช้ฟรี' : 'Start free trial'}<ArrowRight class="h-4 w-4" aria-hidden="true" /></a>
 						<a href={localePath(locale, '/pricing')} class="btn-soft px-5 py-2.5">{th ? 'ดูราคา' : 'See pricing'}</a>
 					</div>
 				</div>

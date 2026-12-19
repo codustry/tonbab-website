@@ -14,7 +14,6 @@
 	const others = $derived(relatedCompares(v));
 	const baht = (n: number) => '฿' + n.toLocaleString('en-US');
 	const tonbabPlans = $derived([
-		{ name: 'Free', price: '฿0', note: th ? '1 ผู้ใช้ · POS 1 เครื่อง · สินค้า 100 รายการ' : '1 user · 1 POS · 100 products' },
 		{ name: 'Starter', price: baht(TONBAB_YEARLY.starter), note: th ? '5 ผู้ใช้ · สินค้า 1,000 รายการ · ออเดอร์ 1,000/เดือน' : '5 users · 1,000 products · 1,000 orders/mo' },
 		{ name: 'Standard', price: baht(TONBAB_YEARLY.standard), note: th ? '10 ผู้ใช้ · สินค้า 5,000 รายการ · พนักงาน 50 คน' : '10 users · 5,000 products · 50 employees' },
 		{ name: 'Business', price: baht(TONBAB_YEARLY.business), note: th ? '25 ผู้ใช้ · ไม่จำกัดสินค้าและออเดอร์ · พนักงาน 200 คน' : '25 users · unlimited products and orders · 200 employees' },
@@ -117,7 +116,7 @@
 			<div class="rounded-xl border-2 border-tnb-blue/40 bg-tnb-wash/40 p-6">
 				<h2 class="text-lg font-bold text-tnb-ink">{th ? 'เลือก Tonbab ถ้า…' : 'Choose Tonbab if…'}</h2>
 				<ul class="mt-3 space-y-2 text-tnb-ink">{#each v.chooseTonbab as c (c.en)}<li class="flex gap-2"><Check class="mt-1 h-4 w-4 shrink-0 text-tnb-blue" aria-hidden="true" /><span>{t(c)}</span></li>{/each}</ul>
-				<a href="https://app.tonbab.com/signup" class="btn-amber mt-5 inline-flex px-5 py-2.5">{th ? 'ทดลอง Business ฟรี 30 วัน' : 'Try Business free for 30 days'}</a>
+				<a href="https://app.tonbab.com/signup" class="btn-amber mt-5 inline-flex px-5 py-2.5">{th ? 'ทดลอง Business ฟรี 90 วัน' : 'Try Business free for 90 days'}</a>
 			</div>
 		</div>
 	</section>

@@ -6,7 +6,7 @@ order: 4
 updated: 2026-11-18
 ---
 
-Payroll in Tonbab works from pay rates, recurring earnings and deductions, overtime and leave, then produces payslips, a bank transfer file and the files for the Revenue Department and Social Security Office. Payroll is in every plan, Free included, and only people with the salary permission can see it.
+Payroll in Tonbab works from pay rates, recurring earnings and deductions, overtime and leave, then produces payslips, a bank transfer file and the files for the Revenue Department and Social Security Office. Payroll is in every plan, and only people with the salary permission can see it.
 
 ## Before your first payroll
 

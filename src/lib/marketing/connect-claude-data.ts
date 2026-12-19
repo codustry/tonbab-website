@@ -312,8 +312,8 @@ export function claudeSteps(
     {
       title: { th: "เข้าสู่ระบบ Tonbab", en: "Sign in to Tonbab" },
       body: {
-        th: "ใช้บัญชี Tonbab เดิมของคุณ ยังไม่มีบัญชีก็สมัครฟรีได้",
-        en: "Use your usual Tonbab account. No account yet? Sign up free.",
+        th: "ใช้บัญชี Tonbab เดิมของคุณ ยังไม่มีบัญชีก็ทดลองใช้ฟรีได้ 90 วัน",
+        en: "Use your usual Tonbab account. No account yet? Try it free for 90 days.",
       },
     },
     {
@@ -383,15 +383,15 @@ export const claudeFaq: { q: Bi; a: Bi }[] = [
       en: "Which Tonbab plans can use it?",
     },
     a: {
-      th: "ทุกแพ็กเกจ รวมถึง Free แพ็กเกจฟรีอ่านข้อมูลได้อย่างเดียว ส่วนการให้ Claude สร้างฉบับร่างและคำขอเริ่มที่ Starter ฝั่ง Claude ให้ดูเงื่อนไขของแพ็กเกจ Claude ที่คุณใช้",
-      en: "Every plan, Free included. Free is read-only; letting Claude create drafts and requests starts at Starter. On the Claude side, check what your Claude plan allows.",
+      th: "ทุกแพ็กเกจ รวมถึงช่วงทดลองใช้ฟรี Claude อ่านข้อมูลและสร้างฉบับร่างและคำขอได้ทุกแพ็กเกจ ฝั่ง Claude ให้ดูเงื่อนไขของแพ็กเกจ Claude ที่คุณใช้",
+      en: "Every plan, and the free trial. Claude can read data and create drafts and requests on every plan. On the Claude side, check what your Claude plan allows.",
     },
   },
   {
     q: { th: "มีค่าใช้จ่ายเพิ่มไหม?", en: "Does it cost extra?" },
     a: {
-      th: "ไม่มีค่าใช้จ่ายเพิ่มจาก Tonbab และไม่ใช้เครดิต Tonbab AI Claude คิดและตอบด้วยบัญชี Claude ของคุณเอง ฝั่ง Tonbab นับแค่จำนวนครั้งที่ดึงข้อมูลตามโควตา API ของแพ็กเกจ (Free 300 ครั้งต่อวัน Starter 3,000 ครั้งต่อวัน)",
-      en: "Nothing extra from Tonbab, and it doesn't use Tonbab AI credits. Claude thinks and answers on your own Claude account; Tonbab only counts data calls against your plan's API quota (Free 300 a day, Starter 3,000 a day).",
+      th: "ไม่มีค่าใช้จ่ายเพิ่มจาก Tonbab และไม่ใช้เครดิต Tonbab AI Claude คิดและตอบด้วยบัญชี Claude ของคุณเอง ฝั่ง Tonbab นับแค่จำนวนครั้งที่ดึงข้อมูลตามโควตา API ของแพ็กเกจ (Starter 3,000 ครั้งต่อวัน)",
+      en: "Nothing extra from Tonbab, and it doesn't use Tonbab AI credits. Claude thinks and answers on your own Claude account; Tonbab only counts data calls against your plan's API quota (Starter 3,000 a day).",
     },
   },
   {

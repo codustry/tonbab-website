@@ -8,7 +8,7 @@ updated: 2026-11-18
 
 Tonbab Accounting covers Thai bookkeeping from the chart of accounts and sales and purchase documents to withholding tax, VAT, financial statements and year-end close.
 
-> **Plans:** Accounting is included in every plan, Free included; plans differ only by size, such as the number of users. It's on for every company and already ticked when you sign up. The starter chart of accounts and depreciation rates are drafts, so have your auditor review them before relying on them.
+> **Plans:** Accounting is included in every plan; plans differ only by size, such as the number of users. It's on for every company and already ticked when you sign up. The starter chart of accounts and depreciation rates are drafts, so have your auditor review them before relying on them.
 
 ## Accounting menus
 

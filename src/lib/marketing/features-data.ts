@@ -6,7 +6,7 @@
  * repo (codustry/workflow) on 2026-11-17 — routes, server modules and
  * plans.ts gates. Things that are not live say so with a `status` of
  * "dev" (in development) or "soon" (coming soon). Every feature is on every
- * plan, Free included — plans differ by size only (owner, 2026-11-18). Never
+ * plan — plans differ by size only (owner, 2026-11-18; Free plan retired 2026-12-19). Never
  * upgrade a status without the code.
  *
  * "ai-count" was checked against the app on 2026-11-19 (PRs #1497,
@@ -104,8 +104,8 @@ export const features: FeatureContent[] = [
       en: "POS System for Thai Shops — Live Stock, PromptPay | Tonbab",
     },
     metaDescription: {
-      th: "ระบบ POS ขายหน้าร้านบนแท็บเล็ต iPad และ Sunmi รับเงินสด PromptPay และบัตร ตัดสต็อกทันที สรุปยอดปิดวัน พิมพ์ใบเสร็จ 80 มม. เริ่มใช้ฟรี",
-      en: "Tablet POS for Thai shops: cash, PromptPay and card, stock deducted on every sale, a close-of-day report and 80 mm receipts. Runs on iPad, Android and Sunmi. Free plan.",
+      th: "ระบบ POS ขายหน้าร้านบนแท็บเล็ต iPad และ Sunmi รับเงินสด PromptPay และบัตร ตัดสต็อกทันที สรุปยอดปิดวัน พิมพ์ใบเสร็จ 80 มม. ทดลองใช้ฟรี 90 วัน",
+      en: "Tablet POS for Thai shops: cash, PromptPay and card, stock deducted on every sale, a close-of-day report and 80 mm receipts. Runs on iPad, Android and Sunmi. 90-day free trial.",
     },
     eyebrow: { th: "Commerce · POS หน้าร้าน", en: "Commerce · Point of sale" },
     h1: {
@@ -166,8 +166,8 @@ export const features: FeatureContent[] = [
       },
     ],
     plan: {
-      th: "ทุกแพ็กเกจใช้ POS ได้ — Free 1 ร้าน/1 เครื่อง, Starter 1/2, Standard 2/5, Business 5/10, Enterprise ไม่จำกัด",
-      en: "POS is in every plan — Free 1 shop/1 device, Starter 1/2, Standard 2/5, Business 5/10, Enterprise unlimited.",
+      th: "ทุกแพ็กเกจใช้ POS ได้ — Starter 1 ร้าน/2 เครื่อง, Standard 2/5, Business 5/10, Enterprise ไม่จำกัด",
+      en: "POS is in every plan — Starter 1 shop/2 devices, Standard 2/5, Business 5/10, Enterprise unlimited.",
     },
     faq: [
       {
@@ -188,10 +188,13 @@ export const features: FeatureContent[] = [
         },
       },
       {
-        q: { th: "POS ฟรีจริงไหม?", en: "Is the POS really free?" },
+        q: {
+          th: "ต้องจ่ายค่า POS เพิ่มไหม?",
+          en: "Do I pay extra for the POS?",
+        },
         a: {
-          th: "แพ็กเกจ Free ใช้ POS ได้ 1 ร้าน 1 เครื่อง ไม่มีค่าใช้จ่าย ต้องการเพิ่มร้านหรือเครื่องค่อยขยับไปแพ็กเกจที่ใหญ่ขึ้น",
-          en: "The Free plan includes one shop and one device at no cost. Move to a bigger plan when you need more shops or devices.",
+          th: "ไม่ต้อง POS รวมอยู่ในทุกแพ็กเกจ แพ็กเกจ Starter ใช้ POS ได้ 1 ร้าน 2 เครื่อง ต้องการเพิ่มร้านหรือเครื่องค่อยขยับไปแพ็กเกจที่ใหญ่ขึ้น",
+          en: "No. POS is included in every plan; Starter covers one shop and two devices. Move to a bigger plan when you need more shops or devices.",
         },
       },
     ],
@@ -282,8 +285,8 @@ export const features: FeatureContent[] = [
       },
     ],
     plan: {
-      th: "สถานีแพ็ก POS และสถานีผลิตใช้ได้ทุกแพ็กเกจ รวมถึง Free",
-      en: "Pack, POS and production stations are in every plan, Free included.",
+      th: "สถานีแพ็ก POS และสถานีผลิตใช้ได้ทุกแพ็กเกจ",
+      en: "Pack, POS and production stations are in every plan.",
     },
     faq: [
       {
@@ -391,8 +394,8 @@ export const features: FeatureContent[] = [
       },
     ],
     plan: {
-      th: "ทุกแพ็กเกจ รวมถึง Free ใช้เครดิต AI รายเดือน: Free 30, Starter 300, Standard 1,000, Business 3,000 และ Enterprise 10,000 เครดิต",
-      en: "Every plan, Free included, using the monthly AI credits: Free 30, Starter 300, Standard 1,000, Business 3,000 and Enterprise 10,000.",
+      th: "ทุกแพ็กเกจใช้เครดิต AI รายเดือน: Starter 300, Standard 1,000, Business 3,000 และ Enterprise 10,000 เครดิต",
+      en: "Every plan uses the monthly AI credits: Starter 300, Standard 1,000, Business 3,000 and Enterprise 10,000.",
     },
     faq: [
       {
@@ -507,8 +510,8 @@ export const features: FeatureContent[] = [
       },
     ],
     plan: {
-      th: "ทุกแพ็กเกจ รวมถึง Free ใช้เครดิต AI รายเดือน (Free 30, Starter 300, Standard 1,000, Business 3,000, Enterprise 10,000) ใช้ได้ในหน้าเบิกค่าใช้จ่ายของฉัน (คนที่มีสิทธิ์เบิก) และหน้าบันทึกบิลซื้อ (คนที่มีสิทธิ์ลงบัญชี)",
-      en: "Every plan, Free included, using the monthly AI credits (Free 30, Starter 300, Standard 1,000, Business 3,000, Enterprise 10,000). Available in My expenses for anyone allowed to claim, and on the new vendor bill for people allowed to post.",
+      th: "ทุกแพ็กเกจใช้เครดิต AI รายเดือน (Starter 300, Standard 1,000, Business 3,000, Enterprise 10,000) ใช้ได้ในหน้าเบิกค่าใช้จ่ายของฉัน (คนที่มีสิทธิ์เบิก) และหน้าบันทึกบิลซื้อ (คนที่มีสิทธิ์ลงบัญชี)",
+      en: "Every plan uses the monthly AI credits (Starter 300, Standard 1,000, Business 3,000, Enterprise 10,000). Available in My expenses for anyone allowed to claim, and on the new vendor bill for people allowed to post.",
     },
     faq: [
       {
@@ -613,8 +616,8 @@ export const features: FeatureContent[] = [
       },
     ],
     plan: {
-      th: "ทุกแพ็กเกจ รวมถึงล็อตและซีเรียล ต่างกันที่จำนวน — Free 2 คลัง 100 สินค้า",
-      en: "Every plan, lots and serials included; plans differ by size — Free has 2 warehouses and 100 products.",
+      th: "ทุกแพ็กเกจ รวมถึงล็อตและซีเรียล ต่างกันที่จำนวน — Starter 3 คลัง 1,000 สินค้า",
+      en: "Every plan, lots and serials included; plans differ by size — Starter has 3 warehouses and 1,000 products.",
     },
     faq: [
       {
@@ -724,8 +727,8 @@ export const features: FeatureContent[] = [
       },
     ],
     plan: {
-      th: "ใบขอซื้อ ใบสั่งซื้อ และการเปรียบเทียบราคา RFQ ใช้ได้ทุกแพ็กเกจ ต่างกันที่จำนวนใบสั่งซื้อต่อเดือน (Free 30)",
-      en: "Requests, POs and RFQ price comparison are in every plan; plans differ by POs per month (Free: 30).",
+      th: "ใบขอซื้อ ใบสั่งซื้อ และการเปรียบเทียบราคา RFQ ใช้ได้ทุกแพ็กเกจ ต่างกันที่จำนวนใบสั่งซื้อต่อเดือน (Starter 100)",
+      en: "Requests, POs and RFQ price comparison are in every plan; plans differ by POs per month (Starter: 100).",
     },
     faq: [
       {
@@ -829,8 +832,8 @@ export const features: FeatureContent[] = [
       },
     ],
     plan: {
-      th: "การผลิต (BOM ใบสั่งผลิต และขั้นตอนการผลิต) ใช้ได้ทุกแพ็กเกจ รวมถึง Free",
-      en: "Manufacturing (BOMs, work orders and routing) is in every plan, Free included.",
+      th: "การผลิต (BOM ใบสั่งผลิต และขั้นตอนการผลิต) ใช้ได้ทุกแพ็กเกจ",
+      en: "Manufacturing (BOMs, work orders and routing) is in every plan.",
     },
     faq: [
       {
@@ -934,8 +937,8 @@ export const features: FeatureContent[] = [
       },
     ],
     plan: {
-      th: "โมดูลบัญชีและเงินเดือน (ภาษีเงินเดือนอยู่ใน People) ใช้ได้ทุกแพ็กเกจ รวมถึง Free",
-      en: "Accounting and payroll (payroll tax lives in People) are in every plan, Free included.",
+      th: "โมดูลบัญชีและเงินเดือน (ภาษีเงินเดือนอยู่ใน People) ใช้ได้ทุกแพ็กเกจ",
+      en: "Accounting and payroll (payroll tax lives in People) are in every plan.",
     },
     faq: [
       {
@@ -954,8 +957,8 @@ export const features: FeatureContent[] = [
           en: "Which plans include Accounting?",
         },
         a: {
-          th: "ทุกแพ็กเกจ รวมถึง Free แพ็กเกจต่างกันที่ขนาด เช่น จำนวนผู้ใช้ ไม่ใช่ฟีเจอร์ ถ้ายังใช้โปรแกรมบัญชีเดิมอยู่ Tonbab ก็ส่งออกเอกสารให้ได้",
-          en: "Every plan, Free included — plans differ by size, such as the number of users, not by features. If you keep your current accounting software, Tonbab still exports documents for it.",
+          th: "ทุกแพ็กเกจ แพ็กเกจต่างกันที่ขนาด เช่น จำนวนผู้ใช้ ไม่ใช่ฟีเจอร์ ถ้ายังใช้โปรแกรมบัญชีเดิมอยู่ Tonbab ก็ส่งออกเอกสารให้ได้",
+          en: "Every plan — plans differ by size, such as the number of users, not by features. If you keep your current accounting software, Tonbab still exports documents for it.",
         },
       },
     ],
@@ -1036,8 +1039,8 @@ export const features: FeatureContent[] = [
       },
     ],
     plan: {
-      th: "เงินเดือนใช้ได้ทุกแพ็กเกจ รวมถึง Free ต่างกันที่จำนวนพนักงาน (Free 10 คน)",
-      en: "Payroll is in every plan, Free included; plans differ by number of employees (Free: 10).",
+      th: "เงินเดือนใช้ได้ทุกแพ็กเกจ ต่างกันที่จำนวนพนักงาน (Starter 10 คน)",
+      en: "Payroll is in every plan; plans differ by number of employees (Starter: 10).",
     },
     faq: [
       {
@@ -1593,8 +1596,8 @@ export const features: FeatureContent[] = [
       },
     ],
     plan: {
-      th: "แคมเปญลีดอยู่ใน CRM ทุกแพ็กเกจ รวมถึง Free (จำนวนลูกค้าตามขนาดแพ็กเกจ) การสแกนนามบัตรใช้เครดิต AI รายเดือน",
-      en: "Lead campaigns are in CRM on every plan, Free included (customer counts follow the plan size). Card scans use the monthly AI credits.",
+      th: "แคมเปญลีดอยู่ใน CRM ทุกแพ็กเกจ (จำนวนลูกค้าตามขนาดแพ็กเกจ) การสแกนนามบัตรใช้เครดิต AI รายเดือน",
+      en: "Lead campaigns are in CRM on every plan (customer counts follow the plan size). Card scans use the monthly AI credits.",
     },
     faq: [
       {
@@ -1694,8 +1697,8 @@ export const features: FeatureContent[] = [
       },
     ],
     plan: {
-      th: "งานประมูล e-GP ใช้ได้ทุกแพ็กเกจ รวมถึง Free",
-      en: "e-GP tender leads are in every plan, Free included.",
+      th: "งานประมูล e-GP ใช้ได้ทุกแพ็กเกจ",
+      en: "e-GP tender leads are in every plan.",
     },
     faq: [
       {

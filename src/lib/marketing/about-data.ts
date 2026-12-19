@@ -4,8 +4,8 @@ export const whatFaq: { q: Bi; a: Bi }[] = [
   {
     q: { th: "Tonbab (ต้นแบบ) คืออะไร?", en: "What is Tonbab (ต้นแบบ)?" },
     a: {
-      th: "Tonbab (ต้นแบบ) คือระบบ ERP ออนไลน์ภาษาไทยสำหรับ SME พัฒนาโดยบริษัท โคดัสทรี (ประเทศไทย) จำกัด รวมจัดซื้อ สต็อก การผลิต POS CRM งานบริการ บุคคลและเงินเดือน คลังความรู้ และบัญชีไทย ไว้ในฐานข้อมูลเดียว ใช้งานที่ app.tonbab.com บนเว็บ มือถือ และแท็บเล็ต เริ่มใช้ฟรี",
-      en: "Tonbab (ต้นแบบ) is a Thai-first cloud ERP for SMEs, built by Codustry (Thailand) Co., Ltd. It keeps purchasing, inventory, manufacturing, POS, CRM, service, HR & payroll, a company wiki and Thai accounting in one database, at app.tonbab.com on web, phone and tablet. There is a free plan.",
+      th: "Tonbab (ต้นแบบ) คือระบบ ERP ออนไลน์ภาษาไทยสำหรับ SME พัฒนาโดยบริษัท โคดัสทรี (ประเทศไทย) จำกัด รวมจัดซื้อ สต็อก การผลิต POS CRM งานบริการ บุคคลและเงินเดือน คลังความรู้ และบัญชีไทย ไว้ในฐานข้อมูลเดียว ใช้งานที่ app.tonbab.com บนเว็บ มือถือ และแท็บเล็ต ทดลองใช้ฟรี 90 วัน",
+      en: "Tonbab (ต้นแบบ) is a Thai-first cloud ERP for SMEs, built by Codustry (Thailand) Co., Ltd. It keeps purchasing, inventory, manufacturing, POS, CRM, service, HR & payroll, a company wiki and Thai accounting in one database, at app.tonbab.com on web, phone and tablet. There is a 90-day free trial.",
     },
   },
   {
@@ -18,8 +18,8 @@ export const whatFaq: { q: Bi; a: Bi }[] = [
   {
     q: { th: "Tonbab ราคาเท่าไร?", en: "How much does Tonbab cost?" },
     a: {
-      th: "มีแพ็กเกจ Free ฿0 (ผู้ใช้ 1 คน), Starter ฿2,990/ปี (5 คน), Standard ฿9,900/ปี (10 คน), Business ฿39,900/ปี (25 คน) และ Enterprise เริ่มต้น ฿120,000/ปี (ไม่จำกัดผู้ใช้) ราคาก่อน VAT 7% จ่ายรายเดือนได้ที่หนึ่งในสิบของราคารายปี ทุกแพ็กเกจได้ทุกโมดูลและทุกฟีเจอร์ รวมถึงบัญชี ต่างกันที่ขนาด เช่น จำนวนผู้ใช้ พื้นที่ และเครดิต AI ต่อเดือน (Free 30, Starter 300, Standard 1,000, Business 3,000, Enterprise 10,000)",
-      en: "Free ฿0 (1 user), Starter ฿2,990/yr (5 users), Standard ฿9,900/yr (10), Business ฿39,900/yr (25) and Enterprise from ฿120,000/yr (unlimited users), before 7% VAT. Monthly billing is one tenth of the yearly price. Every plan includes every module and feature, Accounting included; plans differ by size, such as users, storage and monthly AI credits (Free 30, Starter 300, Standard 1,000, Business 3,000, Enterprise 10,000).",
+      th: "มี Starter ฿9,900/ปี (5 คน), Standard ฿19,900/ปี (10 คน), Business ฿49,900/ปี (25 คน) และ Enterprise เริ่มต้น ฿120,000/ปี (ไม่จำกัดผู้ใช้) ราคาก่อน VAT 7% ชำระรายปีเท่านั้น (เฉลี่ยประมาณ ฿825, ฿1,658 และ ฿4,158 ต่อเดือนสำหรับ Starter, Standard และ Business) ไม่มีแพ็กเกจฟรี แต่บริษัทใหม่ทดลองใช้ Business ฟรี 90 วัน ไม่ต้องใช้บัตร หลังจากนั้นบัญชีเป็นแบบอ่านอย่างเดียวจนกว่าจะเลือกแพ็กเกจ ทุกแพ็กเกจได้ทุกโมดูลและทุกฟีเจอร์ รวมถึงบัญชี ต่างกันที่ขนาด เช่น จำนวนผู้ใช้ พื้นที่ และเครดิต AI ต่อเดือน (Starter 300, Standard 1,000, Business 3,000, Enterprise 10,000)",
+      en: "Starter ฿9,900/yr (5 users), Standard ฿19,900/yr (10), Business ฿49,900/yr (25) and Enterprise from ฿120,000/yr (unlimited users), before 7% VAT, billed yearly only (about ฿825, ฿1,658 and ฿4,158 a month for Starter, Standard and Business). There is no free plan, but every new company gets a free 90-day Business trial with no card needed; afterwards the account is read-only until a plan is chosen. Every plan includes every module and feature, Accounting included; plans differ by size, such as users, storage and monthly AI credits (Starter 300, Standard 1,000, Business 3,000, Enterprise 10,000).",
     },
   },
   {

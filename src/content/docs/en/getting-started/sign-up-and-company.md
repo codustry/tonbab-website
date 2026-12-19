@@ -1,12 +1,12 @@
 ---
 title: "Sign Up for Tonbab and Set Up Your Company"
-description: "Sign up free at app.tonbab.com/signup in about 3 minutes and get a 30-day Business trial with no card. How to fill in your company details correctly."
+description: "Sign up at app.tonbab.com/signup in about 3 minutes and get a free 90-day Business trial with no card. How to fill in your company details correctly."
 section: getting-started
 order: 1
 updated: 2026-11-18
 ---
 
-You can sign up for Tonbab free at [app.tonbab.com/signup](https://app.tonbab.com/signup). It takes about 3 minutes. Every new company gets a **30-day Business trial · no card needed**. When the trial ends, the company moves to the Free plan automatically, and your data stays.
+You can sign up for Tonbab at [app.tonbab.com/signup](https://app.tonbab.com/signup). It takes about 3 minutes. Every new company gets a **free 90-day Business trial · no card needed**. When the trial ends, the account becomes read-only until you choose a plan, and your data stays.
 
 ## How to sign up
 
@@ -47,7 +47,7 @@ Tonbab emails you a confirmation link. Open it to create the company. The link w
 
 ## Common questions
 
-**What happens after the 30-day trial?** The company moves to the Free plan. All your data stays, but Free plan limits apply, such as 1 user. See [Plans and billing](/en/docs/getting-started/plans-and-billing).
+**What happens after the 90-day trial?** The account becomes read-only until you choose a plan: you can still view your data, but you can't add or change anything. All your data stays. See [Plans and billing](/en/docs/getting-started/plans-and-billing).
 
 **What if I enter the wrong registration date?** Use the date on your DBD certificate, because accounting creates your first fiscal year from it. To correct it, edit it in **Company Settings** before you start posting to the books.
 

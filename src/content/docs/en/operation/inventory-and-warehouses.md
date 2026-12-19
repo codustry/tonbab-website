@@ -60,7 +60,7 @@ Set this in **Master Data** › **Warehouses** under **Type**:
 | Customer (consignment held at customer) | Consignment stock at a customer; needs a customer |
 | In transit | Goods on the way |
 
-How many warehouses you can create depends on your plan (Free 2, Starter 3, Standard 5, Business 10, Enterprise unlimited).
+How many warehouses you can create depends on your plan (Starter 3, Standard 5, Business 10, Enterprise unlimited).
 
 ## Stock costing
 

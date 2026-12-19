@@ -119,7 +119,7 @@ export interface SuiteModule {
   pitch: Bi;
   /** Three proof points shown under the hero window for the active tab. */
   points: Bi[];
-  /** Early-access flag — no module currently sets it (Accounting is in every plan, Free included, since 2026-11-18). */
+  /** Early-access flag — no module currently sets it (Accounting is in every plan since 2026-11-18). */
   earlyAccess?: boolean;
 }
 
@@ -280,8 +280,8 @@ export const suiteModules: SuiteModule[] = [
         th: "รายงาน ภ.พ.30 และ ภ.ง.ด.",
       },
       {
-        en: "Included in every plan, Free too",
-        th: "รวมอยู่ในทุกแพ็กเกจ รวมถึง Free",
+        en: "Included in every plan",
+        th: "รวมอยู่ในทุกแพ็กเกจ",
       },
     ],
   },

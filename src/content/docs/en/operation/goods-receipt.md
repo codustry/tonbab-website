@@ -30,7 +30,7 @@ If a product is tracked, **Post to Inventory** asks for:
 - **Serial numbers**, one per line, or
 - a **Lot** number with manufacture and expiry dates. Leave the lot number blank and Tonbab generates one.
 
-Lot and serial tracking is in every plan, Free included. See [Inventory and warehouses](/en/docs/operation/inventory-and-warehouses).
+Lot and serial tracking is in every plan. See [Inventory and warehouses](/en/docs/operation/inventory-and-warehouses).
 
 ## Receiving service lines
 
