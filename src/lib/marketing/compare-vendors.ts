@@ -345,8 +345,8 @@ export const vendorCompares: VendorCompare[] = [
         "≈ ฿8,480 per year + a separate CRM",
       ),
       tonbab: bi(
-        `Standard ${B.standard} — บัญชี สต็อก 5 คลัง ล็อต เงินเดือน 50 คน ผู้ใช้ไม่จำกัด พร้อม CRM และ POS`,
-        `Standard ${B.standard} — accounting, stock in 5 warehouses, lots, payroll for 50, unlimited users, with CRM and POS`,
+        `Standard ${B.standard} — บัญชี สต็อก 25 คลัง ล็อต เงินเดือน 50 คน ผู้ใช้ไม่จำกัด พร้อม CRM และ POS`,
+        `Standard ${B.standard} — accounting, stock in 25 warehouses, lots, payroll for 50, unlimited users, with CRM and POS`,
       ),
       tonbabTotal: bi(`${B.standard} ต่อปี`, `${B.standard} per year`),
       note: bi(
@@ -3034,8 +3034,8 @@ export const vendorCompares: VendorCompare[] = [
         "฿9,588 per year (POS only)",
       ),
       tonbab: bi(
-        `Starter ${B.starter} — 1 ร้าน 2 เครื่อง POS ใบสั่งครัว สต็อก จัดซื้อ บัญชี เงินเดือน 10 คน`,
-        `Starter ${B.starter} — 1 shop, 2 POS devices, kitchen tickets, stock, purchasing, accounting, payroll for 10`,
+        `Starter ${B.starter} — 2 ร้าน POS เครื่องไม่จำกัด ใบสั่งครัว สต็อก จัดซื้อ บัญชี เงินเดือน 10 คน`,
+        `Starter ${B.starter} — 2 POS shops with unlimited devices, kitchen tickets, stock, purchasing, accounting, payroll for 10`,
       ),
       tonbabTotal: bi(`${B.starter} ต่อปี`, `${B.starter} per year`),
       note: bi(
@@ -3208,8 +3208,8 @@ export const vendorCompares: VendorCompare[] = [
         "≈ ฿23,988 per year + the 2nd outlet",
       ),
       tonbab: bi(
-        `Standard ${B.standard} — 2 ร้าน 5 เครื่อง POS 5 คลัง จัดซื้อ บัญชี เงินเดือน`,
-        `Standard ${B.standard} — 2 shops, 5 POS devices, 5 warehouses, purchasing, accounting, payroll`,
+        `Standard ${B.standard} — 5 ร้าน POS เครื่องไม่จำกัด 25 คลัง จัดซื้อ บัญชี เงินเดือน`,
+        `Standard ${B.standard} — 5 POS shops with unlimited devices, 25 warehouses, purchasing, accounting, payroll`,
       ),
       tonbabTotal: bi(`${B.standard} ต่อปี`, `${B.standard} per year`),
       note: bi(

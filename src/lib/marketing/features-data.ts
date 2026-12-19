@@ -616,8 +616,8 @@ export const features: FeatureContent[] = [
       },
     ],
     plan: {
-      th: "ทุกแพ็กเกจ รวมถึงล็อตและซีเรียล ต่างกันที่จำนวน — Starter 3 คลัง 1,000 สินค้า",
-      en: "Every plan, lots and serials included; plans differ by size — Starter has 3 warehouses and 1,000 products.",
+      th: "ทุกแพ็กเกจ รวมถึงล็อตและซีเรียล ต่างกันที่จำนวน — Starter 10 คลัง 1,000 สินค้า",
+      en: "Every plan, lots and serials included; plans differ by size — Starter has 10 warehouses and 1,000 products.",
     },
     faq: [
       {
