@@ -18,7 +18,7 @@ Tonbab (ต้นแบบ) เป็นระบบ ERP บนคลาวด�
 
 ### ราคาเท่าไร
 
-Starter 9,900 บาท/ปี, Standard 19,900 บาท/ปี, Business 49,000 บาท/ปี และ Enterprise เริ่มต้น 120,000 บาท/ปี (ก่อน VAT 7%) ชำระรายปีเท่านั้น ไม่มีแพ็กเกจรายเดือน ดู [แพ็กเกจและค่าบริการ](/th/docs/getting-started/plans-and-billing)
+Starter 9,900 บาท/ปี, Standard 19,900 บาท/ปี, Business 49,900 บาท/ปี และ Enterprise เริ่มต้น 120,000 บาท/ปี (ก่อน VAT 7%) ชำระรายปีเท่านั้น ไม่มีแพ็กเกจรายเดือน ดู [แพ็กเกจและค่าบริการ](/th/docs/getting-started/plans-and-billing)
 
 ### แต่ละแพ็กเกจใช้ได้กี่คน
 
@@ -30,7 +30,7 @@ Starter 5 คน, Standard 10 คน, Business 25 คน และ Enterprise �
 
 ### ย้ายข้อมูลจากโปรแกรมเดิมได้ไหม
 
-ได้ ย้ายจาก FlowAccount, PEAK, Express, Xero, QuickBooks และโปรแกรมบัญชีอื่นผ่าน Excel หรือให้ทีมงานช่วยย้ายด้วยบริการตั้งค่าของเรา (50,000–100,000 บาท ครั้งเดียว ประเมินตามขอบเขตงาน ติดต่อทีมงาน) ดู [ย้ายข้อมูล](/th/docs/migration/migrate-from-other-software)
+ได้ ย้ายจาก FlowAccount, PEAK, Express, Xero, QuickBooks และโปรแกรมบัญชีอื่นผ่าน Excel หรือให้ทีมงานช่วยย้ายด้วยบริการตั้งค่าของเรา (30,000–100,000 บาท ครั้งเดียว ประเมินตามขอบเขตงาน ติดต่อทีมงาน) ดู [ย้ายข้อมูล](/th/docs/migration/migrate-from-other-software)
 
 ### เชื่อม Shopee และ Lazada ได้ไหม
 

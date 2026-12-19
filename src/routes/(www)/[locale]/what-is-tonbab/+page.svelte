@@ -3,7 +3,7 @@
 	import Breadcrumbs from '$lib/components/www/Breadcrumbs.svelte';
 	import CtaBand from '$lib/components/www/CtaBand.svelte';
 	import LogoWall from '$lib/components/www/LogoWall.svelte';
-	import { ENTITY, PLAN_FACTS, SUPPORT_PACK_YEARLY, TRIAL_DAYS, SITE_UPDATED } from '$lib/seo/site';
+	import { ENTITY, PLAN_FACTS, SUPPORT_YEARLY, ENTERPRISE_SUPPORT_YEARLY, TRIAL_DAYS, SITE_UPDATED } from '$lib/seo/site';
 	import { modulesContent } from '$lib/marketing/modules-data';
 	import { features } from '$lib/marketing/features-data';
 	import type { Bi } from '$lib/marketing/compare-data';
@@ -84,7 +84,7 @@
 					</tbody>
 				</table>
 			</div>
-			<p class="mt-3 text-sm text-tnb-ink-soft">{th ? `ทุกแพ็กเกจได้ทุกโมดูลและทุกฟีเจอร์ รวมถึงบัญชี ต่างกันที่ขนาด เช่น จำนวนผู้ใช้ พื้นที่ และเครดิต AI (งาน AI ส่วนใหญ่ใช้ 1 เครดิต งานที่หนักกว่าใช้มากกว่านั้น) แพ็กซัพพอร์ต Enterprise ${baht(SUPPORT_PACK_YEARLY)}/ปี` : `Every plan includes every module and feature, Accounting included; plans differ by size, such as users, storage and AI credits (most AI actions use 1 credit; heavier ones use more). Enterprise support pack ${baht(SUPPORT_PACK_YEARLY)}/yr.`} <a href={localePath(locale, '/pricing')} class="font-medium text-tnb-blue hover:underline">{th ? 'ดูรายละเอียดราคา' : 'Full pricing'}</a></p>
+			<p class="mt-3 text-sm text-tnb-ink-soft">{th ? `ทุกแพ็กเกจได้ทุกโมดูลและทุกฟีเจอร์ รวมถึงบัญชี ต่างกันที่ขนาด เช่น จำนวนผู้ใช้ พื้นที่ และเครดิต AI (งาน AI ส่วนใหญ่ใช้ 1 เครดิต งานที่หนักกว่าใช้มากกว่านั้น) แพ็กเกจซัพพอร์ต ${baht(SUPPORT_YEARLY)}/ปี (Starter ถึง Business) และแพ็กเกจซัพพอร์ต Enterprise ${baht(ENTERPRISE_SUPPORT_YEARLY)}/ปี` : `Every plan includes every module and feature, Accounting included; plans differ by size, such as users, storage and AI credits (most AI actions use 1 credit; heavier ones use more). Support package ${baht(SUPPORT_YEARLY)}/year (Starter to Business) and Enterprise support package ${baht(ENTERPRISE_SUPPORT_YEARLY)}/year.`} <a href={localePath(locale, '/pricing')} class="font-medium text-tnb-blue hover:underline">{th ? 'ดูรายละเอียดราคา' : 'Full pricing'}</a></p>
 		</div>
 	</section>
 

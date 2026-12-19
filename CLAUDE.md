@@ -44,12 +44,20 @@ accent only, never the button colour. Demo-booking runs on Khao Pad Forms.
 
 - **Never invent traction stats.** Use real production numbers only.
 - **Plans** (owner, 2026-11-16, re-priced 2026-12-19): Starter ฿9,900/yr (5
-  users), Standard ฿19,900/yr (10), Business ฿49,000/yr (25), Enterprise from
+  users), Standard ฿19,900/yr (10), Business ฿49,900/yr (25), Enterprise from
   ฿120,000/yr (100+, quoted). **Annual billing only — no monthly plan, no Free
   plan.** A small "≈ ฿825 / month" hint (yearly ÷ 12, rounded) sits under each
   price, never as a payable price. Every new company gets a **90-day free
   Business trial**; afterwards the account is **read-only until a plan is
-  chosen**. Enterprise support pack ฿24,000/yr — all prices **excl. 7% VAT**.
+  chosen**. Two support packages: **Support package ฿60,000/yr** (Starter, Standard,
+  Business; Mon–Fri 9–18, urgent 4 office hours, 99.5% uptime, 2 h/month setup
+  help, quarterly remote health check, 1 online training) and **Enterprise
+  support package ฿120,000/yr** (Enterprise only; named success manager,
+  Mon–Sat 8–20 + 24/7 when down, urgent 1 h, 99.9% uptime + credit, 8 h/month,
+  on-site quarterly review, 4 trainings, priority bug fixes, test company).
+  Everyone else: help docs + LINE/email, best effort, no response-time promise.
+  **Onboarding / go-live is separate**: ฿30,000–100,000 one-time, quoted by
+  scope — all prices **excl. 7% VAT**.
   **Every feature on every plan — plans differ by SIZE only**
   (owner 2026-11-18, product PR codustry/workflow#1485): users, storage, file
   size, products, warehouses, POs/month, shops, POS devices, orders/month, CRM
@@ -60,7 +68,7 @@ accent only, never the button colour. Demo-booking runs on Khao Pad Forms.
   on every plan — never write "Standard and up", "Business ขึ้นไป" etc. for
   them. Still tiered: several companies + consolidated reports, SCIM, IP
   allow-list, enforced 2FA, 3-year audit history → Enterprise; 1-year audit
-  history + priority LINE support → Business; Enterprise support pack.
+  history + priority LINE support → Business; the two support packages are paid add-ons.
   We sell no slip checks (shops connect their own EasySlip/Thunder/SlipOK key)
   and no priority-SLA add-on (removed 2026-11-18). Add-ons: all sales
   channels and HikCentral (฿2,400/yr each for Business; included in

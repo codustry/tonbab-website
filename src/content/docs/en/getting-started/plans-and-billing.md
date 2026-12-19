@@ -14,7 +14,7 @@ Tonbab has 4 plans: Starter, Standard, Business and Enterprise. There is no free
 |---|---|---|---|---|---|
 | Starter | ฿9,900 | ≈ ฿825 | 5 | 15 GB / 200 MB | 300 |
 | Standard | ฿19,900 | ≈ ฿1,658 | 10 | 50 GB / 1 GB | 1,000 |
-| Business | ฿49,000 | ≈ ฿4,083 | 25 | 100 GB / 5 GB | 3,000 |
+| Business | ฿49,900 | ≈ ฿4,158 | 25 | 100 GB / 5 GB | 3,000 |
 | Enterprise | from ฿120,000 | ≈ ฿10,000 | Unlimited | 1 TB / 20 GB | 10,000 |
 
 Every plan is paid once a year. The "about per month" column is the yearly price divided by 12, shown only to give you a sense of scale; you can't pay monthly. Each plan includes everything in the cheaper plans.
@@ -87,8 +87,9 @@ Add-ons are sold on Business and Enterprise only; on smaller plans, upgrade inst
 - One extra POS device: ฿900/year
 - All sales channels (Shopee, Lazada and more) for Business: ฿2,400/year
 - HikCentral connector for Business: ฿2,400/year
-- Onboarding and setup service (setup, data migration and training): ฿50,000–100,000 one-time before VAT, quoted by scope (number of companies, data volume, training). Contact us. Self-serve setup with the import tools stays free.
-- Enterprise support pack (99.9% SLA, named success manager, onboarding): ฿24,000/year
+- Onboarding and setup service (setup, data migration and training): ฿30,000–100,000 one-time before VAT, quoted by scope (number of companies, data volume, training). Contact us. Self-serve setup with the import tools stays free. Onboarding is separate from the support packages below.
+- Support package (Starter, Standard, Business): ฿60,000/year, about ฿5,000/month, billed yearly
+- Enterprise support package (Enterprise only): ฿120,000/year, about ฿10,000/month, billed yearly
 
 Enterprise already includes all sales channels and HikCentral.
 

@@ -101,8 +101,8 @@ export const PLAN_FACTS: {
   {
     code: "business",
     name: "Business",
-    yearly: 49000,
-    monthly: 4083,
+    yearly: 49900,
+    monthly: 4158,
     seats: 25,
     aiCredits: 3000,
   },
@@ -116,7 +116,12 @@ export const PLAN_FACTS: {
     from: true,
   },
 ];
-export const SUPPORT_PACK_YEARLY = 24000;
+/** Support package (Starter, Standard, Business) and Enterprise support package, per year before VAT. */
+export const SUPPORT_YEARLY = 60000;
+export const ENTERPRISE_SUPPORT_YEARLY = 120000;
+/** One-time setup & go-live service, quoted by scope (before VAT). */
+export const SETUP_SERVICE_MIN = 30000;
+export const SETUP_SERVICE_MAX = 100000;
 /** Free trial of Business for every new company; read-only afterwards until a plan is chosen. */
 export const TRIAL_DAYS = 90;
 

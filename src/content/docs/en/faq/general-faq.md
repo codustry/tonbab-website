@@ -18,7 +18,7 @@ Yes. Sign up at [app.tonbab.com/signup](https://app.tonbab.com/signup). New comp
 
 ### How much does it cost?
 
-Starter ฿9,900/year, Standard ฿19,900/year, Business ฿49,000/year and Enterprise from ฿120,000/year (before 7% VAT). Plans are billed yearly only; there is no monthly plan. See [Plans and billing](/en/docs/getting-started/plans-and-billing).
+Starter ฿9,900/year, Standard ฿19,900/year, Business ฿49,900/year and Enterprise from ฿120,000/year (before 7% VAT). Plans are billed yearly only; there is no monthly plan. See [Plans and billing](/en/docs/getting-started/plans-and-billing).
 
 ### How many users does each plan include?
 
@@ -30,7 +30,7 @@ Yes, on every plan and during the free trial. Plans differ by size (users, stora
 
 ### Can I move my data from my current software?
 
-Yes. Move from FlowAccount, PEAK, Express, Xero, QuickBooks and other accounting software via Excel, or have our team do it with our setup service (฿50,000–100,000 one-time, quoted by scope; contact us). See [Data migration](/en/docs/migration/migrate-from-other-software).
+Yes. Move from FlowAccount, PEAK, Express, Xero, QuickBooks and other accounting software via Excel, or have our team do it with our setup service (฿30,000–100,000 one-time, quoted by scope; contact us). See [Data migration](/en/docs/migration/migrate-from-other-software).
 
 ### Does it connect to Shopee and Lazada?
 

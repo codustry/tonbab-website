@@ -1,7 +1,7 @@
 {
-  "bytes": 190098,
+  "bytes": 190124,
   "fileCount": 10,
-  "classCount": 1612,
+  "classCount": 1613,
   "varCount": 317,
   "classes": [
     "-bottom-24",
@@ -1362,6 +1362,7 @@
     "sm:w-7",
     "sm:w-80",
     "sm:w-9",
+    "sm:w-[25%]",
     "sm:w-[26%]",
     "sm:w-[27%]",
     "sm:w-[28%]",

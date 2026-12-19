@@ -12,7 +12,7 @@
  *    every plan, and since 2026-11-18 EVERY feature is on every plan (plans
  *    differ by size); e-Tax Invoice is not supported yet.
  *
- * Tonbab repriced 2026-12-19 (Starter ฿9,900 · Standard ฿19,900 · Business ฿49,000; annual only; no Free plan; 90-day Business trial).
+ * Tonbab repriced 2026-12-19 (Starter ฿9,900 · Standard ฿19,900 · Business ฿49,900; annual only; no Free plan; 90-day Business trial).
  *
  * Re-verified 2026-11-18 (competitor pricing pages + docs); prices re-checked and
  * 11 vendors added 2026-11-19. Prices before VAT.
@@ -84,9 +84,9 @@ export const CATEGORY_LABEL: Record<VendorCategory, Bi> = {
 export const TONBAB_YEARLY = {
   starter: 9900,
   standard: 19900,
-  business: 49000,
+  business: 49900,
   enterprise: 120000,
-  setup: 50000, // setup service, low end of the ฿50,000–100,000 range (quoted by scope)
+  setup: 30000, // setup service, low end of the ฿30,000–100,000 range (quoted by scope)
   setupMax: 100000,
   channels: 2400,
   hikcentral: 2400,

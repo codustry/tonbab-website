@@ -46,7 +46,10 @@ import {
   PLAN_FACTS,
   SITE_ORIGIN,
   SITE_UPDATED,
-  SUPPORT_PACK_YEARLY,
+  SUPPORT_YEARLY,
+  ENTERPRISE_SUPPORT_YEARLY,
+  SETUP_SERVICE_MIN,
+  SETUP_SERVICE_MAX,
   TRIAL_DAYS,
   type Bi,
 } from "$lib/seo/site";
@@ -74,8 +77,8 @@ ${rows}
 
 ${
   th
-    ? `ราคาต่อบริษัท ก่อน VAT 7% · ทุกแพ็กเกจได้ทุกโมดูลและทุกฟีเจอร์ รวมถึงบัญชี ต่างกันที่ขนาด (หลายบริษัทและการควบคุมความปลอดภัยระดับองค์กรอยู่ใน Enterprise) · เครดิต AI: งาน AI ส่วนใหญ่ใช้ 1 เครดิต งานที่หนักกว่าใช้มากกว่านั้น (นับของจากรูปด้วย AI Count ใช้ 1–2 เครดิตต่อรูป ไม่ว่าจะนับได้กี่ชิ้น) เริ่มนับใหม่ทุกเดือนตามเวลาประเทศไทย · ทดลองแพ็กเกจ Business ฟรี ${TRIAL_DAYS} วัน หลังจากนั้นบัญชีเป็นแบบอ่านอย่างเดียวจนกว่าจะเลือกแพ็กเกจ (ไม่มีแพ็กเกจฟรี และชำระรายปีเท่านั้น) · แพ็กซัพพอร์ต Enterprise ${baht(SUPPORT_PACK_YEARLY)}/ปี · บริการตั้งค่าและย้ายข้อมูล (Onboarding) ${baht(50000)}–${baht(100000)} ครั้งเดียว ประเมินตามขอบเขตงาน ติดต่อทีมงาน (ตั้งค่าเองด้วยเครื่องมือนำเข้าฟรี) · บริการเสริมขายเฉพาะ Business และ Enterprise: พื้นที่เพิ่ม 100 GB ${baht(1000)}/ปี แพ็กเสริมช่องทางขาย (Shopee/Lazada) ${baht(2400)}/ปี · ขีดจำกัดออเดอร์และใบสั่งซื้อต่อเดือนไม่หยุดงาน ผู้ดูแลได้รับแจ้งเตือนที่ 80% และ 100% และอัปเกรดได้`
-    : `Per company, before 7% VAT · every plan includes every module and feature, Accounting included; plans differ by size (several companies and enterprise IT controls are Enterprise) · AI credits: most AI actions use 1 credit, heavier ones more (AI Count: 1–2 credits per photo, however many items), reset every month on Bangkok time · ${TRIAL_DAYS}-day free Business trial, then the account is read-only until a plan is chosen (no free plan; billed yearly only) · Enterprise support pack ${baht(SUPPORT_PACK_YEARLY)}/yr · setup & data-migration service ${baht(50000)}–${baht(100000)} once, quoted by scope, contact us (self-serve setup with the import tools is free) · add-ons on Business and Enterprise only: +100 GB storage ${baht(1000)}/yr, sales channels (Shopee/Lazada) ${baht(2400)}/yr · monthly order and purchase-order limits never block work: the admin is warned at 80% and 100% and can upgrade`
+    ? `ราคาต่อบริษัท ก่อน VAT 7% · ทุกแพ็กเกจได้ทุกโมดูลและทุกฟีเจอร์ รวมถึงบัญชี ต่างกันที่ขนาด (หลายบริษัทและการควบคุมความปลอดภัยระดับองค์กรอยู่ใน Enterprise) · เครดิต AI: งาน AI ส่วนใหญ่ใช้ 1 เครดิต งานที่หนักกว่าใช้มากกว่านั้น (นับของจากรูปด้วย AI Count ใช้ 1–2 เครดิตต่อรูป ไม่ว่าจะนับได้กี่ชิ้น) เริ่มนับใหม่ทุกเดือนตามเวลาประเทศไทย · ทดลองแพ็กเกจ Business ฟรี ${TRIAL_DAYS} วัน หลังจากนั้นบัญชีเป็นแบบอ่านอย่างเดียวจนกว่าจะเลือกแพ็กเกจ (ไม่มีแพ็กเกจฟรี และชำระรายปีเท่านั้น) · ทุกแพ็กเกจได้คู่มือและซัพพอร์ตทาง LINE และอีเมล ตอบเท่าที่ทำได้ในเวลาทำการ ไม่มีสัญญาเวลาตอบ · แพ็กเกจซัพพอร์ต ${baht(SUPPORT_YEARLY)}/ปี (Starter, Standard, Business; จันทร์–ศุกร์ 9:00–18:00 เรื่องด่วนภายใน 4 ชั่วโมงทำการ รับประกันระบบพร้อมใช้ 99.5% ช่วยปรับตั้งค่า 2 ชั่วโมงต่อเดือน ตรวจสุขภาพระบบทางไกลทุก 3 เดือน อบรมออนไลน์ปีละ 1 ครั้ง) · แพ็กเกจซัพพอร์ต Enterprise ${baht(ENTERPRISE_SUPPORT_YEARLY)}/ปี (เฉพาะ Enterprise; ผู้ดูแลลูกค้าเฉพาะ จันทร์–เสาร์ 8:00–20:00 และ 24 ชั่วโมงเมื่อระบบล่ม เรื่องด่วนภายใน 1 ชั่วโมง ระบบพร้อมใช้ 99.9% พร้อมเครดิตชดเชย ช่วยปรับตั้งค่า 8 ชั่วโมงต่อเดือน ประชุมทบทวนที่หน้างานทุก 3 เดือน อบรมปีละ 4 ครั้ง แก้บั๊กก่อนใคร บริษัททดสอบแยก) · การตั้งค่าและเริ่มต้นใช้งาน (Onboarding) แยกต่างหาก ${baht(SETUP_SERVICE_MIN)}–${baht(SETUP_SERVICE_MAX)} ครั้งเดียว ประเมินตามขอบเขตงาน ติดต่อทีมงาน (ตั้งค่าเองด้วยเครื่องมือนำเข้าฟรี) · บริการเสริมขายเฉพาะ Business และ Enterprise: พื้นที่เพิ่ม 100 GB ${baht(1000)}/ปี แพ็กเสริมช่องทางขาย (Shopee/Lazada) ${baht(2400)}/ปี · ขีดจำกัดออเดอร์และใบสั่งซื้อต่อเดือนไม่หยุดงาน ผู้ดูแลได้รับแจ้งเตือนที่ 80% และ 100% และอัปเกรดได้`
+    : `Per company, before 7% VAT · every plan includes every module and feature, Accounting included; plans differ by size (several companies and enterprise IT controls are Enterprise) · AI credits: most AI actions use 1 credit, heavier ones more (AI Count: 1–2 credits per photo, however many items), reset every month on Bangkok time · ${TRIAL_DAYS}-day free Business trial, then the account is read-only until a plan is chosen (no free plan; billed yearly only) · everyone gets help docs plus LINE and email support, best effort in office hours, with no response-time promise · Support package ${baht(SUPPORT_YEARLY)}/yr (Starter, Standard, Business; Mon–Fri 9:00–18:00, urgent issues within 4 office hours, 99.5% uptime promise, 2 hours a month of setup help, remote health check every 3 months, 1 online training a year) · Enterprise support package ${baht(ENTERPRISE_SUPPORT_YEARLY)}/yr (Enterprise only; named success manager, Mon–Sat 8:00–20:00 plus 24/7 when the system is down, urgent within 1 hour, 99.9% uptime with a service credit, 8 hours a month of setup help, on-site review every 3 months, 4 trainings a year, priority bug fixes, separate test company) · onboarding is separate: setup & go-live service ${baht(SETUP_SERVICE_MIN)}–${baht(SETUP_SERVICE_MAX)} once, quoted by scope, contact us (self-serve setup with the import tools is free) · add-ons on Business and Enterprise only: +100 GB storage ${baht(1000)}/yr, sales channels (Shopee/Lazada) ${baht(2400)}/yr · monthly order and purchase-order limits never block work: the admin is warned at 80% and 100% and can upgrade`
 }`;
 }
 
@@ -317,7 +320,7 @@ Facts are current as of ${SITE_UPDATED}. Full content in one file: ${SITE_ORIGIN
 ## Overview
 ${link("en", "/what-is-tonbab", "What is Tonbab?", "definition, key facts, pricing table, FAQ")}
 ${link("th", "/what-is-tonbab", "Tonbab คืออะไร (ภาษาไทย)")}
-${link("en", "/pricing", "Pricing", `Starter ฿9,900 (5 users), Standard ฿19,900 (10), Business ฿49,000 (25), Enterprise from ฿120,000 per year (unlimited users, quoted per company), billed yearly; 90-day free Business trial; monthly AI credits ${PLAN_FACTS.map((p) => p.aiCredits.toLocaleString("en-US")).join(" / ")}`)}
+${link("en", "/pricing", "Pricing", `Starter ฿9,900 (5 users), Standard ฿19,900 (10), Business ฿49,900 (25), Enterprise from ฿120,000 per year (unlimited users, quoted per company), billed yearly; 90-day free Business trial; monthly AI credits ${PLAN_FACTS.map((p) => p.aiCredits.toLocaleString("en-US")).join(" / ")}`)}
 ${link("en", "/customers", "Customers")}
 
 ## Modules
