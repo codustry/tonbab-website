@@ -71,4 +71,4 @@ Unpaid orders can be cancelled with **Cancel order**.
 
 ## Plan limits
 
-Shops and POS devices: Free 1/1, Starter 1/2, Standard 2/5, Business 5/10, Enterprise unlimited. See [Plans and billing](/en/docs/getting-started/plans-and-billing).
+Shops and POS devices: Starter 1/2, Standard 2/5, Business 5/10, Enterprise unlimited. See [Plans and billing](/en/docs/getting-started/plans-and-billing).

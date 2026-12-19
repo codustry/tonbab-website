@@ -1,28 +1,33 @@
 ---
 title: "Tonbab Plans and Billing"
-description: "Compare Tonbab's 5 plans, Free, Starter, Standard, Business and Enterprise: every feature on every plan, yearly prices before VAT, users, storage, AI credits, limits and add-ons."
+description: "Compare Tonbab's 4 plans, Starter, Standard, Business and Enterprise, plus the 90-day free Business trial: every feature on every plan, yearly prices before VAT, users, storage, AI credits, limits and add-ons."
 section: getting-started
 order: 5
-updated: 2026-11-20
+updated: 2026-12-19
 ---
 
-Tonbab has 5 plans. Free costs nothing and has no time limit. New companies get a 30-day Business trial, then move to Free automatically. All prices below are before 7% VAT.
+Tonbab has 4 plans: Starter, Standard, Business and Enterprise. There is no free plan and no monthly billing; every plan is billed yearly. Every new company gets a free 90-day trial of Business, no card needed. All prices below are before 7% VAT.
 
 ## Prices and what you get
 
-| Plan | Per year | Per month | Users | Storage / per file | AI credits / month |
+| Plan | Per year | About per month | Users | Storage / per file | AI credits / month |
 |---|---|---|---|---|---|
-| Free | ฿0 | ฿0 | 1 | 5 GB / 50 MB | 30 |
-| Starter | ฿2,990 | ฿299 | 5 | 15 GB / 200 MB | 300 |
-| Standard | ฿9,900 | ฿990 | 10 | 50 GB / 1 GB | 1,000 |
-| Business | ฿39,900 | ฿3,990 | 25 | 100 GB / 5 GB | 3,000 |
-| Enterprise | from ฿120,000 | yearly only | Unlimited | 1 TB / 20 GB | 10,000 |
+| Starter | ฿9,900 | ≈ ฿825 | 5 | 15 GB / 200 MB | 300 |
+| Standard | ฿19,900 | ≈ ฿1,658 | 10 | 50 GB / 1 GB | 1,000 |
+| Business | ฿49,000 | ≈ ฿4,083 | 25 | 100 GB / 5 GB | 3,000 |
+| Enterprise | from ฿120,000 | ≈ ฿10,000 | Unlimited | 1 TB / 20 GB | 10,000 |
 
-The monthly price is a tenth of the yearly price, so paying yearly gives you two months free. Each plan includes everything in the cheaper plans.
+Every plan is paid once a year. The "about per month" column is the yearly price divided by 12, shown only to give you a sense of scale; you can't pay monthly. Each plan includes everything in the cheaper plans.
+
+## The 90-day free trial
+
+When you sign up, your company starts on Business with every feature, free for 90 days and with no card needed. If you need longer to evaluate, contact us.
+
+When the trial ends, the account becomes **read-only** until you choose a plan: you can still open and read your data, but you can't add or change anything. Nothing is deleted. Pick Starter, Standard, Business or Enterprise on the **Billing** page and the account works normally again.
 
 ## Every feature on every plan
 
-Every plan, Free included, has every module and feature. Plans differ by size: users, storage, AI credits and the limits below. This includes:
+Every plan, and the free trial, has every module and feature. Plans differ by size: users, storage, AI credits and the limits below. This includes:
 
 - Accounting (tax invoices, VAT and withholding tax, ledger) and the connector for FlowAccount, PEAK or Express
 - Payroll and recruitment
@@ -33,7 +38,7 @@ Every plan, Free included, has every module and feature. Plans differ by size: u
 - Kitchen printing and a custom domain
 - Custom roles and SSO
 - Beam payments and your shop's own PromptPay QR
-- API and AI connectors (read-only on Free; drafts and requests from Starter)
+- API and AI connectors (read data and create drafts and requests)
 
 ## What still depends on the plan
 
@@ -45,19 +50,19 @@ Every plan, Free included, has every module and feature. Plans differ by size: u
 
 ## Main limits
 
-| Item | Free | Starter | Standard | Business | Enterprise |
-|---|---|---|---|---|---|
-| Products | 100 | 1,000 | 5,000 | Unlimited | Unlimited |
-| Warehouses | 2 | 3 | 5 | 10 | Unlimited |
-| Purchase orders per month | 30 | 100 | 300 | Unlimited | Unlimited |
-| Shops (POS) | 1 | 1 | 2 | 5 | Unlimited |
-| POS devices | 1 | 2 | 5 | 10 | Unlimited |
-| Orders per month | 300 | 1,000 | 3,000 | Unlimited | Unlimited |
-| CRM customers | 200 | 1,000 | 5,000 | Unlimited | Unlimited |
-| CRM open deals | 50 | 200 | 1,000 | Unlimited | Unlimited |
-| HR employees | 10 | 10 | 50 | 200 | Unlimited |
-| Service jobs per month | 20 | 50 | 200 | Unlimited | Unlimited |
-| Docs pages | 200 | 500 | 2,000 | Unlimited | Unlimited |
+| Item | Starter | Standard | Business | Enterprise |
+|---|---|---|---|---|
+| Products | 1,000 | 5,000 | Unlimited | Unlimited |
+| Warehouses | 3 | 5 | 10 | Unlimited |
+| Purchase orders per month | 100 | 300 | Unlimited | Unlimited |
+| Shops (POS) | 1 | 2 | 5 | Unlimited |
+| POS devices | 2 | 5 | 10 | Unlimited |
+| Orders per month | 1,000 | 3,000 | Unlimited | Unlimited |
+| CRM customers | 1,000 | 5,000 | Unlimited | Unlimited |
+| CRM open deals | 200 | 1,000 | Unlimited | Unlimited |
+| HR employees | 10 | 50 | 200 | Unlimited |
+| Service jobs per month | 50 | 200 | Unlimited | Unlimited |
+| Docs pages | 500 | 2,000 | Unlimited | Unlimited |
 
 Monthly order and purchase-order limits never block work: an admin gets a warning at 80% and at 100% of the limit, and the company can upgrade.
 

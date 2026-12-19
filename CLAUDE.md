@@ -7,8 +7,8 @@ all-in-one ERP by Codustry — at **tonbab.com**. Bilingual, **Thai-first**
 (default locale `th`, full English mirror — bare `/` always lands on `/th`
 unless the visitor picked English with the header toggle). Showcases the
 modules (Operation, People, Commerce+POS, CRM, Service, Docs, and Accounting
-— owner 2026-11-18: no longer invitation-only; included in every plan, Free
-included, and pre-ticked at signup; never call it early access), the API + MCP AI
+— owner 2026-11-18: no longer invitation-only; included in every plan
+and pre-ticked at signup; never call it early access), the API + MCP AI
 connector at /developers, compares Tonbab honestly against Thai and global
 ERPs, and hosts product docs, FAQ, and a blog.
 
@@ -43,11 +43,14 @@ accent only, never the button colour. Demo-booking runs on Khao Pad Forms.
 ## Honesty rules (from the build proposal)
 
 - **Never invent traction stats.** Use real production numbers only.
-- **Plans** (owner, 2026-11-16, re-priced 2026-11-18; Free seat change 2026-11-17): Free ฿0 (1
-  user), Starter ฿2,990/yr (5), Standard ฿9,900/yr (10), Business ฿39,900/yr
-  (25), Enterprise from ฿120,000/yr (100+, quoted); monthly = yearly ÷ 10;
-  Enterprise support pack ฿24,000/yr — all prices **excl. 7% VAT**.
-  **Every feature on every plan, Free included — plans differ by SIZE only**
+- **Plans** (owner, 2026-11-16, re-priced 2026-12-19): Starter ฿9,900/yr (5
+  users), Standard ฿19,900/yr (10), Business ฿49,000/yr (25), Enterprise from
+  ฿120,000/yr (100+, quoted). **Annual billing only — no monthly plan, no Free
+  plan.** A small "≈ ฿825 / month" hint (yearly ÷ 12, rounded) sits under each
+  price, never as a payable price. Every new company gets a **90-day free
+  Business trial**; afterwards the account is **read-only until a plan is
+  chosen**. Enterprise support pack ฿24,000/yr — all prices **excl. 7% VAT**.
+  **Every feature on every plan — plans differ by SIZE only**
   (owner 2026-11-18, product PR codustry/workflow#1485): users, storage, file
   size, products, warehouses, POs/month, shops, POS devices, orders/month, CRM
   customers/open deals, employees, service jobs/month, doc pages, API quotas.
@@ -61,14 +64,15 @@ accent only, never the button colour. Demo-booking runs on Khao Pad Forms.
   We sell no slip checks (shops connect their own EasySlip/Thunder/SlipOK key)
   and no priority-SLA add-on (removed 2026-11-18). Add-ons: all sales
   channels and HikCentral (฿2,400/yr each for Business; included in
-  Enterprise). API: Free read-only, drafts from Starter. **No extra-user
+  Enterprise). API: every plan can read and create drafts. **No extra-user
   add-on** — more users means the next plan. The single
   source is the product repo's `src/lib/shared/plans.ts`; /pricing and
   `src/lib/seo/site.ts` (PLAN_FACTS → JSON-LD, llms.txt) mirror it — change the
   product first, then both. Still no self-host and no public-GitHub claims.
 - **Self-serve signup is live** at https://app.tonbab.com/signup (since
-  2026-11-09): email-verified, a new company starts on the 30-day Business
-  trial, then Free. "Start free" / Free / Business buttons link there;
+  2026-11-09): email-verified, a new company starts on the 90-day Business
+  trial, then read-only until a plan is chosen. "Start free trial" / plan
+  buttons link there;
   Enterprise emails sales@codustry.com.
 - /compare cites competitors with dated source footnotes. Never claim Thai
   rivals lack Thai tax compliance (PEAK/FlowAccount/AccRevo are strong there);

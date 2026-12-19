@@ -12,6 +12,8 @@
  *    every plan, and since 2026-11-18 EVERY feature is on every plan (plans
  *    differ by size); e-Tax Invoice is not supported yet.
  *
+ * Tonbab repriced 2026-12-19 (Starter ฿9,900 · Standard ฿19,900 · Business ฿49,000; annual only; no Free plan; 90-day Business trial).
+ *
  * Re-verified 2026-11-18 (competitor pricing pages + docs); prices re-checked and
  * 11 vendors added 2026-11-19. Prices before VAT.
  * Tonbab prices come from TONBAB_YEARLY below — when plans change, update it
@@ -78,11 +80,11 @@ export const CATEGORY_LABEL: Record<VendorCategory, Bi> = {
   crm: bi("CRM และงานขาย", "CRM & sales"),
 };
 
-// ── Tonbab facts (mirror the product's plans.ts; per company per year, before VAT) ──
+// ── Tonbab facts (mirror the product's plans.ts; per company per year, before VAT; annual billing only, no Free plan — repriced 2026-12-19) ──
 export const TONBAB_YEARLY = {
-  starter: 2990,
-  standard: 9900,
-  business: 39900,
+  starter: 9900,
+  standard: 19900,
+  business: 49000,
   enterprise: 120000,
   setup: 50000, // setup service, low end of the ฿50,000–100,000 range (quoted by scope)
   setupMax: 100000,
@@ -101,16 +103,16 @@ const B = {
 };
 
 const TONBAB_PRICE = bi(
-  `Free ฿0 · Starter ${B.starter} · Standard ${B.standard} · Business ${B.business} · Enterprise เริ่ม ${B.enterprise} ต่อปี (ราคาต่อบริษัท ไม่ใช่ต่อคน)`,
-  `Free ฿0 · Starter ${B.starter} · Standard ${B.standard} · Business ${B.business} · Enterprise from ${B.enterprise} per year (per company, not per user)`,
+  `Starter ${B.starter} · Standard ${B.standard} · Business ${B.business} · Enterprise เริ่ม ${B.enterprise} ต่อปี ชำระรายปี ทดลอง Business ฟรี 90 วัน (ราคาต่อบริษัท ไม่ใช่ต่อคน)`,
+  `Starter ${B.starter} · Standard ${B.standard} · Business ${B.business} · Enterprise from ${B.enterprise} per year, billed yearly, with a 90-day free Business trial (per company, not per user)`,
 );
 const TONBAB_TYPE = bi(
   "ERP บนคลาวด์ครบทุกฝ่าย: บัญชี จัดซื้อ สต็อก ผลิต POS CRM HR งานบริการ เอกสาร",
   "All-department cloud ERP: accounting, purchasing, stock, manufacturing, POS, CRM, HR, service, docs",
 );
 const TONBAB_ACC = bi(
-  "มีในทุกแพ็กเกจ รวม Free — ใบเสนอราคาถึงใบกำกับภาษี ใบเสร็จ บิลซื้อ สมุดบัญชี งบการเงิน",
-  "On every plan, Free included — quotation to tax invoice, receipts, bills, ledger, financial statements",
+  "มีในทุกแพ็กเกจ — ใบเสนอราคาถึงใบกำกับภาษี ใบเสร็จ บิลซื้อ สมุดบัญชี งบการเงิน",
+  "On every plan — quotation to tax invoice, receipts, bills, ledger, financial statements",
 );
 const TONBAB_TAX = bi(
   "ภ.พ.30 · 50 ทวิ · ภ.ง.ด.3/53 ในบัญชี และ ภ.ง.ด.1 · ประกันสังคม ในเงินเดือน · ยังไม่รองรับ e-Tax Invoice",
@@ -129,8 +131,8 @@ const TONBAB_POS = bi(
   "On every plan — cards and PromptPay via Beam, your own PromptPay QR with slip photo, kitchen tickets",
 );
 const TONBAB_HR = bi(
-  "การลา เวลาทำงาน และเงินเดือน ทุกแพ็กเกจ (พนักงาน Free/Starter 10 · Standard 50 · Business 200 คน)",
-  "Leave, attendance and payroll on every plan (10 staff on Free/Starter · 50 on Standard · 200 on Business)",
+  "การลา เวลาทำงาน และเงินเดือน ทุกแพ็กเกจ (พนักงาน Starter 10 · Standard 50 · Business 200 คน)",
+  "Leave, attendance and payroll on every plan (10 staff on Starter · 50 on Standard · 200 on Business)",
 );
 const TONBAB_USERS = bi(
   "Starter 5 · Standard 10 · Business 25 · Enterprise ไม่จำกัด",
@@ -173,8 +175,8 @@ const faqMigrate = (name: string) => ({
 const faqTry = {
   q: bi("ทดลองใช้ Tonbab ได้อย่างไร?", "How do I try Tonbab?"),
   a: bi(
-    "สมัครที่ app.tonbab.com/signup บริษัทใหม่ได้ใช้แพ็กเกจ Business ฟรี 30 วัน ไม่ต้องใช้บัตร หมดช่วงทดลองแล้วเลือกแพ็กเกจหรือใช้ Free ต่อ ข้อมูลยังอยู่ครบ",
-    "Sign up at app.tonbab.com/signup. Every new company gets the Business plan free for 30 days, no card needed. Afterwards pick a plan or stay on Free — your data stays.",
+    "สมัครที่ app.tonbab.com/signup บริษัทใหม่ได้ใช้แพ็กเกจ Business ฟรี 90 วัน ไม่ต้องใช้บัตร หมดช่วงทดลองแล้วบัญชีจะเป็นแบบอ่านอย่างเดียวจนกว่าจะเลือกแพ็กเกจ ข้อมูลยังอยู่ครบ",
+    "Sign up at app.tonbab.com/signup. Every new company gets the Business plan free for 90 days, no card needed. Afterwards the account is read-only until you pick a plan — your data stays.",
   ),
 };
 const youtUse = (name: string) => ({
@@ -348,8 +350,8 @@ export const vendorCompares: VendorCompare[] = [
       ),
       tonbabTotal: bi(`${B.standard} ต่อปี`, `${B.standard} per year`),
       note: bi(
-        "สำหรับบัญชี สต็อก และเงินเดือนอย่างเดียว FlowAccount ถูกกว่าราว ฿1,400 ต่อปี Tonbab คุ้มเมื่อคุณใช้ CRM POS RFQ หรือการผลิตในระบบเดียวกันด้วย ถ้าต้องการ e-Tax Invoice หรือมีคนทำบัญชีอย่างเดียวมากกว่า 10 คน FlowAccount Pro ที่ผู้ใช้ไม่จำกัดคุ้มกว่า",
-        "For accounting, stock and payroll alone, FlowAccount is about ฿1,400 a year cheaper. Tonbab pays off when you also run CRM, POS, RFQs or production in the same system. If you need e-Tax Invoice, or more than 10 people working only in the books, FlowAccount Pro with unlimited users is the better deal.",
+        "สำหรับบัญชี สต็อก และเงินเดือนอย่างเดียว FlowAccount ถูกกว่าราว ฿11,400 ต่อปี Tonbab คุ้มเมื่อคุณใช้ CRM POS RFQ หรือการผลิตในระบบเดียวกันด้วย ถ้าต้องการ e-Tax Invoice หรือมีคนทำบัญชีอย่างเดียวมากกว่า 10 คน FlowAccount Pro ที่ผู้ใช้ไม่จำกัดคุ้มกว่า",
+        "For accounting, stock and payroll alone, FlowAccount is about ฿11,400 a year cheaper. Tonbab pays off when you also run CRM, POS, RFQs or production in the same system. If you need e-Tax Invoice, or more than 10 people working only in the books, FlowAccount Pro with unlimited users is the better deal.",
       ),
     },
     sections: [
@@ -589,8 +591,8 @@ export const vendorCompares: VendorCompare[] = [
       ),
       tonbabTotal: bi(`${B.standard} ต่อปี`, `${B.standard} per year`),
       note: bi(
-        "ราคาใกล้เคียงกัน ถ้าต้องการบัญชีอย่างเดียว ต้องการ e-Tax Invoice หรือทำงานกับสำนักงานบัญชีที่ใช้ PEAK อยู่แล้ว PEAK ยังเป็นตัวเลือกที่ดี",
-        "The prices are close. If you only need accounting, need e-Tax Invoice, or work with an accounting firm already on PEAK, PEAK remains a good choice.",
+        "PEAK ถูกกว่าราว ฿10,900 ต่อปีก่อนบวกเงินเดือนของ PEAK (ราคาเงินเดือนแยก เราไม่ได้นำมาเทียบ) Tonbab คุ้มเมื่อคุณใช้ CRM POS ล็อตและซีเรียล หรือการผลิตในระบบเดียวกันด้วย ถ้าต้องการบัญชีอย่างเดียว ต้องการ e-Tax Invoice หรือทำงานกับสำนักงานบัญชีที่ใช้ PEAK อยู่แล้ว PEAK ยังเป็นตัวเลือกที่ดี",
+        "PEAK is about ฿10,900 a year cheaper before PEAK Payroll (priced separately; not compared here). Tonbab pays off when you also run CRM, POS, lots and serials or production in the same system. If you only need accounting, need e-Tax Invoice, or work with an accounting firm already on PEAK, PEAK remains a good choice.",
       ),
     },
     sections: [
@@ -816,8 +818,8 @@ export const vendorCompares: VendorCompare[] = [
         h: bi("ราคาและวิธีเริ่มต้น", "Price and how you start"),
         p: [
           bi(
-            `MineERP คิดตามจำนวนผู้ใช้ เริ่ม ฿46,800/ปี บวกค่าวางระบบ ฿50,000 ขึ้นไป Tonbab คิดต่อบริษัท ทุกแพ็กเกจได้ทุกฟีเจอร์ ต่างกันแค่ขนาด เช่น Standard ${B.standard}/ปี สำหรับ 10 ผู้ใช้ หรือ Business ${B.business}/ปี สำหรับ 25 ผู้ใช้ สมัครแล้วใช้ได้ทันทีพร้อมทดลอง 30 วัน`,
-            `MineERP prices by user tier from ฿46,800/yr plus onboarding from ฿50,000. Tonbab prices per company with every feature on every plan — e.g. Standard at ${B.standard}/yr for 10 users or Business at ${B.business}/yr for 25 — and you can start today with a 30-day trial.`,
+            `MineERP คิดตามจำนวนผู้ใช้ เริ่ม ฿46,800/ปี บวกค่าวางระบบ ฿50,000 ขึ้นไป Tonbab คิดต่อบริษัท ทุกแพ็กเกจได้ทุกฟีเจอร์ ต่างกันแค่ขนาด เช่น Standard ${B.standard}/ปี สำหรับ 10 ผู้ใช้ หรือ Business ${B.business}/ปี สำหรับ 25 ผู้ใช้ สมัครแล้วใช้ได้ทันทีพร้อมทดลอง 90 วัน`,
+            `MineERP prices by user tier from ฿46,800/yr plus onboarding from ฿50,000. Tonbab prices per company with every feature on every plan — e.g. Standard at ${B.standard}/yr for 10 users or Business at ${B.business}/yr for 25 — and you can start today with a 90-day trial.`,
           ),
         ],
       },
@@ -1238,8 +1240,8 @@ export const vendorCompares: VendorCompare[] = [
           "Through sales and implementation · myAccount 60-day trial",
         ),
         bi(
-          "สมัครเองได้ทันที ทดลอง Business 30 วัน",
-          "Sign up yourself today, 30-day Business trial",
+          "สมัครเองได้ทันที ทดลอง Business 90 วัน",
+          "Sign up yourself today, 90-day Business trial",
         ),
       ),
     ],
@@ -1760,8 +1762,8 @@ export const vendorCompares: VendorCompare[] = [
       ),
       tonbabTotal: bi(`${B.standard} ต่อปี`, `${B.standard} per year`),
       note: bi(
-        "ถ้างาน HR คือหัวใจ ต้องการประเมินผล KPI/OKR และ engagement แบบลึก empeo ครบกว่า",
-        "If HR is the centre of your needs — performance reviews, KPI/OKR, engagement — empeo goes deeper.",
+        "สำหรับ HR อย่างเดียว empeo ถูกกว่าราว ฿7,000 ต่อปี Tonbab คุ้มเมื่อคุณใช้บัญชี สต็อก POS หรือ CRM ในระบบเดียวกันด้วย ถ้างาน HR คือหัวใจ ต้องการประเมินผล KPI/OKR และ engagement แบบลึก empeo ครบกว่า",
+        "For HR alone, empeo is about ฿7,000 a year cheaper. Tonbab pays off when you also run accounting, stock, POS or CRM in the same system. If HR is the centre of your needs — performance reviews, KPI/OKR, engagement — empeo goes deeper.",
       ),
     },
     sections: [
@@ -1822,8 +1824,8 @@ export const vendorCompares: VendorCompare[] = [
       { label: "loyverse.com/pricing", url: "https://loyverse.com/pricing" },
     ],
     summary: bi(
-      "Loyverse เป็นแอป POS ฟรีที่ร้านเล็กทั่วโลกและในไทยนิยม ใช้ง่าย มีบริการเสริมรายเดือนเป็นดอลลาร์ Tonbab มี POS ทุกแพ็กเกจรวมแพ็กเกจ Free และต่อกับสต็อก จัดซื้อ การผลิต และบัญชีในระบบเดียว รับพร้อมเพย์และตรวจสลิปแบบไทย",
-      "Loyverse is a free POS app popular with small shops worldwide and in Thailand — easy, with monthly add-ons in US dollars. Tonbab includes POS on every plan, Free included, connected to stock, purchasing, manufacturing and accounting in one system, with Thai PromptPay and slip checking.",
+      "Loyverse เป็นแอป POS ฟรีที่ร้านเล็กทั่วโลกและในไทยนิยม ใช้ง่าย มีบริการเสริมรายเดือนเป็นดอลลาร์ Tonbab มี POS ทุกแพ็กเกจ และต่อกับสต็อก จัดซื้อ การผลิต และบัญชีในระบบเดียว รับพร้อมเพย์และตรวจสลิปแบบไทย",
+      "Loyverse is a free POS app popular with small shops worldwide and in Thailand — easy, with monthly add-ons in US dollars. Tonbab includes POS on every plan, connected to stock, purchasing, manufacturing and accounting in one system, with Thai PromptPay and slip checking.",
     ),
     rows: [
       row(
@@ -2192,8 +2194,8 @@ export const vendorCompares: VendorCompare[] = [
       {
         q: bi("Bplus ERP ราคาเท่าไร?", "How much does Bplus ERP cost?"),
         a: bi(
-          "Bplus ไม่เปิดเผยราคาบนเว็บไซต์ (ตรวจ 19 พ.ย. 2569) ต้องติดต่อฝ่ายขายเพื่อขอใบเสนอราคา ส่วน Tonbab เปิดเผยราคาต่อบริษัท เริ่ม Free และ Starter ฿2,990/ปี ก่อน VAT",
-          "Bplus doesn't publish prices on its website (checked 19 Nov 2026) — ask its sales team for a quote. Tonbab publishes per-company prices, from Free and Starter at ฿2,990/yr before VAT.",
+          "Bplus ไม่เปิดเผยราคาบนเว็บไซต์ (ตรวจ 19 พ.ย. 2569) ต้องติดต่อฝ่ายขายเพื่อขอใบเสนอราคา ส่วน Tonbab เปิดเผยราคาต่อบริษัท เริ่ม Starter ฿9,900/ปี ก่อน VAT และทดลอง Business ฟรี 90 วัน",
+          "Bplus doesn't publish prices on its website (checked 19 Nov 2026) — ask its sales team for a quote. Tonbab publishes per-company prices, from Starter at ฿9,900/yr before VAT, with a free 90-day Business trial.",
         ),
       },
       {
@@ -2731,8 +2733,8 @@ export const vendorCompares: VendorCompare[] = [
       ),
       tonbabTotal: bi(`${B.standard} ต่อปี`, `${B.standard} per year`),
       note: bi(
-        "ถ้าต้องการแค่คำนวณเงินเดือนโดยไม่ใช้แอปมือถือ HumanSoft BASIC (11–25 คน) ราว ฿7,900 ต่อปีถูกกว่า HumanSoft มีวิธีลงเวลาหลากหลายกว่า รองรับเครื่องสแกนนิ้วและหน้า และรวมทีมตั้งค่าและย้ายข้อมูลให้ ถ้า HR คืองานหลักที่ต้องการ HumanSoft ครบกว่า",
-        "If you only need payroll without the mobile app, HumanSoft BASIC (11–25 staff) at about ฿7,900 a year is cheaper. HumanSoft has more clock-in methods, supports fingerprint and face devices, and includes setup and data migration. If HR is your main need, HumanSoft goes further.",
+        "สำหรับ HR อย่างเดียวราคาเท่ากันที่ ฿19,900 ต่อปี แต่ราคาของ Tonbab รวมบัญชี สต็อก POS และ CRM ด้วย ถ้าต้องการแค่คำนวณเงินเดือนโดยไม่ใช้แอปมือถือ HumanSoft BASIC (11–25 คน) ราว ฿7,900 ต่อปีถูกกว่า HumanSoft มีวิธีลงเวลาหลากหลายกว่า รองรับเครื่องสแกนนิ้วและหน้า และรวมทีมตั้งค่าและย้ายข้อมูลให้ ถ้า HR คืองานหลักที่ต้องการ HumanSoft ครบกว่า",
+        "For HR alone the two cost the same, ฿19,900 a year, but Tonbab's price also covers accounting, stock, POS and CRM. If you only need payroll without the mobile app, HumanSoft BASIC (11–25 staff) at about ฿7,900 a year is cheaper. HumanSoft has more clock-in methods, supports fingerprint and face devices, and includes setup and data migration. If HR is your main need, HumanSoft goes further.",
       ),
     },
     sections: [
@@ -2902,8 +2904,8 @@ export const vendorCompares: VendorCompare[] = [
       {
         q: bi("Tigersoft ราคาเท่าไร?", "How much does Tigersoft cost?"),
         a: bi(
-          "หน้าโปรแกรม HR ของ Humanica (ตรวจ 19 พ.ย. 2569) ไม่แสดงราคา Tigersoft ต้องติดต่อฝ่ายขาย ส่วน Tonbab รวมเงินเดือนในทุกแพ็กเกจ เช่น Standard ฿9,900/ปี สำหรับพนักงาน 50 คน ก่อน VAT",
-          "Humanica's HR software page (checked 19 Nov 2026) shows no Tigersoft prices — contact sales. Tonbab includes payroll on every plan, e.g. Standard at ฿9,900/yr for 50 staff, before VAT.",
+          "หน้าโปรแกรม HR ของ Humanica (ตรวจ 19 พ.ย. 2569) ไม่แสดงราคา Tigersoft ต้องติดต่อฝ่ายขาย ส่วน Tonbab รวมเงินเดือนในทุกแพ็กเกจ เช่น Standard ฿19,900/ปี สำหรับพนักงาน 50 คน ก่อน VAT",
+          "Humanica's HR software page (checked 19 Nov 2026) shows no Tigersoft prices — contact sales. Tonbab includes payroll on every plan, e.g. Standard at ฿19,900/yr for 50 staff, before VAT.",
         ),
       },
       faqMigrate("Tigersoft"),
@@ -3037,8 +3039,8 @@ export const vendorCompares: VendorCompare[] = [
       ),
       tonbabTotal: bi(`${B.starter} ต่อปี`, `${B.starter} per year`),
       note: bi(
-        "ถ้าซื้อเครื่อง Sunmi จาก Ocha ค่าซอฟต์แวร์เหลือ ฿3,000 ต่อปี ใกล้เคียง Tonbab Starter Ocha สร้างมาเพื่อร้านอาหารโดยเฉพาะ งานโต๊ะ รวม/แยกบิล และรับออเดอร์บนมือถือพนักงานคล่องตัวกว่า ถ้าร้านคุณเป็นร้านนั่งทานเต็มรูปแบบ Ocha อาจเหมาะกว่า",
-        "If you buy a Sunmi from Ocha, the software drops to ฿3,000 a year — about the same as Tonbab Starter. Ocha is built for restaurants: tables, merge/split bills and staff phone ordering are smoother. For a full-service sit-down restaurant, Ocha may be the better fit.",
+        "ถ้าซื้อเครื่อง Sunmi จาก Ocha ค่าซอฟต์แวร์เหลือ ฿3,000 ต่อปี ซึ่งถูกกว่า Tonbab Starter ราว ฿6,900 ส่วนบนแท็บเล็ตราคาใกล้เคียงกัน (฿9,588 เทียบกับ ฿9,900) Ocha สร้างมาเพื่อร้านอาหารโดยเฉพาะ งานโต๊ะ รวม/แยกบิล และรับออเดอร์บนมือถือพนักงานคล่องตัวกว่า ถ้าร้านคุณเป็นร้านนั่งทานเต็มรูปแบบ Ocha อาจเหมาะกว่า",
+        "If you buy a Sunmi from Ocha, the software drops to ฿3,000 a year, about ฿6,900 less than Tonbab Starter; on a tablet the prices are close (฿9,588 vs ฿9,900). Ocha is built for restaurants: tables, merge/split bills and staff phone ordering are smoother. For a full-service sit-down restaurant, Ocha may be the better fit.",
       ),
     },
     sections: [

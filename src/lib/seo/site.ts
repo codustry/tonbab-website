@@ -58,13 +58,19 @@ export const ENTITY = {
   foundingCountry: "TH",
 } as const;
 
-/** Plans (THB per year, before VAT). Monthly billing = yearly / 10. */
+/**
+ * Plans (THB per year, before VAT). Annual billing only — there is no monthly
+ * plan and no Free plan (owner, 2026-12-19); new companies get a 90-day
+ * Business trial. `monthly` is only the "≈ per month" hint (yearly ÷ 12,
+ * rounded), never a price you can pay.
+ */
 export const PLAN_FACTS: {
   code: string;
   name: string;
   yearly: number;
-  monthly: number | null;
-  /** Included user seats (owner, 2026-11-17: Free is 1 seat). `null` = unlimited (Enterprise, owner 2026-11-21). */
+  /** Display hint only: yearly ÷ 12, rounded. */
+  monthly: number;
+  /** Included user seats. `null` = unlimited (Enterprise, owner 2026-11-21). */
   seats: number | null;
   /**
    * Monthly AI credits (plans.ts `ai_credits`, AI-1, 2026-11-19). Weighted
@@ -77,34 +83,26 @@ export const PLAN_FACTS: {
   from?: boolean;
 }[] = [
   {
-    code: "free",
-    name: "Free",
-    yearly: 0,
-    monthly: 0,
-    seats: 1,
-    aiCredits: 30,
-  },
-  {
     code: "starter",
     name: "Starter",
-    yearly: 2990,
-    monthly: 299,
+    yearly: 9900,
+    monthly: 825,
     seats: 5,
     aiCredits: 300,
   },
   {
     code: "standard",
     name: "Standard",
-    yearly: 9900,
-    monthly: 990,
+    yearly: 19900,
+    monthly: 1658,
     seats: 10,
     aiCredits: 1000,
   },
   {
     code: "business",
     name: "Business",
-    yearly: 39900,
-    monthly: 3990,
+    yearly: 49000,
+    monthly: 4083,
     seats: 25,
     aiCredits: 3000,
   },
@@ -112,14 +110,15 @@ export const PLAN_FACTS: {
     code: "enterprise",
     name: "Enterprise",
     yearly: 120000,
-    monthly: null,
+    monthly: 10000,
     seats: null,
     aiCredits: 10000,
     from: true,
   },
 ];
 export const SUPPORT_PACK_YEARLY = 24000;
-export const TRIAL_DAYS = 30;
+/** Free trial of Business for every new company; read-only afterwards until a plan is chosen. */
+export const TRIAL_DAYS = 90;
 
 /** Organization (publisher) — emitted on the home page and /about-tonbab. */
 export function organizationJsonLd(): Record<string, unknown> {
@@ -171,13 +170,13 @@ export function softwareJsonLd(locale: Locale): Record<string, unknown> {
     operatingSystem: "Web, iOS, Android",
     inLanguage: ["th", "en"],
     description: th
-      ? "Tonbab (ต้นแบบ) ระบบ ERP ออนไลน์ภาษาไทยสำหรับ SME: จัดซื้อ สต็อก การผลิต POS CRM งานบริการ บุคคลและเงินเดือน และบัญชีไทย ในฐานข้อมูลเดียว เริ่มใช้ฟรี"
-      : "Tonbab (ต้นแบบ) is a Thai-first cloud ERP for SMEs: purchasing, inventory, manufacturing, POS, CRM, service, HR & payroll and Thai accounting in one database. Free plan available.",
+      ? "Tonbab (ต้นแบบ) ระบบ ERP ออนไลน์ภาษาไทยสำหรับ SME: จัดซื้อ สต็อก การผลิต POS CRM งานบริการ บุคคลและเงินเดือน และบัญชีไทย ในฐานข้อมูลเดียว ทดลองใช้ฟรี 90 วัน"
+      : "Tonbab (ต้นแบบ) is a Thai-first cloud ERP for SMEs: purchasing, inventory, manufacturing, POS, CRM, service, HR & payroll and Thai accounting in one database. 90-day free trial.",
     publisher: { "@id": `${SITE_ORIGIN}/#organization` },
     offers: PLAN_FACTS.map((p) => ({
       "@type": "Offer",
       name: p.name,
-      description: `${p.seats === null ? "Unlimited users" : `${p.seats} ${p.seats === 1 ? "user" : "users"}`}, every module and feature, ${p.aiCredits.toLocaleString("en-US")} AI credits a month, billed yearly (monthly = yearly ÷ 10)`,
+      description: `${p.seats === null ? "Unlimited users" : `${p.seats} ${p.seats === 1 ? "user" : "users"}`}, every module and feature, ${p.aiCredits.toLocaleString("en-US")} AI credits a month, billed yearly`,
       price: p.yearly,
       priceCurrency: "THB",
       url: `${SITE_ORIGIN}/${locale}/pricing`,

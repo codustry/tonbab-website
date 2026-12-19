@@ -56,7 +56,7 @@ We do not intentionally collect sensitive personal data (such as health, religio
 |---|---|
 | Answer enquiries and demo requests, prepare quotations | Steps you asked for before a contract (s.24(3)); legitimate interest (s.24(5)) |
 | Create and run your account, authenticate you, apply roles and permissions | Contract (s.24(3)) |
-| Provide, host, support and improve the service, including trials and the Free plan | Contract (s.24(3)); legitimate interest (s.24(5)) |
+| Provide, host, support and improve the service, including trials | Contract (s.24(3)); legitimate interest (s.24(5)) |
 | Invoice, take payment, issue tax invoices, keep accounting records | Contract (s.24(3)); legal obligation under tax and accounting law (s.24(6)) |
 | Keep the service secure, prevent fraud and abuse, keep access and audit logs | Legitimate interest (s.24(5)); legal obligation to keep computer traffic data (s.24(6)) |
 | Send service messages (security alerts, billing notices, changes to terms, plan-limit warnings, summaries you switch on) | Contract (s.24(3)); legitimate interest (s.24(5)) |

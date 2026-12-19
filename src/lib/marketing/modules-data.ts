@@ -510,8 +510,8 @@ export const modulesContent: ModuleContent[] = [
           th: "Tonbab มีระบบบัญชีไหม",
         },
         a: {
-          en: "Yes — Tonbab's own Accounting module is included in every plan, Free included. Operation also works perfectly well without it: it handles the operational documents and costing, then exports clean numbers for your accountant or accounting software — most Thai SMEs already have an accountant they trust.",
-          th: "มี — โมดูลบัญชีของ Tonbab รวมอยู่ในทุกแพ็กเกจ รวมถึง Free และ Operation ก็ใช้งานได้เต็มที่โดยไม่ต้องมีโมดูลบัญชี: ดูแลเอกสารปฏิบัติการและต้นทุน แล้วส่งออกตัวเลขสะอาด ๆ ให้สำนักงานบัญชีหรือโปรแกรมบัญชีของคุณ — SME ไทยส่วนใหญ่มีนักบัญชีที่ไว้ใจอยู่แล้ว",
+          en: "Yes — Tonbab's own Accounting module is included in every plan. Operation also works perfectly well without it: it handles the operational documents and costing, then exports clean numbers for your accountant or accounting software — most Thai SMEs already have an accountant they trust.",
+          th: "มี — โมดูลบัญชีของ Tonbab รวมอยู่ในทุกแพ็กเกจ และ Operation ก็ใช้งานได้เต็มที่โดยไม่ต้องมีโมดูลบัญชี: ดูแลเอกสารปฏิบัติการและต้นทุน แล้วส่งออกตัวเลขสะอาด ๆ ให้สำนักงานบัญชีหรือโปรแกรมบัญชีของคุณ — SME ไทยส่วนใหญ่มีนักบัญชีที่ไว้ใจอยู่แล้ว",
         },
       },
       {
@@ -2379,10 +2379,10 @@ export const modulesContent: ModuleContent[] = [
         },
       },
       {
-        q: { en: "What are the limits on Free?", th: "แพ็กเกจฟรีใช้ได้แค่ไหน" },
+        q: { en: "How many pages can I create?", th: "สร้างได้กี่หน้า" },
         a: {
-          en: "Free includes up to 200 pages, Starter 500 and Standard 2,000; Business and Enterprise have unlimited pages. Public share links and databases are on every plan, Free included.",
-          th: "แพ็กเกจฟรีสร้างได้ถึง 200 หน้า Starter 500 หน้า Standard 2,000 หน้า ส่วน Business และ Enterprise ไม่จำกัดจำนวนหน้า ลิงก์แชร์สาธารณะและฐานข้อมูลใช้ได้ทุกแพ็กเกจ รวมถึง Free",
+          en: "Starter includes up to 500 pages and Standard 2,000; Business and Enterprise have unlimited pages. Public share links and databases are on every plan.",
+          th: "Starter สร้างได้ถึง 500 หน้า Standard 2,000 หน้า ส่วน Business และ Enterprise ไม่จำกัดจำนวนหน้า ลิงก์แชร์สาธารณะและฐานข้อมูลใช้ได้ทุกแพ็กเกจ",
         },
       },
       {
@@ -2409,8 +2409,8 @@ export const modulesContent: ModuleContent[] = [
       th: "เอกสารขาย ภาษีมูลค่าเพิ่มและภาษีหัก ณ ที่จ่าย บัญชีแยกประเภท และงบการเงิน — อยู่ในระบบเดียวกับสต็อกและการจัดซื้อ",
     },
     intro: {
-      en: "Issue quotations, tax invoices and receipts, record bills and expenses, and let stock movements from Operation post to the ledger automatically. VAT and WHT reports come out in the forms Thai accountants already use. Accounting is included in every plan, Free included.",
-      th: "ออกใบเสนอราคา ใบกำกับภาษี และใบเสร็จ บันทึกค่าใช้จ่ายและบิลซื้อ แล้วให้การเคลื่อนไหวสต็อกจาก Operation ลงบัญชีให้อัตโนมัติ รายงานภาษีซื้อ-ขายและภาษีหัก ณ ที่จ่าย ออกมาในรูปแบบที่นักบัญชีไทยคุ้นเคย โมดูลบัญชีรวมอยู่ในทุกแพ็กเกจ รวมถึง Free",
+      en: "Issue quotations, tax invoices and receipts, record bills and expenses, and let stock movements from Operation post to the ledger automatically. VAT and WHT reports come out in the forms Thai accountants already use. Accounting is included in every plan.",
+      th: "ออกใบเสนอราคา ใบกำกับภาษี และใบเสร็จ บันทึกค่าใช้จ่ายและบิลซื้อ แล้วให้การเคลื่อนไหวสต็อกจาก Operation ลงบัญชีให้อัตโนมัติ รายงานภาษีซื้อ-ขายและภาษีหัก ณ ที่จ่าย ออกมาในรูปแบบที่นักบัญชีไทยคุ้นเคย โมดูลบัญชีรวมอยู่ในทุกแพ็กเกจ",
     },
     screenshotCaption: {
       en: "A tax invoice in Accounting — Thai layout, Sarabun typeface",
@@ -2637,8 +2637,8 @@ export const modulesContent: ModuleContent[] = [
           th: "แพ็กเกจไหนมีโมดูลบัญชี",
         },
         a: {
-          en: "Every plan — Free, Starter, Standard, Business and Enterprise. Plans differ by size (users, storage, documents), not by features, and Accounting is ticked for you when you sign up.",
-          th: "ทุกแพ็กเกจ — Free, Starter, Standard, Business และ Enterprise แพ็กเกจต่างกันที่ขนาด (ผู้ใช้ พื้นที่ จำนวนเอกสาร) ไม่ใช่ฟีเจอร์ และตอนสมัครระบบเลือกโมดูลบัญชีไว้ให้แล้ว",
+          en: "Every plan — Starter, Standard, Business and Enterprise. Plans differ by size (users, storage, documents), not by features, and Accounting is ticked for you when you sign up.",
+          th: "ทุกแพ็กเกจ — Starter, Standard, Business และ Enterprise แพ็กเกจต่างกันที่ขนาด (ผู้ใช้ พื้นที่ จำนวนเอกสาร) ไม่ใช่ฟีเจอร์ และตอนสมัครระบบเลือกโมดูลบัญชีไว้ให้แล้ว",
         },
       },
       {

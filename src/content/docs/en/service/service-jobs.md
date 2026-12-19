@@ -35,7 +35,7 @@ Service makes a **cost estimate**, and sales issues the quotation.
 2. Sales opens the CRM deal and clicks **Create numbered quotation**, which is issued through Accounting.
 3. Once the customer's answer is recorded, the job moves on by itself. If the customer declines, you can charge the inspection fee you've set.
 
-You can revise an estimate; Tonbab keeps revisions 1, 2 and so on. Service quotes are in every plan, Free included.
+You can revise an estimate; Tonbab keeps revisions 1, 2 and so on. Service quotes are in every plan.
 
 ## My jobs (technician view)
 
@@ -63,4 +63,4 @@ Steps: Draft › **Reserve** › Hand over › **Take back** › Closed. Along t
 - **Failure codes**: code, name and category
 - **Reports**: turnaround, first-time fix rate, repeat repairs, top failure causes, by technician, and warranty cost
 
-Labour and travel cost from service jobs can roll into a [job control](/en/docs/operation/job-control-costing). Jobs per month: Free 20, Starter 50, Standard 200, Business and up unlimited.
+Labour and travel cost from service jobs can roll into a [job control](/en/docs/operation/job-control-costing). Jobs per month: Starter 50, Standard 200, Business and up unlimited.

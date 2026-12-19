@@ -6,7 +6,7 @@ order: 2
 updated: 2026-11-18
 ---
 
-RFQ price comparison lives on the **Price Comparison** tab of a purchase request. Procurement records quotes from several vendors, compares them side by side and awards the winner. The awarded price is written onto the PR automatically. This feature is in every plan, Free included.
+RFQ price comparison lives on the **Price Comparison** tab of a purchase request. Procurement records quotes from several vendors, compares them side by side and awards the winner. The awarded price is written onto the PR automatically. This feature is in every plan.
 
 ## Record a quote
 

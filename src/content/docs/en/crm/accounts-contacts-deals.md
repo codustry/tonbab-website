@@ -59,4 +59,4 @@ When you win the work, click **Create Job Control** to track budget and cost. Se
 
 ## Plan limits
 
-CRM customers: Free 200, Starter 1,000, Standard 5,000, Business and up unlimited. Open deals: Free 50, Starter 200, Standard 1,000, Business and up unlimited.
+CRM customers: Starter 1,000, Standard 5,000, Business and up unlimited. Open deals: Starter 200, Standard 1,000, Business and up unlimited.

@@ -22,8 +22,8 @@
 		[th ? 'ภาษา' : 'Languages', th ? 'ไทย (หลัก) และอังกฤษ' : 'Thai (primary) and English'],
 		[th ? 'ใช้งานบน' : 'Runs on', th ? 'เว็บ, PWA, แอป iOS และ Android (มีโหมดคีออสก์)' : 'Web, PWA, iOS and Android apps (with kiosk mode)'],
 		[th ? 'โมดูล' : 'Modules', 'Operation, Commerce, CRM, People, Service, Docs, ' + (th ? 'บัญชี (ทุกโมดูลมีในทุกแพ็กเกจ)' : 'Accounting (every module on every plan)')],
-		[th ? 'ราคาเริ่มต้น' : 'Starting price', th ? `ฟรี; แพ็กเกจเสียเงินเริ่ม ${baht(2990)}/ปี (ก่อน VAT)` : `Free; paid plans from ${baht(2990)}/yr (before VAT)`],
-		[th ? 'ทดลองใช้' : 'Trial', th ? `แพ็กเกจ Business ${TRIAL_DAYS} วัน แล้วใช้ต่อแบบ Free` : `${TRIAL_DAYS}-day Business trial, then Free`],
+		[th ? 'ราคาเริ่มต้น' : 'Starting price', th ? `เริ่ม ${baht(PLAN_FACTS[0].yearly)}/ปี (ก่อน VAT) ชำระรายปี` : `From ${baht(PLAN_FACTS[0].yearly)}/yr (before VAT), billed yearly`],
+		[th ? 'ทดลองใช้' : 'Trial', th ? `แพ็กเกจ Business ฟรี ${TRIAL_DAYS} วัน หลังจากนั้นเป็นแบบอ่านอย่างเดียวจนกว่าจะเลือกแพ็กเกจ` : `${TRIAL_DAYS}-day free Business trial, then read-only until you choose a plan`],
 		[th ? 'เข้าใช้งาน' : 'Sign in', ENTITY.appUrl.replace('https://', '')],
 		[th ? 'ติดต่อฝ่ายขาย' : 'Sales', `${ENTITY.email} · ${ENTITY.phoneDisplay}`]
 	]);
@@ -76,10 +76,10 @@
 			<h2 class="text-2xl font-bold tracking-tight text-tnb-ink">{th ? 'ราคา (ต่อบริษัท ก่อน VAT 7%)' : 'Pricing (per company, before 7% VAT)'}</h2>
 			<div class="mt-6 overflow-x-auto rounded-xl bg-white ring-1 ring-tnb-line">
 				<table class="w-full text-left text-[15px]">
-					<thead class="bg-tnb-paper text-sm text-tnb-ink-soft"><tr><th scope="col" class="px-4 py-3 font-medium">{th ? 'แพ็กเกจ' : 'Plan'}</th><th scope="col" class="px-4 py-3 text-right font-medium">{th ? 'ผู้ใช้' : 'Users'}</th><th scope="col" class="px-4 py-3 text-right font-medium">{th ? 'รายปี' : 'Yearly'}</th><th scope="col" class="px-4 py-3 text-right font-medium">{th ? 'รายเดือน' : 'Monthly'}</th><th scope="col" class="px-4 py-3 text-right font-medium">{th ? 'เครดิต AI/เดือน' : 'AI credits/mo'}</th></tr></thead>
+					<thead class="bg-tnb-paper text-sm text-tnb-ink-soft"><tr><th scope="col" class="px-4 py-3 font-medium">{th ? 'แพ็กเกจ' : 'Plan'}</th><th scope="col" class="px-4 py-3 text-right font-medium">{th ? 'ผู้ใช้' : 'Users'}</th><th scope="col" class="px-4 py-3 text-right font-medium">{th ? 'รายปี' : 'Yearly'}</th><th scope="col" class="px-4 py-3 text-right font-medium">{th ? 'เฉลี่ยต่อเดือน (≈)' : 'Per month (≈)'}</th><th scope="col" class="px-4 py-3 text-right font-medium">{th ? 'เครดิต AI/เดือน' : 'AI credits/mo'}</th></tr></thead>
 					<tbody>
 						{#each PLAN_FACTS as p (p.code)}
-							<tr class="border-t border-tnb-line"><th scope="row" class="px-4 py-3 font-medium text-tnb-ink">{p.name}</th><td class="px-4 py-3 text-right tabular-nums">{p.seats ?? (th ? 'ไม่จำกัด' : 'Unlimited')}</td><td class="px-4 py-3 text-right tabular-nums">{p.from ? (th ? 'เริ่มต้น ' : 'from ') : ''}{baht(p.yearly)}</td><td class="px-4 py-3 text-right tabular-nums text-tnb-ink-soft">{p.monthly === null ? (th ? 'รายปีเท่านั้น' : 'yearly only') : baht(p.monthly)}</td><td class="px-4 py-3 text-right tabular-nums text-tnb-ink-soft">{p.aiCredits.toLocaleString('en-US')}</td></tr>
+							<tr class="border-t border-tnb-line"><th scope="row" class="px-4 py-3 font-medium text-tnb-ink">{p.name}</th><td class="px-4 py-3 text-right tabular-nums">{p.seats ?? (th ? 'ไม่จำกัด' : 'Unlimited')}</td><td class="px-4 py-3 text-right tabular-nums">{p.from ? (th ? 'เริ่มต้น ' : 'from ') : ''}{baht(p.yearly)}</td><td class="px-4 py-3 text-right tabular-nums text-tnb-ink-soft">≈ {baht(p.monthly)}</td><td class="px-4 py-3 text-right tabular-nums text-tnb-ink-soft">{p.aiCredits.toLocaleString('en-US')}</td></tr>
 						{/each}
 					</tbody>
 				</table>

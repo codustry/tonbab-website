@@ -55,7 +55,7 @@
 					class="btn-primary px-5 py-2.5"
 					rel={CLAUDE_LISTED ? 'noopener' : undefined}
 				>{t({ en: 'Add to Claude', th: 'เพิ่มใน Claude' })}{#if CLAUDE_LISTED}<ExternalLink class="h-4 w-4" aria-hidden="true" />{:else}<ArrowRight class="h-4 w-4" aria-hidden="true" />{/if}</a>
-				<a href={ENTITY.signupUrl} class="btn-soft px-5 py-2.5">{t({ en: 'No Tonbab account? Start free', th: 'ยังไม่มีบัญชี Tonbab? เริ่มใช้ฟรี' })}</a>
+				<a href={ENTITY.signupUrl} class="btn-soft px-5 py-2.5">{t({ en: 'No Tonbab account? Start a free trial', th: 'ยังไม่มีบัญชี Tonbab? ทดลองใช้ฟรี' })}</a>
 			</div>
 			{#if !CLAUDE_LISTED}
 				<p class="mt-4 max-w-2xl text-sm text-tnb-ink-soft">
@@ -69,7 +69,7 @@
 				{#each [
 					{ en: 'Acts with your Tonbab permissions', th: 'ใช้สิทธิ์ Tonbab ของคุณ' },
 					{ en: 'Drafts and requests — a person approves', th: 'ฉบับร่างและคำขอ คนเป็นผู้อนุมัติ' },
-					{ en: 'Every plan, Free included', th: 'ทุกแพ็กเกจ รวม Free' }
+					{ en: 'Every plan', th: 'ทุกแพ็กเกจ' }
 				] as c (c.en)}
 					<li class="inline-flex items-center gap-1.5"><Check class="h-4 w-4" aria-hidden="true" />{t(c)}</li>
 				{/each}

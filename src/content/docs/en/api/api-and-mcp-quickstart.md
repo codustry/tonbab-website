@@ -6,7 +6,7 @@ order: 1
 updated: 2026-12-18
 ---
 
-Tonbab connects in two ways. The **AI connector (MCP)** lets assistants like Claude or ChatGPT read your company's data and prepare drafts and requests for a person to approve. The **REST API** is for your own systems and scripts. Every plan can use them; the Free plan is read-only.
+Tonbab connects in two ways. The **AI connector (MCP)** lets assistants like Claude or ChatGPT read your company's data and prepare drafts and requests for a person to approve. The **REST API** is for your own systems and scripts. Every plan can use them.
 
 The full API reference is at [api.tonbab.com/docs](https://api.tonbab.com/docs).
 
@@ -126,7 +126,6 @@ Each delivery is signed with the `Tonbab-Signature` header (HMAC-SHA256); verify
 
 | Plan | Keys | Webhooks | Per minute (per key/app) | Per day (whole company) | Create drafts |
 |---|---|---|---|---|---|
-| Free | 1 | 1 | 10 | 300 | No |
 | Starter | 2 | 1 | 30 | 3,000 | Yes |
 | Standard | 3 | 2 | 60 | 10,000 | Yes |
 | Business | 5 | 3 | 60 | 20,000 | Yes |

@@ -169,16 +169,15 @@
 	];
 
 	// Mirrors the product's plans.ts API_LIMITS (codustry/workflow, checked 2026-11-17).
-	const PLAN_COLS = [m.pr_plan_free, m.pr_plan_starter, m.pr_plan_standard, m.pr_plan_business, m.pr_plan_enterprise];
-	const RO: Bi = { en: 'Read-only', th: 'อ่านอย่างเดียว' };
+	const PLAN_COLS = [m.pr_plan_starter, m.pr_plan_standard, m.pr_plan_business, m.pr_plan_enterprise];
 	const RW: Bi = { en: 'Read + drafts and requests', th: 'อ่าน + สร้างฉบับร่างและคำขอ' };
 	const UNL: Bi = { en: 'Unlimited', th: 'ไม่จำกัด' };
 	const limits: { label: Bi; v: (Bi | string)[] }[] = [
-		{ label: { en: 'Access', th: 'การใช้งาน' }, v: [RO, RW, RW, RW, RW] },
-		{ label: { en: 'API keys', th: 'API key' }, v: ['1', '2', '3', '5', UNL] },
-		{ label: { en: 'Webhook endpoints', th: 'ปลายทาง webhook' }, v: ['1', '1', '2', '3', '20'] },
-		{ label: { en: 'Requests per minute', th: 'คำขอต่อนาที' }, v: ['10', '30', '60', '60', '600'] },
-		{ label: { en: 'Calls per day', th: 'จำนวนเรียกต่อวัน' }, v: ['300', '3,000', '10,000', '20,000', '500,000'] }
+		{ label: { en: 'Access', th: 'การใช้งาน' }, v: [RW, RW, RW, RW] },
+		{ label: { en: 'API keys', th: 'API key' }, v: ['2', '3', '5', UNL] },
+		{ label: { en: 'Webhook endpoints', th: 'ปลายทาง webhook' }, v: ['1', '2', '3', '20'] },
+		{ label: { en: 'Requests per minute', th: 'คำขอต่อนาที' }, v: ['30', '60', '60', '600'] },
+		{ label: { en: 'Calls per day', th: 'จำนวนเรียกต่อวัน' }, v: ['3,000', '10,000', '20,000', '500,000'] }
 	];
 	const OPENAPI = 'https://api.tonbab.com/v1/openapi.json';
 	const quick: { title: Bi; body: Bi; code: string }[] = [
@@ -217,7 +216,7 @@
 		<a href={API_DOCS} class="btn-primary px-5 py-2.5">{t({ en: 'Read the API reference', th: 'อ่านเอกสาร API' })}<ArrowRight class="h-4 w-4" aria-hidden="true" /></a>
 		<a href="https://app.tonbab.com/signup" class="btn-soft px-5 py-2.5">{m.mkt_start_free()}</a>
 	</div>
-	<p class="mt-4 text-sm text-tnb-ink-soft">{t({ en: 'Included on every plan — Free is read-only.', th: 'มีในทุกแพ็กเกจ — แพ็กเกจฟรีอ่านได้อย่างเดียว' })}</p>
+	<p class="mt-4 text-sm text-tnb-ink-soft">{t({ en: 'Included on every plan.', th: 'มีในทุกแพ็กเกจ' })}</p>
 </section>
 
 <!-- AI connector -->
@@ -269,7 +268,7 @@
 						<li class="flex gap-2.5 text-[15px] leading-snug text-tnb-ink"><Check class="mt-0.5 h-4 w-4 shrink-0 text-tnb-ink-soft" aria-hidden="true" />{t(r)}</li>
 					{/each}
 				</ul>
-				<p class="mt-4 text-sm text-tnb-ink-soft">{t({ en: 'Creating works on every paid plan, from Starter; Free connections are read-only.', th: 'การสร้างข้อมูลใช้ได้ทุกแพ็กเกจที่ชำระเงิน ตั้งแต่ Starter ส่วนแพ็กเกจฟรีอ่านได้อย่างเดียว' })}</p>
+				<p class="mt-4 text-sm text-tnb-ink-soft">{t({ en: 'Creating drafts works on every plan.', th: 'การสร้างฉบับร่างใช้ได้ทุกแพ็กเกจ' })}</p>
 			</div>
 		</div>
 

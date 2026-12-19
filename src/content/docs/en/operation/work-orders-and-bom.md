@@ -6,7 +6,7 @@ order: 6
 updated: 2026-11-18
 ---
 
-Manufacturing in Tonbab uses bills of materials (BOMs), which say what materials one unit needs, and work orders (WOs), which issue those materials and receive finished goods into stock. Manufacturing is in every plan, Free included.
+Manufacturing in Tonbab uses bills of materials (BOMs), which say what materials one unit needs, and work orders (WOs), which issue those materials and receive finished goods into stock. Manufacturing is in every plan.
 
 ## Create a bill of materials
 

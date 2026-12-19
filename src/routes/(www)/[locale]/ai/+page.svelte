@@ -190,7 +190,7 @@
 				th: 'งาน AI ส่วนใหญ่ใช้ 1 เครดิต งานที่หนักกว่าใช้มากกว่านั้น: สแกนใบเสร็จ 1 เครดิต AI Count 1 เครดิตต่อรูป หรือ 2 เครดิตถ้ากองแน่นมาก ทำไม่สำเร็จคืนเครดิตให้ และเริ่มนับใหม่ทุกเดือนตามเวลาประเทศไทย'
 			})}
 		</p>
-		<ul class="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+		<ul class="mt-10 grid grid-cols-2 gap-3 lg:grid-cols-4">
 			{#each PLAN_FACTS as p (p.code)}
 				<li class="rounded-2xl bg-tnb-mist p-5 ring-1 ring-tnb-hair">
 					<p class="text-sm font-semibold text-tnb-ink">{p.name}</p>

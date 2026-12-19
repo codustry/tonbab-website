@@ -59,4 +59,4 @@ CRM ของ Tonbab ออกแบบสำหรับการขายแ�
 
 ## ขีดจำกัดตามแพ็กเกจ
 
-ลูกค้าใน CRM: Free 200, Starter 1,000, Standard 5,000, Business ขึ้นไปไม่จำกัด ดีลที่เปิดอยู่: Free 50, Starter 200, Standard 1,000, Business ขึ้นไปไม่จำกัด
+ลูกค้าใน CRM: Starter 1,000, Standard 5,000, Business ขึ้นไปไม่จำกัด ดีลที่เปิดอยู่: Starter 200, Standard 1,000, Business ขึ้นไปไม่จำกัด
