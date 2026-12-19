@@ -66,7 +66,8 @@
 			key: 'operation', title: m.pr_g_operation, tone: 'blue', icon: Boxes,
 			rows: [
 				{ label: m.pr_r_products, v: ['1,000', '5,000', U(), U()] },
-				{ label: m.pr_r_warehouses, v: ['3', '5', '10', U()] },
+				{ label: m.pr_r_warehouses, v: ['10', '25', '100', U()] },
+				{ label: m.pr_r_outside_stock, v: [U(), U(), U(), U()] },
 				{ label: m.pr_r_pos_month, v: ['100', '300', U(), U()] },
 				{ label: m.pr_r_lots, v: from(0) },
 				{ label: m.pr_r_rfq, v: from(0) },
@@ -77,8 +78,8 @@
 		{
 			key: 'commerce', title: m.pr_g_commerce, tone: 'orange', icon: ShoppingBag,
 			rows: [
-				{ label: m.pr_r_shops, v: ['1', '2', '5', U()] },
-				{ label: m.pr_r_pos_devices, v: ['2', '5', '10', U()] },
+				{ label: m.pr_r_shops, v: ['2', '5', '15', U()] },
+				{ label: m.pr_r_pos_devices, v: [U(), U(), U(), U()] },
 				{ label: m.pr_r_orders, v: ['1,000', '3,000', U(), U()] },
 				{ label: m.pr_r_beam, v: from(0) },
 				{ label: m.pr_r_promptpay, v: from(0) },
@@ -160,8 +161,7 @@
 
 	const addOns: { name: () => string; detail?: () => string; price: number; priceText?: () => string; unitText?: () => string; once?: boolean; business?: boolean; businessUp?: boolean; enterprise?: boolean; inEnterprise?: boolean; supportTag?: boolean }[] = [
 		{ name: m.pr_ao_storage, price: 1000, businessUp: true },
-		{ name: m.pr_ao_shop, price: 1800, businessUp: true },
-		{ name: m.pr_ao_pos, price: 900, businessUp: true },
+		{ name: m.pr_ao_shop, price: 3000, businessUp: true },
 		{ name: m.pr_ao_channels, detail: m.pr_ao_channels_d, price: 2400, business: true, inEnterprise: true },
 		{ name: m.pr_ao_hik, price: 2400, business: true, inEnterprise: true },
 		{ name: m.pr_ao_onboarding, detail: m.pr_ao_onboarding_d, price: 30000, priceText: m.pr_ao_onboarding_price, unitText: m.pr_ao_onboarding_unit, once: true },
@@ -199,11 +199,9 @@
 		{ plan: m.pr_plan_business, branches: m.pr_br_row_business, price: m.pr_br_row_business_p },
 		{ plan: m.pr_plan_enterprise, branches: m.pr_br_row_enterprise, price: m.pr_br_row_enterprise_p }
 	];
-	const branchIncludes = [m.pr_br_inc_1, m.pr_br_inc_2, m.pr_br_inc_3, m.pr_br_inc_4, m.pr_br_inc_5, m.pr_br_inc_6, m.pr_br_inc_7, m.pr_br_inc_8];
+	const branchIncludes = [m.pr_br_inc_1, m.pr_br_inc_2, m.pr_br_inc_3, m.pr_br_inc_4, m.pr_br_inc_5, m.pr_br_inc_6, m.pr_br_inc_7, m.pr_br_inc_8, m.pr_br_inc_9];
 	const branchExtras: { name: () => string; price: number }[] = [
-		{ name: m.pr_br_ext_wh, price: 3000 },
-		{ name: m.pr_br_ext_dev, price: 3000 },
-		{ name: m.pr_br_ext_shop, price: 6000 }
+		{ name: m.pr_br_ext_shop, price: 3000 }
 	];
 
 	/** Plan-card bullet for the monthly AI credits (plans.ts `ai_credits`). */

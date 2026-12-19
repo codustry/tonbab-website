@@ -53,10 +53,11 @@ Every plan, and the free trial, has every module and feature. Users are unlimite
 | Item | Starter | Standard | Business | Enterprise |
 |---|---|---|---|---|
 | Products | 1,000 | 5,000 | Unlimited | Unlimited |
-| Warehouses | 3 | 5 | 10 | Unlimited |
+| Own warehouses | 10 | 25 | 100 | Unlimited |
+| Outside stock locations (subcontractor, at a customer, in transit) | Unlimited | Unlimited | Unlimited | Unlimited |
 | Purchase orders per month | 100 | 300 | Unlimited | Unlimited |
-| Shops (POS) | 1 | 2 | 5 | Unlimited |
-| POS devices | 2 | 5 | 10 | Unlimited |
+| POS shops | 2 | 5 | 15 | Unlimited |
+| POS devices | Unlimited | Unlimited | Unlimited | Unlimited |
 | Orders per month | 1,000 | 3,000 | Unlimited | Unlimited |
 | CRM customers | 1,000 | 5,000 | Unlimited | Unlimited |
 | CRM open deals | 200 | 1,000 | Unlimited | Unlimited |
@@ -83,8 +84,7 @@ Every plan includes a monthly allowance of AI credits for the AI features inside
 Add-ons are sold on Business and Enterprise only; on smaller plans, upgrade instead. Onboarding is available on every plan.
 
 - Extra 100 GB storage: ฿1,000/year
-- One extra shop: ฿1,800/year
-- One extra POS device: ฿900/year
+- One extra POS shop (unlimited devices): ฿3,000/year
 - All sales channels (Shopee, Lazada and more) for Business: ฿2,400/year
 - HikCentral connector for Business: ฿2,400/year
 - Onboarding and setup service (setup, data migration and training): ฿30,000–100,000 one-time before VAT, quoted by scope (number of companies, data volume, training). Contact us. Self-serve setup with the import tools stays free. Onboarding is separate from Priority support below.
@@ -105,9 +105,9 @@ A branch is one more place of business (a shop, office or warehouse) under the s
 
 Example: 30 branches on Enterprise = ฿120,000 + 15 × ฿10,000 + 10 × ฿6,000 = ฿330,000 a year.
 
-Each paid branch includes its VAT branch code and social-security branch number, its own document numbers and reports, its own stock cost, 3 warehouses, 1 POS shop and 2 POS devices, payroll and social-security filing per branch or combined, a checklist for opening a branch (DBD, ภ.พ.09 at least 15 days before opening, social security, signboard tax) and online setup help. Users stay unlimited, and the employee limit stays company-wide.
+Each paid branch includes its VAT branch code and social-security branch number, its own document numbers and reports, its own stock cost, 1 POS shop with unlimited devices (warehouses come from your plan's total), payroll and social-security filing per branch or combined, a checklist for opening a branch (DBD, ภ.พ.09 at least 15 days before opening, social security, signboard tax) and online setup help. Users stay unlimited, and the employee limit stays company-wide.
 
-Extras for Standard and Business (Enterprise already has unlimited warehouses, shops and POS devices): extra warehouse ฿3,000/year, extra POS device ฿3,000/year, extra POS shop ฿6,000/year including 1 device. On-site go-live at a branch (stock count, POS setup and staff training) is optional at ฿15,000 per day.
+Extra POS shops cost ฿3,000/year each with unlimited devices (Enterprise already has unlimited POS shops). Outside stock locations (subcontractor, consignment stock at a customer, in transit) are free and unlimited on every plan; 3PL / third-party warehouses are coming soon, also free and unlimited. On-site go-live at a branch (stock count, POS setup and staff training) is optional at ฿15,000 per day.
 
 ## See usage and pay
 

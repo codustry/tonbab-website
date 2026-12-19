@@ -70,9 +70,7 @@ export const BRANCH_FACTS = {
   enterpriseIncluded: 5,
   enterpriseTier1: 10000, // branches 6–20
   enterpriseTier2: 6000, // from branch 21
-  extraWarehouse: 3000,
-  extraPosDevice: 3000,
-  extraPosShop: 6000, // includes 1 device
+  extraPosShop: 3000, // unlimited devices included; POS devices are unlimited on every plan
   onSiteDay: 15000,
 };
 
@@ -93,6 +91,9 @@ export const PLAN_FACTS: {
    * (Enterprise). Users (logins) are unlimited on every plan (owner 2026-12-19).
    */
   employees: number | null;
+  /** Own warehouses / POS shops included. `null` = unlimited. POS devices are unlimited on every plan. */
+  warehouses: number | null;
+  posShops: number | null;
   /**
    * Monthly AI credits (plans.ts `ai_credits`, AI-1, 2026-11-19). Weighted
    * (owner, 2026-11-19): most AI actions use 1 credit, heavier ones more — an
@@ -109,6 +110,8 @@ export const PLAN_FACTS: {
     yearly: 9900,
     monthly: 825,
     employees: 10,
+    warehouses: 10,
+    posShops: 2,
     aiCredits: 300,
   },
   {
@@ -117,6 +120,8 @@ export const PLAN_FACTS: {
     yearly: 19900,
     monthly: 1658,
     employees: 50,
+    warehouses: 25,
+    posShops: 5,
     aiCredits: 1000,
   },
   {
@@ -125,6 +130,8 @@ export const PLAN_FACTS: {
     yearly: 49900,
     monthly: 4158,
     employees: 200,
+    warehouses: 100,
+    posShops: 15,
     aiCredits: 3000,
   },
   {
@@ -133,6 +140,8 @@ export const PLAN_FACTS: {
     yearly: 120000,
     monthly: 10000,
     employees: null,
+    warehouses: null,
+    posShops: null,
     aiCredits: 10000,
     from: true,
   },
@@ -201,7 +210,7 @@ export function softwareJsonLd(locale: Locale): Record<string, unknown> {
     offers: PLAN_FACTS.map((p) => ({
       "@type": "Offer",
       name: p.name,
-      description: `Unlimited users, ${p.employees === null ? "unlimited employees" : `up to ${p.employees} employees`}, every module and feature, ${p.aiCredits.toLocaleString("en-US")} AI credits a month, billed yearly`,
+      description: `Unlimited users, ${p.employees === null ? "unlimited employees" : `up to ${p.employees} employees`}, every module and feature, unlimited POS devices, ${p.aiCredits.toLocaleString("en-US")} AI credits a month, billed yearly`,
       price: p.yearly,
       priceCurrency: "THB",
       url: `${SITE_ORIGIN}/${locale}/pricing`,
