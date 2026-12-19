@@ -962,7 +962,7 @@
 	"pr_plan_business": "Business",
 	"pr_plan_enterprise": "Enterprise",
 	"pr_business_desc": "For companies of up to 200 employees that make, stock and sell without limits.",
-	"pr_enterprise_desc": "For groups of companies with unlimited employees, and IT and security needs. Software only; support is a separate pack.",
+	"pr_enterprise_desc": "For groups of companies with unlimited employees, and IT and security needs. Support is included; Priority support is optional.",
 	"pr_recommended": "Recommended",
 	"pr_per_year": "/ year",
 	"pr_from": "from",
