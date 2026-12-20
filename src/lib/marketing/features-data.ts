@@ -616,8 +616,8 @@ export const features: FeatureContent[] = [
       },
     ],
     plan: {
-      th: "ทุกแพ็กเกจ รวมถึงล็อตและซีเรียล ต่างกันที่จำนวน — Starter 3 คลัง 1,000 สินค้า",
-      en: "Every plan, lots and serials included; plans differ by size — Starter has 3 warehouses and 1,000 products.",
+      th: "ทุกแพ็กเกจ รวมถึงล็อตและซีเรียล ต่างกันที่จำนวน — Starter 10 คลัง 1,000 สินค้า",
+      en: "Every plan, lots and serials included; plans differ by size — Starter has 10 warehouses and 1,000 products.",
     },
     faq: [
       {
@@ -1222,8 +1222,8 @@ export const features: FeatureContent[] = [
       },
     ],
     plan: {
-      th: "Shopee Lazada Shopify และ LINE SHOPPING อยู่ในแพ็กเสริมทุกช่องทางขาย ฿2,400/ปี สำหรับแพ็กเกจ Business (รวมใน Enterprise)",
-      en: "Shopee, Lazada, Shopify and LINE SHOPPING are in the all-channels add-on, ฿2,400/yr on Business (included in Enterprise).",
+      th: "Shopee Lazada Shopify และ LINE SHOPPING รวมอยู่ในทุกแพ็กเกจ ทุกแบรนด์ได้ทุกช่องทางขายและมีร้านค้าได้ไม่จำกัด (แบรนด์เพิ่ม ฿5,000/ปี)",
+      en: "Shopee, Lazada, Shopify and LINE SHOPPING are included on every plan: every brand gets every sales channel with unlimited stores (extra brand ฿5,000/yr).",
     },
     faq: [
       {
@@ -1347,8 +1347,8 @@ export const features: FeatureContent[] = [
       },
     ],
     plan: {
-      th: "แชท LINE OA, Messenger และ Instagram เป็นส่วนหนึ่งของ Commerce ในทุกแพ็กเกจ ส่วนแชทมาร์เก็ตเพลสมากับแพ็กเสริมช่องทางขาย ฿2,400/ปี สำหรับแพ็กเกจ Business (รวมใน Enterprise) TikTok Shop เร็ว ๆ นี้ ฟีเจอร์ AI ใช้เครดิต AI รายเดือนของแพ็กเกจ",
-      en: "LINE OA, Messenger and Instagram chat are part of Commerce on every plan. Marketplace chat comes with the sales-channels add-on, ฿2,400/yr on Business (included in Enterprise). TikTok Shop is coming soon. AI features use the plan's monthly AI credits.",
+      th: "แชท LINE OA, Messenger และ Instagram เป็นส่วนหนึ่งของ Commerce ในทุกแพ็กเกจ แชทมาร์เก็ตเพลสก็รวมอยู่ในทุกแพ็กเกจ ภายในจำนวนแบรนด์ของแพ็กเกจ TikTok Shop เร็ว ๆ นี้ ฟีเจอร์ AI ใช้เครดิต AI รายเดือนของแพ็กเกจ",
+      en: "LINE OA, Messenger and Instagram chat are part of Commerce on every plan. Marketplace chat is included on every plan too, within the plan's brands. TikTok Shop is coming soon. AI features use the plan's monthly AI credits.",
     },
     faq: [
       {

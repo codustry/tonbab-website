@@ -18,7 +18,7 @@ updated: 2026-12-17
 | แชทผู้ซื้อ Shopee / Lazada | ใช้งานได้ (มากับการเชื่อมร้าน ดู [ช่องทางขาย](/th/docs/commerce/sales-channels)) |
 | แชท TikTok | ยังไม่รองรับ |
 
-การเชื่อมช่องทางขายและแชทรวมอยู่ในแพ็กเกจ Enterprise หรือซื้อเพิ่มสำหรับ Business ดู [แพ็กเกจและค่าบริการ](/th/docs/getting-started/plans-and-billing)
+การเชื่อมช่องทางขายและแชทรวมอยู่ในทุกแพ็กเกจตามจำนวนแบรนด์ของแพ็กเกจ (แบรนด์เพิ่มราคา 5,000 บาทต่อปี) ดู [แพ็กเกจและค่าบริการ](/th/docs/getting-started/plans-and-billing)
 
 ## เชื่อม LINE OA
 

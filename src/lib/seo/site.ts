@@ -59,6 +59,37 @@ export const ENTITY = {
 } as const;
 
 /**
+ * Branch (สาขา) pricing, owner-approved 2026-12-20, yearly THB before VAT.
+ * NOT built in the app yet: marketing says "coming soon". Mirrors the
+ * pricing page "Branches" section and its FAQ.
+ */
+export const BRANCH_FACTS = {
+  standardMax: 1,
+  businessMax: 3,
+  perBranch: 12000,
+  enterpriseIncluded: 5,
+  enterpriseTier1: 10000, // branches 6–20
+  enterpriseTier2: 6000, // from branch 21
+  extraPosShop: 2000, // unlimited devices included; POS devices are unlimited on every plan
+  onSiteDay: 15000,
+};
+
+/**
+ * Add-on prices and brand limits, owner-final 2026-12-20, yearly THB before
+ * VAT. Every add-on is open to every plan. Marketplace channels are no longer
+ * an add-on: every brand gets every sales channel with unlimited stores.
+ */
+export const ADDON_FACTS = {
+  extraBrand: 5000,
+  extraPosShop: 2000,
+  attendanceConnector: 2000, // per connected time-clock system; included in Enterprise
+  storage100Gb: 1000,
+  storage1Tb: 8000, // backup is included in storage at no extra cost (coming soon)
+  /** Brands included: Starter / Standard / Business / Enterprise (null = unlimited). */
+  brands: [1, 2, 5, null] as (number | null)[],
+};
+
+/**
  * Plans (THB per year, before VAT). Annual billing only — there is no monthly
  * plan and no Free plan (owner, 2026-12-19); new companies get a 90-day
  * Business trial. `monthly` is only the "≈ per month" hint (yearly ÷ 12,
@@ -75,6 +106,9 @@ export const PLAN_FACTS: {
    * (Enterprise). Users (logins) are unlimited on every plan (owner 2026-12-19).
    */
   employees: number | null;
+  /** Own warehouses / POS shops included. `null` = unlimited. POS devices are unlimited on every plan. */
+  warehouses: number | null;
+  posShops: number | null;
   /**
    * Monthly AI credits (plans.ts `ai_credits`, AI-1, 2026-11-19). Weighted
    * (owner, 2026-11-19): most AI actions use 1 credit, heavier ones more — an
@@ -91,6 +125,8 @@ export const PLAN_FACTS: {
     yearly: 9900,
     monthly: 825,
     employees: 10,
+    warehouses: 10,
+    posShops: 2,
     aiCredits: 300,
   },
   {
@@ -99,6 +135,8 @@ export const PLAN_FACTS: {
     yearly: 19900,
     monthly: 1658,
     employees: 50,
+    warehouses: 25,
+    posShops: 5,
     aiCredits: 1000,
   },
   {
@@ -107,6 +145,8 @@ export const PLAN_FACTS: {
     yearly: 49900,
     monthly: 4158,
     employees: 200,
+    warehouses: 100,
+    posShops: 15,
     aiCredits: 3000,
   },
   {
@@ -115,6 +155,8 @@ export const PLAN_FACTS: {
     yearly: 120000,
     monthly: 10000,
     employees: null,
+    warehouses: null,
+    posShops: null,
     aiCredits: 10000,
     from: true,
   },
@@ -183,7 +225,7 @@ export function softwareJsonLd(locale: Locale): Record<string, unknown> {
     offers: PLAN_FACTS.map((p) => ({
       "@type": "Offer",
       name: p.name,
-      description: `Unlimited users, ${p.employees === null ? "unlimited employees" : `up to ${p.employees} employees`}, every module and feature, ${p.aiCredits.toLocaleString("en-US")} AI credits a month, billed yearly`,
+      description: `Unlimited users, ${p.employees === null ? "unlimited employees" : `up to ${p.employees} employees`}, every module and feature, unlimited POS devices, ${p.aiCredits.toLocaleString("en-US")} AI credits a month, billed yearly`,
       price: p.yearly,
       priceCurrency: "THB",
       url: `${SITE_ORIGIN}/${locale}/pricing`,

@@ -18,7 +18,7 @@ The **Chat** menu in Commerce brings messages from LINE OA, Facebook Messenger, 
 | Shopee / Lazada buyer chat | Live (comes with the shop connection, see [Sales channels](/en/docs/commerce/sales-channels)) |
 | TikTok chat | Not available |
 
-Sales channels and chat are included in Enterprise, or available as an add-on on Business. See [Plans and billing](/en/docs/getting-started/plans-and-billing).
+Sales channels and chat are included on every plan, within the plan's brands (an extra brand is ฿5,000 a year). See [Plans and billing](/en/docs/getting-started/plans-and-billing).
 
 ## Connect LINE OA
 

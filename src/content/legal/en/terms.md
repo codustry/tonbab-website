@@ -42,7 +42,7 @@ These Terms of Use (the "**Terms**") are an agreement between **Codustry (Thaila
 
 4.2 **Trial.** A new company receives the Business plan free for 90 days, without a card. There is no free plan. When the trial ends the company becomes read-only until you buy a plan: you can still view and export your data, but cannot add or change it. Nothing is deleted when a trial ends.
 
-4.3 **Add-ons and services.** Add-ons (for example extra sales channels or the time-attendance connector) and the optional Priority support add-on (section 12.2) are priced on the pricing page. The setup service below is separate from Priority support. An optional setup service (company setup, data import and training) is quoted in writing by scope before work starts.
+4.3 **Add-ons and services.** Add-ons (for example extra brands, extra POS shops, extra storage or the time-attendance connector) and the optional Priority support add-on (section 12.2) are priced on the pricing page. The setup service below is separate from Priority support. An optional setup service (company setup, data import and training) is quoted in writing by scope before work starts.
 
 4.4 **Payment.** You pay by PromptPay QR, card or another method we offer, through our payment provider; Enterprise customers may pay by bank transfer. Where the law requires, you may deduct withholding tax and must send us the certificate.
 
