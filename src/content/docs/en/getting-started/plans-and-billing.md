@@ -15,7 +15,7 @@ Tonbab has 4 plans: Starter, Standard, Business and Enterprise. There is no free
 | Starter | ฿9,900 | ≈ ฿825 | Unlimited | Up to 10 | 15 GB / 200 MB | 300 |
 | Standard | ฿19,900 | ≈ ฿1,658 | Unlimited | Up to 50 | 50 GB / 1 GB | 1,000 |
 | Business | ฿49,900 | ≈ ฿4,158 | Unlimited | Up to 200 | 100 GB / 5 GB | 3,000 |
-| Enterprise | from ฿120,000 | ≈ ฿10,000 | Unlimited | Unlimited | 1 TB / 20 GB | 10,000 |
+| Enterprise | from ฿120,000 | ≈ ฿10,000 | Unlimited | Unlimited | 500 GB / 10 GB | 10,000 |
 
 Every plan is paid once a year. The "about per month" column is the yearly price divided by 12, shown only to give you a sense of scale; you can't pay monthly. Each plan includes everything in the cheaper plans.
 
@@ -68,7 +68,7 @@ Every plan, and the free trial, has every module and feature. Users are unlimite
 
 Monthly order and purchase-order limits never block work: an admin gets a warning at 80% and at 100% of the limit, and the company can upgrade.
 
-Users are unlimited on every plan, so there's no extra-user add-on. Enterprise is a yearly contract for groups of companies, more than 200 employees, or more than 1 TB, quoted per company. API quotas per plan are in [API and MCP quickstart](/en/docs/api/api-and-mcp-quickstart).
+Users are unlimited on every plan, so there's no extra-user add-on. Enterprise is a yearly contract for groups of companies, more than 200 employees, or more than 500 GB, quoted per company. API quotas per plan are in [API and MCP quickstart](/en/docs/api/api-and-mcp-quickstart).
 
 ## AI credits
 
