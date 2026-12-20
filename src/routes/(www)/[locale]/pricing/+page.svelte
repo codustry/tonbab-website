@@ -53,9 +53,9 @@
 			key: 'core', title: m.pr_g_core, tone: 'slate', icon: LayoutGrid,
 			rows: [
 				{ label: m.pr_r_members, v: [U(), U(), U(), U()] },
-				{ label: m.pr_r_storage, v: ['15 GB', '50 GB', '100 GB', '1 TB'] },
+				{ label: m.pr_r_storage, v: ['15 GB', '50 GB', '100 GB', '500 GB'] },
 				{ label: m.pr_r_backup, v: [m.pr_br_soon(), m.pr_br_soon(), m.pr_br_soon(), m.pr_br_soon()] },
-				{ label: m.pr_r_file, v: ['200 MB', '1 GB', '5 GB', '20 GB'] },
+				{ label: m.pr_r_file, v: ['200 MB', '1 GB', '5 GB', '10 GB'] },
 				{ label: m.pr_r_ai_credits, v: ['300', '1,000', '3,000', '10,000'] },
 				{ label: m.pr_r_multi_company, v: from(3) },
 				{ label: m.pr_r_branches, v: [m.pr_br_cmp_starter(), m.pr_br_cmp_standard(), m.pr_br_cmp_business(), m.pr_br_cmp_enterprise()] }
