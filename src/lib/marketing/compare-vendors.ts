@@ -88,8 +88,8 @@ export const TONBAB_YEARLY = {
   enterprise: 120000,
   setup: 30000, // setup service, low end of the ฿30,000–100,000 range (quoted by scope)
   setupMax: 100000,
-  channels: 2400,
-  hikcentral: 2400,
+  // Marketplace channels are included in every plan (every brand, unlimited stores); there is no channels add-on.
+  hikcentral: 2000, // attendance connector, per connected time-clock system, every plan
 };
 const baht = (n: number) => "฿" + n.toLocaleString("en-US");
 const B = {
@@ -98,7 +98,6 @@ const B = {
   business: baht(TONBAB_YEARLY.business),
   enterprise: baht(TONBAB_YEARLY.enterprise),
   setup: `${baht(TONBAB_YEARLY.setup)}–${baht(TONBAB_YEARLY.setupMax)}`,
-  channels: baht(TONBAB_YEARLY.channels),
   hikcentral: baht(TONBAB_YEARLY.hikcentral),
 };
 
@@ -933,8 +932,8 @@ export const vendorCompares: VendorCompare[] = [
           "Core strength — 1–3 channels by plan, +฿5,200/channel/yr",
         ),
         bi(
-          `แชท LINE OA และ Meta รวมใน Commerce ทุกแพ็กเกจ · Shopee Lazada Shopify LINE SHOPPING บริการเสริม ${B.channels}/ปี (Business) · TikTok Shop เร็ว ๆ นี้`,
-          `LINE OA and Meta chat included in Commerce on every plan · Shopee, Lazada, Shopify, LINE SHOPPING — ${B.channels}/yr add-on (Business) · TikTok Shop coming soon`,
+          `แชท LINE OA และ Meta รวมใน Commerce ทุกแพ็กเกจ · Shopee Lazada Shopify LINE SHOPPING รวมในทุกแพ็กเกจ (ทุกแบรนด์ได้ทุกช่องทาง ร้านค้าไม่จำกัด) · TikTok Shop เร็ว ๆ นี้`,
+          `LINE OA and Meta chat included in Commerce on every plan · Shopee, Lazada, Shopify, LINE SHOPPING included on every plan (every brand gets every channel, unlimited stores) · TikTok Shop coming soon`,
         ),
       ),
       row(
@@ -1004,16 +1003,16 @@ export const vendorCompares: VendorCompare[] = [
         "≈ ฿22,800 per year (accounting not included)",
       ),
       tonbab: bi(
-        `Business ${B.business} + ทุกช่องทางขาย ${B.channels} — ผู้ใช้ไม่จำกัด ออเดอร์ไม่จำกัด บัญชี POS`,
-        `Business ${B.business} + all sales channels ${B.channels} — unlimited users, unlimited orders, accounting, POS`,
+        `Standard ${B.standard} รวมทุกช่องทางขาย (2 แบรนด์) — ผู้ใช้ไม่จำกัด ออเดอร์ 3,000 ต่อเดือน บัญชี POS`,
+        `Standard ${B.standard} with every sales channel included (2 brands) — unlimited users, 3,000 orders a month, accounting, POS`,
       ),
       tonbabTotal: bi(
-        `${baht(TONBAB_YEARLY.business + TONBAB_YEARLY.channels)} ต่อปี`,
-        `${baht(TONBAB_YEARLY.business + TONBAB_YEARLY.channels)} per year`,
+        `${B.standard} ต่อปี`,
+        `${B.standard} per year`,
       ),
       note: bi(
-        `ถ้าธุรกิจคุณคือขายบนมาร์เก็ตเพลสเป็นหลัก ZORT ถูกกว่าและเชี่ยวชาญด้านนี้มานาน Tonbab คุ้มเมื่อคุณมีหน้าร้าน ขายส่ง ผลิตเอง หรือต้องการบัญชีและเงินเดือนในระบบเดียว ถ้าไม่ต้องดึงออเดอร์จากมาร์เก็ตเพลส Standard ${B.standard} รองรับ 3,000 ออเดอร์ต่อเดือนและ 10 ผู้ใช้`,
-        `If you mostly sell on marketplaces, ZORT is cheaper and has long, focused experience there. Tonbab pays off when you also run a shop counter, wholesale or your own production, or want accounting and payroll in one system. Without marketplace order sync, Standard at ${B.standard} covers 3,000 orders a month and 10 users.`,
+        `ถ้าธุรกิจคุณคือขายบนมาร์เก็ตเพลสเป็นหลัก ZORT ถูกกว่าและเชี่ยวชาญด้านนี้มานาน Tonbab คุ้มเมื่อคุณมีหน้าร้าน ขายส่ง ผลิตเอง หรือต้องการบัญชีและเงินเดือนในระบบเดียว Standard ${B.standard} รวมทุกช่องทางขายแล้ว รองรับ 3,000 ออเดอร์ต่อเดือน และไม่จำกัดผู้ใช้`,
+        `If you mostly sell on marketplaces, ZORT is cheaper and has long, focused experience there. Tonbab pays off when you also run a shop counter, wholesale or your own production, or want accounting and payroll in one system. Standard at ${B.standard} already includes every sales channel, covers 3,000 orders a month and has unlimited users.`,
       ),
     },
     sections: [
@@ -1702,8 +1701,8 @@ export const vendorCompares: VendorCompare[] = [
           "Add-ons such as geo check-in ฿50/person/mo",
         ),
         bi(
-          `เชื่อม HikCentral (บริการเสริม ${B.hikcentral}/ปี)`,
-          `HikCentral link (${B.hikcentral}/yr add-on)`,
+          `เชื่อม HikCentral (บริการเสริม ${B.hikcentral}/ปี ต่อระบบ)`,
+          `HikCentral link (${B.hikcentral}/yr per system, add-on)`,
         ),
       ),
       row(
@@ -1974,8 +1973,8 @@ export const vendorCompares: VendorCompare[] = [
           "LINE MAN orders flow in — a core strength",
         ),
         bi(
-          "ช่องทาง LINE และมาร์เก็ตเพลสเป็นบริการเสริม (Business) · ยังไม่เชื่อม LINE MAN",
-          "LINE and marketplace channels as an add-on (Business) · no LINE MAN link yet",
+          "ช่องทาง LINE และมาร์เก็ตเพลสรวมในทุกแพ็กเกจ (ตามจำนวนแบรนด์) · ยังไม่เชื่อม LINE MAN",
+          "LINE and marketplace channels included on every plan (within its brands) · no LINE MAN link yet",
         ),
       ),
       row(
@@ -2661,8 +2660,8 @@ export const vendorCompares: VendorCompare[] = [
           "Fingerprint, GPS, QR · mobile app, face scan, Wi-Fi, Beacon from STANDARD · ADMS device link ฿5,000/device",
         ),
         bi(
-          `เช็กอินในแอป และเชื่อม HikCentral (บริการเสริม ${B.hikcentral}/ปี)`,
-          `Check-in in the app, and a HikCentral link (${B.hikcentral}/yr add-on)`,
+          `เช็กอินในแอป และเชื่อม HikCentral (บริการเสริม ${B.hikcentral}/ปี ต่อระบบ)`,
+          `Check-in in the app, and a HikCentral link (${B.hikcentral}/yr per system, add-on)`,
         ),
       ),
       row(
@@ -2832,8 +2831,8 @@ export const vendorCompares: VendorCompare[] = [
           "Complex shift patterns, leave and overtime calculation — a strength",
         ),
         bi(
-          `การลาและเวลาทำงานทุกแพ็กเกจ · เชื่อม HikCentral (บริการเสริม ${B.hikcentral}/ปี)`,
-          `Leave and attendance on every plan · HikCentral link (${B.hikcentral}/yr add-on)`,
+          `การลาและเวลาทำงานทุกแพ็กเกจ · เชื่อม HikCentral (บริการเสริม ${B.hikcentral}/ปี ต่อระบบ)`,
+          `Leave and attendance on every plan · HikCentral link (${B.hikcentral}/yr per system, add-on)`,
         ),
       ),
       row(
@@ -3406,16 +3405,16 @@ export const vendorCompares: VendorCompare[] = [
       them: bi("Page365 Pro รายปี", "Page365 Pro, yearly"),
       themTotal: bi("฿8,990 ต่อปี", "฿8,990 per year"),
       tonbab: bi(
-        `Business ${B.business} + ช่องทางขายและกล่องแชท ${B.channels} — ผู้ใช้ไม่จำกัด ออเดอร์ไม่จำกัด บัญชี สต็อก เงินเดือน`,
-        `Business ${B.business} + sales channels and inbox ${B.channels} — unlimited users, unlimited orders, accounting, stock, payroll`,
+        `Standard ${B.standard} รวมทุกช่องทางขายและกล่องแชท — ผู้ใช้ไม่จำกัด ออเดอร์ 3,000 ต่อเดือน บัญชี สต็อก เงินเดือน`,
+        `Standard ${B.standard} with every sales channel and the inbox included — unlimited users, 3,000 orders a month, accounting, stock, payroll`,
       ),
       tonbabTotal: bi(
-        `${baht(TONBAB_YEARLY.business + TONBAB_YEARLY.channels)} ต่อปี`,
-        `${baht(TONBAB_YEARLY.business + TONBAB_YEARLY.channels)} per year`,
+        `${B.standard} ต่อปี`,
+        `${B.standard} per year`,
       ),
       note: bi(
-        `สำหรับร้านที่ขายผ่านแชทและไลฟ์เป็นหลัก Page365 ถูกกว่ามากและเชี่ยวชาญกว่า ทั้งไลฟ์ขายของ ขนส่ง และซิงก์ TikTok Shop Tonbab คุ้มเมื่อคุณผลิตเอง ขายส่ง มีหน้าร้าน หรือต้องการบัญชีและเงินเดือนในระบบเดียว แพ็กเกจ Standard ${B.standard} มีกล่องแชทและรองรับ 3,000 ออเดอร์ต่อเดือน`,
-        `For shops selling mainly through chat and live streams, Page365 is far cheaper and more specialised — live selling, shipping and TikTok Shop sync. Tonbab pays off when you produce, wholesale, run a counter, or want accounting and payroll in one system. Standard at ${B.standard} includes the chat inbox and covers 3,000 orders a month.`,
+        `สำหรับร้านที่ขายผ่านแชทและไลฟ์เป็นหลัก Page365 ถูกกว่ามากและเชี่ยวชาญกว่า ทั้งไลฟ์ขายของ ขนส่ง และซิงก์ TikTok Shop Tonbab คุ้มเมื่อคุณผลิตเอง ขายส่ง มีหน้าร้าน หรือต้องการบัญชีและเงินเดือนในระบบเดียว แพ็กเกจ Standard ${B.standard} มีทุกช่องทางขาย กล่องแชท และรองรับ 3,000 ออเดอร์ต่อเดือน`,
+        `For shops selling mainly through chat and live streams, Page365 is far cheaper and more specialised — live selling, shipping and TikTok Shop sync. Tonbab pays off when you produce, wholesale, run a counter, or want accounting and payroll in one system. Standard at ${B.standard} includes every sales channel, the chat inbox and covers 3,000 orders a month.`,
       ),
     },
     sections: [

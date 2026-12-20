@@ -46,13 +46,14 @@ Every plan, and the free trial, has every module and feature. Users are unlimite
 |---|---|
 | 1-year audit history | Business and Enterprise |
 | Several companies with consolidated reports, SCIM, IP allow-list, enforced two-factor sign-in, 3-year audit history | Enterprise |
-| All sales channels, HikCentral attendance devices | Enterprise (add-on for Business) |
+| Attendance connector for time-clock systems | Included in Enterprise (add-on for every other plan) |
 
 ## Main limits
 
 | Item | Starter | Standard | Business | Enterprise |
 |---|---|---|---|---|
 | Products | 1,000 | 5,000 | Unlimited | Unlimited |
+| Brands (each with every sales channel and unlimited stores) | 1 | 2 | 5 | Unlimited |
 | Own warehouses | 10 | 25 | 100 | Unlimited |
 | Outside stock locations (subcontractor, at a customer, in transit) | Unlimited | Unlimited | Unlimited | Unlimited |
 | Purchase orders per month | 100 | 300 | Unlimited | Unlimited |
@@ -81,16 +82,18 @@ Every plan includes a monthly allowance of AI credits for the AI features inside
 
 ## Add-ons
 
-Add-ons are sold on Business and Enterprise only; on smaller plans, upgrade instead. Onboarding is available on every plan.
+Every add-on is open to every plan. Prices are per year, before VAT.
 
+- Extra brand: ฿5,000/year. Every brand gets every sales channel (Shopee, Lazada, TikTok Shop, Shopify, LINE SHOPPING and Meta) with unlimited stores. Brands included: Starter 1, Standard 2, Business 5, Enterprise unlimited. TikTok Shop is coming soon.
+- One extra POS shop (unlimited devices): ฿2,000/year
+- Attendance connector for a time-clock system: ฿2,000/year per connected system (included in Enterprise)
 - Extra 100 GB storage: ฿1,000/year
-- One extra POS shop (unlimited devices): ฿3,000/year
-- All sales channels (Shopee, Lazada and more) for Business: ฿2,400/year
-- HikCentral connector for Business: ฿2,400/year
+- Extra 1 TB storage: ฿8,000/year
+- Backup is included in your storage at no extra cost. It is coming soon.
 - Onboarding and setup service (setup, data migration and training): ฿30,000–100,000 one-time before VAT, quoted by scope (number of companies, data volume, training). Contact us. Self-serve setup with the import tools stays free. Onboarding is separate from Priority support below.
 - Priority support (any plan, Enterprise included): ฿60,000/year, about ฿5,000/month, billed yearly
 
-Enterprise already includes all sales channels and HikCentral.
+Marketplace channels and marketplace chat are not an add-on: they are in every plan, within the plan's brands. Enterprise already includes unlimited brands and the attendance connector.
 
 ## Branches (coming soon)
 
@@ -107,7 +110,7 @@ Example: 30 branches on Enterprise = ฿120,000 + 15 × ฿10,000 + 10 × ฿6,0
 
 Each paid branch includes its VAT branch code and social-security branch number, its own document numbers and reports, its own stock cost, 1 POS shop with unlimited devices (warehouses come from your plan's total), payroll and social-security filing per branch or combined, a checklist for opening a branch (DBD, ภ.พ.09 at least 15 days before opening, social security, signboard tax) and online setup help. Users stay unlimited, and the employee limit stays company-wide.
 
-Extra POS shops cost ฿3,000/year each with unlimited devices (Enterprise already has unlimited POS shops). Outside stock locations (subcontractor, consignment stock at a customer, in transit) are free and unlimited on every plan; 3PL / third-party warehouses are coming soon, also free and unlimited. On-site go-live at a branch (stock count, POS setup and staff training) is optional at ฿15,000 per day.
+Extra POS shops cost ฿2,000/year each with unlimited devices (Enterprise already has unlimited POS shops). Outside stock locations (subcontractor, consignment stock at a customer, in transit) are free and unlimited on every plan; 3PL / third-party warehouses are coming soon, also free and unlimited. On-site go-live at a branch (stock count, POS setup and staff training) is optional at ฿15,000 per day.
 
 ## See usage and pay
 

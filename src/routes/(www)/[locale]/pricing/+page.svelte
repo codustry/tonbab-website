@@ -54,6 +54,7 @@
 			rows: [
 				{ label: m.pr_r_members, v: [U(), U(), U(), U()] },
 				{ label: m.pr_r_storage, v: ['15 GB', '50 GB', '100 GB', '1 TB'] },
+				{ label: m.pr_r_backup, v: [m.pr_br_soon(), m.pr_br_soon(), m.pr_br_soon(), m.pr_br_soon()] },
 				{ label: m.pr_r_file, v: ['200 MB', '1 GB', '5 GB', '20 GB'] },
 				{ label: m.pr_r_ai_credits, v: ['300', '1,000', '3,000', '10,000'] },
 				{ label: m.pr_r_multi_company, v: from(3) },
@@ -78,13 +79,14 @@
 		{
 			key: 'commerce', title: m.pr_g_commerce, tone: 'orange', icon: ShoppingBag,
 			rows: [
+				{ label: m.pr_r_brands, v: ['1', '2', '5', U()] },
 				{ label: m.pr_r_shops, v: ['2', '5', '15', U()] },
 				{ label: m.pr_r_pos_devices, v: [U(), U(), U(), U()] },
 				{ label: m.pr_r_orders, v: ['1,000', '3,000', U(), U()] },
 				{ label: m.pr_r_beam, v: from(0) },
 				{ label: m.pr_r_promptpay, v: from(0) },
 				{ label: m.pr_r_kitchen, v: from(0) },
-				{ label: m.pr_r_channels, v: [false, false, m.pr_addon(), m.pr_included()] },
+				{ label: m.pr_r_channels, v: from(0) },
 				{ label: m.pr_r_domain, v: from(0) }
 			]
 		},
@@ -103,7 +105,7 @@
 				{ label: m.pr_r_employees, v: ['10', '50', '200', U()] },
 				{ label: m.pr_r_payroll, v: from(0) },
 				{ label: m.pr_r_recruit, v: from(0) },
-				{ label: m.pr_r_hik, v: [false, false, m.pr_addon(), m.pr_included()] }
+				{ label: m.pr_r_hik, v: [m.pr_addon(), m.pr_addon(), m.pr_addon(), m.pr_included()] }
 			]
 		},
 		{
@@ -159,11 +161,12 @@
 		}
 	];
 
-	const addOns: { name: () => string; detail?: () => string; price: number; priceText?: () => string; unitText?: () => string; once?: boolean; business?: boolean; businessUp?: boolean; enterprise?: boolean; inEnterprise?: boolean; supportTag?: boolean }[] = [
-		{ name: m.pr_ao_storage, price: 1000, businessUp: true },
-		{ name: m.pr_ao_shop, price: 3000, businessUp: true },
-		{ name: m.pr_ao_channels, detail: m.pr_ao_channels_d, price: 2400, business: true, inEnterprise: true },
-		{ name: m.pr_ao_hik, price: 2400, business: true, inEnterprise: true },
+	const addOns: { name: () => string; detail?: () => string; price: number; priceText?: () => string; unitText?: () => string; once?: boolean; everyPlan?: boolean; enterprise?: boolean; inEnterprise?: boolean; supportTag?: boolean }[] = [
+		{ name: m.pr_ao_storage, detail: m.pr_ao_storage_d, price: 1000, everyPlan: true },
+		{ name: m.pr_ao_storage_tb, detail: m.pr_ao_storage_tb_d, price: 8000, everyPlan: true },
+		{ name: m.pr_ao_shop, price: 2000, everyPlan: true },
+		{ name: m.pr_ao_brand, detail: m.pr_ao_brand_d, price: 5000, everyPlan: true },
+		{ name: m.pr_ao_hik, detail: m.pr_ao_hik_d, price: 2000, everyPlan: true, inEnterprise: true },
 		{ name: m.pr_ao_onboarding, detail: m.pr_ao_onboarding_d, price: 30000, priceText: m.pr_ao_onboarding_price, unitText: m.pr_ao_onboarding_unit, once: true },
 		{ name: m.pr_ao_support, detail: m.pr_ao_support_d, price: 60000, supportTag: true }
 	];
@@ -189,7 +192,8 @@
 		[m.pr_q7, m.pr_a7],
 		[m.pr_q8, m.pr_a8],
 		[m.pr_q9, m.pr_a9],
-		[m.pr_q10, m.pr_a10]
+		[m.pr_q10, m.pr_a10],
+		[m.pr_q11, m.pr_a11]
 	];
 
 	/** Branch (สาขา) pricing, owner-approved 2026-12-20 — not built in the app yet, so the section is badged "coming soon". */
@@ -201,7 +205,7 @@
 	];
 	const branchIncludes = [m.pr_br_inc_1, m.pr_br_inc_2, m.pr_br_inc_3, m.pr_br_inc_4, m.pr_br_inc_5, m.pr_br_inc_6, m.pr_br_inc_7, m.pr_br_inc_8, m.pr_br_inc_9];
 	const branchExtras: { name: () => string; price: number }[] = [
-		{ name: m.pr_br_ext_shop, price: 3000 }
+		{ name: m.pr_br_ext_shop, price: 2000 }
 	];
 
 	/** Plan-card bullet for the monthly AI credits (plans.ts `ai_credits`). */
@@ -209,10 +213,10 @@
 	/** `monthly` is the "≈ per month" hint only (yearly ÷ 12, rounded); every plan is billed yearly. */
 	type Plan = { key: string; name: () => string; yearly: number; monthly: number; desc: () => string; lead: () => string; bullets: (() => string)[]; best?: boolean; quoted?: boolean };
 	const plans: Plan[] = [
-		{ key: 'starter', name: m.pr_plan_starter, yearly: 9900, monthly: 825, desc: m.pr_starter_desc, lead: m.pr_includes, bullets: [m.pr_b_sta_1, ai('300'), m.pr_b_base_all, m.pr_b_sta_2, m.pr_b_sta_3, m.pr_b_base_pay, m.pr_b_base_app, m.pr_b_base_support, m.pr_b_sta_5] },
-		{ key: 'standard', name: m.pr_plan_standard, yearly: 19900, monthly: 1658, desc: m.pr_standard_desc, lead: m.pr_everything_starter, bullets: [m.pr_b_std_1, ai('1,000'), m.pr_b_std_2, m.pr_b_std_3, m.pr_b_std_5] },
-		{ key: 'business', name: m.pr_plan_business, yearly: 49900, monthly: 4158, desc: m.pr_business_desc, lead: m.pr_everything_standard, bullets: [m.pr_b_bus_1, m.pr_b_bus_2, ai('3,000'), m.pr_b_bus_3, m.pr_b_bus_5, m.pr_b_bus_6, m.pr_b_bus_7], best: true },
-		{ key: 'enterprise', name: m.pr_plan_enterprise, yearly: 120000, monthly: 10000, desc: m.pr_enterprise_desc, lead: m.pr_everything_business, bullets: [m.pr_b_ent_1, m.pr_b_ent_2, ai('10,000'), m.pr_b_ent_3, m.pr_b_ent_4, m.pr_b_ent_5, m.pr_b_ent_7], quoted: true }
+		{ key: 'starter', name: m.pr_plan_starter, yearly: 9900, monthly: 825, desc: m.pr_starter_desc, lead: m.pr_includes, bullets: [m.pr_b_sta_1, ai('300'), m.pr_b_base_all, m.pr_b_sta_2, m.pr_b_sta_3, m.pr_b_brands_1, m.pr_b_base_pay, m.pr_b_base_app, m.pr_b_base_support, m.pr_b_sta_5] },
+		{ key: 'standard', name: m.pr_plan_standard, yearly: 19900, monthly: 1658, desc: m.pr_standard_desc, lead: m.pr_everything_starter, bullets: [m.pr_b_std_1, ai('1,000'), m.pr_b_std_2, m.pr_b_std_3, m.pr_b_brands_2, m.pr_b_std_5] },
+		{ key: 'business', name: m.pr_plan_business, yearly: 49900, monthly: 4158, desc: m.pr_business_desc, lead: m.pr_everything_standard, bullets: [m.pr_b_bus_1, m.pr_b_bus_2, ai('3,000'), m.pr_b_bus_3, m.pr_b_bus_5, m.pr_b_brands_5, m.pr_b_bus_6, m.pr_b_bus_7], best: true },
+		{ key: 'enterprise', name: m.pr_plan_enterprise, yearly: 120000, monthly: 10000, desc: m.pr_enterprise_desc, lead: m.pr_everything_business, bullets: [m.pr_b_ent_1, m.pr_b_ent_2, ai('10,000'), m.pr_b_ent_3, m.pr_b_brands_u, m.pr_b_ent_4, m.pr_b_ent_5, m.pr_b_ent_7], quoted: true }
 	];
 </script>
 
@@ -412,8 +416,7 @@
 				</div>
 				{#if a.detail}<p class="mt-1 text-sm text-tnb-ink-soft">{a.detail()}</p>{/if}
 				<div class="mt-auto flex flex-wrap gap-1.5 pt-4">
-					{#if a.businessUp}<span class="rounded-full bg-tnb-paper px-2 py-0.5 text-xs text-tnb-ink-soft">{m.pr_addon_business_up()}</span>{/if}
-					{#if a.business}<span class="rounded-full bg-tnb-paper px-2 py-0.5 text-xs text-tnb-ink-soft">{m.pr_addon_business()}</span>{/if}
+					{#if a.everyPlan}<span class="rounded-full bg-tnb-paper px-2 py-0.5 text-xs text-tnb-ink-soft">{m.pr_addon_every()}</span>{/if}
 					{#if a.supportTag}<span class="rounded-full bg-tnb-paper px-2 py-0.5 text-xs text-tnb-ink-soft">{m.pr_addon_support()}</span>{/if}
 					{#if a.enterprise}<span class="rounded-full bg-tnb-paper px-2 py-0.5 text-xs text-tnb-ink-soft">{m.pr_addon_enterprise()}</span>{/if}
 					{#if a.inEnterprise}<span class="rounded-full bg-tnb-wash px-2 py-0.5 text-xs text-tnb-blue-deep">{m.pr_addon_in_enterprise()}</span>{/if}

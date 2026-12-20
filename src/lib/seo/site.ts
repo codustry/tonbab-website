@@ -70,8 +70,23 @@ export const BRANCH_FACTS = {
   enterpriseIncluded: 5,
   enterpriseTier1: 10000, // branches 6–20
   enterpriseTier2: 6000, // from branch 21
-  extraPosShop: 3000, // unlimited devices included; POS devices are unlimited on every plan
+  extraPosShop: 2000, // unlimited devices included; POS devices are unlimited on every plan
   onSiteDay: 15000,
+};
+
+/**
+ * Add-on prices and brand limits, owner-final 2026-12-20, yearly THB before
+ * VAT. Every add-on is open to every plan. Marketplace channels are no longer
+ * an add-on: every brand gets every sales channel with unlimited stores.
+ */
+export const ADDON_FACTS = {
+  extraBrand: 5000,
+  extraPosShop: 2000,
+  attendanceConnector: 2000, // per connected time-clock system; included in Enterprise
+  storage100Gb: 1000,
+  storage1Tb: 8000, // backup is included in storage at no extra cost (coming soon)
+  /** Brands included: Starter / Standard / Business / Enterprise (null = unlimited). */
+  brands: [1, 2, 5, null] as (number | null)[],
 };
 
 /**

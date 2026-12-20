@@ -71,9 +71,13 @@ accent only, never the button colour. Demo-booking runs on Khao Pad Forms.
   allow-list, enforced 2FA, 3-year audit history → Enterprise; 1-year audit
   history → Business.
   We sell no slip checks (shops connect their own EasySlip/Thunder/SlipOK key)
-  and no response-time SLA. Add-ons: all sales
-  channels and HikCentral (฿2,400/yr each for Business; included in
-  Enterprise). API: every plan can read and create drafts. **No extra-user
+  and no response-time SLA. Add-ons (owner-final 2026-12-20, every plan):
+  extra brand ฿5,000/yr (brands included 1/2/5/unlimited; every brand gets
+  every sales channel with unlimited stores, so there is NO channels
+  add-on), extra POS shop ฿2,000/yr, attendance connector ฿2,000/yr per
+  connected time-clock system (included in Enterprise), +100 GB ฿1,000/yr,
+  +1 TB ฿8,000/yr (backup is included in storage, marked coming soon).
+  API: every plan can read and create drafts. **No extra-user
   add-on** — more users means the next plan. The single
   source is the product repo's `src/lib/shared/plans.ts`; /pricing and
   `src/lib/seo/site.ts` (PLAN_FACTS → JSON-LD, llms.txt) mirror it — change the

@@ -25,7 +25,7 @@ Tonbab pulls orders from Shopee and Lazada in automatically, next to your shop o
 
 ## Which plan includes channels
 
-All sales channels are included in Enterprise. On Business, you can add them for ฿2,400 a year (covering every channel). See [Plans and billing](/en/docs/getting-started/plans-and-billing).
+Every sales channel is included on every plan. Each brand gets every channel with unlimited stores. Brands included: Starter 1, Standard 2, Business 5, Enterprise unlimited; an extra brand is ฿5,000 a year. See [Plans and billing](/en/docs/getting-started/plans-and-billing).
 
 ## Connect a Shopee or Lazada shop
 
