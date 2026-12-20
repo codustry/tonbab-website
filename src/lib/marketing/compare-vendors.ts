@@ -1006,10 +1006,7 @@ export const vendorCompares: VendorCompare[] = [
         `Standard ${B.standard} รวมทุกช่องทางขาย (2 แบรนด์) — ผู้ใช้ไม่จำกัด ออเดอร์ 3,000 ต่อเดือน บัญชี POS`,
         `Standard ${B.standard} with every sales channel included (2 brands) — unlimited users, 3,000 orders a month, accounting, POS`,
       ),
-      tonbabTotal: bi(
-        `${B.standard} ต่อปี`,
-        `${B.standard} per year`,
-      ),
+      tonbabTotal: bi(`${B.standard} ต่อปี`, `${B.standard} per year`),
       note: bi(
         `ถ้าธุรกิจคุณคือขายบนมาร์เก็ตเพลสเป็นหลัก ZORT ถูกกว่าและเชี่ยวชาญด้านนี้มานาน Tonbab คุ้มเมื่อคุณมีหน้าร้าน ขายส่ง ผลิตเอง หรือต้องการบัญชีและเงินเดือนในระบบเดียว Standard ${B.standard} รวมทุกช่องทางขายแล้ว รองรับ 3,000 ออเดอร์ต่อเดือน และไม่จำกัดผู้ใช้`,
         `If you mostly sell on marketplaces, ZORT is cheaper and has long, focused experience there. Tonbab pays off when you also run a shop counter, wholesale or your own production, or want accounting and payroll in one system. Standard at ${B.standard} already includes every sales channel, covers 3,000 orders a month and has unlimited users.`,
@@ -3408,10 +3405,7 @@ export const vendorCompares: VendorCompare[] = [
         `Standard ${B.standard} รวมทุกช่องทางขายและกล่องแชท — ผู้ใช้ไม่จำกัด ออเดอร์ 3,000 ต่อเดือน บัญชี สต็อก เงินเดือน`,
         `Standard ${B.standard} with every sales channel and the inbox included — unlimited users, 3,000 orders a month, accounting, stock, payroll`,
       ),
-      tonbabTotal: bi(
-        `${B.standard} ต่อปี`,
-        `${B.standard} per year`,
-      ),
+      tonbabTotal: bi(`${B.standard} ต่อปี`, `${B.standard} per year`),
       note: bi(
         `สำหรับร้านที่ขายผ่านแชทและไลฟ์เป็นหลัก Page365 ถูกกว่ามากและเชี่ยวชาญกว่า ทั้งไลฟ์ขายของ ขนส่ง และซิงก์ TikTok Shop Tonbab คุ้มเมื่อคุณผลิตเอง ขายส่ง มีหน้าร้าน หรือต้องการบัญชีและเงินเดือนในระบบเดียว แพ็กเกจ Standard ${B.standard} มีทุกช่องทางขาย กล่องแชท และรองรับ 3,000 ออเดอร์ต่อเดือน`,
         `For shops selling mainly through chat and live streams, Page365 is far cheaper and more specialised — live selling, shipping and TikTok Shop sync. Tonbab pays off when you produce, wholesale, run a counter, or want accounting and payroll in one system. Standard at ${B.standard} includes every sales channel, the chat inbox and covers 3,000 orders a month.`,
