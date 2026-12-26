@@ -17,6 +17,7 @@ import { customers } from "$lib/marketing/customers-data";
 import { getDoc, listDocs } from "$lib/server/docs";
 import { getLegalPage } from "$lib/server/legal";
 import { migrationFaq } from "$lib/marketing/migration-data";
+import { websiteServicesFaq } from "$lib/marketing/website-services-data";
 import { whatFaq } from "$lib/marketing/about-data";
 import {
   aiFaq,
@@ -333,6 +334,7 @@ ${link("en", "/ai", "AI in Tonbab", "Tonbab AI built in (receipt scan, AI Count)
 ${link("en", "/connect/claude", "Connect Tonbab to Claude", "add Tonbab to Claude (Connectors Directory or custom connector), example questions per module, permissions, drafts and requests only, revoke any time")}
 ${link("en", "/developers", "API and MCP", "REST API, signed webhooks and an MCP server (${MCP_TOOL_TOTAL} tools: ${MCP_READ_TOTAL} reads, ${MCP_WRITE_TOTAL} that create drafts, requests or records, ${MCP_MIGRATION_TOTAL} for moving from a previous system; safe retries; writes include products, warehouses and drafts of quotations, invoices, bills, journal vouchers, purchase orders, goods receipts, stock transfers, delivery notes and more) for Claude, ChatGPT, Gemini CLI and other MCP clients; one connection can cover several companies, each permission-checked")}
 ${link("en", "/migration", "Data migration", "from FlowAccount, PEAK, Express, Xero, QuickBooks and others via Excel")}
+${link("en", "/website-services", "Website services by Codustry", "websites and online stores built on Khao Pad with a free domain and hosting for the first year; request a quote (prices on the page)")}
 
 ## Help docs
 ${listDocs("en")
@@ -412,6 +414,13 @@ export function pageMarkdown(l: Locale, path: string): string | null {
     return (
       `# ${l === "th" ? "ย้ายข้อมูลมา Tonbab" : "Migrating to Tonbab"}\n\n` +
       migrationFaq.map((q) => `**${tr(q.q, l)}**\n${tr(q.a, l)}`).join("\n\n")
+    );
+  if (p === "website-services")
+    return (
+      `# ${l === "th" ? "บริการทำเว็บไซต์โดย Codustry" : "Website services by Codustry"}\n\n` +
+      websiteServicesFaq
+        .map((q) => `**${tr(q.q, l)}**\n${tr(q.a, l)}`)
+        .join("\n\n")
     );
   if (p === "terms" || p === "privacy") {
     const lp = getLegalPage(l, p);

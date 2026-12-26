@@ -7,6 +7,7 @@ import {
   softwareJsonLd,
 } from "$lib/seo/site";
 import * as m from "$lib/paraglide/messages";
+import { fetchWebsiteOffer } from "$lib/marketing/website-services-data";
 
 // Same eleven Q&As the page renders (pricing/+page.svelte `faqs`).
 const FAQ = [
@@ -48,5 +49,7 @@ export const load: PageServerLoad = async (event) => {
       ),
     ],
   });
-  return { locale, seo };
+  // Live website-services prices from the app (build-time defaults if unreachable).
+  const websiteOffer = await fetchWebsiteOffer(event.fetch);
+  return { locale, seo, websiteOffer };
 };

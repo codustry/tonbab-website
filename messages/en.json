@@ -1245,5 +1245,6 @@
 	"pr_q11": "What is a brand, and what do extra brands cost?",
 	"pr_a11": "A brand is one name you sell under. Every brand gets every sales channel (Shopee, Lazada, TikTok Shop, Shopify, LINE SHOPPING and Meta) with unlimited stores, so there is no separate channel fee. Starter includes 1 brand, Standard 2, Business 5 and Enterprise unlimited. An extra brand is ฿5,000 a year on any plan, before VAT. TikTok Shop is coming soon.",
 	"pr_r_outside_stock": "Outside stock locations (subcontractor, at a customer, in transit; 3PL coming soon)",
-	"pr_br_inc_9": "Outside stock locations (subcontractor, consignment stock at a customer, in transit) are free and unlimited on every plan; 3PL / third-party warehouses are coming soon, also free and unlimited"
+	"pr_br_inc_9": "Outside stock locations (subcontractor, consignment stock at a customer, in transit) are free and unlimited on every plan; 3PL / third-party warehouses are coming soon, also free and unlimited",
+	"mkt_nav_website_services": "Website services"
 }
