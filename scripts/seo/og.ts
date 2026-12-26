@@ -153,6 +153,14 @@ const cards: Card[] = [
     },
   },
   {
+    slug: "whats-new",
+    eyebrow: { th: "อัปเดตล่าสุด", en: "What's new" },
+    title: {
+      th: "ฟีเจอร์ใหม่ที่ใช้ได้แล้ววันนี้",
+      en: "New features you can use today",
+    },
+  },
+  {
     slug: "story",
     eyebrow: { th: "เรื่องราวของเรา", en: "Our story" },
     title: {

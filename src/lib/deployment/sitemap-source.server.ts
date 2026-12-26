@@ -37,6 +37,7 @@ setSitemapSource(({ locale }) => {
     "/connect/claude",
     "/developers",
     "/story",
+    "/whats-new",
   ];
   // Help docs (code-owned Markdown) — each carries its own `updated` date.
   const lastmod = new Map(

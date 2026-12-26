@@ -30,6 +30,18 @@
  * "members-loyalty" (#2099–#2124; points/tiers are placeholders → "soon") and
  * "crm-lead-campaigns" (#2125, #2045/#2046, territories #2018–#2029).
  *
+ * 2026-12-27 refresh (site PR content/late-dec-updates), checked against
+ * codustry/tonbab origin/main dac987aa1: new "quality-ncr" (#2361) and
+ * "compliance-audits" (#2365 C1; controlled documents = #2379, which must be
+ * merged first; invite-only early access, Business+, plans.ts). "pos" gains
+ * Beam Bolt+ (#2322), per-product VAT-inclusive price (#2326), gateway per
+ * method + copy payment link (#2327) and Name on POS (#2328);
+ * "sales-channels" gains the Khao Pad connector (#2315-#2320);
+ * "omnichannel-chat" the inbox redesign (#2343), LINE pictures (#2335) and
+ * LINE media (#2332); "members-loyalty" merge/invite from the list (#2350).
+ * The website chat bubble (#2338/#2342) is Tonbab's own support chat, not a
+ * tenant feature yet (no per-tenant widgets), so it is only in /whats-new.
+ *
  * Each page leads with `answer` — a short, factual "what is it" paragraph
  * that search snippets and AI answer engines can quote verbatim.
  */
@@ -52,7 +64,9 @@ export type FeatureVisual =
   | "receipt"
   | "chat"
   | "members"
-  | "leads";
+  | "leads"
+  | "quality"
+  | "compliance";
 export type ChannelState = "live" | "dev" | "soon" | "off";
 
 export interface FeatureContent {
@@ -79,9 +93,11 @@ export interface FeatureContent {
   /** Plan / availability note, from plans.ts. */
   plan: Bi;
   /**
-   * Legacy invitation-only label. No feature sets it since Accounting opened
-   * to every plan (2026-11-18); kept optional only because the home page
-   * still reads it.
+   * Invite-only early access. Since Accounting opened to every plan
+   * (2026-11-18) only Compliance & Audits sets it (owner 2026-12-26: Business
+   * and up, switched on per company). The feature page then shows an
+   * "Early access" badge and a "Request access" button instead of the
+   * free-trial button.
    */
   earlyAccess?: boolean;
   /**
@@ -125,8 +141,48 @@ export const features: FeatureContent[] = [
       {
         title: { th: "รับเงินได้ทุกแบบ", en: "Every payment type" },
         body: {
-          th: "เงินสดพร้อมคำนวณเงินทอน PromptPay QR และบัตรผ่าน Beam Checkout ยืนยันยอดอัตโนมัติ",
-          en: "Cash with change calculation, PromptPay QR, and card through Beam Checkout with automatic confirmation.",
+          th: "เงินสดพร้อมคำนวณเงินทอน PromptPay QR และบัตร ยืนยันยอดอัตโนมัติ เลือกได้ว่าแต่ละวิธีชำระวิ่งผ่านผู้ให้บริการไหน (Beam หรือ SCB สำหรับ PromptPay)",
+          en: "Cash with change calculation, PromptPay QR and card, confirmed automatically. Choose the gateway for each payment method (Beam or SCB for PromptPay).",
+        },
+      },
+      {
+        title: {
+          th: "เครื่องรูดบัตร Beam Bolt+",
+          en: "Beam Bolt+ card terminal",
+        },
+        body: {
+          th: "จับคู่เครื่อง Beam Bolt+ กับเครื่อง POS ด้วยรหัส 6 หลัก ยอดเงินเด้งไปที่เครื่องเอง ลูกค้าแตะบัตรหรือสแกน PromptPay แล้วบิลปิดเองทันที ไม่ต้องพิมพ์ยอดซ้ำ",
+          en: "Pair a Beam Bolt+ with a register using a 6-digit code. The amount appears on the terminal, the customer taps a card or scans PromptPay, and the bill closes by itself. No retyping amounts.",
+        },
+      },
+      {
+        title: {
+          th: "ราคารวมหรือไม่รวม VAT รายสินค้า",
+          en: "VAT-inclusive or exclusive, per product",
+        },
+        body: {
+          th: "ตั้งได้ทีละสินค้าว่าราคาขายรวม VAT แล้วหรือยัง ตะกร้าเดียวมีทั้งสองแบบได้ ใบกำกับภาษีและการคืนเงินคำนวณถูกทุกบรรทัด",
+          en: "Set per product whether the selling price includes VAT. One cart can mix both, and tax invoices and refunds come out right on every line.",
+        },
+      },
+      {
+        title: {
+          th: "ชื่อสั้นบนหน้าจอขาย",
+          en: "Short names on the till",
+        },
+        body: {
+          th: "ตั้งชื่อที่แสดงบน POS ให้สั้นอ่านง่าย ค้นได้ทั้งชื่อนี้ ชื่อสินค้า และ SKU ส่วนใบกำกับภาษียังใช้ชื่อสินค้าเต็ม",
+          en: "Give products a short POS name that is easy to read and search (along with the product name and SKU). Tax invoices still show the full product name.",
+        },
+      },
+      {
+        title: {
+          th: "คัดลอกลิงก์ชำระเงิน",
+          en: "Copy the payment link",
+        },
+        body: {
+          th: "หน้าจอ QR มีปุ่มคัดลอกหรือแชร์ลิงก์ชำระเงิน ส่งให้ลูกค้าทางแชทได้เมื่อสแกนหน้าร้านไม่สะดวก",
+          en: "QR screens have a button to copy or share the payment link, so you can send it in a chat when scanning at the counter isn't convenient.",
         },
       },
       {
@@ -183,8 +239,18 @@ export const features: FeatureContent[] = [
       {
         q: { th: "รับ PromptPay ได้ไหม?", en: "Does it take PromptPay?" },
         a: {
-          th: "ได้ แสดง PromptPay QR ที่หน้าจอ และรับบัตรเครดิตผ่าน Beam Checkout ได้ด้วย",
-          en: "Yes — a PromptPay QR shows on screen, and cards are accepted through Beam Checkout.",
+          th: "ได้ แสดง PromptPay QR ที่หน้าจอ (ผ่าน Beam หรือ SCB) รับบัตรผ่าน Beam และคัดลอกลิงก์ชำระเงินส่งให้ลูกค้าได้",
+          en: "Yes. A PromptPay QR shows on screen (through Beam or SCB), cards go through Beam, and you can copy the payment link to send to the customer.",
+        },
+      },
+      {
+        q: {
+          th: "ใช้กับเครื่องรูดบัตรได้ไหม?",
+          en: "Does it work with a card terminal?",
+        },
+        a: {
+          th: "ได้ ใช้กับเครื่อง Beam Bolt+ (หรือแอป Beam Bolt บนมือถือ Android) จับคู่กับเครื่อง POS ได้เครื่องละหนึ่งเครื่อง ยอดเงินส่งไปที่เครื่องรูดเอง และบิลปิดอัตโนมัติเมื่อลูกค้าจ่ายสำเร็จ ต้องมีบัญชี Beam ของร้านเอง",
+          en: "Yes, with a Beam Bolt+ (or the Beam Bolt app on an Android phone), one per register. The amount is sent to the terminal and the bill closes automatically once the customer pays. You need your shop's own Beam account.",
         },
       },
       {
@@ -858,6 +924,247 @@ export const features: FeatureContent[] = [
     modules: ["operation"],
   },
   {
+    key: "quality-ncr",
+    module: "operation",
+    keyword: {
+      th: "ระบบตรวจคุณภาพ QC และ NCR",
+      en: "Quality inspection and NCR software",
+    },
+    seoTitle: {
+      th: "ระบบตรวจคุณภาพ QC และใบ NCR เชื่อมกับสต็อกจริง | Tonbab",
+      en: "Quality Inspection & NCR Software Linked to Real Stock | Tonbab",
+    },
+    metaDescription: {
+      th: "ของเข้าและงานผลิตที่รอตรวจถูกกักเป็นล็อตตรวจจนกว่าจะตัดสิน ผ่าน ไม่ผ่าน หรือแก้ไข ของไม่ผ่านเปิดใบ NCR ให้อัตโนมัติ เลือกวิธีจัดการ แก้ไข ทิ้ง คืนผู้ขาย หรือใช้ตามสภาพ พร้อมสถิติ NCR ของผู้ขาย",
+      en: "Incoming goods and production output that need checking are held as an inspection lot until someone decides: accept, reject or rework. Rejects open an NCR automatically, with rework, scrap, return-to-vendor or use-as-is, and an NCR count per supplier.",
+    },
+    eyebrow: { th: "Operation · คุณภาพ", en: "Operation · Quality" },
+    h1: {
+      th: "ของที่ไม่ผ่าน QC ไม่หลุดไปถึงลูกค้า",
+      en: "Stock that fails QC never reaches a customer",
+    },
+    lede: {
+      th: "ของที่ต้องตรวจถูกกักไว้เป็นล็อตตรวจ ตัดสินผลครั้งเดียว และทุกการตัดสินบันทึกว่าใคร เมื่อไร และเพราะอะไร",
+      en: "Goods that need checking are held as an inspection lot, decided once, and every decision records who, when and why.",
+    },
+    answer: {
+      th: "งานคุณภาพใน Tonbab เปิดล็อตตรวจให้เองเมื่อรับของแล้วกักไว้ หรือเมื่อปิดใบสั่งผลิตที่ตั้งให้รอ QC ผู้ตรวจตัดสินได้สามแบบ: ผ่าน ของเข้าสต็อกที่ต้นทุนของล็อต, ไม่ผ่าน ของยังถูกกักและระบบเปิดใบ NCR ให้, แก้ไข เปิดใบ NCR แล้วตัดสินใหม่ภายหลังได้ ใบ NCR มีเลขที่ วิธีจัดการ (แก้ไข ทิ้ง คืนผู้ขาย ใช้ตามสภาพ) การแก้ไขป้องกัน ผู้รับผิดชอบ และวันครบกำหนด หน้าผู้ขายแสดงจำนวน NCR ย้อนหลัง 12 เดือน",
+      en: "Tonbab Quality opens an inspection lot automatically when received goods are put on hold, or when a work order set to wait for QC is completed. The inspector makes a usage decision: accept (stock goes in at the lot's cost), reject (stock stays blocked and an NCR opens) or rework (an NCR opens and the lot can be decided again later). Each NCR has a number, a disposition (rework, scrap, return to vendor, use as is), a corrective action with an owner and due date. Supplier pages show their NCRs for the last 12 months.",
+    },
+    visual: "quality",
+    highlights: [
+      {
+        title: { th: "กักของไว้ก่อนตรวจ", en: "Held until checked" },
+        body: {
+          th: "ล็อตตรวจเปิดให้เองจากการรับของ (GR) ที่กักไว้ และจากใบสั่งผลิตที่ต้องรอ QC ของที่รอตรวจไม่ถูกนับเป็นสต็อกพร้อมขาย",
+          en: "Inspection lots open by themselves from goods receipts on hold and from work orders waiting for QC. Stock waiting for a decision is not counted as available.",
+        },
+      },
+      {
+        title: { th: "ผ่าน ไม่ผ่าน หรือแก้ไข", en: "Accept, reject or rework" },
+        body: {
+          th: "ผ่านแล้วของเข้าสต็อกที่ต้นทุนของล็อต ไม่ผ่านหรือแก้ไขต้องใส่เหตุผลทุกครั้ง ตัดสินซ้ำโดยไม่ตั้งใจไม่ได้",
+          en: "Accepted stock goes in at the lot's cost. Reject and rework always need a reason, and a lot can't be decided twice by accident.",
+        },
+      },
+      {
+        title: { th: "ใบ NCR เปิดให้เอง", en: "NCRs open automatically" },
+        body: {
+          th: "ของไม่ผ่านได้ใบ NCR พร้อมเลขที่ทันที เลือกวิธีจัดการ: แก้ไข ทิ้ง คืนผู้ขาย หรือใช้ตามสภาพ ปิดใบไม่ได้ถ้าของยังถูกกักอยู่",
+          en: "A reject gets a numbered NCR straight away. Choose rework, scrap, return to vendor or use as is. An NCR can't close while its goods are still on hold.",
+        },
+      },
+      {
+        title: { th: "คืนผู้ขายเป็นขั้นตอนเดียว", en: "Return to vendor in one step" },
+        body: {
+          th: "เลือกคืนผู้ขายแล้วได้ร่างใบคืนสินค้าพร้อมรายการ ตรวจแล้วส่งได้เลย ไม่ต้องคีย์ซ้ำ",
+          en: "Choosing return to vendor creates a draft vendor return with the line filled in, ready to check and send. No retyping.",
+        },
+      },
+      {
+        title: { th: "การแก้ไขป้องกัน", en: "Corrective action" },
+        body: {
+          th: "เขียนสิ่งที่ต้องแก้ ผู้รับผิดชอบ และวันครบกำหนดไว้ในใบ NCR เห็นว่าเรื่องไหนยังค้าง",
+          en: "Record what needs fixing, who owns it and when it's due on the NCR, and see what is still open.",
+        },
+      },
+      {
+        title: { th: "คะแนนผู้ขาย", en: "Supplier scorecard" },
+        body: {
+          th: "หน้าผู้ขายแสดงจำนวน NCR ที่เปิดอยู่ จำนวนของที่มีปัญหา และครั้งล่าสุด ย้อนหลัง 12 เดือน ใช้คุยกับผู้ขายด้วยข้อมูลจริง",
+          en: "Each supplier page shows open NCRs, the quantity affected and the latest one over the last 12 months, so supplier reviews use real data.",
+        },
+      },
+    ],
+    plan: {
+      th: "งานคุณภาพเป็นส่วนหนึ่งของ Operation ในทุกแพ็กเกจ กำหนดได้ว่าใครดู ใครตัดสิน และใครจัดการใบ NCR",
+      en: "Quality is part of Operation on every plan. Choose who can view, who can decide and who manages NCRs.",
+    },
+    faq: [
+      {
+        q: {
+          th: "ต้องใช้โมดูลการผลิตไหม?",
+          en: "Do I need the manufacturing module?",
+        },
+        a: {
+          th: "ไม่ต้อง ล็อตตรวจเปิดได้ทั้งจากการรับของจากผู้ขาย และจากใบสั่งผลิต ร้านที่ซื้อมาขายไปก็ใช้ตรวจของเข้าได้",
+          en: "No. Inspection lots open from supplier goods receipts as well as from work orders, so traders can use it for incoming checks too.",
+        },
+      },
+      {
+        q: {
+          th: "ของไม่ผ่านแล้วสต็อกเป็นอย่างไร?",
+          en: "What happens to stock that fails?",
+        },
+        a: {
+          th: "ยังอยู่ในพื้นที่กักและไม่ถูกขายหรือเบิกใช้ จนกว่าใบ NCR จะเลือกวิธีจัดการ เช่น ทิ้ง คืนผู้ขาย หรือใช้ตามสภาพ",
+          en: "It stays in quarantine and can't be sold or issued until the NCR's disposition is carried out, such as scrap, return to vendor or use as is.",
+        },
+      },
+      {
+        q: {
+          th: "ใช้เป็นหลักฐาน ISO 9001 ได้ไหม?",
+          en: "Does it help with ISO 9001?",
+        },
+        a: {
+          th: "ช่วยได้ครับ การตัดสินผลตรวจและใบ NCR พร้อมประวัติว่าใครทำอะไรเมื่อไร คือบันทึกที่ผู้ตรวจมักขอในข้อ 8.6, 8.7 และ 10.2 ดูโมดูลมาตรฐานและการตรวจประเมิน (early access) ได้ด้วย",
+          en: "Yes. Inspection decisions and NCRs, with who did what and when, are the records auditors usually ask for under clauses 8.6, 8.7 and 10.2. See also Compliance & Audits (early access).",
+        },
+      },
+    ],
+    related: ["compliance-audits", "manufacturing", "inventory"],
+    modules: ["operation"],
+  },
+  {
+    key: "compliance-audits",
+    module: "operation",
+    keyword: {
+      th: "ระบบจัดการมาตรฐาน ISO 9001 และ PDPA",
+      en: "ISO 9001 and PDPA compliance software",
+    },
+    seoTitle: {
+      th: "ระบบจัดการมาตรฐาน ISO 9001 และ PDPA ทะเบียนใบรับรอง เอกสารควบคุม | Tonbab",
+      en: "ISO 9001 & PDPA Compliance Software: Certificates, SoA, Controlled Documents | Tonbab",
+    },
+    metaDescription: {
+      th: "มาตรฐานและการตรวจประเมิน (Compliance & Audits) ใน Tonbab: ข้อกำหนด ISO 9001 พร้อมคำแนะนำภาษาไทย ทะเบียนใบรับรองพร้อมนับถอยหลังวันหมดอายุ Statement of Applicability และเอกสารควบคุม เปิด early access แบบเชิญ สำหรับแพ็กเกจ Business และ Enterprise",
+      en: "Compliance & Audits in Tonbab: the ISO 9001 requirements with Thai guidance, a certificate register with expiry countdowns, a Statement of Applicability and controlled documents. Invite-only early access for Business and Enterprise plans.",
+    },
+    eyebrow: {
+      th: "มาตรฐานและการตรวจประเมิน",
+      en: "Compliance & Audits",
+    },
+    h1: {
+      th: "เตรียมตรวจ ISO 9001 จากข้อมูลที่ใช้ทำงานทุกวัน",
+      en: "Prepare for your ISO 9001 audit from the data you already work with",
+    },
+    lede: {
+      th: "ข้อกำหนด เอกสารควบคุม ใบรับรอง และบันทึกที่ผู้ตรวจขอ อยู่ในระบบเดียวกับจัดซื้อ คลัง การผลิต และบุคคล ไม่ต้องไล่รวมไฟล์ก่อนวันตรวจ",
+      en: "Requirements, controlled documents, certificates and the records auditors ask for sit in the same system as purchasing, stock, production and HR. No chasing files before audit day.",
+    },
+    answer: {
+      th: "มาตรฐานและการตรวจประเมิน (Compliance & Audits) คือโมดูลใหม่ของ Tonbab สำหรับบริษัทที่ทำระบบมาตรฐาน มีข้อกำหนด ISO 9001:2015 ครบทุกข้อพร้อมคำแนะนำภาษาไทยและตัวอย่างหลักฐาน ทะเบียนใบรับรองพร้อมนับถอยหลังวันหมดอายุ Statement of Applicability ที่ส่งออกเป็น Excel ได้ และเอกสารควบคุมที่รันเลขเอกสาร ผ่านการทบทวนและอนุมัติ และมี Master List ส่วนชุด PDPA เริ่มจากโครงหัวข้อและจะเติมรายละเอียดระหว่างช่วง early access ตอนนี้เปิดแบบเชิญเท่านั้น สำหรับแพ็กเกจ Business และ Enterprise",
+      en: "Compliance & Audits is a new Tonbab module for companies that run a management system. It has every ISO 9001:2015 requirement with Thai guidance and evidence examples, a certificate register with expiry countdowns, a Statement of Applicability you can export to Excel, and controlled documents with numbering, review and approval, and a Master List. The PDPA pack starts as an outline and is filled in during early access. It is invite-only for now, on the Business and Enterprise plans.",
+    },
+    visual: "compliance",
+    highlights: [
+      {
+        title: {
+          th: "ISO 9001 ครบทุกข้อ ภาษาไทย",
+          en: "Every ISO 9001 clause, in Thai",
+        },
+        body: {
+          th: "ทุกข้อกำหนดของ ISO 9001:2015 พร้อมคำอธิบายภาษาไทย ตัวอย่างหลักฐานที่ผู้ตรวจมักขอ และบอกว่าข้อไหนต้องมีเอกสารหรือบันทึก",
+          en: "Every ISO 9001:2015 requirement with a Thai explanation, examples of the evidence auditors usually ask for, and which clauses need a document or a record.",
+        },
+      },
+      {
+        title: { th: "ทะเบียนใบรับรอง", en: "Certificate register" },
+        body: {
+          th: "เก็บใบรับรอง หน่วยรับรอง ขอบเขต และวันหมดอายุ พร้อมนับถอยหลัง เห็นก่อนว่าใบไหนใกล้หมด",
+          en: "Keep each certificate, its certification body, scope and expiry date with a countdown, so you see early which one is running out.",
+        },
+      },
+      {
+        title: {
+          th: "Statement of Applicability",
+          en: "Statement of Applicability",
+        },
+        body: {
+          th: "เลือกว่าข้อไหนนำมาใช้หรือยกเว้นพร้อมเหตุผล ดูเป็นผังข้อกำหนดบนคอมพิวเตอร์หรือการ์ดบนมือถือ แล้วส่งออก Excel ให้ผู้ตรวจ",
+          en: "Mark each clause as applicable or excluded with the reason, as a clause tree on desktop or cards on a phone, and export it to Excel for the auditor.",
+        },
+      },
+      {
+        title: { th: "เอกสารควบคุม", en: "Controlled documents" },
+        body: {
+          th: "รันเลขเอกสารตามรูปแบบที่ตั้ง เช่น QM-01 หรือ QP-PU-01 ส่งทบทวนและอนุมัติก่อนประกาศใช้ เก็บทุกฉบับแก้ไข และมี Master List ที่ส่งออก Excel ได้",
+          en: "Number documents with your own pattern, such as QM-01 or QP-PU-01, send them for review and approval before release, keep every revision, and export the Master List to Excel.",
+        },
+      },
+      {
+        title: { th: "หลักฐานจากงานจริง", en: "Evidence from real work" },
+        body: {
+          th: "ประวัติการฝึกอบรม ผลตรวจคุณภาพ และใบ NCR ที่ทีมบันทึกใน Tonbab อยู่แล้ว คือบันทึกที่ผู้ตรวจขอในข้อ 7.2, 8.6, 8.7 และ 10.2",
+          en: "The training records, inspection decisions and NCRs your team already keeps in Tonbab are the records auditors ask for under clauses 7.2, 8.6, 8.7 and 10.2.",
+        },
+      },
+      {
+        title: { th: "ชุด PDPA", en: "PDPA pack" },
+        body: {
+          th: "เริ่มจากโครงหัวข้อของ พ.ร.บ.คุ้มครองข้อมูลส่วนบุคคล และเติมรายละเอียดระหว่าง early access รวมอยู่ในแพ็กเกจ Business ขึ้นไป",
+          en: "Starts as an outline of Thailand's Personal Data Protection Act and is filled in during early access. Included from the Business plan up.",
+        },
+      },
+    ],
+    plan: {
+      th: "Early access แบบเชิญเท่านั้น สำหรับแพ็กเกจ Business และ Enterprise เราเปิดให้ทีละบริษัทเพื่อดูแลใกล้ชิด ราคาต่อมาตรฐานจะแจ้งก่อนเปิดใช้งานทั่วไป ส่วนชุด PDPA รวมในแพ็กเกจ Business ขึ้นไป",
+      en: "Invite-only early access for the Business and Enterprise plans. We switch it on one company at a time so we can support you closely. Pricing per standard will be announced before general release; the PDPA pack is included from Business up.",
+    },
+    earlyAccess: true,
+    faq: [
+      {
+        q: { th: "ขอใช้งานได้อย่างไร?", en: "How do I get access?" },
+        a: {
+          th: "กดปุ่มขอสิทธิ์ใช้งาน หรืออีเมลมาที่ sales@codustry.com บอกชื่อบริษัท มาตรฐานที่ทำอยู่ และกำหนดตรวจครั้งถัดไป เราจะติดต่อกลับเพื่อเปิดให้ในบัญชีของคุณครับ",
+          en: "Use the request access button or email sales@codustry.com with your company name, the standards you work with and your next audit date. We'll get back to you and switch it on in your account.",
+        },
+      },
+      {
+        q: {
+          th: "Tonbab ออกใบรับรอง ISO ให้ไหม?",
+          en: "Does Tonbab issue ISO certificates?",
+        },
+        a: {
+          th: "ไม่ครับ ใบรับรองออกโดยหน่วยรับรอง (Certification Body) Tonbab ช่วยให้ข้อกำหนด เอกสาร และหลักฐานพร้อมสำหรับการตรวจ",
+          en: "No. Certificates are issued by a certification body. Tonbab keeps your requirements, documents and evidence ready for the audit.",
+        },
+      },
+      {
+        q: {
+          th: "รองรับมาตรฐานอื่นไหม?",
+          en: "Which other standards are supported?",
+        },
+        a: {
+          th: "ตอนนี้เริ่มจาก ISO 9001 และ PDPA มาตรฐานอื่นจะเพิ่มทีละตัว บอกเราได้ว่าบริษัทของคุณใช้มาตรฐานไหน",
+          en: "We start with ISO 9001 and PDPA and will add standards one at a time. Tell us which ones your company needs.",
+        },
+      },
+      {
+        q: {
+          th: "แพ็กเกจ Starter หรือ Standard ใช้ได้ไหม?",
+          en: "Is it on the Starter or Standard plan?",
+        },
+        a: {
+          th: "ยังไม่ได้ครับ โมดูลนี้เป็นโมดูลเดียวที่เปิดเฉพาะแพ็กเกจ Business และ Enterprise ส่วนงานคุณภาพและบันทึกการฝึกอบรมใช้ได้ทุกแพ็กเกจ",
+          en: "No. This is the one module only on the Business and Enterprise plans. Quality inspections, NCRs and training records are on every plan.",
+        },
+      },
+    ],
+    related: ["quality-ncr", "manufacturing", "security"],
+    modules: ["operation", "people", "docs"],
+  },
+  {
     key: "thai-tax",
     module: "accounting",
     keyword: {
@@ -1095,8 +1402,8 @@ export const features: FeatureContent[] = [
       en: "Connect Shopee, Lazada, Shopify and LINE SHOPPING shops directly, then pack, book couriers and match payouts in the same system as your stock and books.",
     },
     answer: {
-      th: "Tonbab Commerce เชื่อม Shopee และ Lazada แบบ OAuth รายร้าน ดึงออเดอร์อัตโนมัติ ส่งยอดสต็อกกลับตามกฎที่ร้านตั้ง และตอบแชทผู้ซื้อได้จากกล่องแชทรวม Shopify และ LINE SHOPPING ดึงออเดอร์เข้าท่อเดียวกัน ร้านที่ใช้ BigSeller อยู่นำเข้าไฟล์ออเดอร์และไฟล์การเงินพร้อมจับคู่ SKU ได้ ทุกออเดอร์ตัดสต็อกจากคลังเดียวกับ POS และโรงงาน TikTok Shop ยังไม่เปิด (เร็ว ๆ นี้)",
-      en: "Tonbab Commerce connects Shopee and Lazada with per-shop OAuth: orders arrive automatically, stock is pushed back by rules you set, and buyer chats are answered from the shared inbox. Shopify and LINE SHOPPING orders flow into the same pipeline, and shops already on BigSeller can import its order and finance exports with SKU mapping. Every order uses the same stock ledger as the POS and factory. TikTok Shop is not connected yet (coming soon).",
+      th: "Tonbab Commerce เชื่อม Shopee และ Lazada แบบ OAuth รายร้าน ดึงออเดอร์อัตโนมัติ ส่งยอดสต็อกกลับตามกฎที่ร้านตั้ง และตอบแชทผู้ซื้อได้จากกล่องแชทรวม Shopify, LINE SHOPPING และเว็บไซต์ร้านค้า Khao Pad ดึงออเดอร์เข้าท่อเดียวกัน ร้านที่ใช้ BigSeller อยู่นำเข้าไฟล์ออเดอร์และไฟล์การเงินพร้อมจับคู่ SKU ได้ ทุกออเดอร์ตัดสต็อกจากคลังเดียวกับ POS และโรงงาน TikTok Shop ยังไม่เปิด (เร็ว ๆ นี้)",
+      en: "Tonbab Commerce connects Shopee and Lazada with per-shop OAuth: orders arrive automatically, stock is pushed back by rules you set, and buyer chats are answered from the shared inbox. Shopify, LINE SHOPPING and Khao Pad web store orders flow into the same pipeline, and shops already on BigSeller can import its order and finance exports with SKU mapping. Every order uses the same stock ledger as the POS and factory. TikTok Shop is not connected yet (coming soon).",
     },
     visual: "channels",
     statusRows: [
@@ -1129,6 +1436,18 @@ export const features: FeatureContent[] = [
         group: { th: "ร้านออนไลน์", en: "Online store" },
         state: "live",
         note: { th: "ดึงออเดอร์", en: "Order import" },
+      },
+      {
+        name: {
+          th: "เว็บไซต์ร้านค้า Khao Pad",
+          en: "Khao Pad web store",
+        },
+        group: { th: "ร้านออนไลน์", en: "Online store" },
+        state: "live",
+        note: {
+          th: "ออเดอร์และการคืนเงิน · ส่งสต็อกและเลขพัสดุกลับ · ใบสำคัญรายวัน",
+          en: "Orders and refunds · stock and tracking sent back · daily voucher",
+        },
       },
       {
         name: {
@@ -1212,6 +1531,16 @@ export const features: FeatureContent[] = [
       },
       {
         title: {
+          th: "เว็บไซต์ร้านค้าของคุณเอง (Khao Pad)",
+          en: "Your own web store (Khao Pad)",
+        },
+        body: {
+          th: "ร้านที่ใช้เว็บ Khao Pad ออเดอร์และการคืนเงินเข้า Tonbab เอง สต็อกและเลขพัสดุส่งกลับไปที่เว็บ ยอดขายเว็บลงบัญชีเป็นใบสำคัญรายวันพร้อม VAT ขาย และ VAT ของการคืนเงินลงวันที่คืนจริง",
+          en: "For stores on Khao Pad, orders and refunds flow into Tonbab, stock and tracking numbers go back to the site, and web sales post as one daily voucher with output VAT. Refund VAT books on the day of the refund.",
+        },
+      },
+      {
+        title: {
           th: "ใช้ BigSeller อยู่ก็เริ่มได้",
           en: "Already on BigSeller? Start anyway",
         },
@@ -1222,8 +1551,8 @@ export const features: FeatureContent[] = [
       },
     ],
     plan: {
-      th: "Shopee Lazada Shopify และ LINE SHOPPING รวมอยู่ในทุกแพ็กเกจ ทุกแบรนด์ได้ทุกช่องทางขายและมีร้านค้าได้ไม่จำกัด (แบรนด์เพิ่ม ฿5,000/ปี)",
-      en: "Shopee, Lazada, Shopify and LINE SHOPPING are included on every plan: every brand gets every sales channel with unlimited stores (extra brand ฿5,000/yr).",
+      th: "Shopee Lazada Shopify LINE SHOPPING และ Khao Pad รวมอยู่ในทุกแพ็กเกจ ทุกแบรนด์ได้ทุกช่องทางขายและมีร้านค้าได้ไม่จำกัด (แบรนด์เพิ่ม ฿5,000/ปี)",
+      en: "Shopee, Lazada, Shopify, LINE SHOPPING and Khao Pad are included on every plan: every brand gets every sales channel with unlimited stores (extra brand ฿5,000/yr).",
     },
     faq: [
       {
@@ -1343,6 +1672,23 @@ export const features: FeatureContent[] = [
         body: {
           th: "แชทใหม่จาก LINE OA หรือเพจ Facebook/Instagram สร้างลีดใน CRM ให้เอง พร้อมบอกว่าลูกค้าทักมาทางบัญชีไหน และให้ AI อ่านแชทช่วยกรอกเบอร์ บริษัท และจังหวัด",
           en: "New LINE OA or Facebook/Instagram chats create CRM leads automatically, tagged with the account the customer wrote to — and AI can read the chat to fill phone, company and province.",
+        },
+      },
+      {
+        title: { th: "ไล่ตอบแชทได้เร็วขึ้น", en: "Faster to work through" },
+        body: {
+          th: "แท็บ ของฉัน / ยังไม่มอบหมาย / ทั้งหมด พร้อมจำนวน รายการแชทกระชับ แถบข้อมูลลูกค้าด้านขวา (ออเดอร์ CRM แชทเก่า) และคีย์ลัด เช่น J/K เลื่อนแชท R ตอบ N เขียนโน้ต",
+          en: "Mine / Unassigned / All tabs with counts, a compact list, a details rail with the customer's orders, CRM record and past chats, and shortcuts such as J/K to move, R to reply and N for a note.",
+        },
+      },
+      {
+        title: {
+          th: "เห็นรูปและไฟล์ที่ลูกค้าส่ง",
+          en: "See the photos and files customers send",
+        },
+        body: {
+          th: "รูป วิดีโอ เสียง และไฟล์จาก LINE เก็บไว้ในระบบและเปิดดูในแชทได้ พร้อมรูปโปรไฟล์ LINE ของลูกค้าและสมาชิกในกลุ่ม จำได้ทันทีว่าคุยกับใคร",
+          en: "Images, videos, voice and files sent on LINE are stored and open right in the chat, with the customer's LINE profile picture (group members too), so you know who you're talking to.",
         },
       },
     ],
@@ -1477,6 +1823,16 @@ export const features: FeatureContent[] = [
         body: {
           th: "ทำความสะอาดเบอร์โทร หาลูกค้าซ้ำโดยมี AI ช่วยแนะนำ รวมข้อมูลพร้อมย้ายความยินยอมและประวัติ และให้พนักงานยืนยันเมื่อเบอร์สมัครตรงกับลูกค้าเดิม",
           en: "Clean phone numbers, find duplicates with AI suggestions, merge with consents and history moved, and have staff confirm when a sign-up matches an existing customer.",
+        },
+      },
+      {
+        title: {
+          th: "รวมและชวนเป็นสมาชิกจากรายชื่อ",
+          en: "Merge and invite from the list",
+        },
+        body: {
+          th: "เลือกสองรายชื่อแล้วรวมได้ทันที ค้นลูกค้าคนไหนก็ได้มารวม แม้ชื่อไม่ตรงกันหรือเป็นชื่อในแชท ประวัติ ความยินยอม และเลขสมาชิกเดิมยังอยู่ครบ และส่งลิงก์หรือ QR ชวนลูกค้าที่ยังไม่เป็นสมาชิกได้ ระบบไม่ส่งเองจนกว่าคุณกดส่ง",
+          en: "Select two records and merge them, or search any customer to merge, even with a different or chat name. History, consents and the member number are kept. Invite non-members with a link or QR; nothing is sent until you send it.",
         },
       },
     ],
