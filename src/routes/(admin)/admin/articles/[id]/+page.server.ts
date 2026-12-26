@@ -11,6 +11,7 @@ import { requireAuthor } from "$lib/server/auth/require";
 import { AnalyticsService } from "$lib/server/analytics";
 import { dispatchEvent } from "$lib/server/webhooks";
 import { slugify } from "$lib/utils";
+import { markContentPathChanged } from "$lib/server/shop/cache-purge";
 import { SUPPORTED_LOCALES } from "$lib/i18n";
 import type { ArticleUpdateInput } from "$lib/server/content/types";
 import type { Actions, PageServerLoad } from "./$types";
@@ -397,6 +398,10 @@ export const actions: Actions = {
       }
     }
 
+    markContentPathChanged(`/blog/${existing.slug}`);
+    markContentPathChanged("/blog");
+    markContentPathChanged("/");
+
     // v2.0d webhook fan-out. Fire-and-forget so the editor's save
     // returns immediately. The dispatcher writes a webhook_deliveries
     // row for every attempt, success or fail.
@@ -457,6 +462,9 @@ export const actions: Actions = {
         payload: { id: params.id, slug: existing.slug },
       }),
     );
+    markContentPathChanged(`/blog/${existing.slug}`);
+    markContentPathChanged("/blog");
+    markContentPathChanged("/");
     return { ok: true, status: next };
   },
 

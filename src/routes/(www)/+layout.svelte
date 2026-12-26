@@ -31,10 +31,9 @@
 		pixelConfigFromSettings,
 		trackPixel,
 	} from '$lib/marketing/pixels';
-	// Preload the two body-text faces so Thai text paints in its final font
-	// without waiting for app.css to be parsed (LCP is a text block).
+	// Preload only the Thai body face (the page is Thai-first, LCP is a text block).
+	// The Latin face is small and swaps in; preloading both competed with the JS.
 	import plexThai400 from '@fontsource/ibm-plex-sans-thai/files/ibm-plex-sans-thai-thai-400-normal.woff2?url';
-	import plexLatin400 from '@fontsource/ibm-plex-sans-thai/files/ibm-plex-sans-thai-latin-400-normal.woff2?url';
 	import SiteHeader from '$lib/components/www/SiteHeader.svelte';
 	import SiteFooter from '$lib/components/www/SiteFooter.svelte';
 	import { getChrome } from '$lib/components/www/chrome';
@@ -263,7 +262,6 @@
 
 <svelte:head>
 	<link rel="preload" as="font" type="font/woff2" href={plexThai400} crossorigin="anonymous" />
-	<link rel="preload" as="font" type="font/woff2" href={plexLatin400} crossorigin="anonymous" />
 	<!--
 		Tonbab support chat bubble (codustry/tonbab#2280, phase 2). A small loader served by the
 		app; the chat itself is an iframe of app.tonbab.com/webchat/frame, which only the

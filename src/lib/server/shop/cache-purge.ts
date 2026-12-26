@@ -23,7 +23,11 @@ import { AsyncLocalStorage } from "node:async_hooks";
 import type { Handle } from "@sveltejs/kit";
 import { SUPPORTED_LOCALES } from "$lib/i18n";
 
-type Change = `product:${string}` | `variant:${string}` | `slug:${string}`;
+type Change =
+  | `product:${string}`
+  | `variant:${string}`
+  | `slug:${string}`
+  | `path:${string}`;
 
 const pending = new AsyncLocalStorage<Set<Change>>();
 
@@ -41,6 +45,16 @@ export function markVariantChanged(variantId: string): void {
 /** For deletes: the row (and its slug) is gone by the time we purge. */
 export function markProductSlugChanged(slug: string): void {
   pending.getStore()?.add(`slug:${slug}`);
+}
+
+/**
+ * CMS content (article, page) was saved: purge these locale-less paths.
+ * Each is purged for every locale (`/blog/x` -> `/th/blog/x`, `/en/blog/x`).
+ * Public HTML sits in the edge cache for up to an hour, so an editor's
+ * publish would otherwise take that long to show.
+ */
+export function markContentPathChanged(path: string): void {
+  pending.getStore()?.add(`path:${path}`);
 }
 
 /** Run `fn` with change tracking; returns its result and what changed. */
@@ -64,6 +78,14 @@ export async function pathsForChanges(
   changes: Set<Change>,
 ): Promise<string[]> {
   if (changes.size === 0) return [];
+  const contentPaths: string[] = [];
+  for (const c of changes) {
+    if (c.startsWith("path:")) {
+      const p = c.slice(5);
+      for (const l of SUPPORTED_LOCALES)
+        contentPaths.push(`/${l}${p === "/" ? "" : p}`);
+    }
+  }
   const productIds: string[] = [];
   const variantIds: string[] = [];
   const slugs = new Set<string>();
@@ -74,7 +96,7 @@ export async function pathsForChanges(
     ];
     if (kind === "product") productIds.push(value);
     else if (kind === "variant") variantIds.push(value);
-    else slugs.add(value);
+    else if (kind === "slug") slugs.add(value);
   }
   const inList = (n: number) => Array(n).fill("?").join(",");
   const ids = new Set(productIds);
@@ -112,7 +134,15 @@ export async function pathsForChanges(
     for (const r of cols.results) collectionSlugs.add(r.slug);
   }
 
-  const paths: string[] = [];
+  const paths: string[] = [...contentPaths];
+  if (
+    contentPaths.length &&
+    !productIds.length &&
+    !variantIds.length &&
+    !slugs.size
+  ) {
+    return paths.slice(0, MAX_PURGE_URLS);
+  }
   for (const l of SUPPORTED_LOCALES) {
     for (const s of slugs)
       paths.push(`/${l}/products/${encodeURIComponent(s)}`);

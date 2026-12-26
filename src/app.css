@@ -2,11 +2,12 @@
 
 /* Self-hosted IBM Plex Sans Thai (fontsource, woff2) — the family was
  * declared in --font-sans but never actually loaded, so every visitor
- * fell back to system fonts. Weights match the marketing type scale:
- * 400 body, 500/600 UI, 700 display. Latin glyphs ship in the same
- * files, so no separate Inter load is needed. */
+ * fell back to system fonts. Three weights only (400 body, 600 UI,
+ * 700 display): each weight costs two files (Thai + Latin subsets, all
+ * `font-display: swap`). 500 was dropped, so `font-medium` text uses the
+ * nearest loaded weight (400). Latin glyphs ship in the same files, so no
+ * separate Inter load is needed. */
 @import "@fontsource/ibm-plex-sans-thai/400.css";
-@import "@fontsource/ibm-plex-sans-thai/500.css";
 @import "@fontsource/ibm-plex-sans-thai/600.css";
 @import "@fontsource/ibm-plex-sans-thai/700.css";
 
