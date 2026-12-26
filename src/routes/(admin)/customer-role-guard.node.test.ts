@@ -10,12 +10,14 @@
  *   2. The (admin) layout guard — a signed-in customer gets a hard 403
  *      on EVERY /admin route (the layout wraps them all), not a login
  *      redirect and not a rendered shell.
- *   3. The auth config — the email-OTP sign-in path mints `customer`,
- *      never the `author` default (which IS a staff role).
+ *   3. The auth config — every user Better Auth creates (email-OTP
+ *      sign-in included) starts as `customer`; staff roles are granted
+ *      afterwards by the bootstrap and invitation actions only.
  */
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import { hasRole } from "$lib/server/auth/permissions";
+import { isShopFunnelPath } from "$lib/server/http/cache-policy";
 import type { AuthUser } from "$lib/server/auth/types";
 import { load } from "./admin/+layout.server";
 
@@ -35,9 +37,14 @@ function makeUser(role: AuthUser["role"]): AuthUser {
 }
 
 type LoadArgs = Parameters<typeof load>[0];
-function callLayoutLoad(user: AuthUser | null, pathname = "/admin/dashboard") {
+function callLayoutLoad(
+  user: AuthUser | null,
+  pathname = "/admin/dashboard",
+  /** #193: the layout resolves the opt-in plugin set from settings. */
+  settings: Record<string, unknown> = {},
+) {
   return load({
-    locals: { user },
+    locals: { user, content: { getSettings: async () => settings } },
     url: new URL(`https://example.com${pathname}`),
   } as unknown as LoadArgs);
 }
@@ -81,11 +88,28 @@ describe("(admin) layout guard", () => {
 
   it("lets staff through", async () => {
     const result = await callLayoutLoad(makeUser("author"));
-    expect(result).toEqual({ user: makeUser("author") });
+    // #193 added the opt-in plugin set to the payload; empty by
+    // default, which is what a fresh install must see.
+    // The redesigned shell adds the site name (null when unset) and the
+    // sidebar count badges (empty without a database).
+    expect(result).toEqual({
+      user: makeUser("author"),
+      enabledPlugins: [],
+      siteName: null,
+      navCounts: {},
+    });
+  });
+
+  it("passes the operator's enabled plugin set down to the nav (#193)", () => {
+    return expect(
+      callLayoutLoad(makeUser("admin"), "/admin/dashboard", {
+        enabledPlugins: ["shop"],
+      }),
+    ).resolves.toMatchObject({ enabledPlugins: ["shop"] });
   });
 });
 
-describe("auth config mints customer for the OTP flow only (source pins)", () => {
+describe("auth config mints customer for every created user (source pins)", () => {
   const authSrc = readFileSync(R("../../lib/server/auth/index.ts"), "utf8");
 
   it("registers the emailOTP plugin with hashed storage", () => {
@@ -93,11 +117,12 @@ describe("auth config mints customer for the OTP flow only (source pins)", () =>
     expect(authSrc).toContain('storeOTP: "hashed"');
   });
 
-  it("assigns role customer keyed on the sign-in/email-otp path", () => {
-    expect(authSrc).toContain('"/sign-in/email-otp"');
+  it("defaults to customer and never to a staff role", () => {
     expect(authSrc).toContain('role: "customer"');
-    // The staff default must survive for every other create path.
-    expect(authSrc).toContain('defaultValue: "author"');
+    expect(authSrc).toContain('defaultValue: "customer"');
+    // `author` is a staff role: it must never be the implicit default
+    // again (that let any path reaching user creation mint CMS access).
+    expect(authSrc).not.toContain('defaultValue: "author"');
   });
 });
 
@@ -142,12 +167,9 @@ describe("phase D wiring (source pins)", () => {
     expect(page).toContain('content="noindex, follow"');
     expect(page).toMatch(/<title>\{m\./);
     expect(page).toContain("$lib/paraglide/messages");
-    // Per-visitor page — must ride the no-store branch in cacheHook.
-    const hooks = readFileSync(R("../../hooks.server.ts"), "utf8");
-    const fnMatch = hooks.match(/function isShopFunnelPath[\s\S]*?\n\}/);
-    const re = fnMatch?.[0].match(/\/(\^.*?)\/\.test/)?.[1];
-    expect(re).toBeTruthy();
-    expect(new RegExp(re!).test("/th/account")).toBe(true);
-    expect(new RegExp(re!).test("/account")).toBe(true);
+    // Per-visitor page — must ride the no-store branch of the cache
+    // policy that cacheHook applies.
+    expect(isShopFunnelPath("/th/account")).toBe(true);
+    expect(isShopFunnelPath("/account")).toBe(true);
   });
 });

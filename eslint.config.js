@@ -71,6 +71,9 @@ export default defineConfig(
       // Same again for shared www-surface components (HeaderSearch):
       // locale-prefixed search URLs built at runtime.
       "src/lib/components/www/**/*.svelte",
+      // Tonbab's deployment-owned header, footer and home (the www chrome,
+      // moved out of the (www) layout and routes): same locale-prefixed hrefs.
+      "src/lib/deployment/**/*.svelte",
     ],
     rules: {
       "svelte/no-navigation-without-resolve": "off",
