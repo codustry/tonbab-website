@@ -222,6 +222,8 @@
 	];
 </script>
 
+<!-- Build-time generated SVG icon sprite (static constant, no user input). -->
+<!-- eslint-disable-next-line svelte/no-at-html-tags -->
 {@html PRICING_SPRITE}
 
 {#snippet cell(v: Cell, tick: string)}

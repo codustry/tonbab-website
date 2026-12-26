@@ -190,6 +190,8 @@
 	<link rel="preload" as="image" type="image/avif" imagesrcset="/screens/dashboard-960.avif 960w, /screens/dashboard-1600.avif 1600w" imagesizes="(min-width: 1024px) 640px, 80vw" fetchpriority="high" />
 </svelte:head>
 
+<!-- Build-time generated SVG icon sprite (static constant, no user input). -->
+<!-- eslint-disable-next-line svelte/no-at-html-tags -->
 {@html HOME_SPRITE}
 
 <!-- ───────────────────────── Hero ─────────────────────────
