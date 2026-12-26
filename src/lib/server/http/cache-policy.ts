@@ -67,20 +67,20 @@ export const PRIVATE_NO_STORE = "private, no-store";
 export const MEDIA_CACHE =
   "public, max-age=86400, stale-while-revalidate=604800";
 /**
- * Edge TTL for anonymous public pages: one hour (was 5 to 10 minutes).
+ * Edge TTL for anonymous public pages: 5 minutes (blog posts 10).
  *
- * Why not a day: a deploy replaces the hashed JS/CSS files, and cached HTML
- * keeps pointing at the old ones until it expires, so hydration would break
- * on stale pages. The Cache API also only purges one data centre per
- * `cache.delete`, so a global purge on deploy or publish needs a Cloudflare
- * API token with Cache Purge rights (not configured, see the PR). Once a
- * deploy-time zone purge exists, raise s-maxage to 86400 here.
+ * Raising it (hours or a day) needs a global purge on deploy first: a deploy
+ * replaces the hashed JS/CSS files, and cached HTML keeps pointing at the old
+ * ones until it expires, so hydration breaks on stale pages. The Cache API
+ * only purges one data centre per `cache.delete`, so a global purge needs a
+ * Cloudflare API token with Cache Purge rights on the zone (owner decision,
+ * not configured). Once a deploy-time zone purge exists, raise s-maxage here.
  * `cache-purge.ts` already clears the editor's own data centre on publish.
  */
 export const ARTICLE_CACHE =
-  "public, max-age=120, s-maxage=3600, stale-while-revalidate=86400";
+  "public, max-age=120, s-maxage=600, stale-while-revalidate=86400";
 export const PAGE_CACHE =
-  "public, max-age=60, s-maxage=3600, stale-while-revalidate=86400";
+  "public, max-age=60, s-maxage=300, stale-while-revalidate=86400";
 
 export interface CachePolicyInput {
   path: string;

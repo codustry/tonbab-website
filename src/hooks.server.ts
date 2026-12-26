@@ -326,8 +326,8 @@ function isAdminPath(path: string): boolean {
  * - /api/media/* (2xx)         → public, max-age=86400, swr=604800
  * - request carries a consent / cart / session cookie, or a signed-in
  *   user                       → private, no-store
- * - /blog/[slug]               → public, max-age=120, s-maxage=3600
- * - everything else            → public, max-age=60, s-maxage=3600
+ * - /blog/[slug]               → public, max-age=120, s-maxage=600
+ * - everything else            → public, max-age=60, s-maxage=300
  *
  * adapter-cloudflare stores every public response in `caches.default`
  * keyed by URL only and serves it before any hook runs, so a public
