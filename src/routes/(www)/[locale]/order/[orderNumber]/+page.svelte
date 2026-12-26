@@ -11,13 +11,17 @@
 		Truck,
 		Undo2,
 		ArrowRight,
-	} from 'lucide-svelte';
+		Landmark,
+		Banknote,
+	} from '@lucide/svelte';
 	import { Button } from '$lib/components/ui';
 	import * as m from '$lib/paraglide/messages';
 	import { localePath, toLocale } from '$lib/i18n';
 	import { orderStatusLabel } from '$lib/shop/order-status';
 	import { formatSatang, type Satang } from '$plugins/shop/money';
+	import { catalogItemId, purchaseEventId, satangToMajor, trackPixel } from '$lib/marketing/pixels';
 	import type { PageData, ActionData } from './$types';
+	import SlipUpload from './SlipUpload.svelte';
 
 	let { data, form }: { data: PageData; form: ActionData } = $props();
 	const order = $derived(data.order);
@@ -41,8 +45,8 @@
 
 	// ── Payment recovery (#157) ─────────────────────────────────────
 	// The ?payment= query param is a UI HINT ONLY — it never carries
-	// authority over payment state. Only the provider webhook writes
-	// `paid` (order-service markPaid); the hint merely selects which
+	// authority over payment state. Only the server writes `paid` (the
+	// webhook, or the status check asking Beam); the hint merely selects which
 	// PENDING presentation to show: `returned` → "confirming" spinner
 	// + polling, `failed`/`cancelled`/absent → retry button.
 	const paymentHint = $derived(page.url.searchParams.get('payment'));
@@ -55,6 +59,35 @@
 	let retrying = $state(false);
 	let retryError = $state<string | null>(null);
 
+	// Consent-gated purchase pixel, once per order per browser. The event
+	// id is shared with the server-side conversion, so ad platforms that
+	// receive both count the purchase once.
+	$effect(() => {
+		if (!order.paidAt || order.status === 'pending' || order.status === 'cancelled') return;
+		const key = `kp_px_purchase_${order.orderNumber}`;
+		try {
+			if (localStorage.getItem(key)) return;
+			localStorage.setItem(key, '1');
+		} catch {
+			/* storage blocked: platform-side dedup still applies */
+		}
+		trackPixel(
+			'purchase',
+			{
+				currency: 'THB',
+				value: satangToMajor(order.totalSatang),
+				transactionId: order.orderNumber,
+				items: order.items.map((i) => ({
+					id: catalogItemId({ sku: i.skuSnapshot, id: i.variantId ?? i.id }),
+					name: i.titleSnapshot,
+					price: satangToMajor(i.priceSnapshotSatang),
+					quantity: i.quantity,
+				})),
+			},
+			purchaseEventId(order.orderNumber),
+		);
+	});
+
 	onMount(() => {
 		// Poll ONLY on the ?payment=returned arrival — a plain pending
 		// visit gets the retry button immediately, no background traffic.
@@ -63,15 +96,31 @@
 		const startedAt = Date.now();
 		const timer = setInterval(async () => {
 			try {
-				// Status-only endpoint — safe to poll unauthenticated.
-				const res = await fetch(`/api/shop/order/${order.orderNumber}/status`);
-				const body = (await res.json()) as { ok: boolean; status?: string };
+				// Status-only endpoint. The email header proves access the way
+				// ?email= does, which lets the server also ask Beam directly
+				// (#218) — so a missing webhook no longer strands this page.
+				const res = await fetch(`/api/shop/order/${order.orderNumber}/status`, {
+					headers: { 'x-order-email': order.email },
+				});
+				const body = (await res.json()) as {
+					ok: boolean;
+					status?: string;
+					charge?: 'pending' | 'failed';
+				};
 				if (body.ok && body.status && body.status !== 'pending') {
 					clearInterval(timer);
 					confirming = false;
-					// Re-run the load — the webhook flipped the order, so the
-					// reload renders the paid view (and clears the cart cookie).
+					// Re-run the load — the order is settled, so the reload
+					// renders the paid view (and clears the cart cookie).
 					await invalidateAll();
+					return;
+				}
+				if (body.charge === 'failed') {
+					// Beam says this payment didn't go through: offer the retry
+					// now instead of "confirming" until the 2-minute cap.
+					clearInterval(timer);
+					confirming = false;
+					pollTimedOut = true;
 					return;
 				}
 			} catch {
@@ -95,7 +144,16 @@
 			const res = await fetch('/api/shop/checkout/pay', {
 				method: 'POST',
 				headers: { 'content-type': 'application/json' },
-				body: JSON.stringify({ orderNumber: order.orderNumber }),
+				// The email proves access for a guest who arrived via the
+				// receipt link rather than the browser that checked out.
+				// `attempt`: every press is a NEW payment link — the first one
+				// may be expired, and reusing its idempotency key with a new
+				// expiry is refused by Beam (412).
+				body: JSON.stringify({
+					orderNumber: order.orderNumber,
+					email: order.email,
+					attempt: crypto.randomUUID().slice(0, 8)
+				}),
 			});
 			const body = (await res.json()) as {
 				ok: boolean;
@@ -160,7 +218,70 @@
 					{/if}
 				</div>
 			</div>
-			{#if order.status === 'pending'}
+			{#if order.status === 'pending' && data.isDirectTransfer}
+				<!-- Direct PromptPay (PR 4): the shop's own QR. No gateway
+				     confirms it; staff record the transfer, so there is no
+				     retry button and nothing to poll. Bank-app QR wording
+				     (never "scan with your camera"). -->
+				<div class="mt-3 space-y-3 border-t border-border pt-3">
+					{#if data.directTransfer}
+						<div class="flex flex-col items-center gap-2 text-center">
+							<p class="flex items-center gap-2 text-sm font-medium">
+								<Landmark class="h-4 w-4" aria-hidden="true" />
+								{m.shop_ppd_scan_title()}
+							</p>
+							<img
+								src={data.directTransfer.image}
+								alt={m.shop_ppd_alt()}
+								width="224"
+								height="224"
+								class="h-56 w-56 rounded-md border border-border bg-white p-2"
+							/>
+							<p class="text-sm">
+								{m.shop_ppd_pay_to({ name: data.directTransfer.accountName })}
+							</p>
+							<p class="text-base font-semibold tabular-nums">
+								{m.shop_ppd_amount({
+									amount: formatSatang(data.directTransfer.amountSatang as Satang, locale),
+								})}
+							</p>
+						</div>
+					{/if}
+					{#if data.slip && (data.slip.canUpload || data.slip.latest)}
+						<!-- PR 6: the customer sends their transfer slip here. -->
+						<SlipUpload
+							canUpload={data.slip.canUpload}
+							latest={data.slip.latest}
+							payBy={data.slip.payBy}
+							accessEmail={data.accessEmail}
+							sent={form && 'slipSent' in form ? form.slipSent : null}
+							error={form && 'slipError' in form ? form.slipError : null}
+						/>
+					{:else}
+						<div class="rounded-md bg-background px-4 py-3" role="status">
+							<p class="text-sm font-medium">{m.shop_ppd_pending()}</p>
+							<p class="text-xs text-muted-foreground">{m.shop_ppd_pending_note()}</p>
+						</div>
+					{/if}
+				</div>
+			{:else if order.status === 'pending' && data.isCod}
+				<!-- PR 7: cash on delivery. Nothing to pay online and no retry:
+				     the courier collects; staff or the back office record it. -->
+				<div class="mt-3 border-t border-border pt-3">
+					<div class="flex gap-3 rounded-md bg-background px-4 py-3" role="status">
+						<Banknote class="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
+						<div>
+							<p class="text-sm font-medium">{m.shop_cod_customer_title()}</p>
+							<p class="text-sm">
+								{m.shop_cod_customer_amount({
+									amount: formatSatang(order.totalSatang as Satang, locale),
+								})}
+							</p>
+							<p class="text-xs text-muted-foreground">{m.shop_cod_customer_note()}</p>
+						</div>
+					</div>
+				</div>
+			{:else if order.status === 'pending'}
 				<!-- Pending without an active confirmation poll: offer recovery. -->
 				<div class="mt-3 space-y-2 border-t border-border pt-3">
 					{#if pollTimedOut}
@@ -271,6 +392,13 @@
 				<span>{m.shop_shipping()}</span>
 				<span class="tabular-nums">{formatSatang(order.shippingSatang as Satang)}</span>
 			</div>
+			{#if (order.codFeeSatang ?? 0) > 0}
+				<!-- 0061: shipping above includes the COD fee. -->
+				<div class="flex justify-between pl-3 text-xs text-muted-foreground">
+					<span>{m.shop_cod_fee_included()}</span>
+					<span class="tabular-nums">{formatSatang(order.codFeeSatang as Satang)}</span>
+				</div>
+			{/if}
 		{/if}
 		{#if order.taxSatang > 0}
 			<div class="flex justify-between text-muted-foreground">

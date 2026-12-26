@@ -1,6 +1,10 @@
 import type { RequestHandler } from "./$types";
 import { validatePlatformEnv } from "$lib/server/config/platform-status";
-import { createAuth } from "$lib/server/auth";
+import { createAuth, authEnvFrom } from "$lib/server/auth";
+import {
+  guardedAuthHandler,
+  warnIfLimiterMissing,
+} from "$lib/server/auth/rate-limit-guard";
 
 const handleAuth: RequestHandler = async ({ request, platform }) => {
   const env = platform?.env;
@@ -32,14 +36,13 @@ const handleAuth: RequestHandler = async ({ request, platform }) => {
     );
   }
 
-  const auth = createAuth(env.DB, {
-    BETTER_AUTH_SECRET: env.BETTER_AUTH_SECRET,
-    BETTER_AUTH_URL: env.BETTER_AUTH_URL,
-    RESEND_API_KEY: env.RESEND_API_KEY,
-    RESEND_FROM: env.RESEND_FROM,
-  });
+  const auth = createAuth(env.DB, authEnvFrom(env));
+  warnIfLimiterMissing(
+    env.AUTH_RATE_LIMITER,
+    (env as { WORKERS_ENV?: string }).WORKERS_ENV,
+  );
 
-  return auth.handler(request);
+  return guardedAuthHandler(auth, request, env.AUTH_RATE_LIMITER);
 };
 
 export const GET = handleAuth;

@@ -71,6 +71,9 @@ export default defineConfig(
       // Same again for shared www-surface components (HeaderSearch):
       // locale-prefixed search URLs built at runtime.
       "src/lib/components/www/**/*.svelte",
+      // Deployment-owned chrome (header, footer, home): the same
+      // locale-prefixed runtime URLs as the (www) routes it replaces.
+      "src/lib/deployment/**/*.svelte",
     ],
     rules: {
       "svelte/no-navigation-without-resolve": "off",

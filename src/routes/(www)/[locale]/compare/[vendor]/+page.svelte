@@ -4,7 +4,7 @@
 	import type { Bi } from '$lib/marketing/compare-data';
 	import Breadcrumbs from '$lib/components/www/Breadcrumbs.svelte';
 	import CtaBand from '$lib/components/www/CtaBand.svelte';
-	import { ArrowRight, Check, ExternalLink } from 'lucide-svelte';
+	import { ArrowRight, Check, ExternalLink } from '@lucide/svelte';
 
 	let { data } = $props();
 	const locale = $derived(toLocale(data.locale));

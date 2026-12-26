@@ -6,7 +6,7 @@
 	 */
 	import * as m from '$lib/paraglide/messages';
 	import { brochureHref, type IndustrySlug } from '$lib/marketing/industry-pages-data';
-	import { FileDown } from 'lucide-svelte';
+	import { FileDown } from '@lucide/svelte';
 
 	let {
 		slug = 'main',

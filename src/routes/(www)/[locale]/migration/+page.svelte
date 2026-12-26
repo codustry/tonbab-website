@@ -4,7 +4,7 @@
 	import CtaBand from '$lib/components/www/CtaBand.svelte';
 	import { migrationFaq } from '$lib/marketing/migration-data';
 	import type { Bi } from '$lib/marketing/compare-data';
-	import { FileSpreadsheet, ArrowRight, Check } from 'lucide-svelte';
+	import { FileSpreadsheet, ArrowRight, Check } from '@lucide/svelte';
 
 	let { data } = $props();
 	const locale = $derived(toLocale(data.locale));

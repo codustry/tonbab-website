@@ -20,7 +20,7 @@
 	import {
 		ArrowRight, Check, Cloud, EyeOff, Building2, UserCheck, FilePen, RotateCcw, Sparkles, MessageSquare, Wrench,
 		ExternalLink, Clock
-	} from 'lucide-svelte';
+	} from '@lucide/svelte';
 
 	let { data } = $props();
 	const locale = $derived.by(() => toLocale(data.locale));

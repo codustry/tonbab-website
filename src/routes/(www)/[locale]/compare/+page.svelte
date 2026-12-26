@@ -2,7 +2,7 @@
 	import * as m from '$lib/paraglide/messages';
 	import { localePath, toLocale } from '$lib/i18n';
 	import { thaiVendors, globalVendors, sourceNote, type Verdict } from '$lib/marketing/compare-data';
-	import { Check, X, Minus, ArrowRight } from 'lucide-svelte';
+	import { Check, X, Minus, ArrowRight } from '@lucide/svelte';
 	import { vendorCompares, CATEGORY_LABEL, type VendorCategory } from '$lib/marketing/compare-vendors';
 	const CATS: VendorCategory[] = ['accounting', 'erp', 'inventory', 'pos', 'hr', 'crm'];
 	let { data } = $props();

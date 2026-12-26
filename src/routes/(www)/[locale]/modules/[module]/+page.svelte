@@ -3,7 +3,7 @@
 	import { localePath, toLocale } from '$lib/i18n';
 	import { getModule } from '$lib/marketing/modules-data';
 	import ModuleFlowDiagram from '$lib/components/www/ModuleFlowDiagram.svelte';
-	import { ArrowLeft, ArrowRight, BookOpen, Check, ChevronDown } from 'lucide-svelte';
+	import { ArrowLeft, ArrowRight, BookOpen, Check, ChevronDown } from '@lucide/svelte';
 	import LaptopFrame from '$lib/components/www/LaptopFrame.svelte';
 	import BrowserFrame from '$lib/components/www/BrowserFrame.svelte';
 	import PhoneFrame from '$lib/components/www/PhoneFrame.svelte';

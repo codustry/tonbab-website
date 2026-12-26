@@ -22,12 +22,7 @@
 import type { Bi } from "./compare-data";
 
 export type VendorCategory =
-  | "accounting"
-  | "erp"
-  | "inventory"
-  | "pos"
-  | "hr"
-  | "crm";
+  "accounting" | "erp" | "inventory" | "pos" | "hr" | "crm";
 
 export interface VendorSource {
   label: string;
@@ -237,10 +232,7 @@ export const vendorCompares: VendorCompare[] = [
       row(
         "บัญชีและภาษีไทย",
         "Accounting & Thai tax",
-        bi(
-          "มี — จุดแข็งหลัก รวม e-Tax",
-          "Yes — a core strength, including e-Tax",
-        ),
+        bi("มี — จุดแข็งหลัก รวม e-Tax", "Yes — a core strength, including e-Tax"),
         TONBAB_ACC,
       ),
       row(
@@ -483,10 +475,7 @@ export const vendorCompares: VendorCompare[] = [
       row(
         "บัญชีและภาษีไทย",
         "Accounting & Thai tax",
-        bi(
-          "มี — จุดแข็งหลัก รวม e-Tax",
-          "Yes — a core strength, including e-Tax",
-        ),
+        bi("มี — จุดแข็งหลัก รวม e-Tax", "Yes — a core strength, including e-Tax"),
         TONBAB_ACC,
       ),
       row(
@@ -729,18 +718,8 @@ export const vendorCompares: VendorCompare[] = [
         ),
         TONBAB_ACC,
       ),
-      row(
-        "POS",
-        "POS",
-        bi("มี (อยู่ในงานขาย)", "Yes (under sales)"),
-        TONBAB_POS,
-      ),
-      row(
-        "HR / เงินเดือน",
-        "HR / payroll",
-        bi("ไม่พบ", "Not found"),
-        TONBAB_HR,
-      ),
+      row("POS", "POS", bi("มี (อยู่ในงานขาย)", "Yes (under sales)"), TONBAB_POS),
+      row("HR / เงินเดือน", "HR / payroll", bi("ไม่พบ", "Not found"), TONBAB_HR),
       row("CRM", "CRM", bi("ไม่พบ", "Not found"), TONBAB_CRM),
     ],
     plans: [
@@ -964,10 +943,7 @@ export const vendorCompares: VendorCompare[] = [
       },
       {
         name: same("Professional"),
-        price: bi(
-          "฿4,500/3 เดือน หรือ ฿15,000/ปี",
-          "฿4,500/3 mo or ฿15,000/yr",
-        ),
+        price: bi("฿4,500/3 เดือน หรือ ฿15,000/ปี", "฿4,500/3 mo or ฿15,000/yr"),
         note: bi(
           "2,000 ออเดอร์ · 3 ผู้ใช้ · 2 คลัง · 1 ช่องทาง",
           "2,000 orders · 3 users · 2 warehouses · 1 channel",
@@ -975,10 +951,7 @@ export const vendorCompares: VendorCompare[] = [
       },
       {
         name: same("Business"),
-        price: bi(
-          "฿8,000/3 เดือน หรือ ฿24,000/ปี",
-          "฿8,000/3 mo or ฿24,000/yr",
-        ),
+        price: bi("฿8,000/3 เดือน หรือ ฿24,000/ปี", "฿8,000/3 mo or ฿24,000/yr"),
         note: bi(
           "2,000 ออเดอร์ · 3 ผู้ใช้ · 2 คลัง · 3 ช่องทาง",
           "2,000 orders · 3 users · 2 warehouses · 3 channels",
@@ -1069,10 +1042,7 @@ export const vendorCompares: VendorCompare[] = [
     slug: "express",
     name: "Express",
     category: "accounting",
-    keyword: bi(
-      "ทางเลือกโปรแกรมบัญชี Express",
-      "Express accounting alternative",
-    ),
+    keyword: bi("ทางเลือกโปรแกรมบัญชี Express", "Express accounting alternative"),
     verified: bi(
       "ข้อมูล Express จากเว็บไซต์และเอกสารของผู้พัฒนา ตรวจเมื่อ ส.ค. 2569 — ราคาปัจจุบันโปรดสอบถามตัวแทนจำหน่าย",
       "Express facts from the vendor's website and documentation, checked Aug 2026 — ask a dealer for current prices",
@@ -1087,10 +1057,7 @@ export const vendorCompares: VendorCompare[] = [
         "ประเภท",
         "What it is",
         bi("โปรแกรมบัญชี ติดตั้งบนเครื่อง", "Accounting, installed on-premise"),
-        bi(
-          "ERP บนคลาวด์ เว็บ มือถือ แท็บเล็ต",
-          "Cloud ERP on web, phone and tablet",
-        ),
+        bi("ERP บนคลาวด์ เว็บ มือถือ แท็บเล็ต", "Cloud ERP on web, phone and tablet"),
       ),
       row(
         "ราคาที่เปิดเผย",
@@ -1213,10 +1180,7 @@ export const vendorCompares: VendorCompare[] = [
       row(
         "บัญชีและภาษีไทย",
         "Accounting & Thai tax",
-        bi(
-          "มี — จุดแข็งหลัก รวม e-Tax",
-          "Yes — a core strength, including e-Tax",
-        ),
+        bi("มี — จุดแข็งหลัก รวม e-Tax", "Yes — a core strength, including e-Tax"),
         TONBAB_ACC,
       ),
       row(
@@ -1569,10 +1533,7 @@ export const vendorCompares: VendorCompare[] = [
           "พาร์ทเนอร์ระบุโดยทั่วไป 6–12 เดือน",
           "Partners cite 6–12 months typically",
         ),
-        bi(
-          "เริ่มใช้ได้วันแรก ตั้งค่าเสร็จในไม่กี่วัน",
-          "Usable on day one, set up in days",
-        ),
+        bi("เริ่มใช้ได้วันแรก ตั้งค่าเสร็จในไม่กี่วัน", "Usable on day one, set up in days"),
       ),
       row(
         "การผลิต",
@@ -1672,10 +1633,7 @@ export const vendorCompares: VendorCompare[] = [
       row(
         "เงินเดือน",
         "Payroll",
-        bi(
-          "เริ่มที่ Basic (Lite ไม่มีเงินเดือน)",
-          "From Basic (Lite has no payroll)",
-        ),
+        bi("เริ่มที่ Basic (Lite ไม่มีเงินเดือน)", "From Basic (Lite has no payroll)"),
         bi(
           "ทุกแพ็กเกจ — ภ.ง.ด.1 ประกันสังคม สลิป",
           "Every plan — PND 1, social security, payslips",
@@ -1748,10 +1706,7 @@ export const vendorCompares: VendorCompare[] = [
         "empeo Basic (≤20 พนักงาน) ฿1,290 × 10",
         "empeo Basic (≤20 staff) ฿1,290 × 10",
       ),
-      themTotal: bi(
-        "฿12,900 ต่อปี (HR อย่างเดียว)",
-        "฿12,900 per year (HR only)",
-      ),
+      themTotal: bi("฿12,900 ต่อปี (HR อย่างเดียว)", "฿12,900 per year (HR only)"),
       tonbab: bi(
         `Standard ${B.standard} — เงินเดือน 50 คน การลา เวลาทำงาน พร้อมบัญชี สต็อก POS CRM`,
         `Standard ${B.standard} — payroll for 50, leave, attendance, plus accounting, stock, POS, CRM`,
@@ -1860,12 +1815,7 @@ export const vendorCompares: VendorCompare[] = [
           "Multi-warehouse stock, PR/PO purchasing, goods receipt in one system",
         ),
       ),
-      row(
-        "บัญชีและภาษีไทย",
-        "Accounting & Thai tax",
-        bi("ไม่มี", "No"),
-        TONBAB_ACC,
-      ),
+      row("บัญชีและภาษีไทย", "Accounting & Thai tax", bi("ไม่มี", "No"), TONBAB_ACC),
     ],
     plans: [
       {
@@ -1878,14 +1828,8 @@ export const vendorCompares: VendorCompare[] = [
       },
       {
         name: bi("สต็อกขั้นสูง", "Advanced inventory"),
-        price: bi(
-          "US$25/ร้าน/เดือน หรือ US$250/ปี",
-          "US$25/store/mo or US$250/yr",
-        ),
-        note: bi(
-          "ใบสั่งซื้อ โอนสต็อก นับสต็อก",
-          "Purchase orders, transfers, counts",
-        ),
+        price: bi("US$25/ร้าน/เดือน หรือ US$250/ปี", "US$25/store/mo or US$250/yr"),
+        note: bi("ใบสั่งซื้อ โอนสต็อก นับสต็อก", "Purchase orders, transfers, counts"),
       },
       {
         name: bi("จัดการพนักงาน", "Employee management"),
@@ -1996,18 +1940,12 @@ export const vendorCompares: VendorCompare[] = [
     plans: [
       {
         name: same("Quick Service"),
-        price: bi(
-          "เริ่ม ฿1,090/เดือน (฿13,080/ปี)",
-          "From ฿1,090/mo (฿13,080/yr)",
-        ),
+        price: bi("เริ่ม ฿1,090/เดือน (฿13,080/ปี)", "From ฿1,090/mo (฿13,080/yr)"),
         note: bi("ต่อร้าน ไม่รวมฮาร์ดแวร์", "Per shop, hardware extra"),
       },
       {
         name: same("Full Service"),
-        price: bi(
-          "เริ่ม ฿1,790/เดือน (฿21,480/ปี)",
-          "From ฿1,790/mo (฿21,480/yr)",
-        ),
+        price: bi("เริ่ม ฿1,790/เดือน (฿21,480/ปี)", "From ฿1,790/mo (฿21,480/yr)"),
         note: bi("ต่อร้าน ไม่รวมฮาร์ดแวร์", "Per shop, hardware extra"),
       },
       {
@@ -2295,10 +2233,7 @@ export const vendorCompares: VendorCompare[] = [
     plans: [
       {
         name: same("Essentials"),
-        price: bi(
-          "US$80/ผู้ใช้/เดือน (จ่ายรายปี)",
-          "US$80/user/mo (paid yearly)",
-        ),
+        price: bi("US$80/ผู้ใช้/เดือน (จ่ายรายปี)", "US$80/user/mo (paid yearly)"),
         note: bi(
           "การเงิน ซัพพลายเชน คลัง โปรเจกต์ รวม Copilot",
           "Finance, supply chain, warehousing, projects, includes Copilot",
@@ -2306,10 +2241,7 @@ export const vendorCompares: VendorCompare[] = [
       },
       {
         name: same("Premium"),
-        price: bi(
-          "US$110/ผู้ใช้/เดือน (จ่ายรายปี)",
-          "US$110/user/mo (paid yearly)",
-        ),
+        price: bi("US$110/ผู้ใช้/เดือน (จ่ายรายปี)", "US$110/user/mo (paid yearly)"),
         note: bi(
           "ทุกอย่างใน Essentials + การผลิต + งานบริการ",
           "Everything in Essentials + manufacturing + service management",
@@ -2317,10 +2249,7 @@ export const vendorCompares: VendorCompare[] = [
       },
       {
         name: same("Team Members"),
-        price: bi(
-          "US$8/ผู้ใช้/เดือน (จ่ายรายปี)",
-          "US$8/user/mo (paid yearly)",
-        ),
+        price: bi("US$8/ผู้ใช้/เดือน (จ่ายรายปี)", "US$8/user/mo (paid yearly)"),
         note: bi(
           "ดูข้อมูล อนุมัติ และแก้ไขบางรายการ",
           "Read, approve and update selected records",
@@ -2506,10 +2435,7 @@ export const vendorCompares: VendorCompare[] = [
       {
         name: same("Frappe Cloud — Site"),
         price: bi("เริ่ม US$5/เดือน", "From US$5/mo"),
-        note: bi(
-          "เว็บไซต์เดียวบนเซิร์ฟเวอร์ที่ใช้ร่วมกัน",
-          "One site on shared servers",
-        ),
+        note: bi("เว็บไซต์เดียวบนเซิร์ฟเวอร์ที่ใช้ร่วมกัน", "One site on shared servers"),
       },
       {
         name: same("Frappe Cloud — Server"),
@@ -2719,10 +2645,7 @@ export const vendorCompares: VendorCompare[] = [
         "HumanSoft STANDARD (11–25 พนักงาน) ฿1,990 × 10",
         "HumanSoft STANDARD (11–25 staff) ฿1,990 × 10",
       ),
-      themTotal: bi(
-        "฿19,900 ต่อปี (HR อย่างเดียว)",
-        "฿19,900 per year (HR only)",
-      ),
+      themTotal: bi("฿19,900 ต่อปี (HR อย่างเดียว)", "฿19,900 per year (HR only)"),
       tonbab: bi(
         `Standard ${B.standard} — เงินเดือน 50 คน การลา เวลาทำงาน พร้อมบัญชี สต็อก POS CRM`,
         `Standard ${B.standard} — payroll for 50, leave, attendance, plus accounting, stock, POS, CRM`,
@@ -3025,10 +2948,7 @@ export const vendorCompares: VendorCompare[] = [
         "Ocha บนแท็บเล็ต ฿799 × 12 เดือน",
         "Ocha on a tablet ฿799 × 12 months",
       ),
-      themTotal: bi(
-        "฿9,588 ต่อปี (POS อย่างเดียว)",
-        "฿9,588 per year (POS only)",
-      ),
+      themTotal: bi("฿9,588 ต่อปี (POS อย่างเดียว)", "฿9,588 per year (POS only)"),
       tonbab: bi(
         `Starter ${B.starter} — 2 ร้าน POS เครื่องไม่จำกัด ใบสั่งครัว สต็อก จัดซื้อ บัญชี เงินเดือน 10 คน`,
         `Starter ${B.starter} — 2 POS shops with unlimited devices, kitchen tickets, stock, purchasing, accounting, payroll for 10`,
@@ -3522,10 +3442,7 @@ export const vendorCompares: VendorCompare[] = [
       row(
         "ใบเสนอราคา สต็อก บัญชี",
         "Quotes, stock, accounting",
-        bi(
-          "ไม่มีสต็อกและบัญชีไทยในตัว",
-          "No built-in stock or Thai accounting",
-        ),
+        bi("ไม่มีสต็อกและบัญชีไทยในตัว", "No built-in stock or Thai accounting"),
         bi(
           "ใบเสนอราคาถึงใบกำกับภาษี สต็อก ผลิต ในระบบเดียว",
           "Quotation to tax invoice, stock and production in one system",
@@ -3542,10 +3459,7 @@ export const vendorCompares: VendorCompare[] = [
       {
         name: same("Free"),
         price: same("US$0"),
-        note: bi(
-          "สูงสุด 2 ผู้ใช้ 1,000 รายชื่อ",
-          "Up to 2 users, 1,000 contacts",
-        ),
+        note: bi("สูงสุด 2 ผู้ใช้ 1,000 รายชื่อ", "Up to 2 users, 1,000 contacts"),
       },
       {
         name: same("Sales Hub Starter"),
@@ -3664,10 +3578,7 @@ export const vendorCompares: VendorCompare[] = [
       row(
         "ประเภท",
         "What it is",
-        bi(
-          "CRM แบบไปป์ไลน์สำหรับธุรกิจเล็ก",
-          "Pipeline CRM for small businesses",
-        ),
+        bi("CRM แบบไปป์ไลน์สำหรับธุรกิจเล็ก", "Pipeline CRM for small businesses"),
         TONBAB_TYPE,
       ),
       row(

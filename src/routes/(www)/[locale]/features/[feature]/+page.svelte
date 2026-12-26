@@ -7,7 +7,7 @@
 	import FeatureVisual from '$lib/components/www/FeatureVisual.svelte';
 	import Breadcrumbs from '$lib/components/www/Breadcrumbs.svelte';
 	import CtaBand from '$lib/components/www/CtaBand.svelte';
-	import { ArrowRight, Check, Info } from 'lucide-svelte';
+	import { ArrowRight, Check, Info } from '@lucide/svelte';
 	import LaptopFrame from '$lib/components/www/LaptopFrame.svelte';
 	import { FEATURE_SHOTS } from '$lib/marketing/screenshots';
 

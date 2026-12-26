@@ -2,7 +2,7 @@
 	import * as m from '$lib/paraglide/messages';
 	import { toLocale } from '$lib/i18n';
 	import { industries } from '$lib/marketing/industries-data';
-	import { Factory, Globe2, ShoppingBag, Sparkles, UtensilsCrossed, Laptop } from 'lucide-svelte';
+	import { Factory, Globe2, ShoppingBag, Sparkles, UtensilsCrossed, Laptop } from '@lucide/svelte';
 	let { data } = $props();
 	const locale = $derived.by(() => toLocale(data.locale));
 	const t = $derived.by(() => (b: { en: string; th: string }) => (locale === 'th' ? b.th : b.en));

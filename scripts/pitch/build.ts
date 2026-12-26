@@ -57,11 +57,11 @@ const ICONS: Record<string, string> = {
 function lucideSvg(name: string): string {
   const file = join(
     ROOT,
-    "node_modules/lucide-svelte/dist/icons",
+    "node_modules/@lucide/svelte/dist/icons",
     `${ICONS[name] ?? "circle"}.svelte`,
   );
   const node = JSON.parse(
-    readFileSync(file, "utf8").match(/const iconNode = (\[.*\]);/)![1],
+    readFileSync(file, "utf8").match(/"node": (\[.*\]) \};/)![1],
   ) as [string, Record<string, string>][];
   const inner = node
     .map(

@@ -17,7 +17,7 @@
 	} from '$lib/marketing/connect-claude-data';
 	import {
 		ArrowRight, Check, ExternalLink, UserCheck, Building2, FilePen, Unplug, Wrench, Users, BookOpen, ShieldCheck
-	} from 'lucide-svelte';
+	} from '@lucide/svelte';
 
 	let { data } = $props();
 	const locale = $derived.by(() => toLocale(data.locale));
