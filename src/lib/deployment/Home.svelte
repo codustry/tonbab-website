@@ -7,14 +7,8 @@
 	import type { HomePageProps } from '$lib/components/www/chrome';
 	import * as m from '$lib/paraglide/messages';
 	import { localePath, toLocale } from '$lib/i18n';
-	import {
-		Briefcase, ShoppingCart, PackageCheck, Boxes, Factory, Truck, ReceiptText, Users, CalendarDays, Clock,
-		CalendarRange, UserPlus, UserCircle, Store, ShoppingBag, MessageCircle, CreditCard, Kanban, Building2,
-		CalendarClock, Landmark, RefreshCw, BarChart3, Wrench, UserCheck, ShieldCheck, LayoutDashboard, Inbox,
-		MonitorSmartphone, KeyRound, FileSpreadsheet, Languages, QrCode, Scale, Smartphone, Package, Check,
-		ArrowRight, Play, Pause, Handshake, Layers, BookOpen, Table2, BadgeCheck, FileText, Percent, BookOpenCheck,
-		Bot, Calculator, MapPin
-	} from 'lucide-svelte';
+	import LIcon from '$lib/components/www/LIcon.svelte';
+	import { HOME_SPRITE } from '$lib/components/www/home-sprite.generated';
 	import { countUp } from '$lib/marketing/animate';
 	import LaptopFrame from '$lib/components/www/LaptopFrame.svelte';
 	import BrowserFrame from '$lib/components/www/BrowserFrame.svelte';
@@ -25,28 +19,24 @@
 		type SuiteKey
 	} from '$lib/marketing/suite-data';
 	import type { Bi } from '$lib/marketing/compare-data';
-	import { features } from '$lib/marketing/features-data';
+	import { featureTags, featureHomeCards } from '$lib/marketing/features-index.generated';
 	import LogoWall from '$lib/components/www/LogoWall.svelte';
 	import FeatureVisual from '$lib/components/www/FeatureVisual.svelte';
-	import { assistants, builtInLive } from '$lib/marketing/ai-data';
+	import { assistantKeys, builtInLiveCards } from '$lib/marketing/ai-index.generated';
 	import AssistantMark from '$lib/components/www/AssistantMark.svelte';
 	import BrochureButton from '$lib/components/www/BrochureButton.svelte';
-	import { industries as industryList } from '$lib/marketing/industry-pages-data';
+	import { industryCards as industryList } from '$lib/marketing/industry-index.generated';
 
 	let { data }: HomePageProps = $props();
 	const locale = $derived.by(() => toLocale(data.locale));
 	const t = $derived.by(() => (b: Bi) => (locale === 'th' ? b.th : b.en));
 
-	const ICONS: Record<string, typeof Factory> = {
-		Briefcase, ShoppingCart, PackageCheck, Boxes, Factory, Truck, ReceiptText, Users, CalendarDays, Clock,
-		CalendarRange, UserPlus, UserCircle, Store, ShoppingBag, MessageCircle, CreditCard, Kanban, Building2,
-		CalendarClock, Landmark, RefreshCw, BarChart3, Wrench, UserCheck, ShieldCheck, LayoutDashboard, Inbox,
-		MonitorSmartphone, KeyRound, FileSpreadsheet, Languages, QrCode, Scale, Smartphone, Package, BookOpen, Table2,
-		BadgeCheck, FileText, Percent, BookOpenCheck, Bot, MapPin
+	const ICONS: Record<string, string> = {
+		Briefcase: 'Briefcase', ShoppingCart: 'ShoppingCart', PackageCheck: 'PackageCheck', Boxes: 'Boxes', Factory: 'Factory', Truck: 'Truck', ReceiptText: 'ReceiptText', Users: 'Users', CalendarDays: 'CalendarDays', Clock: 'Clock', CalendarRange: 'CalendarRange', UserPlus: 'UserPlus', UserCircle: 'UserCircle', Store: 'Store', ShoppingBag: 'ShoppingBag', MessageCircle: 'MessageCircle', CreditCard: 'CreditCard', Kanban: 'Kanban', Building2: 'Building2', CalendarClock: 'CalendarClock', Landmark: 'Landmark', RefreshCw: 'RefreshCw', BarChart3: 'BarChart3', Wrench: 'Wrench', UserCheck: 'UserCheck', ShieldCheck: 'ShieldCheck', LayoutDashboard: 'LayoutDashboard', Inbox: 'Inbox', MonitorSmartphone: 'MonitorSmartphone', KeyRound: 'KeyRound', FileSpreadsheet: 'FileSpreadsheet', Languages: 'Languages', QrCode: 'QrCode', Scale: 'Scale', Smartphone: 'Smartphone', Package: 'Package', BookOpen: 'BookOpen', Table2: 'Table2', BadgeCheck: 'BadgeCheck', FileText: 'FileText', Percent: 'Percent', BookOpenCheck: 'BookOpenCheck', Bot: 'Bot', MapPin: 'MapPin'
 	};
-	const MODULE_ICON: Record<SuiteKey, typeof Factory> = {
-		operation: Factory, people: Users, commerce: Store, crm: Handshake, service: Wrench, docs: BookOpen,
-		accounting: Calculator, platform: Layers
+	const MODULE_ICON: Record<SuiteKey, string> = {
+		operation: 'Factory', people: 'Users', commerce: 'Store', crm: 'Handshake', service: 'Wrench', docs: 'BookOpen',
+		accounting: 'Calculator', platform: 'Layers'
 	};
 	const MODULE_LABEL: Record<SuiteKey, Bi> = {
 		operation: { en: 'Operation', th: 'Operation' },
@@ -183,8 +173,8 @@
 	// "New in Tonbab" band — the four areas that shipped in December 2026.
 	// Every card links to a /features page whose status table says what is
 	// live and what is still coming.
-	const NEW_KEYS = ['crm-lead-campaigns', 'omnichannel-chat', 'members-loyalty', 'sales-channels'];
-	const newFeatures = NEW_KEYS.flatMap((k) => features.filter((f) => f.key === k));
+	// (the four keys live in scripts/perf/gen-marketing-index.ts)
+	const newFeatures = featureHomeCards;
 
 	const trust = [m.mkt_trust_bilingual, m.mkt_trust_pwa, m.mkt_trust_promptpay];
 	const faqs = [
@@ -199,6 +189,8 @@
 	<!-- LCP: the first hero screen. Preloaded so it paints with the headline. -->
 	<link rel="preload" as="image" type="image/avif" imagesrcset="/screens/dashboard-960.avif 960w, /screens/dashboard-1600.avif 1600w" imagesizes="(min-width: 1024px) 640px, 80vw" fetchpriority="high" />
 </svelte:head>
+
+{@html HOME_SPRITE}
 
 <!-- ───────────────────────── Hero ─────────────────────────
      One line of promise, one line of proof, one amber button — and the real
@@ -226,13 +218,13 @@
 				})}
 			</p>
 			<div class="mt-8 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
-				<a href="https://app.tonbab.com/signup" class="btn-amber px-7 py-3.5 text-base">{m.mkt_start_free()}<ArrowRight class="h-4 w-4" aria-hidden="true" /></a>
-				<a href="#tour" class="btn-soft px-6 py-3.5 text-base"><Play class="h-4 w-4" aria-hidden="true" />{t({ en: 'See the real screens', th: 'ดูหน้าจอจริง' })}</a>
+				<a href="https://app.tonbab.com/signup" class="btn-amber px-7 py-3.5 text-base">{m.mkt_start_free()}<LIcon name="ArrowRight" class="h-4 w-4" aria-hidden="true" /></a>
+				<a href="#tour" class="btn-soft px-6 py-3.5 text-base"><LIcon name="Play" class="h-4 w-4" aria-hidden="true" />{t({ en: 'See the real screens', th: 'ดูหน้าจอจริง' })}</a>
 			</div>
 			<div class="mt-4 flex justify-center lg:justify-start"><BrochureButton slug="main" {locale} /></div>
 			<ul class="mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm text-tnb-ink-soft lg:justify-start">
 				{#each trust as tr (tr)}
-					<li class="inline-flex items-center gap-1.5"><Check class="h-4 w-4 text-emerald-600" aria-hidden="true" />{tr()}</li>
+					<li class="inline-flex items-center gap-1.5"><LIcon name="Check" class="h-4 w-4 text-emerald-600" aria-hidden="true" />{tr()}</li>
 				{/each}
 			</ul>
 		</div>
@@ -277,7 +269,7 @@
 				{@const th = SUITE_THEME[sm.key]}
 				<li class="w-[42%] shrink-0 snap-start sm:w-[28%] lg:w-auto">
 					<a href={localePath(locale, `/modules/${sm.key}`)} class="group flex h-full flex-col items-center gap-2 rounded-2xl p-4 text-center ring-1 ring-tnb-hair transition hover:-translate-y-0.5 hover:bg-tnb-mist hover:shadow-md">
-						<span class="flex h-12 w-12 items-center justify-center rounded-2xl {th.chip} transition group-hover:scale-110"><Icon class="h-6 w-6" aria-hidden="true" /></span>
+						<span class="flex h-12 w-12 items-center justify-center rounded-2xl {th.chip} transition group-hover:scale-110"><LIcon name={Icon} class="h-6 w-6" aria-hidden="true" /></span>
 						<span class="font-semibold text-tnb-ink">{t(sm.name)}</span>
 						<span class="text-[13px] leading-snug text-tnb-ink-soft">{t(sm.short)}</span>
 					</a>
@@ -305,7 +297,7 @@
 					onclick={() => (tour = i)}
 					class="inline-flex shrink-0 items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold transition {tour === i ? 'bg-white text-tnb-ink shadow-md ring-1 ring-tnb-line' : 'text-tnb-ink-soft hover:bg-white/70 hover:text-tnb-ink'}"
 				>
-					<span class="flex h-6 w-6 items-center justify-center rounded-full {th.chip}"><Icon class="h-3.5 w-3.5" aria-hidden="true" /></span>{t(stop.tab)}
+					<span class="flex h-6 w-6 items-center justify-center rounded-full {th.chip}"><LIcon name={Icon} class="h-3.5 w-3.5" aria-hidden="true" /></span>{t(stop.tab)}
 				</button>
 			{/each}
 		</div>
@@ -323,10 +315,10 @@
 					<h3 class="mt-2 text-2xl font-bold tracking-tight text-tnb-ink">{t(activeStop.title)}</h3>
 					<ul class="mt-5 space-y-3">
 						{#each activeStop.points as p (p.en)}
-							<li class="flex gap-2.5 text-[15px] leading-snug text-tnb-ink"><span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-50 text-emerald-600"><Check class="h-3.5 w-3.5" aria-hidden="true" /></span>{t(p)}</li>
+							<li class="flex gap-2.5 text-[15px] leading-snug text-tnb-ink"><span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-50 text-emerald-600"><LIcon name="Check" class="h-3.5 w-3.5" aria-hidden="true" /></span>{t(p)}</li>
 						{/each}
 					</ul>
-					<a href={localePath(locale, activeStop.href)} class="mt-6 inline-flex items-center gap-1 text-sm font-semibold text-tnb-blue hover:underline">{t({ en: 'Learn more', th: 'ดูรายละเอียด' })}<ArrowRight class="h-4 w-4" aria-hidden="true" /></a>
+					<a href={localePath(locale, activeStop.href)} class="mt-6 inline-flex items-center gap-1 text-sm font-semibold text-tnb-blue hover:underline">{t({ en: 'Learn more', th: 'ดูรายละเอียด' })}<LIcon name="ArrowRight" class="h-4 w-4" aria-hidden="true" /></a>
 				</div>
 			{/key}
 		</div>
@@ -376,7 +368,7 @@
 					<p class="mt-4 flex items-center gap-2 text-[11px] font-semibold tracking-wider uppercase {th.text}"><span class="h-2 w-2 rounded-full {th.solid}"></span>{t(f.eyebrow)}</p>
 					<h3 class="mt-1.5 text-lg font-semibold text-tnb-ink group-hover:text-tnb-blue">{t(f.h1)}</h3>
 					<p class="mt-1.5 text-[15px] leading-relaxed text-tnb-ink-soft">{t(f.lede)}</p>
-					<span class="mt-3 inline-flex items-center gap-1 text-sm font-medium text-tnb-blue">{t({ en: 'See what is live', th: 'ดูสิ่งที่ใช้ได้แล้ว' })}<ArrowRight class="h-4 w-4" aria-hidden="true" /></span>
+					<span class="mt-3 inline-flex items-center gap-1 text-sm font-medium text-tnb-blue">{t({ en: 'See what is live', th: 'ดูสิ่งที่ใช้ได้แล้ว' })}<LIcon name="ArrowRight" class="h-4 w-4" aria-hidden="true" /></span>
 				</a>
 			{/each}
 		</div>
@@ -404,7 +396,7 @@
 		</div>
 
 		<div class="mt-10 grid gap-5 lg:grid-cols-[1fr_1fr_20rem]">
-			{#each builtInLive as f (f.key)}
+			{#each builtInLiveCards as f (f.key)}
 				<a href={localePath(locale, f.href ?? '/ai')} class="group flex min-w-0 flex-col rounded-2xl bg-white p-5 transition hover:-translate-y-0.5 hover:shadow-[0_14px_34px_-14px_rgba(0,0,0,0.5)]">
 					<FeatureVisual visual={f.key === 'receipt' ? 'receipt' : 'aicount'} {locale} />
 					<h3 class="mt-4 font-semibold text-tnb-ink group-hover:text-tnb-blue">{t(f.title)}<span class="ml-1.5 inline-flex items-center rounded-full border border-violet-300 bg-violet-50 px-1.5 py-px align-middle text-[10.5px] font-semibold text-violet-700">✦ AI · {t(f.credits)}</span></h3>
@@ -418,7 +410,7 @@
 				<h3 class="mt-2 font-semibold text-white">{t({ en: 'Ask Tonbab from the AI you already use', th: 'ถาม Tonbab จาก AI ที่คุณใช้อยู่' })}</h3>
 				<p class="mt-3 text-[11.5px] text-white/60">{t({ en: 'Works with', th: 'ใช้ได้กับ' })}</p>
 				<ul class="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[13px] font-medium text-white">
-					{#each assistants as a (a.key)}<li><AssistantMark key={a.key} tone="dark" size="sm" /></li>{/each}
+					{#each assistantKeys as key (key)}<li><AssistantMark {key} tone="dark" size="sm" /></li>{/each}
 				</ul>
 				<div class="mt-4 space-y-2 text-[13.5px]" aria-hidden="true">
 					<p class="ml-auto w-fit max-w-[90%] rounded-2xl rounded-br-sm bg-tnb-blue px-3 py-1.5 text-white">{t({ en: 'Which POs are still waiting for delivery?', th: 'PO ไหนค้างรับของบ้าง' })}</p>
@@ -435,7 +427,7 @@
 		</div>
 
 		<div class="mt-10 flex flex-wrap items-center gap-3">
-			<a href={localePath(locale, '/ai')} class="btn-primary px-6 py-3 text-base">{t({ en: 'Explore Tonbab AI', th: 'ดู AI ของ Tonbab ทั้งหมด' })}<ArrowRight class="h-4 w-4" aria-hidden="true" /></a>
+			<a href={localePath(locale, '/ai')} class="btn-primary px-6 py-3 text-base">{t({ en: 'Explore Tonbab AI', th: 'ดู AI ของ Tonbab ทั้งหมด' })}<LIcon name="ArrowRight" class="h-4 w-4" aria-hidden="true" /></a>
 			<a href={localePath(locale, '/ai') + '#credits'} class="inline-flex items-center rounded-lg px-5 py-3 text-base font-semibold text-white ring-1 ring-white/25 transition hover:bg-white/10">{t({ en: 'AI credits per plan', th: 'เครดิต AI ตามแพ็กเกจ' })}</a>
 		</div>
 	</div>
@@ -455,7 +447,7 @@
 				{@const ModIcon = MODULE_ICON[g.key]}
 				<div class="rounded-2xl bg-white p-4 ring-1 ring-tnb-hair sm:p-5">
 					<h3 class="flex items-center gap-2">
-						<span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg {th.chip}"><ModIcon class="h-4 w-4" aria-hidden="true" /></span>
+						<span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg {th.chip}"><LIcon name={ModIcon} class="h-4 w-4" aria-hidden="true" /></span>
 						{#if g.key === 'platform'}
 							<span class="min-w-0 font-semibold text-tnb-ink">{t(MODULE_LABEL[g.key])}</span>
 						{:else}
@@ -465,10 +457,10 @@
 					</h3>
 					<ul class="mt-3 space-y-0.5 border-t border-tnb-hair pt-3">
 						{#each g.apps as app (app.name.en)}
-							{@const Icon = ICONS[app.icon] ?? Layers}
+							{@const Icon = ICONS[app.icon] ?? 'Layers'}
 							<li>
 								<a href={appHref(app)} title={t(app.body)} class="group -mx-2 flex items-start gap-2 rounded-md px-2 py-1 text-[14px] leading-snug text-tnb-ink-soft transition hover:bg-tnb-mist hover:text-tnb-ink">
-									<Icon class="mt-0.5 h-4 w-4 shrink-0 {th.text} opacity-80 group-hover:opacity-100" aria-hidden="true" />
+									<LIcon name={Icon} class="mt-0.5 h-4 w-4 shrink-0 {th.text} opacity-80 group-hover:opacity-100" aria-hidden="true" />
 									<span class="min-w-0">{t(app.name)}</span>
 								</a>
 							</li>
@@ -477,7 +469,7 @@
 				</div>
 			{/each}
 		</div>
-		<p class="mt-8 text-center"><a href={localePath(locale, '/modules')} class="btn-soft">{t({ en: `Explore all ${suiteApps.length} apps`, th: `ดูทั้ง ${suiteApps.length} แอป` })}<ArrowRight class="h-4 w-4" aria-hidden="true" /></a></p>
+		<p class="mt-8 text-center"><a href={localePath(locale, '/modules')} class="btn-soft">{t({ en: `Explore all ${suiteApps.length} apps`, th: `ดูทั้ง ${suiteApps.length} แอป` })}<LIcon name="ArrowRight" class="h-4 w-4" aria-hidden="true" /></a></p>
 	</div>
 </section>
 
@@ -523,10 +515,10 @@
 				{/key}
 				<div class="flex items-center gap-2 md:flex-col md:justify-center">
 					<button type="button" onclick={() => (playing = !playing)} class="inline-flex items-center gap-1.5 rounded-lg border border-tnb-line px-3 py-2 text-sm font-medium text-tnb-ink hover:bg-tnb-wash" aria-pressed={playing}>
-						{#if playing}<Pause class="h-4 w-4" aria-hidden="true" />{t({ en: 'Pause', th: 'หยุด' })}{:else}<Play class="h-4 w-4" aria-hidden="true" />{t({ en: 'Play', th: 'เล่น' })}{/if}
+						{#if playing}<LIcon name="Pause" class="h-4 w-4" aria-hidden="true" />{t({ en: 'Pause', th: 'หยุด' })}{:else}<LIcon name="Play" class="h-4 w-4" aria-hidden="true" />{t({ en: 'Play', th: 'เล่น' })}{/if}
 					</button>
 					<button type="button" onclick={() => { step = (step + 1) % loopSteps.length; playing = false; }} class="inline-flex items-center gap-1.5 rounded-lg bg-tnb-ink px-3 py-2 text-sm font-medium text-white hover:bg-tnb-ink/90">
-						{t({ en: 'Next', th: 'ถัดไป' })}<ArrowRight class="h-4 w-4" aria-hidden="true" />
+						{t({ en: 'Next', th: 'ถัดไป' })}<LIcon name="ArrowRight" class="h-4 w-4" aria-hidden="true" />
 					</button>
 				</div>
 			</div>
@@ -541,9 +533,9 @@
 		<h2 class="mt-3 text-center text-3xl font-bold tracking-tight text-balance text-white sm:text-4xl">{t({ en: 'Built for how Thai businesses actually work', th: 'ออกแบบตามวิธีทำงานจริงของธุรกิจไทย' })}</h2>
 		<div class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
 			{#each thaiPoints as p (p.icon)}
-				{@const Icon = ICONS[p.icon] ?? Layers}
+				{@const Icon = ICONS[p.icon] ?? 'Layers'}
 				<div class="rounded-2xl bg-white/[0.06] p-6 ring-1 ring-white/10 transition hover:bg-white/[0.09]">
-					<span class="flex h-10 w-10 items-center justify-center rounded-xl bg-tnb-amber/15 text-tnb-amber"><Icon class="h-5 w-5" aria-hidden="true" /></span>
+					<span class="flex h-10 w-10 items-center justify-center rounded-xl bg-tnb-amber/15 text-tnb-amber"><LIcon name={Icon} class="h-5 w-5" aria-hidden="true" /></span>
 					<h3 class="mt-4 font-semibold text-white">{t(p.title)}</h3>
 					<p class="mt-1.5 text-[15px] leading-relaxed text-white/65">{t(p.body)}</p>
 				</div>
@@ -558,7 +550,7 @@
 		<h2 class="section-title">{t({ en: 'What other systems leave out', th: 'สิ่งที่ระบบทั่วไปไม่มี' })}</h2>
 		<p class="section-lede">{t({ en: 'Each one has its own page with the real status — live, in development or coming soon.', th: 'แต่ละเรื่องมีหน้าอธิบายพร้อมสถานะตามจริง — ใช้งานได้ กำลังพัฒนา หรือเร็ว ๆ นี้' })}</p>
 		<ul class="mt-12 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-			{#each features as f (f.key)}
+			{#each featureTags as f (f.key)}
 				{@const th = SUITE_THEME[f.module]}
 				<li>
 					<a href={localePath(locale, `/features/${f.key}`)} class="group flex h-full flex-col rounded-xl border border-tnb-line/60 bg-white p-4 transition hover:-translate-y-0.5 hover:shadow-md sm:p-5">
@@ -568,7 +560,7 @@
 				</li>
 			{/each}
 		</ul>
-		<p class="mt-8 text-center"><a href={localePath(locale, '/features')} class="btn-soft">{t({ en: 'All features', th: 'ดูฟีเจอร์ทั้งหมด' })}<ArrowRight class="h-4 w-4" aria-hidden="true" /></a></p>
+		<p class="mt-8 text-center"><a href={localePath(locale, '/features')} class="btn-soft">{t({ en: 'All features', th: 'ดูฟีเจอร์ทั้งหมด' })}<LIcon name="ArrowRight" class="h-4 w-4" aria-hidden="true" /></a></p>
 	</div>
 </section>
 
@@ -582,9 +574,9 @@
 			<p class="mt-4"><a href={localePath(locale, '/features/kiosk')} class="font-medium text-tnb-blue hover:underline">{t({ en: 'How the kiosk apps work', th: 'ดูการทำงานของแอปคีออสก์' })} →</a></p>
 			<div class="mt-8 space-y-3">
 				{#each kiosks as k (k.icon)}
-					{@const Icon = ICONS[k.icon] ?? Layers}
+					{@const Icon = ICONS[k.icon] ?? 'Layers'}
 					<div class="flex gap-4 rounded-xl border border-tnb-line p-4">
-						<span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-tnb-wash text-tnb-blue"><Icon class="h-5 w-5" aria-hidden="true" /></span>
+						<span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-tnb-wash text-tnb-blue"><LIcon name={Icon} class="h-5 w-5" aria-hidden="true" /></span>
 						<div>
 							<h3 class="font-semibold text-tnb-ink">{t(k.name)}</h3>
 							<p class="mt-0.5 text-[15px] leading-relaxed text-tnb-ink-soft">{t(k.body)}</p>
@@ -647,12 +639,12 @@
 		<ul class="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
 			{#each industryList as ind (ind.slug)}
 				<li class="min-w-0"><a href={localePath(locale, `/industries/${ind.slug}`)} class="flex h-full flex-col overflow-hidden rounded-xl bg-white ring-1 ring-tnb-line transition hover:shadow-[0_10px_26px_-16px_rgba(23,22,28,0.3)]">
-					<img src={ind.photos[0].src} alt="" width="1600" height="900" class="aspect-[16/10] w-full object-cover" loading="lazy" decoding="async" />
+					<img src={ind.photo} alt="" width="1600" height="900" class="aspect-[16/10] w-full object-cover" loading="lazy" decoding="async" />
 					<span class="p-3.5"><span class="block font-semibold text-tnb-ink">{t(ind.name)}</span><span class="mt-0.5 block text-[13px] leading-snug text-tnb-ink-soft">{t(ind.line)}</span></span>
 				</a></li>
 			{/each}
 		</ul>
-		<p class="mt-6 text-center"><a href={localePath(locale, '/industries')} class="btn-soft">{m.mkt_nav_all_industries()}<ArrowRight class="h-4 w-4" aria-hidden="true" /></a></p>
+		<p class="mt-6 text-center"><a href={localePath(locale, '/industries')} class="btn-soft">{m.mkt_nav_all_industries()}<LIcon name="ArrowRight" class="h-4 w-4" aria-hidden="true" /></a></p>
 	</div>
 </section>
 
@@ -663,7 +655,7 @@
 		<h2 class="text-3xl font-bold tracking-tight text-white sm:text-4xl">{m.mkt_cta_title()}</h2>
 		<p class="mx-auto mt-4 max-w-xl leading-relaxed text-white/70">{m.mkt_cta_subtitle()}</p>
 		<div class="mt-9 flex flex-wrap items-center justify-center gap-4">
-			<a href="https://app.tonbab.com/signup" class="btn-amber px-7 py-3.5 text-base">{m.mkt_start_free()}<ArrowRight class="h-4 w-4" aria-hidden="true" /></a>
+			<a href="https://app.tonbab.com/signup" class="btn-amber px-7 py-3.5 text-base">{m.mkt_start_free()}<LIcon name="ArrowRight" class="h-4 w-4" aria-hidden="true" /></a>
 			<a href={localePath(locale, '/docs')} class="inline-flex items-center rounded-lg px-6 py-3 text-base font-semibold text-white ring-1 ring-white/25 transition hover:bg-white/10">{m.mkt_cta_secondary()}</a>
 			<BrochureButton slug="main" {locale} tone="dark" />
 		</div>

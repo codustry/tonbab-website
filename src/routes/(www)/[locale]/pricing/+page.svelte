@@ -19,7 +19,8 @@
 	import * as m from '$lib/paraglide/messages';
 	import { baht } from '$lib/marketing/website-services-data';
 	import { localePath, toLocale } from '$lib/i18n';
-	import { Check, Minus, Plus, Building2, Sparkles, Mail, ArrowRight, LayoutGrid, Boxes, ShoppingBag, Handshake, Users, Wrench, FileText, Calculator, Plug, ShieldCheck } from 'lucide-svelte';
+	import LIcon from '$lib/components/www/LIcon.svelte';
+	import { PRICING_SPRITE } from '$lib/components/www/home-sprite.generated';
 
 	let { data } = $props();
 	const locale = $derived.by(() => toLocale(data.locale));
@@ -27,7 +28,7 @@
 	/** One value per plan, cheapest first: Starter, Standard, Business, Enterprise. */
 	type Row = { label: () => string; v: [Cell, Cell, Cell, Cell] };
 	type Tone = 'slate' | 'blue' | 'orange' | 'fuchsia' | 'violet' | 'teal' | 'sky' | 'indigo' | 'cyan' | 'emerald';
-	type Group = { key: string; title: () => string; tone: Tone; icon: typeof Check; rows: Row[]; note?: () => string; link?: { href: string; label: () => string } };
+	type Group = { key: string; title: () => string; tone: Tone; icon: string; rows: Row[]; note?: () => string; link?: { href: string; label: () => string } };
 
 	const thb = (n: number) => '฿' + n.toLocaleString('en-US');
 	const mailto = (subject: string) => `mailto:sales@codustry.com?subject=${encodeURIComponent(subject)}`;
@@ -51,7 +52,7 @@
 
 	const groups: Group[] = [
 		{
-			key: 'core', title: m.pr_g_core, tone: 'slate', icon: LayoutGrid,
+			key: 'core', title: m.pr_g_core, tone: 'slate', icon: 'LayoutGrid',
 			rows: [
 				{ label: m.pr_r_members, v: [U(), U(), U(), U()] },
 				{ label: m.pr_r_storage, v: ['15 GB', '50 GB', '100 GB', '500 GB'] },
@@ -65,7 +66,7 @@
 			link: { href: '/features/ai-count', label: m.pr_ai_link }
 		},
 		{
-			key: 'operation', title: m.pr_g_operation, tone: 'blue', icon: Boxes,
+			key: 'operation', title: m.pr_g_operation, tone: 'blue', icon: 'Boxes',
 			rows: [
 				{ label: m.pr_r_products, v: ['1,000', '5,000', U(), U()] },
 				{ label: m.pr_r_warehouses, v: ['10', '25', '100', U()] },
@@ -78,7 +79,7 @@
 			]
 		},
 		{
-			key: 'commerce', title: m.pr_g_commerce, tone: 'orange', icon: ShoppingBag,
+			key: 'commerce', title: m.pr_g_commerce, tone: 'orange', icon: 'ShoppingBag',
 			rows: [
 				{ label: m.pr_r_brands, v: ['1', '2', '5', U()] },
 				{ label: m.pr_r_shops, v: ['2', '5', '15', U()] },
@@ -92,7 +93,7 @@
 			]
 		},
 		{
-			key: 'crm', title: m.pr_g_crm, tone: 'fuchsia', icon: Handshake,
+			key: 'crm', title: m.pr_g_crm, tone: 'fuchsia', icon: 'Handshake',
 			rows: [
 				{ label: m.pr_r_customers, v: ['1,000', '5,000', U(), U()] },
 				{ label: m.pr_r_deals, v: ['200', '1,000', U(), U()] },
@@ -101,7 +102,7 @@
 			]
 		},
 		{
-			key: 'people', title: m.pr_g_people, tone: 'violet', icon: Users,
+			key: 'people', title: m.pr_g_people, tone: 'violet', icon: 'Users',
 			rows: [
 				{ label: m.pr_r_employees, v: ['10', '50', '200', U()] },
 				{ label: m.pr_r_payroll, v: from(0) },
@@ -110,14 +111,14 @@
 			]
 		},
 		{
-			key: 'service', title: m.pr_g_service, tone: 'teal', icon: Wrench,
+			key: 'service', title: m.pr_g_service, tone: 'teal', icon: 'Wrench',
 			rows: [
 				{ label: m.pr_r_jobs, v: ['50', '200', U(), U()] },
 				{ label: m.pr_r_quotes, v: from(0) }
 			]
 		},
 		{
-			key: 'docs', title: m.pr_g_docs, tone: 'sky', icon: FileText,
+			key: 'docs', title: m.pr_g_docs, tone: 'sky', icon: 'FileText',
 			rows: [
 				{ label: m.pr_r_pages, v: ['500', '2,000', U(), U()] },
 				{ label: m.pr_r_share, v: from(0) },
@@ -126,7 +127,7 @@
 		},
 		{
 			// plans.ts F('accounting', 'free') — owner, 2026-11-18: every feature on every plan.
-			key: 'accounting', title: m.pr_g_accounting, tone: 'indigo', icon: Calculator,
+			key: 'accounting', title: m.pr_g_accounting, tone: 'indigo', icon: 'Calculator',
 			rows: [
 				{ label: m.pr_r_acc_sales, v: from(0) },
 				{ label: m.pr_r_acc_bills, v: from(0) },
@@ -138,7 +139,7 @@
 		},
 		{
 			// Mirrors plans.ts API_LIMITS. Every plan can read and create drafts.
-			key: 'api', title: m.pr_g_api, tone: 'cyan', icon: Plug,
+			key: 'api', title: m.pr_g_api, tone: 'cyan', icon: 'Plug',
 			rows: [
 				{ label: m.pr_r_api_access, v: from(0) },
 				{ label: m.pr_r_api_drafts, v: from(0) },
@@ -151,7 +152,7 @@
 			link: { href: '/developers', label: m.pr_api_link }
 		},
 		{
-			key: 'security', title: m.pr_g_security, tone: 'emerald', icon: ShieldCheck,
+			key: 'security', title: m.pr_g_security, tone: 'emerald', icon: 'ShieldCheck',
 			rows: [
 				{ label: m.pr_r_roles, v: from(0) },
 				{ label: m.pr_r_sso, v: from(0) },
@@ -221,11 +222,13 @@
 	];
 </script>
 
+{@html PRICING_SPRITE}
+
 {#snippet cell(v: Cell, tick: string)}
 	{#if v === true}
-		<Check class="h-4 w-4 {tick}" aria-label="✓" />
+		<LIcon name="Check" class="h-4 w-4 {tick}" aria-label="✓" />
 	{:else if v === false}
-		<Minus class="h-4 w-4 text-tnb-line" aria-label="—" />
+		<LIcon name="Minus" class="h-4 w-4 text-tnb-line" aria-label="—" />
 	{:else}
 		<span class="text-sm text-tnb-ink">{v}</span>
 	{/if}
@@ -234,7 +237,7 @@
 {#snippet planCol(p: Plan)}
 	<div class="flex flex-col">
 		<h2 class="flex flex-wrap items-center gap-2 text-lg font-semibold text-tnb-ink">
-			{#if p.key === 'enterprise'}<Building2 class="h-4 w-4" aria-hidden="true" />{/if}
+			{#if p.key === 'enterprise'}<LIcon name="Building2" class="h-4 w-4" aria-hidden="true" />{/if}
 			{p.name()}
 			{#if p.best}<span class="rounded-full bg-tnb-blue/10 px-2 py-0.5 text-xs font-medium text-tnb-blue">{m.pr_recommended()}</span>{/if}
 		</h2>
@@ -255,7 +258,7 @@
 		<p class="mt-7 text-sm font-semibold text-tnb-ink">{p.lead()}</p>
 		<ul class="mt-3 space-y-2.5">
 			{#each p.bullets as b (b())}
-				<li class="flex gap-2.5 text-[15px] leading-snug text-tnb-ink"><Check class="mt-0.5 h-4 w-4 shrink-0 text-tnb-ink-soft" aria-hidden="true" />{b()}</li>
+				<li class="flex gap-2.5 text-[15px] leading-snug text-tnb-ink"><LIcon name="Check" class="mt-0.5 h-4 w-4 shrink-0 text-tnb-ink-soft" aria-hidden="true" />{b()}</li>
 			{/each}
 		</ul>
 	</div>
@@ -270,7 +273,7 @@
 
 <!-- Plans, after notion.com/pricing: the two entry plans on a plain panel, the three growth plans together on a tinted one -->
 <section class="container mx-auto max-w-7xl px-4">
-	<p class="mb-4 inline-flex items-center gap-2 rounded-full bg-tnb-wash px-4 py-1.5 text-sm font-semibold text-tnb-blue-deep"><Users class="h-4 w-4" aria-hidden="true" />{m.pr_unlimited_users()}</p>
+	<p class="mb-4 inline-flex items-center gap-2 rounded-full bg-tnb-wash px-4 py-1.5 text-sm font-semibold text-tnb-blue-deep"><LIcon name="Users" class="h-4 w-4" aria-hidden="true" />{m.pr_unlimited_users()}</p>
 	<div class="grid gap-4 xl:grid-cols-2">
 		<div class="rounded-2xl border border-tnb-hair bg-tnb-paper p-6 sm:p-8">
 			<p class="text-xl font-semibold leading-snug text-tnb-ink">{m.pr_panel_start()}</p>
@@ -279,7 +282,7 @@
 			</div>
 		</div>
 		<div class="rounded-2xl bg-tnb-wash p-6 sm:p-8">
-			<p class="flex items-center gap-2 text-xl font-semibold leading-snug text-tnb-ink"><Sparkles class="h-5 w-5 text-tnb-amber" aria-hidden="true" />{m.pr_panel_grow()}</p>
+			<p class="flex items-center gap-2 text-xl font-semibold leading-snug text-tnb-ink"><LIcon name="Sparkles" class="h-5 w-5 text-tnb-amber" aria-hidden="true" />{m.pr_panel_grow()}</p>
 			<div class="mt-8 grid gap-10 md:grid-cols-2 md:gap-8">
 				{#each plans.slice(2) as p (p.key)}{@render planCol(p)}{/each}
 			</div>
@@ -323,7 +326,7 @@
 			<p class="font-semibold text-tnb-ink">{m.pr_br_inc_title()}</p>
 			<ul class="mt-4 space-y-2.5">
 				{#each branchIncludes as b (b())}
-					<li class="flex gap-2.5 text-[15px] leading-snug text-tnb-ink"><Check class="mt-0.5 h-4 w-4 shrink-0 text-tnb-ink-soft" aria-hidden="true" />{b()}</li>
+					<li class="flex gap-2.5 text-[15px] leading-snug text-tnb-ink"><LIcon name="Check" class="mt-0.5 h-4 w-4 shrink-0 text-tnb-ink-soft" aria-hidden="true" />{b()}</li>
 				{/each}
 			</ul>
 		</div>
@@ -352,7 +355,7 @@
 	<nav class="mt-6 flex flex-wrap items-center gap-2" aria-label={m.pr_jump()}>
 		<span class="text-sm text-tnb-ink-soft">{m.pr_jump()}</span>
 		{#each groups as g (g.key)}
-			<a href="#cmp-{g.key}" class="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-sm font-medium transition {TONE[g.tone].chip}"><g.icon class="h-3.5 w-3.5" aria-hidden="true" />{g.title()}</a>
+			<a href="#cmp-{g.key}" class="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-sm font-medium transition {TONE[g.tone].chip}"><LIcon name={g.icon} class="h-3.5 w-3.5" aria-hidden="true" />{g.title()}</a>
 		{/each}
 	</nav>
 	<div class="mt-6 overflow-x-auto lg:overflow-visible">
@@ -375,7 +378,7 @@
 					<tr><td colspan="5" class="h-6"></td></tr>
 					<tr>
 						<th colspan="5" class="rounded-lg px-3 py-2.5 {t.band}">
-							<span class="sticky left-3 inline-flex items-center gap-2 text-sm font-semibold"><g.icon class="h-4 w-4" aria-hidden="true" />{g.title()}</span>
+							<span class="sticky left-3 inline-flex items-center gap-2 text-sm font-semibold"><LIcon name={g.icon} class="h-4 w-4" aria-hidden="true" />{g.title()}</span>
 						</th>
 					</tr>
 					{#each g.rows as r (r.label())}
@@ -390,7 +393,7 @@
 						<tr>
 							<td colspan="5" class="pt-3 text-sm leading-relaxed text-tnb-ink-soft">
 								{#if g.note}{g.note()}{/if}
-								{#if g.link}<a href={localePath(locale, g.link.href)} class="ml-1 inline-flex items-center gap-0.5 font-medium text-tnb-blue hover:underline">{g.link.label()}<ArrowRight class="h-3.5 w-3.5" aria-hidden="true" /></a>{/if}
+								{#if g.link}<a href={localePath(locale, g.link.href)} class="ml-1 inline-flex items-center gap-0.5 font-medium text-tnb-blue hover:underline">{g.link.label()}<LIcon name="ArrowRight" class="h-3.5 w-3.5" aria-hidden="true" /></a>{/if}
 							</td>
 						</tr>
 					{/if}
@@ -473,7 +476,7 @@
 					: `Codustry, the company behind Tonbab, builds websites from ${baht(data.websiteOffer.packages.website.price)} and online stores from ${baht(data.websiteOffer.packages.store.price)}, with a free domain and hosting for the first year (then ${baht(data.websiteOffer.hostingPrice)} per year). Separate from your Tonbab plan.`}
 			</p>
 		</div>
-		<div class="lg:text-right"><a href={localePath(locale, '/website-services')} class="btn-primary">{locale === 'th' ? 'ดูรายละเอียดและขอใบเสนอราคา' : 'See details and request a quote'}<ArrowRight class="h-4 w-4" aria-hidden="true" /></a></div>
+		<div class="lg:text-right"><a href={localePath(locale, '/website-services')} class="btn-primary">{locale === 'th' ? 'ดูรายละเอียดและขอใบเสนอราคา' : 'See details and request a quote'}<LIcon name="ArrowRight" class="h-4 w-4" aria-hidden="true" /></a></div>
 	</div>
 </section>
 
@@ -486,7 +489,7 @@
 				<details class="group py-4">
 					<summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-[15px] font-medium text-tnb-ink [&::-webkit-details-marker]:hidden">
 						{q()}
-						<Plus class="h-4 w-4 shrink-0 text-tnb-ink-soft transition group-open:rotate-45" aria-hidden="true" />
+						<LIcon name="Plus" class="h-4 w-4 shrink-0 text-tnb-ink-soft transition group-open:rotate-45" aria-hidden="true" />
 					</summary>
 					<p class="mt-3 max-w-2xl text-[15px] leading-relaxed text-tnb-ink-soft">{a()}</p>
 				</details>
@@ -500,6 +503,6 @@
 	<div class="rounded-2xl bg-tnb-mist px-6 py-12 text-center sm:px-12">
 		<h2 class="text-2xl font-bold tracking-tight text-tnb-ink sm:text-3xl">{m.pr_contact_title()}</h2>
 		<p class="mx-auto mt-3 max-w-xl text-tnb-ink-soft">{m.pr_contact_sub()}</p>
-		<a href="mailto:sales@codustry.com" class="btn-primary mt-7"><Mail class="h-4 w-4" aria-hidden="true" />{m.pr_contact_cta()}</a>
+		<a href="mailto:sales@codustry.com" class="btn-primary mt-7"><LIcon name="Mail" class="h-4 w-4" aria-hidden="true" />{m.pr_contact_cta()}</a>
 	</div>
 </section>

@@ -3,6 +3,7 @@ import { error, fail, redirect } from "@sveltejs/kit";
 import { canManageTaxonomy } from "$lib/server/auth/permissions";
 import { logAudit } from "$lib/server/audit";
 import { slugify } from "$lib/utils";
+import { markContentPathChanged } from "$lib/server/shop/cache-purge";
 import type { PageUpdateInput } from "$lib/server/content/types";
 import type { Actions, PageServerLoad } from "./$types";
 import {
@@ -166,6 +167,7 @@ export const actions: Actions = {
       });
     }
 
+    markContentPathChanged(`/${existing.slug}`);
     if (platform?.env?.DB) {
       await logAudit(
         platform.env.DB,

@@ -12,7 +12,8 @@
 	import { cookieName, cookieMaxAge } from '$lib/paraglide/runtime';
 	import HeaderSearch from '$lib/components/www/HeaderSearch.svelte';
 	import { Menu, X, ChevronDown, ArrowRight, FileDown } from 'lucide-svelte';
-	import { industries as industryList, brochureHref } from '$lib/marketing/industry-pages-data';
+	import { industryCards as industryList } from '$lib/marketing/industry-index.generated';
+	import { brochureHref } from '$lib/marketing/brochure';
 	import { navModules } from './nav-modules';
 	import type { SiteHeaderProps } from '$lib/components/www/chrome';
 

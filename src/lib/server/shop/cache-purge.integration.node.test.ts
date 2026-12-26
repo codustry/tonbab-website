@@ -74,6 +74,24 @@ describe("change tracking", () => {
   });
 });
 
+describe("pathsForChanges: CMS content", () => {
+  it("maps a content path to every locale without touching products", async () => {
+    const paths = await pathsForChanges(
+      {} as never,
+      new Set(["path:/blog/hello", "path:/"] as const),
+    );
+    expect(paths).toEqual(
+      expect.arrayContaining([
+        "/en/blog/hello",
+        "/th/blog/hello",
+        "/en",
+        "/th",
+      ]),
+    );
+    expect(paths.some((p) => p.includes("products"))).toBe(false);
+  });
+});
+
 describe("pathsForChanges", () => {
   it("maps a variant change to its product, listings and collections in every locale", async () => {
     const d1 = seed();

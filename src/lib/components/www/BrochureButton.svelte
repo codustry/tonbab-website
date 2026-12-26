@@ -5,7 +5,8 @@
 	 * slug gives that industry's brochure.
 	 */
 	import * as m from '$lib/paraglide/messages';
-	import { brochureHref, type IndustrySlug } from '$lib/marketing/industry-pages-data';
+	import { brochureHref } from '$lib/marketing/brochure';
+	import type { IndustrySlug } from '$lib/marketing/industry-pages-data';
 	import { FileDown } from 'lucide-svelte';
 
 	let {
