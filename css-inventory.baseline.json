@@ -1,7 +1,7 @@
 {
-  "bytes": 221046,
+  "bytes": 221336,
   "fileCount": 11,
-  "classCount": 1988,
+  "classCount": 1990,
   "varCount": 345,
   "classes": [
     "-bottom-24",
@@ -1737,6 +1737,8 @@
     "table",
     "table-fixed",
     "tabular-nums",
+    "tbwc-bubble",
+    "tbwc-teaser",
     "text-2xl",
     "text-3xl",
     "text-4xl",

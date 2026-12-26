@@ -621,3 +621,23 @@
   border-color: var(--color-tnb-hair);
   margin: 2rem 0;
 }
+
+/*
+ * FORK (tonbab.com): keep the Tonbab chat widget (app.tonbab.com/widget.js, no
+ * shadow root, class prefix tbwc-) from covering the cookie banner. CookieBanner
+ * sets data-consent-open and --consent-banner-h on <html> while it is showing.
+ * Unlayered on purpose: the widget injects unlayered CSS, which beats @layer rules.
+ */
+@media (max-width: 1023px) {
+  html[data-consent-open] .tbwc-bubble {
+    bottom: calc(var(--consent-banner-h, 0px) + 16px);
+  }
+  html[data-consent-open] .tbwc-teaser {
+    bottom: calc(var(--consent-banner-h, 0px) + 16px + 70px);
+  }
+}
+@media (max-width: 640px) {
+  html[data-consent-open] .tbwc-teaser {
+    display: none !important;
+  }
+}

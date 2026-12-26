@@ -49,6 +49,26 @@
 	let sheetEl = $state<HTMLElement | null>(null);
 	let openedFromBanner = $state(false);
 
+	// FORK (tonbab.com): tell the page how tall the open banner is, so the
+	// Tonbab chat bubble (third-party widget, fixed bottom-right) can sit above
+	// it instead of covering "Accept all". The matching CSS is at the end of
+	// app.css (`html[data-consent-open] .tbwc-*`).
+	let bannerHeight = $state(0);
+	$effect(() => {
+		const root = document.documentElement;
+		if (prompt && !manageOpen && bannerHeight > 0) {
+			root.style.setProperty('--consent-banner-h', `${bannerHeight}px`);
+			root.setAttribute('data-consent-open', '');
+		} else {
+			root.style.removeProperty('--consent-banner-h');
+			root.removeAttribute('data-consent-open');
+		}
+		return () => {
+			root.style.removeProperty('--consent-banner-h');
+			root.removeAttribute('data-consent-open');
+		};
+	});
+
 	const prompt = $derived(needsPrompt(consent, policyVersion ?? ''));
 	const reprompt = $derived(prompt && !!consent.ts);
 
@@ -145,6 +165,7 @@
 		aria-live="polite"
 		aria-label={m.cookie_banner_title()}
 		data-consent-banner
+		bind:offsetHeight={bannerHeight}
 	>
 		<div
 			class="container mx-auto max-w-7xl px-4 py-3 sm:py-4 flex flex-col gap-2.5 sm:gap-3 lg:flex-row lg:items-center lg:justify-between lg:pr-24"
