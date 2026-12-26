@@ -95,7 +95,8 @@
 		{ href: '/features', label: m.mkt_nav_features },
 		{ href: '/ai', label: m.mkt_nav_ai, ai: true },
 		{ href: '/developers', label: m.mkt_nav_developers },
-		{ href: '/migration', label: m.mkt_nav_migration }
+		{ href: '/migration', label: m.mkt_nav_migration },
+		{ href: '/website-services', label: m.mkt_nav_website_services }
 	];
 	const resourceLinks: { href: string; label: () => string; external?: boolean }[] = [
 		{ href: '/docs', label: m.mkt_nav_docs },
@@ -361,6 +362,7 @@
 					<li><a href={localePath(toLocale(data.locale), '/pricing')} class="inline-block py-1 text-tnb-ink hover:underline">{m.mkt_nav_pricing()}</a></li>
 					<li><a href={localePath(loc, '/customers')} class="inline-block py-1 text-tnb-ink hover:underline">{m.mkt_nav_customers()}</a></li>
 					<li><a href={localePath(loc, '/migration')} class="inline-block py-1 text-tnb-ink hover:underline">{m.mkt_nav_migration()}</a></li>
+					<li><a href={localePath(loc, '/website-services')} class="inline-block py-1 text-tnb-ink hover:underline">{m.mkt_nav_website_services()}</a></li>
 					<li><a href={localePath(toLocale(data.locale), '/privacy')} class="inline-block py-1 text-tnb-ink hover:underline">{m.mkt_footer_privacy()}</a></li>
 					<li><a href={localePath(toLocale(data.locale), '/terms')} class="inline-block py-1 text-tnb-ink hover:underline">{m.mkt_footer_terms()}</a></li>
 					{#each data.nav.footer as item (item.id)}

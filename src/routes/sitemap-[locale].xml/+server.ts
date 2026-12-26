@@ -66,6 +66,7 @@ export const GET: RequestHandler = async ({
     "/compare",
     ...vendorCompares.map((v) => `/compare/${v.slug}`),
     "/migration",
+    "/website-services",
     "/customers",
     "/ai",
     "/connect/claude",

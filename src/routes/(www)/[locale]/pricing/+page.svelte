@@ -17,6 +17,7 @@
 	 * until a plan is chosen); Enterprise emails us.
 	 */
 	import * as m from '$lib/paraglide/messages';
+	import { baht } from '$lib/marketing/website-services-data';
 	import { localePath, toLocale } from '$lib/i18n';
 	import { Check, Minus, Plus, Building2, Sparkles, Mail, ArrowRight, LayoutGrid, Boxes, ShoppingBag, Handshake, Users, Wrench, FileText, Calculator, Plug, ShieldCheck } from 'lucide-svelte';
 
@@ -458,6 +459,21 @@
 				{/each}
 			</tbody>
 		</table>
+	</div>
+</section>
+
+<!-- Website services by Codustry (#2340): prices come from the app's public JSON, never typed here -->
+<section class="container mx-auto max-w-7xl px-4 pt-24">
+	<div class="grid items-center gap-6 rounded-2xl bg-tnb-mist px-6 py-10 sm:px-12 lg:grid-cols-[2fr_1fr]">
+		<div>
+			<h2 class="text-2xl font-bold tracking-tight text-tnb-ink sm:text-3xl">{data.websiteOffer.name[locale]}</h2>
+			<p class="mt-3 max-w-2xl text-tnb-ink-soft">
+				{locale === 'th'
+					? `Codustry ผู้พัฒนา Tonbab รับทำเว็บไซต์เริ่มต้น ${baht(data.websiteOffer.packages.website.price)} และร้านค้าออนไลน์เริ่มต้น ${baht(data.websiteOffer.packages.store.price)} ฟรีโดเมนและโฮสติ้งปีแรก (ปีถัดไป ${baht(data.websiteOffer.hostingPrice)} ต่อปี) แยกจากค่าบริการ Tonbab`
+					: `Codustry, the company behind Tonbab, builds websites from ${baht(data.websiteOffer.packages.website.price)} and online stores from ${baht(data.websiteOffer.packages.store.price)}, with a free domain and hosting for the first year (then ${baht(data.websiteOffer.hostingPrice)} per year). Separate from your Tonbab plan.`}
+			</p>
+		</div>
+		<div class="lg:text-right"><a href={localePath(locale, '/website-services')} class="btn-primary">{locale === 'th' ? 'ดูรายละเอียดและขอใบเสนอราคา' : 'See details and request a quote'}<ArrowRight class="h-4 w-4" aria-hidden="true" /></a></div>
 	</div>
 </section>
 

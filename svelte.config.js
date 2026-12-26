@@ -50,14 +50,24 @@ const config = {
         "default-src": ["self"],
         // app.tonbab.com serves the support chat loader (/widget.js) and the
         // chat frame (/webchat/frame, codustry/tonbab#2280). Nothing else.
-        "script-src": ["self", "https://app.tonbab.com"],
-        "frame-src": ["https://app.tonbab.com"],
+        // /website-services: Cloudflare Turnstile (only rendered when the app
+        // reports a site key) and the quote form posts to the app's public
+        // lead endpoint (codustry/tonbab#2340).
+        "script-src": [
+          "self",
+          "https://app.tonbab.com",
+          "https://challenges.cloudflare.com",
+        ],
+        "frame-src": [
+          "https://app.tonbab.com",
+          "https://challenges.cloudflare.com",
+        ],
         // bits-ui / svelte-sonner emit inline style attributes.
         "style-src": ["self", "unsafe-inline"],
         "img-src": ["self", "data:", "blob:", "https:"],
         "media-src": ["self", "data:", "blob:", "https:"],
         "font-src": ["self", "data:"],
-        "connect-src": ["self"],
+        "connect-src": ["self", "https://app.tonbab.com"],
         "frame-ancestors": ["none"],
         "form-action": ["self"],
         "base-uri": ["self"],
