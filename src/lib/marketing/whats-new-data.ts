@@ -52,8 +52,8 @@ export const releases: Release[] = [
       en: "Late December 2026 update",
     },
     summary: {
-      th: "โมดูลมาตรฐานและการตรวจประเมิน (early access) งานตรวจคุณภาพและใบ NCR ประวัติการฝึกอบรม กล่องแชทโฉมใหม่ เครื่องรูดบัตร Beam Bolt+ และการเชื่อมเว็บไซต์ร้านค้า Khao Pad",
-      en: "Compliance & Audits (early access), quality inspections and NCRs, training records, a redesigned chat inbox, the Beam Bolt+ card terminal and the Khao Pad web store connector.",
+      th: "โมดูลมาตรฐานและการตรวจประเมิน (early access) งานตรวจคุณภาพและใบ NCR ประวัติการฝึกอบรม กล่องแชทโฉมใหม่ เครื่องรูดบัตร Beam Bolt+ (เบต้า) และการเชื่อมเว็บไซต์ร้านค้า Khao Pad",
+      en: "Compliance & Audits (early access), quality inspections and NCRs, training records, a redesigned chat inbox, the Beam Bolt+ card terminal (beta) and the Khao Pad web store connector.",
     },
     items: [
       {
@@ -117,12 +117,12 @@ export const releases: Release[] = [
       {
         module: "commerce",
         title: {
-          th: "POS: เครื่องรูดบัตร Beam Bolt+",
-          en: "POS: Beam Bolt+ card terminal",
+          th: "POS: เครื่องรูดบัตร Beam Bolt+ (เบต้า)",
+          en: "POS: Beam Bolt+ card terminal (Beta)",
         },
         body: {
-          th: "จับคู่ Beam Bolt+ กับเครื่อง POS ยอดเงินส่งไปที่เครื่องรูดเอง ลูกค้าแตะบัตรหรือสแกน PromptPay แล้วบิลปิดเองทันที",
-          en: "Pair a Beam Bolt+ with a register. The amount goes to the terminal, the customer taps a card or scans PromptPay, and the bill closes by itself.",
+          th: "จับคู่ Beam Bolt+ กับเครื่อง POS ยอดเงินส่งไปที่เครื่องรูดเอง ลูกค้าแตะบัตรหรือสแกน PromptPay แล้วบิลปิดเองทันที การรับบัตรผ่านเครื่องยังอยู่ในช่วงนำร่อง",
+          en: "Pair a Beam Bolt+ with a register. The amount goes to the terminal, the customer taps a card or scans PromptPay, and the bill closes by itself. Card payments on the terminal are in a pilot.",
         },
         href: "/features/pos",
       },

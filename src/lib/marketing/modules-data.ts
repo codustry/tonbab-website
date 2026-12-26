@@ -1131,12 +1131,12 @@ export const modulesContent: ModuleContent[] = [
           },
           {
             title: {
-              en: "Beam Bolt+ card terminal",
-              th: "เครื่องรูดบัตร Beam Bolt+",
+              en: "Beam Bolt+ card terminal (Beta)",
+              th: "เครื่องรูดบัตร Beam Bolt+ (เบต้า)",
             },
             body: {
-              en: "Pair a Bolt+ with a register; the amount goes to the terminal and the bill closes itself when the customer pays.",
-              th: "จับคู่ Bolt+ กับเครื่อง POS ยอดเงินส่งไปที่เครื่องรูดเอง และบิลปิดเองเมื่อลูกค้าจ่ายสำเร็จ",
+              en: "Pair a Bolt+ with a register; the amount goes to the terminal and the bill closes itself when the customer pays. Card payments on the terminal are in a pilot.",
+              th: "จับคู่ Bolt+ กับเครื่อง POS ยอดเงินส่งไปที่เครื่องรูดเอง และบิลปิดเองเมื่อลูกค้าจ่ายสำเร็จ การรับบัตรผ่านเครื่องยังอยู่ในช่วงนำร่อง",
             },
             href: "/features/pos",
           },

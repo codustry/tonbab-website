@@ -147,12 +147,12 @@ export const features: FeatureContent[] = [
       },
       {
         title: {
-          th: "เครื่องรูดบัตร Beam Bolt+",
-          en: "Beam Bolt+ card terminal",
+          th: "เครื่องรูดบัตร Beam Bolt+ (เบต้า)",
+          en: "Beam Bolt+ card terminal (Beta)",
         },
         body: {
-          th: "จับคู่เครื่อง Beam Bolt+ กับเครื่อง POS ด้วยรหัส 6 หลัก ยอดเงินเด้งไปที่เครื่องเอง ลูกค้าแตะบัตรหรือสแกน PromptPay แล้วบิลปิดเองทันที ไม่ต้องพิมพ์ยอดซ้ำ",
-          en: "Pair a Beam Bolt+ with a register using a 6-digit code. The amount appears on the terminal, the customer taps a card or scans PromptPay, and the bill closes by itself. No retyping amounts.",
+          th: "จับคู่เครื่อง Beam Bolt+ กับเครื่อง POS ด้วยรหัส 6 หลัก ยอดเงินเด้งไปที่เครื่องเอง ลูกค้าแตะบัตรหรือสแกน PromptPay แล้วบิลปิดเองทันที ไม่ต้องพิมพ์ยอดซ้ำ การรับบัตรผ่านเครื่องยังอยู่ในช่วงนำร่อง",
+          en: "Pair a Beam Bolt+ with a register using a 6-digit code. The amount appears on the terminal, the customer taps a card or scans PromptPay, and the bill closes by itself. No retyping amounts. Card payments on the terminal are in a pilot.",
         },
       },
       {
@@ -249,8 +249,8 @@ export const features: FeatureContent[] = [
           en: "Does it work with a card terminal?",
         },
         a: {
-          th: "ได้ ใช้กับเครื่อง Beam Bolt+ (หรือแอป Beam Bolt บนมือถือ Android) จับคู่กับเครื่อง POS ได้เครื่องละหนึ่งเครื่อง ยอดเงินส่งไปที่เครื่องรูดเอง และบิลปิดอัตโนมัติเมื่อลูกค้าจ่ายสำเร็จ ต้องมีบัญชี Beam ของร้านเอง",
-          en: "Yes, with a Beam Bolt+ (or the Beam Bolt app on an Android phone), one per register. The amount is sent to the terminal and the bill closes automatically once the customer pays. You need your shop's own Beam account.",
+          th: "ได้ ใช้กับเครื่อง Beam Bolt+ (หรือแอป Beam Bolt บนมือถือ Android) จับคู่กับเครื่อง POS ได้เครื่องละหนึ่งเครื่อง ยอดเงินส่งไปที่เครื่องรูดเอง และบิลปิดอัตโนมัติเมื่อลูกค้าจ่ายสำเร็จ ต้องมีบัญชี Beam ของร้านเอง ฟีเจอร์นี้ยังเป็นเบต้า การรับบัตรผ่านเครื่องยังอยู่ในช่วงนำร่อง",
+          en: "Yes, with a Beam Bolt+ (or the Beam Bolt app on an Android phone), one per register. The amount is sent to the terminal and the bill closes automatically once the customer pays. You need your shop's own Beam account. This is in beta: card payments on the terminal are in a pilot.",
         },
       },
       {
