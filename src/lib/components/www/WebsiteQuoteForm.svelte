@@ -145,6 +145,6 @@
 		{#if offer.turnstileSiteKey}<div bind:this={tsBox}></div>{/if}
 		<p class="text-sm text-tnb-ink-soft">{th ? 'เราใช้ข้อมูลนี้เพื่อติดต่อกลับเรื่องคำขอนี้เท่านั้น ไม่มีการเรียกเก็บเงินเมื่อส่งแบบฟอร์ม' : 'We use these details only to contact you about this request. Nothing is charged when you send the form.'}</p>
 		{#if error}<p class="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-800" role="alert">{error}</p>{/if}
-		<button type="submit" disabled={sending} class="btn-primary disabled:opacity-60">{sending ? (th ? 'กำลังส่ง...' : 'Sending...') : th ? 'ส่งคำขอใบเสนอราคา' : 'Request a quote'}</button>
+		<button type="submit" disabled={sending} class="btn-primary w-full justify-center disabled:opacity-60 sm:w-auto">{sending ? (th ? 'กำลังส่ง...' : 'Sending...') : th ? 'ส่งคำขอใบเสนอราคา' : 'Request a quote'}</button>
 	</form>
 {/if}
