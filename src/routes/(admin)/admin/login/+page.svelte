@@ -3,9 +3,9 @@
 	import * as m from '$lib/paraglide/messages';
 	import { submitEmailLogin } from './login-submit';
 	import { Button, Input, Label, Card, CardContent } from '$lib/components/ui';
-	import { ArrowRight, Sparkles } from 'lucide-svelte';
+	import { ArrowRight, Sparkles } from '@lucide/svelte';
 
-	let { data }: { data: { bootstrapNeeded?: boolean } } = $props();
+	let { data }: { data: { bootstrapNeeded?: boolean; next?: string | null } } = $props();
 
 	let email = $state('');
 	let password = $state('');
@@ -24,7 +24,7 @@
 				error = result.error;
 				return;
 			}
-			window.location.href = '/admin/dashboard';
+			window.location.href = data.next ?? '/admin/dashboard';
 		} catch {
 			error = 'Something went wrong';
 		} finally {
@@ -112,7 +112,7 @@
 
 			<form onsubmit={handleLogin} class="space-y-4">
 				{#if error}
-					<div
+					<div role="alert"
 						class="rounded-md border border-destructive/30 bg-destructive/10 px-3 py-2.5 text-sm text-destructive"
 					>
 						{error}
@@ -132,7 +132,15 @@
 				</div>
 
 				<div class="space-y-1.5">
-					<Label for="password">{m.cms_password()}</Label>
+					<div class="flex items-baseline justify-between gap-2">
+						<Label for="password">{m.cms_password()}</Label>
+						<a
+							href={resolve('/(admin)/admin/forgot-password')}
+							class="text-xs text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
+						>
+							{m.cms_forgot_password_link()}
+						</a>
+					</div>
 					<Input
 						id="password"
 						type="password"

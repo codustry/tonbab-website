@@ -24,3 +24,6 @@ graphify-out/
 src/content/
 messages/
 CLAUDE.md
+
+# Shared connector contract fixtures: signed bytes, never reformat.
+contracts/connectors/fixtures/

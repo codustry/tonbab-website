@@ -19,11 +19,22 @@ ERPs, and hosts product docs, FAQ, and a blog.
   duplicates endpoint docs.
 - **Product repo**: codustry/workflow (private).
 
+## Khao Pad v5 seams (2026-12)
+
+Since v5.0.0 the engine owns `(www)/+layout.svelte`, the home route and the
+sitemap route; Tonbab's look lives in `src/lib/deployment/`: `Header.svelte`,
+`Footer.svelte` and `Home.svelte` (registered with `setChrome` in
+`chrome.ts`, imported from `$lib/plugins/registrations`) and
+`sitemap-source.server.ts` (`setSitemapSource`). Edit those, not the engine
+files, so the next engine merge stays mechanical. `PUBLIC_SITE_URL` in
+`wrangler.toml` must be the real origin: v5 builds canonicals, sitemap and
+robots from it.
+
 ## Origin
 
 Forked from [`codustry/khaopad`](https://github.com/codustry/khaopad) — the
 upstream remote is `upstream`. Pull CMS fixes with
-`git fetch upstream && git merge upstream/main`. Don't squash or rewrite
+`git fetch upstream && git merge <tag>` (docs/UPDATING.md; `git config merge.ours.driver true` first). Don't squash or rewrite
 upstream-side history.
 
 ## Architecture rule
@@ -111,7 +122,7 @@ Terms say the Thai version prevails. Never name infrastructure vendors there
   breadcrumbs, JSON-LD). Entity facts (name, Codustry, contact, plans) live
   ONLY in `site.ts` — llms.txt, JSON-LD and pages read them from there.
 - FAQPage JSON-LD only where the same Q&As are visible on the page.
-- New page → add it to the sitemap list (`sitemap-[locale].xml`), give it an
+- New page → add it to the sitemap list (`src/lib/deployment/sitemap-source.server.ts`), give it an
   OG card in `scripts/seo/og.ts`, run `pnpm seo:og`, bump `SITE_UPDATED`.
 - AI crawlers are WELCOME (owner policy): robots.txt names them with Allow;
   /llms.txt, /llms-full.txt and /md/<locale>/<path> are generated from the

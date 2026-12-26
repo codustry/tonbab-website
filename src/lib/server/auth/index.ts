@@ -1,9 +1,37 @@
 import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { emailOTP } from "better-auth/plugins";
+import { APIError, createAuthMiddleware } from "better-auth/api";
 import { drizzle } from "drizzle-orm/d1";
 import * as schema from "../content/schema";
+import { createKvRateLimitStorage } from "./kv-rate-limit";
 import { sendSignInOtpEmail } from "./otp-email";
+import { sendResetPasswordEmail } from "./reset-email";
+import { claimResetSlot, emailThrottleKey } from "./reset-throttle";
+import {
+  findRoleByEmail,
+  isOtpBlockedForRole,
+  isValidAvatarUrl,
+} from "./guards";
+
+/**
+ * Better Auth endpoints that create a session (or set a password) from an
+ * emailed code alone. Staff must not be able to use them: see the
+ * `hooks.before` note in createAuth.
+ */
+const OTP_SESSION_PATHS = new Set([
+  "/sign-in/email-otp",
+  "/email-otp/reset-password",
+]);
+
+/** Refuse an invalid avatar before Better Auth writes the user row. */
+function assertValidImage(data: { image?: unknown }): void {
+  if ("image" in data && !isValidAvatarUrl(data.image)) {
+    throw new APIError("BAD_REQUEST", {
+      message: "Avatar must be an https:// URL (or blank to clear it).",
+    });
+  }
+}
 
 /**
  * D1 + Better Auth date binding workaround.
@@ -46,6 +74,38 @@ function wrapD1ForDates(d1: D1Database): D1Database {
   });
 }
 
+/**
+ * Once-per-isolate latch for the "no KV binding" warning — createAuth runs
+ * per request, and a missing binding should log once, not per request.
+ */
+let missingKvWarned = false;
+
+/** Test hook: reset the once-only latch between cases. */
+export function resetMissingKvWarning(): void {
+  missingKvWarned = false;
+}
+
+/**
+ * The env subset createAuth needs, picked ONE way for every call site
+ * (#214). Hand-written copies drifted: four routes dropped RESEND_* and
+ * so silently ignored the operator's env sender/key on their emails.
+ */
+export function authEnvFrom(env: {
+  BETTER_AUTH_SECRET: string;
+  BETTER_AUTH_URL: string;
+  RESEND_API_KEY?: string;
+  RESEND_FROM?: string;
+  CONTENT_CACHE?: KVNamespace;
+}): Parameters<typeof createAuth>[1] {
+  return {
+    BETTER_AUTH_SECRET: env.BETTER_AUTH_SECRET,
+    BETTER_AUTH_URL: env.BETTER_AUTH_URL,
+    RESEND_API_KEY: env.RESEND_API_KEY,
+    RESEND_FROM: env.RESEND_FROM,
+    CONTENT_CACHE: env.CONTENT_CACHE,
+  };
+}
+
 export function createAuth(
   d1: D1Database,
   env: {
@@ -54,9 +114,23 @@ export function createAuth(
     /** Optional Resend credentials — enable customer OTP sign-in mail. */
     RESEND_API_KEY?: string;
     RESEND_FROM?: string;
+    /**
+     * KV namespace for rate-limit counters (#182). Optional so a missing
+     * binding (bare `vite dev`, tests, a misconfigured fork) degrades to
+     * Better Auth's in-memory default instead of crashing — auth must
+     * never 500 because rate-limit storage is absent.
+     */
+    CONTENT_CACHE?: KVNamespace;
   },
 ) {
   const db = drizzle(wrapD1ForDates(d1), { schema });
+
+  if (!env.CONTENT_CACHE && !missingKvWarned) {
+    missingKvWarned = true;
+    console.warn(
+      "[auth] CONTENT_CACHE KV binding absent — rate limiting falls back to per-isolate memory (fine for dev/tests, near-inert in production)",
+    );
+  }
 
   return betterAuth({
     database: drizzleAdapter(db, {
@@ -83,38 +157,180 @@ export function createAuth(
       "https://www.tonbab.com",
       "http://localhost:5199",
     ],
-    emailAndPassword: { enabled: true },
+    emailAndPassword: {
+      enabled: true,
+      /**
+       * Password reset by emailed link (feat/password-reset).
+       *
+       * Before this, a locked-out admin had NO recovery path: no route,
+       * no UI, no sender — only a `/forget-password` entry in the
+       * rate-limit guard's path list, guarding an endpoint that answered
+       * nothing. Recovery meant someone with database access editing the
+       * `accounts` row by hand.
+       *
+       * ## Token hygiene
+       *
+       * One hour, single-use. Better Auth stores the token in the
+       * `verifications` table and DELETES the row when it is consumed, so
+       * replaying a link that already set a password fails as
+       * INVALID_TOKEN. An hour is the usual trade: long enough to survive
+       * a slow mail hop, short enough that a link sitting in a shared or
+       * later-compromised inbox stops being a key quickly.
+       *
+       * ## The 24h send throttle lives HERE, not in the route
+       *
+       * `sendResetPassword` is the single choke point every reset email
+       * passes through — the /admin/forgot-password form action, a direct
+       * POST to /api/auth/forget-password, and any future caller all land
+       * on it. Putting the limit in the route would leave the raw endpoint
+       * unthrottled, which is the same class of mistake the rate-limit
+       * guard's comment records (a route-level guard that the profile
+       * action bypassed entirely).
+       *
+       * Returning early WITHOUT sending is invisible to the caller:
+       * Better Auth answers `{ status: true }` to /forget-password
+       * regardless of what this callback does, and regardless of whether
+       * the address matched an account. That is what keeps both the
+       * "unknown email" and "already sent today" cases indistinguishable
+       * from a successful send — see the forgot-password route for the
+       * full enumeration argument.
+       */
+      sendResetPassword: async ({ user, url }) => {
+        // Throttle keyed on the address, not the user id: the id is only
+        // available for accounts that exist, and the key must be
+        // computable for the not-found case too if this is ever reused.
+        const key = await emailThrottleKey(user.email);
+        const maySend = await claimResetSlot(d1, key);
+        if (!maySend) return; // silent — see the enumeration note above
+
+        await sendResetPasswordEmail(
+          {
+            RESEND_API_KEY: env.RESEND_API_KEY,
+            RESEND_FROM: env.RESEND_FROM,
+            DB: d1,
+          },
+          { email: user.email, url },
+        );
+      },
+      /** One hour. Single-use is Better Auth's own behaviour. */
+      resetPasswordTokenExpiresIn: 60 * 60,
+      /**
+       * Sign every other device out when a reset completes.
+       *
+       * Same reasoning the profile page's change-password action records:
+       * a password reset is what you do when you believe someone else has
+       * your credentials, so leaving their sessions alive would make the
+       * reset cosmetic. More so here — the reset path is reached by people
+       * who have LOST access, which is what a takeover looks like from the
+       * victim's side.
+       */
+      revokeSessionsOnPasswordReset: true,
+    },
+    /**
+     * Rate limiting — OFF by default in Better Auth, and nothing else in
+     * this codebase limits auth attempts.
+     *
+     * That was survivable while the only credential surface was the login
+     * form, but the self-service profile page adds a `currentPassword`
+     * field behind an authenticated session. Without a limiter that field
+     * is an online password-guessing oracle: an attacker with a stolen
+     * session cookie (or a shared/unlocked machine) can brute-force the
+     * account password at request speed and then use `revokeOtherSessions`
+     * to lock the real owner out.
+     *
+     * Deliberately minimal: enable Better Auth's built-in limiter and take
+     * its default rules (sign-in / sign-up / change-password /
+     * change-email: 3 per 10s; OTP send / password reset: 3 per 60s;
+     * everything else: 100 per 60s), keyed `${ip}|${path}` from
+     * `cf-connecting-ip` (see `advanced.ipAddress` below; IPv6 is grouped
+     * by /64 subnet so one phone can't dodge the limiter by rotating
+     * within its allocation). Tightening specific paths is a separate,
+     * evidence-driven change.
+     *
+     * ## Storage (#182)
+     *
+     * Counters live in KV (`CONTENT_CACHE`, `auth:rl:` prefix) via
+     * `customStorage` — see ./kv-rate-limit.ts for why that hook and not
+     * `secondaryStorage`. What this actually guarantees: the limiter is
+     * APPROXIMATE across regions (KV is eventually consistent between
+     * edge locations) but AUTHORITATIVE within one (every isolate reads
+     * the same counter), and entries are TTL-bound (120s). Without KV the
+     * default in-memory Map is per-isolate on Workers — near-inert
+     * against a distributed attacker — so the binding-absent fallback
+     * below is a dev/test convenience, not a production posture.
+     */
+    rateLimit: {
+      enabled: true,
+      ...(env.CONTENT_CACHE
+        ? { customStorage: createKvRateLimitStorage(env.CONTENT_CACHE) }
+        : {}),
+    },
     session: {
       expiresIn: 60 * 60 * 24 * 7, // 7 days
       updateAge: 60 * 60 * 24, // refresh daily
     },
     user: {
       additionalFields: {
-        role: { type: "string", defaultValue: "author", input: false },
+        // Least privilege. Staff roles are granted only AFTER creation,
+        // by the server code that owns the decision: the first-admin
+        // bootstrap (atomic promotion to super_admin) and invitation
+        // accept (the invite's role). See the create hook below.
+        role: { type: "string", defaultValue: "customer", input: false },
       },
     },
-    /**
-     * Customer role assignment (v3.17 D1).
-     *
-     * The email-OTP sign-in auto-creates a user row for unknown emails.
-     * Without this hook that row would inherit the `author` default —
-     * an ADMIN role (authors can enter /admin and write articles). The
-     * create-path hook keys off the endpoint that triggered the insert:
-     * only `/sign-in/email-otp` (the customer flow) mints `customer`;
-     * every admin path (invite signup, bootstrap signup, admin-created
-     * users) keeps the `author` default and its explicit role writes.
-     */
     databaseHooks: {
       user: {
         create: {
-          before: async (user, ctx) => {
-            if (ctx?.path === "/sign-in/email-otp") {
-              return { data: { ...user, role: "customer" } };
-            }
-            return { data: user };
+          /**
+           * Every user Better Auth creates starts as `customer`.
+           *
+           * Fail closed: whichever endpoint caused the insert (the
+           * customer email-OTP sign-in, or `auth.api.signUpEmail` from the
+           * bootstrap / invite actions), the row never carries a staff
+           * role on its own. Previously the default was `author` and only
+           * the OTP path was rewritten, so any other way of reaching user
+           * creation minted a CMS account.
+           *
+           * The avatar rule matches the profile page: Better Auth's own
+           * endpoints accept `image` and never ran that form's check.
+           */
+          before: async (user) => {
+            assertValidImage(user);
+            return { data: { ...user, role: "customer" } };
+          },
+        },
+        update: {
+          before: async (data) => {
+            // `/update-user` takes `image` straight from the client.
+            assertValidImage(data);
+            return { data };
           },
         },
       },
+    },
+    /**
+     * Staff sign in with a password, never with an emailed code.
+     *
+     * The email-OTP endpoints are the storefront customer flow. For a
+     * staff address they would hand out a session (or a password reset)
+     * to whoever can read that mailbox, bypassing the password and its
+     * rate limit. The refusal reuses the wrong-code error so the answer
+     * does not reveal whether an address belongs to staff. Customers are
+     * unaffected, including first-time OTP sign-up.
+     */
+    hooks: {
+      before: createAuthMiddleware(async (ctx) => {
+        if (!OTP_SESSION_PATHS.has(ctx.path)) return;
+        const email = String(
+          (ctx.body as { email?: unknown } | undefined)?.email ?? "",
+        );
+        if (isOtpBlockedForRole(await findRoleByEmail(d1, email))) {
+          throw new APIError("BAD_REQUEST", {
+            message: "Invalid OTP",
+            code: "INVALID_OTP",
+          });
+        }
+      }),
     },
     plugins: [
       /**
@@ -132,6 +348,10 @@ export function createAuth(
         storeOTP: "hashed",
         async sendVerificationOTP({ email, otp, type }) {
           if (type !== "sign-in") return; // only the customer flow sends mail
+          // Staff use their password; never mail them a login code. Silent
+          // (Better Auth still answers success), so the endpoint can't be
+          // used to tell staff addresses from customer ones.
+          if (isOtpBlockedForRole(await findRoleByEmail(d1, email))) return;
           await sendSignInOtpEmail(
             {
               RESEND_API_KEY: env.RESEND_API_KEY,
@@ -144,6 +364,21 @@ export function createAuth(
       }),
     ],
     advanced: {
+      /**
+       * Client IP for Better Auth's rate limiter and `sessions.ip_address`.
+       *
+       * Better Auth defaults to the FIRST `x-forwarded-for` entry. On
+       * Cloudflare that entry is whatever the client sent (Cloudflare
+       * appends the real address to a client-supplied header), so a
+       * rotating fake value gave every request a fresh rate-limit bucket
+       * and a forged session IP. `cf-connecting-ip` is set by Cloudflare
+       * and cannot be supplied by the client. Without it (bare `vite dev`,
+       * tests) Better Auth falls back to 127.0.0.1 in development and
+       * skips IP-keyed limiting otherwise.
+       */
+      ipAddress: {
+        ipAddressHeaders: ["cf-connecting-ip"],
+      },
       /**
        * Session cookie name — deliberately WITHOUT a `__Host-` prefix.
        *

@@ -303,6 +303,29 @@ export async function getBundleAvailability(
 }
 
 /**
+ * How many units of a variant a customer can still buy right now, or
+ * null when nothing limits it (untracked, "continue selling when out of
+ * stock", or no inventory row — the same rules componentStockMap and
+ * reserveVariant apply). A bundle is limited by its scarcest component.
+ *
+ * The cart checks against this (#215) so an unfulfillable basket is
+ * refused when it's built, not discovered after payment.
+ */
+export async function sellableQuantity(
+  d1: D1Database,
+  variantId: string,
+): Promise<number | null> {
+  if (await isBundleVariant(d1, variantId)) {
+    const available = await getBundleAvailability(d1, variantId);
+    return available === null || available === Number.MAX_SAFE_INTEGER
+      ? null
+      : available;
+  }
+  const stock = await componentStockMap(d1, [variantId]);
+  return stock.get(variantId) ?? null;
+}
+
+/**
  * True when this variant has component rows (i.e. it is a bundle).
  * Keyed on the component rows rather than `shop_products.is_bundle` so
  * a half-configured product (flag on, no parts picked) never routes
@@ -478,7 +501,36 @@ export async function setBundleComponents(
   components: readonly BundleComponentInput[],
 ): Promise<void> {
   const db = drizzle(d1);
+  await validateBundleComponents(d1, bundleVariantId, components);
 
+  await db
+    .delete(shopBundleComponents)
+    .where(eq(shopBundleComponents.bundleVariantId, bundleVariantId));
+
+  if (components.length === 0) return;
+
+  // 4 binds per row → chunk well inside D1's 100-bind ceiling.
+  const rows = components.map((c, i) => ({
+    bundleVariantId,
+    componentVariantId: c.componentVariantId,
+    quantity: c.quantity,
+    position: i,
+  }));
+  for (const part of chunk(rows, 20)) {
+    await db.insert(shopBundleComponents).values(part);
+  }
+}
+
+/**
+ * Every check `setBundleComponents` makes, without writing anything.
+ * The product editor runs it before its first write, so an invalid
+ * component list cannot fail the save halfway through.
+ */
+export async function validateBundleComponents(
+  d1: D1Database,
+  bundleVariantId: string,
+  components: readonly BundleComponentInput[],
+): Promise<void> {
   for (const c of components) {
     if (!Number.isInteger(c.quantity) || c.quantity <= 0) {
       throw new ShopValidationError(
@@ -505,23 +557,6 @@ export async function setBundleComponents(
 
   if (ids.length > 0) {
     await assertComponentsAreNotBundles(d1, ids);
-  }
-
-  await db
-    .delete(shopBundleComponents)
-    .where(eq(shopBundleComponents.bundleVariantId, bundleVariantId));
-
-  if (components.length === 0) return;
-
-  // 4 binds per row → chunk well inside D1's 100-bind ceiling.
-  const rows = components.map((c, i) => ({
-    bundleVariantId,
-    componentVariantId: c.componentVariantId,
-    quantity: c.quantity,
-    position: i,
-  }));
-  for (const part of chunk(rows, 20)) {
-    await db.insert(shopBundleComponents).values(part);
   }
 }
 
