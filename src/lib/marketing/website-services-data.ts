@@ -204,3 +204,137 @@ export const websiteServicesFaq: { q: Bi; a: Bi }[] = [
     },
   },
 ];
+
+/** "How it works" on /website-services (icon names are mapped in the page). */
+export const websiteSteps: { icon: string; title: Bi; body: Bi }[] = [
+  {
+    icon: "chat",
+    title: { th: "คุยความต้องการ", en: "We talk it through" },
+    body: {
+      th: "บอกเราว่าธุรกิจคุณทำอะไร อยากให้เว็บไซต์ทำอะไรได้บ้าง ทีมงานติดต่อกลับภายใน 1 วันทำการ",
+      en: "Tell us about your business and what the site should do. We reply within 1 business day.",
+    },
+  },
+  {
+    icon: "design",
+    title: { th: "ออกแบบด้วย AI (2 รอบ)", en: "Designed with AI (2 rounds)" },
+    body: {
+      th: "ดีไซเนอร์ AI ของ Codustry ร่างหน้าตาเว็บไซต์ให้ดูก่อน แก้ไขได้ 2 รอบ",
+      en: "Codustry's own AI designer drafts your site for you to review, with 2 rounds of changes.",
+    },
+  },
+  {
+    icon: "launch",
+    title: { th: "ปรับแก้และเปิดใช้งาน", en: "Polish and launch" },
+    body: {
+      th: "ใส่เนื้อหาจริง ตั้งโดเมน แล้วเปิดเว็บไซต์ให้ลูกค้าเข้าได้",
+      en: "We add your real content, set up your domain and put the site live.",
+    },
+  },
+  {
+    icon: "care",
+    title: { th: "ดูแลโฮสติ้ง", en: "We keep it running" },
+    body: {
+      th: "โฮสติ้งฟรีปีแรก จากนั้นต่ออายุรายปี เราดูแลระบบให้",
+      en: "Hosting is free in year 1, then renews yearly. We look after it.",
+    },
+  },
+];
+
+/** "What's included" grid. `store` items show only for the online store. */
+export const websiteIncluded: {
+  icon: string;
+  title: Bi;
+  body: Bi;
+  store?: boolean;
+}[] = [
+  {
+    icon: "mobile",
+    title: { th: "ใช้งานบนมือถือได้ดี", en: "Mobile-first design" },
+    body: {
+      th: "ออกแบบให้ดูดีบนมือถือก่อน แล้วค่อยขยายไปจอใหญ่",
+      en: "Designed for phones first, then scaled up.",
+    },
+  },
+  {
+    icon: "shield",
+    title: { th: "แบนเนอร์คุกกี้ PDPA", en: "PDPA cookie banner" },
+    body: {
+      th: "มีแบนเนอร์ขอความยินยอมคุกกี้ตามกฎหมาย PDPA",
+      en: "A consent banner for cookies, ready for PDPA.",
+    },
+  },
+  {
+    icon: "form",
+    title: {
+      th: "ฟอร์มติดต่อเข้า CRM",
+      en: "Contact form into the CRM",
+    },
+    body: {
+      th: "ลูกค้ากรอกฟอร์ม ข้อมูลเข้า Tonbab CRM สำหรับบริษัทที่ใช้ Tonbab",
+      en: "Enquiries land in Tonbab CRM, for companies on Tonbab.",
+    },
+  },
+  {
+    icon: "line",
+    title: { th: "ปุ่ม LINE", en: "LINE button" },
+    body: {
+      th: "ปุ่มแอด LINE ให้ลูกค้าทักได้ทันที",
+      en: "A one-tap button to chat with you on LINE.",
+    },
+  },
+  {
+    icon: "search",
+    title: { th: "SEO พื้นฐาน", en: "SEO basics" },
+    body: {
+      th: "ชื่อหน้า คำอธิบาย และแผนผังเว็บไซต์สำหรับ Google",
+      en: "Page titles, descriptions and a sitemap for Google.",
+    },
+  },
+  {
+    icon: "lock",
+    title: { th: "SSL ปลอดภัย", en: "SSL security" },
+    body: {
+      th: "เว็บไซต์ใช้ HTTPS ตั้งแต่วันแรก",
+      en: "HTTPS from day one.",
+    },
+  },
+  {
+    icon: "globe",
+    title: { th: "ฟรีโดเมน", en: "Free domain" },
+    body: {
+      th: "ฟรีโดเมนปีแรก พร้อมตั้งค่าให้เรียบร้อย",
+      en: "A free domain for year 1, set up for you.",
+    },
+  },
+  {
+    icon: "pay",
+    title: {
+      th: "PromptPay / บัตร / เก็บเงินปลายทาง",
+      en: "PromptPay, card and COD",
+    },
+    body: {
+      th: "รับชำระเงินได้หลายช่องทาง",
+      en: "Take payment the way Thai shoppers pay.",
+    },
+    store: true,
+  },
+  {
+    icon: "slip",
+    title: { th: "ตรวจสลิป", en: "Slip check" },
+    body: {
+      th: "เชื่อมบริการตรวจสลิปที่คุณใช้อยู่ (ค่าบริการตรวจสลิปแยกต่างหาก)",
+      en: "Connect your own slip-check service (its fees are separate).",
+    },
+    store: true,
+  },
+  {
+    icon: "stock",
+    title: { th: "ซิงก์สต็อกกับ Tonbab", en: "Stock sync with Tonbab" },
+    body: {
+      th: "สินค้า สต็อก และออเดอร์ตรงกับ Tonbab",
+      en: "Products, stock and orders match Tonbab.",
+    },
+    store: true,
+  },
+];
