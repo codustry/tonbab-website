@@ -162,6 +162,13 @@
 <svelte:head>
 	<link rel="preload" as="font" type="font/woff2" href={plexThai400} crossorigin="anonymous" />
 	<link rel="preload" as="font" type="font/woff2" href={plexLatin400} crossorigin="anonymous" />
+	<!--
+		Tonbab support chat bubble (codustry/tonbab#2280, phase 2). A small loader served by the
+		app; the chat itself is an iframe of app.tonbab.com/webchat/frame, which only the
+		allow-listed sites may embed. svelte.config.js lets script-src / frame-src reach this
+		origin. data-locale is the language it opens in (the visitor can toggle).
+	-->
+	<script src="https://app.tonbab.com/widget.js" data-locale={toLocale(data.locale)} async></script>
 </svelte:head>
 
 <Seo seo={pageSeo} defaults={seoDefaults} locale={toLocale(data.locale)} />
