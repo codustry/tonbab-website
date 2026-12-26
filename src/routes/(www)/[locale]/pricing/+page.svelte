@@ -126,6 +126,19 @@
 			]
 		},
 		{
+			// Compliance & Audits (plans.ts, owner 2026-12-26): the one module NOT on every plan.
+			// Business buys standards as add-ons (prices still proposed, so not shown); Enterprise
+			// includes them (ENTERPRISE_INCLUDES); PDPA pack from Business. Invite-only early access.
+			// Inline strings, not messages/*.json, to stay clear of the Khao Pad engine sync PR.
+			key: 'compliance', title: () => (locale === 'th' ? 'มาตรฐานและการตรวจประเมิน (early access)' : 'Compliance & Audits (early access)'), tone: 'emerald', icon: 'BadgeCheck',
+			rows: [
+				{ label: () => (locale === 'th' ? 'มาตรฐาน ISO 9001' : 'ISO 9001 standard'), v: [false, false, locale === 'th' ? 'ส่วนเสริมต่อมาตรฐาน' : 'Add-on per standard', locale === 'th' ? 'รวมแล้ว' : 'Included'] },
+				{ label: () => (locale === 'th' ? 'ชุด PDPA' : 'PDPA pack'), v: from(2) }
+			],
+			note: () => (locale === 'th' ? 'เปิดแบบเชิญทีละบริษัท ราคาส่วนเสริมต่อมาตรฐานจะแจ้งก่อนเปิดใช้งานทั่วไป' : 'Invite-only, one company at a time. Add-on pricing per standard will be announced before general release.'),
+			link: { href: '/features/compliance-audits', label: () => (locale === 'th' ? 'ขอสิทธิ์ใช้งาน' : 'Request access') }
+		},
+		{
 			// plans.ts F('accounting', 'free') — owner, 2026-11-18: every feature on every plan.
 			key: 'accounting', title: m.pr_g_accounting, tone: 'indigo', icon: 'Calculator',
 			rows: [

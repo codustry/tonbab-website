@@ -69,6 +69,7 @@
     "FileText",
     "Calculator",
     "Plug",
-    "ShieldCheck"
+    "ShieldCheck",
+    "BadgeCheck"
   ]
 }

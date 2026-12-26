@@ -32,6 +32,7 @@
 			<nav aria-label={m.mkt_footer_resources()}>
 				<p class="text-sm font-medium text-tnb-ink-soft">{m.mkt_footer_resources()}</p>
 				<ul class="mt-2 space-y-0.5">
+					<li><a href={localePath(loc, '/whats-new')} class="inline-block py-1 text-tnb-ink hover:underline">{loc === 'th' ? 'อัปเดตล่าสุด' : "What's new"}</a></li>
 					<li><a href={localePath(loc, '/docs')} class="inline-block py-1 text-tnb-ink hover:underline">{m.mkt_nav_docs()}</a></li>
 					<li><a href={localePath(loc, '/faq')} class="inline-block py-1 text-tnb-ink hover:underline">{m.mkt_nav_faq()}</a></li>
 					<li><a href={localePath(loc, '/blog')} class="inline-block py-1 text-tnb-ink hover:underline">{m.nav_blog()}</a></li>

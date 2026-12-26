@@ -41,6 +41,7 @@
 		{ href: '/website-services', label: m.mkt_nav_website_services }
 	];
 	const resourceLinks: { href: string; label: () => string; external?: boolean }[] = [
+		{ href: '/whats-new', label: () => (loc === 'th' ? 'อัปเดตล่าสุด' : "What's new") },
 		{ href: '/docs', label: m.mkt_nav_docs },
 		{ href: '/faq', label: m.mkt_nav_faq },
 		{ href: '/blog', label: m.nav_blog },

@@ -8,6 +8,7 @@
 	import Breadcrumbs from '$lib/components/www/Breadcrumbs.svelte';
 	import CtaBand from '$lib/components/www/CtaBand.svelte';
 	import { ArrowRight, Check, Info } from 'lucide-svelte';
+	import { ENTITY } from '$lib/seo/site';
 	import LaptopFrame from '$lib/components/www/LaptopFrame.svelte';
 	import { FEATURE_SHOTS } from '$lib/marketing/screenshots';
 
@@ -20,6 +21,10 @@
 	const mods = $derived(f.modules.flatMap((k) => { const m = getModule(k); return m ? [m] : []; }));
 	const th = $derived(locale === 'th');
 	const shot = $derived(FEATURE_SHOTS[f.key]);
+	/** Invite-only features ask for access by email instead of a free trial. */
+	const accessHref = $derived(
+		`mailto:${ENTITY.email}?subject=${encodeURIComponent(th ? `ขอสิทธิ์ใช้งาน ${t(f.eyebrow)} (early access)` : `Early access request: ${t(f.eyebrow)}`)}`
+	);
 
 	const STATE: Record<ChannelState, { label: Bi; cls: string }> = {
 		live: { label: { en: 'Live', th: 'ใช้งานได้' }, cls: 'bg-emerald-50 text-emerald-700 ring-emerald-200' },
@@ -36,13 +41,21 @@
 			<Breadcrumbs {locale} items={[{ name: th ? 'ฟีเจอร์' : 'Features', path: '/features' }, { name: t(f.keyword) }]} />
 			<div class="mt-8 grid items-center gap-10 lg:grid-cols-[1.05fr_1fr]">
 				<div>
-					<p class="inline-flex items-center gap-2 rounded-full bg-tnb-mist px-3 py-1 text-sm font-semibold {theme.text}"><span class="h-2 w-2 rounded-full {theme.solid}" aria-hidden="true"></span>{t(f.eyebrow)}{#if f.ai}<span class="ml-1.5 inline-flex items-center gap-0.5 rounded-full border border-violet-300 bg-violet-50 px-1.5 py-px align-middle text-[10.5px] font-semibold text-violet-700" title="AI">✦ AI</span>{/if}</p>
+					<p class="inline-flex items-center gap-2 rounded-full bg-tnb-mist px-3 py-1 text-sm font-semibold {theme.text}"><span class="h-2 w-2 rounded-full {theme.solid}" aria-hidden="true"></span>{t(f.eyebrow)}{#if f.earlyAccess}<span class="ml-1.5 rounded-full bg-amber-100 px-2 py-px align-middle text-[11px] font-semibold text-amber-900">Early access</span>{/if}{#if f.ai}<span class="ml-1.5 inline-flex items-center gap-0.5 rounded-full border border-violet-300 bg-violet-50 px-1.5 py-px align-middle text-[10.5px] font-semibold text-violet-700" title="AI">✦ AI</span>{/if}</p>
 					<h1 class="mt-4 text-4xl leading-tight font-bold tracking-tight text-balance text-tnb-ink sm:text-5xl">{t(f.h1)}</h1>
 					<p class="mt-5 text-lg leading-relaxed text-tnb-ink-soft">{t(f.lede)}</p>
 					<div class="mt-7 flex flex-wrap gap-3">
-						<a href="https://app.tonbab.com/signup" class="btn-amber px-6 py-3">{th ? 'ทดลองใช้ฟรี' : 'Start free trial'}<ArrowRight class="h-4 w-4" aria-hidden="true" /></a>
-						<a href={localePath(locale, '/pricing')} class="btn-soft px-5 py-2.5">{th ? 'ดูราคา' : 'See pricing'}</a>
+						{#if f.earlyAccess}
+							<a href={accessHref} class="btn-amber px-6 py-3">{th ? 'ขอสิทธิ์ใช้งาน' : 'Request access'}<ArrowRight class="h-4 w-4" aria-hidden="true" /></a>
+							<a href={localePath(locale, '/pricing')} class="btn-soft px-5 py-2.5">{th ? 'ดูแพ็กเกจ' : 'See plans'}</a>
+						{:else}
+							<a href="https://app.tonbab.com/signup" class="btn-amber px-6 py-3">{th ? 'ทดลองใช้ฟรี' : 'Start free trial'}<ArrowRight class="h-4 w-4" aria-hidden="true" /></a>
+							<a href={localePath(locale, '/pricing')} class="btn-soft px-5 py-2.5">{th ? 'ดูราคา' : 'See pricing'}</a>
+						{/if}
 					</div>
+					{#if f.earlyAccess}
+						<p class="mt-3 text-sm text-tnb-ink-soft">{th ? 'เปิดแบบเชิญ สำหรับแพ็กเกจ Business และ Enterprise' : 'Invite-only, for Business and Enterprise plans'}</p>
+					{/if}
 				</div>
 				{#if shot}
 					<LaptopFrame {shot} {locale} eager sizes="(min-width: 1024px) 480px, 80vw" />
@@ -82,7 +95,7 @@
 		<section class="bg-tnb-mist">
 			<div class="container mx-auto max-w-3xl px-4 py-14">
 				<h2 class="text-2xl font-bold tracking-tight text-tnb-ink">{th ? 'สถานะการเชื่อมต่อ' : 'Connection status'}</h2>
-				<p class="mt-2 text-tnb-ink-soft">{th ? 'อัปเดต 17 ธันวาคม 2569 — เราแสดงตามจริง ไม่ประกาศสิ่งที่ยังไม่พร้อม' : 'Updated 17 December 2026 — we list things as they are, not as planned.'}</p>
+				<p class="mt-2 text-tnb-ink-soft">{th ? 'อัปเดต 27 ธันวาคม 2569 — เราแสดงตามจริง ไม่ประกาศสิ่งที่ยังไม่พร้อม' : 'Updated 27 December 2026 — we list things as they are, not as planned.'}</p>
 				<div class="mt-6 overflow-hidden rounded-xl bg-white ring-1 ring-tnb-line">
 					<table class="w-full text-left text-[15px]">
 						<thead class="bg-tnb-paper text-sm text-tnb-ink-soft"><tr><th scope="col" class="px-4 py-3 font-medium">{th ? 'ช่องทาง' : 'Channel'}</th><th scope="col" class="px-4 py-3 font-medium">{th ? 'ประเภท' : 'Type'}</th><th scope="col" class="px-4 py-3 font-medium">{th ? 'สถานะ' : 'Status'}</th></tr></thead>
@@ -143,4 +156,17 @@
 	</section>
 </article>
 
-<CtaBand {locale} />
+{#if f.earlyAccess}
+	<section class="bg-tnb-ink">
+		<div class="container mx-auto max-w-3xl px-4 py-16 text-center">
+			<h2 class="text-3xl font-bold tracking-tight text-balance text-white sm:text-4xl">{th ? 'อยากลองใช้ก่อนใคร?' : 'Want to try it first?'}</h2>
+			<p class="mx-auto mt-4 max-w-xl leading-relaxed text-white/70">{th ? 'บอกชื่อบริษัท มาตรฐานที่ทำอยู่ และกำหนดตรวจครั้งถัดไป เราจะติดต่อกลับเพื่อเปิดให้ในบัญชีของคุณครับ' : "Tell us your company, the standards you work with and your next audit date. We'll get back to you and switch it on in your account."}</p>
+			<div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+				<a href={accessHref} class="btn-amber px-7 py-3.5 text-base">{th ? 'ขอสิทธิ์ใช้งาน' : 'Request access'}</a>
+				<a href={`tel:${ENTITY.phone.replace(/-/g, '')}`} class="inline-flex items-center rounded-lg px-6 py-3 text-base font-semibold text-white ring-1 ring-white/25 transition hover:bg-white/10">{th ? `โทร ${ENTITY.phoneDisplay}` : `Call ${ENTITY.phoneDisplay}`}</a>
+			</div>
+		</div>
+	</section>
+{:else}
+	<CtaBand {locale} />
+{/if}

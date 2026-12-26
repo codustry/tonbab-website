@@ -417,6 +417,50 @@ export const modulesContent: ModuleContent[] = [
         ],
       },
       {
+        title: { en: "Quality", th: "คุณภาพ" },
+        features: [
+          {
+            title: {
+              en: "Inspection lots & usage decision",
+              th: "ล็อตตรวจและการตัดสินผล",
+            },
+            body: {
+              en: "Held goods receipts and QC work orders open an inspection lot. Accept, reject or rework, with a reason, decided once.",
+              th: "การรับของที่กักไว้และใบสั่งผลิตที่รอ QC เปิดล็อตตรวจให้เอง ตัดสิน ผ่าน ไม่ผ่าน หรือแก้ไข พร้อมเหตุผล ตัดสินครั้งเดียว",
+            },
+            href: "/features/quality-ncr",
+          },
+          {
+            title: {
+              en: "NCR (non-conformance report)",
+              th: "ใบ NCR (รายงานสิ่งที่ไม่เป็นไปตามข้อกำหนด)",
+            },
+            body: {
+              en: "Rejects open a numbered NCR: rework, scrap, return to vendor (a draft vendor return) or use as is, plus a corrective action with an owner and due date.",
+              th: "ของไม่ผ่านได้ใบ NCR พร้อมเลขที่ เลือกแก้ไข ทิ้ง คืนผู้ขาย (ได้ร่างใบคืนสินค้า) หรือใช้ตามสภาพ พร้อมการแก้ไขป้องกัน ผู้รับผิดชอบ และวันครบกำหนด",
+            },
+          },
+          {
+            title: { en: "Supplier NCR record", th: "ประวัติ NCR ของผู้ขาย" },
+            body: {
+              en: "Each supplier page shows its NCRs, open ones and quantity affected over the last 12 months.",
+              th: "หน้าผู้ขายแสดงจำนวน NCR ที่เปิดอยู่ และจำนวนของที่มีปัญหา ย้อนหลัง 12 เดือน",
+            },
+          },
+          {
+            title: {
+              en: "Compliance & Audits (early access)",
+              th: "มาตรฐานและการตรวจประเมิน (early access)",
+            },
+            body: {
+              en: "ISO 9001 requirements in Thai, a certificate register, a Statement of Applicability and controlled documents. Invite-only, Business and Enterprise.",
+              th: "ข้อกำหนด ISO 9001 ภาษาไทย ทะเบียนใบรับรอง Statement of Applicability และเอกสารควบคุม เปิดแบบเชิญ สำหรับแพ็กเกจ Business และ Enterprise",
+            },
+            href: "/features/compliance-audits",
+          },
+        ],
+      },
+      {
         title: { en: "Job costing & delivery", th: "ต้นทุนงานและการส่งมอบ" },
         features: [
           {
@@ -692,6 +736,16 @@ export const modulesContent: ModuleContent[] = [
             body: {
               en: "Store employee documents and get alerted before certificates and IDs expire.",
               th: "เก็บเอกสารพนักงานและรับแจ้งเตือนก่อนใบรับรองหรือบัตรหมดอายุ",
+            },
+          },
+          {
+            title: {
+              en: "Training & certification records",
+              th: "ประวัติการฝึกอบรมและใบรับรอง",
+            },
+            body: {
+              en: "Record each course with provider, hours, cost and the certificate file. Expiring certificates show on the People home 60 days ahead, and a yearly hours report per employee exports to CSV.",
+              th: "บันทึกหลักสูตร ผู้สอน ชั่วโมง ค่าใช้จ่าย และไฟล์ใบรับรองของพนักงานแต่ละคน ใบที่ใกล้หมดอายุขึ้นเตือนที่หน้า People ล่วงหน้า 60 วัน และมีรายงานชั่วโมงอบรมรายปีต่อคน ส่งออก CSV ได้",
             },
           },
           {
@@ -982,8 +1036,8 @@ export const modulesContent: ModuleContent[] = [
           th: "รับออเดอร์จากทุกช่องทาง",
         },
         body: {
-          en: "Shopee, Lazada, Shopify and LINE SHOPPING orders pull in automatically after a one-time per-shop connection; BigSeller users can import its exports instead. Staff can also key chat orders, send a PromptPay QR and check the transfer slip, or send a payment link — payment is confirmed and stock cut exactly once.",
-          th: "ออเดอร์จาก Shopee, Lazada, Shopify และ LINE SHOPPING ดึงเข้ามาอัตโนมัติหลังเชื่อมต่อร้านครั้งเดียว ร้านที่ใช้ BigSeller นำเข้าไฟล์แทนได้ พนักงานยังเปิดออเดอร์จากแชท ส่ง PromptPay QR แล้วตรวจสลิป หรือส่งลิงก์ชำระเงินได้ — ยืนยันการจ่ายและตัดสต็อกเพียงครั้งเดียวแน่นอน",
+          en: "Shopee, Lazada, Shopify, LINE SHOPPING and Khao Pad web store orders pull in automatically after a one-time per-shop connection; BigSeller users can import its exports instead. Staff can also key chat orders, send a PromptPay QR and check the transfer slip, or send a payment link — payment is confirmed and stock cut exactly once.",
+          th: "ออเดอร์จาก Shopee, Lazada, Shopify, LINE SHOPPING และเว็บไซต์ร้านค้า Khao Pad ดึงเข้ามาอัตโนมัติหลังเชื่อมต่อร้านครั้งเดียว ร้านที่ใช้ BigSeller นำเข้าไฟล์แทนได้ พนักงานยังเปิดออเดอร์จากแชท ส่ง PromptPay QR แล้วตรวจสลิป หรือส่งลิงก์ชำระเงินได้ — ยืนยันการจ่ายและตัดสต็อกเพียงครั้งเดียวแน่นอน",
         },
       },
       {
@@ -1071,8 +1125,29 @@ export const modulesContent: ModuleContent[] = [
               th: "PromptPay QR และบัตรผ่าน Beam",
             },
             body: {
-              en: "Cashless payments confirm by webhook and cut stock idempotently — a retried webhook never double-sells.",
-              th: "การชำระไร้เงินสดยืนยันผ่าน webhook และตัดสต็อกแบบไม่ซ้ำ — webhook ยิงซ้ำก็ไม่ตัดของสองรอบ",
+              en: "Cashless payments confirm by webhook and cut stock idempotently — a retried webhook never double-sells. Pick the gateway per payment method (Beam or SCB for PromptPay) and copy the payment link from any QR screen.",
+              th: "การชำระไร้เงินสดยืนยันผ่าน webhook และตัดสต็อกแบบไม่ซ้ำ — webhook ยิงซ้ำก็ไม่ตัดของสองรอบ เลือกผู้ให้บริการได้ต่อวิธีชำระ (Beam หรือ SCB สำหรับ PromptPay) และคัดลอกลิงก์ชำระเงินจากหน้าจอ QR ได้",
+            },
+          },
+          {
+            title: {
+              en: "Beam Bolt+ card terminal (Beta)",
+              th: "เครื่องรูดบัตร Beam Bolt+ (เบต้า)",
+            },
+            body: {
+              en: "Pair a Bolt+ with a register; the amount goes to the terminal and the bill closes itself when the customer pays. Card payments on the terminal are in a pilot.",
+              th: "จับคู่ Bolt+ กับเครื่อง POS ยอดเงินส่งไปที่เครื่องรูดเอง และบิลปิดเองเมื่อลูกค้าจ่ายสำเร็จ การรับบัตรผ่านเครื่องยังอยู่ในช่วงนำร่อง",
+            },
+            href: "/features/pos",
+          },
+          {
+            title: {
+              en: "Per-product VAT and POS names",
+              th: "VAT รายสินค้าและชื่อบน POS",
+            },
+            body: {
+              en: "Set per product whether the price includes VAT (one cart can mix both), and give products a short name for the till while tax invoices keep the full name.",
+              th: "ตั้งได้ทีละสินค้าว่าราคารวม VAT หรือไม่ (ตะกร้าเดียวมีทั้งสองแบบได้) และตั้งชื่อสั้นสำหรับหน้าจอขาย ส่วนใบกำกับภาษียังใช้ชื่อเต็ม",
             },
           },
           {
@@ -1193,6 +1268,17 @@ export const modulesContent: ModuleContent[] = [
             },
           },
           {
+            title: {
+              en: "Khao Pad web store",
+              th: "เว็บไซต์ร้านค้า Khao Pad",
+            },
+            body: {
+              en: "Stores on Khao Pad sync orders and refunds in, send stock and tracking numbers back, and post web sales as one daily accounting voucher with VAT.",
+              th: "ร้านที่ใช้เว็บ Khao Pad ดึงออเดอร์และการคืนเงินเข้ามา ส่งสต็อกและเลขพัสดุกลับไปที่เว็บ และลงยอดขายเว็บเป็นใบสำคัญรายวันพร้อม VAT",
+            },
+            href: "/features/sales-channels",
+          },
+          {
             title: { en: "BigSeller bridge", th: "สะพานข้อมูล BigSeller" },
             body: {
               en: "Already run shops through BigSeller? Import its order and finance exports with SKU mapping so stock and books stay right.",
@@ -1267,6 +1353,26 @@ export const modulesContent: ModuleContent[] = [
             body: {
               en: "The customer’s orders and details sit next to the conversation — no tab-switching to answer “where is my order?”",
               th: "ออเดอร์และข้อมูลลูกค้าอยู่ข้างบทสนทนา — ตอบคำถาม “ของถึงไหนแล้ว” ได้โดยไม่ต้องสลับแท็บ",
+            },
+          },
+          {
+            title: {
+              en: "Mine / Unassigned / All, with shortcuts",
+              th: "ของฉัน / ยังไม่มอบหมาย / ทั้งหมด พร้อมคีย์ลัด",
+            },
+            body: {
+              en: "Tabs with counts, a compact list, a details rail you can hide, and keyboard shortcuts (J/K, R, N, A) to work through chats fast.",
+              th: "แท็บพร้อมจำนวน รายการกระชับ แถบข้อมูลด้านขวาที่ซ่อนได้ และคีย์ลัด (J/K, R, N, A) ไล่ตอบแชทได้เร็ว",
+            },
+          },
+          {
+            title: {
+              en: "LINE photos, files and profile pictures",
+              th: "รูป ไฟล์ และรูปโปรไฟล์จาก LINE",
+            },
+            body: {
+              en: "Images, videos and files customers send on LINE open right in the chat, next to their LINE profile picture.",
+              th: "รูป วิดีโอ และไฟล์ที่ลูกค้าส่งทาง LINE เปิดดูในแชทได้เลย พร้อมรูปโปรไฟล์ LINE ของลูกค้า",
             },
           },
         ],

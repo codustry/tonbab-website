@@ -18,6 +18,7 @@ import { getDoc, listDocs } from "$lib/server/docs";
 import { getLegalPage } from "$lib/server/legal";
 import { migrationFaq } from "$lib/marketing/migration-data";
 import { websiteServicesFaq } from "$lib/marketing/website-services-data";
+import { releases } from "$lib/marketing/whats-new-data";
 import { whatFaq } from "$lib/marketing/about-data";
 import {
   aiFaq,
@@ -324,6 +325,7 @@ ${link("en", "/what-is-tonbab", "What is Tonbab?", "definition, key facts, prici
 ${link("th", "/what-is-tonbab", "Tonbab คืออะไร (ภาษาไทย)")}
 ${link("en", "/pricing", "Pricing", `Starter ฿9,900, Standard ฿19,900, Business ฿49,900, Enterprise from ฿120,000 per year; unlimited users on every plan, sized by employees (10 / 50 / 200 / unlimited), billed yearly; branches coming soon (+1 on Standard, up to +3 on Business at ${baht(B.perBranch)}/yr each, 5 included on Enterprise); 90-day free Business trial; monthly AI credits ${PLAN_FACTS.map((p) => p.aiCredits.toLocaleString("en-US")).join(" / ")}`)}
 ${link("en", "/customers", "Customers")}
+${link("en", "/whats-new", "What's new", `product changelog; latest ${releases[0].date}: ${releases[0].summary.en}`)}
 
 ## Modules
 ${modulesContent.map((m) => link("en", `/modules/${m.key}`, m.name.en, m.tagline.en)).join("\n")}
@@ -422,6 +424,20 @@ export function pageMarkdown(l: Locale, path: string): string | null {
         .map((q) => `**${tr(q.q, l)}**\n${tr(q.a, l)}`)
         .join("\n\n")
     );
+  if (p === "whats-new")
+    return [
+      `# ${l === "th" ? "อัปเดตล่าสุดของ Tonbab" : "What's new in Tonbab"}`,
+      ...releases.map(
+        (r) =>
+          `## ${tr(r.title, l)} (${r.date})\n\n${tr(r.summary, l)}\n\n` +
+          r.items
+            .map(
+              (it) =>
+                `- **${tr(it.title, l)}${it.earlyAccess ? " (early access)" : ""}:** ${tr(it.body, l)}${it.href ? ` ${url(l, it.href)}` : ""}`,
+            )
+            .join("\n"),
+      ),
+    ].join("\n\n");
   if (p === "terms" || p === "privacy") {
     const lp = getLegalPage(l, p);
     return lp ? `# ${lp.title}\n\n${lp.body.trim()}` : null;
