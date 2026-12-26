@@ -48,7 +48,10 @@ const config = {
       mode: "auto",
       directives: {
         "default-src": ["self"],
-        "script-src": ["self"],
+        // app.tonbab.com serves the support chat loader (/widget.js) and the
+        // chat frame (/webchat/frame, codustry/tonbab#2280). Nothing else.
+        "script-src": ["self", "https://app.tonbab.com"],
+        "frame-src": ["https://app.tonbab.com"],
         // bits-ui / svelte-sonner emit inline style attributes.
         "style-src": ["self", "unsafe-inline"],
         "img-src": ["self", "data:", "blob:", "https:"],
