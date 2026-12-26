@@ -11,7 +11,7 @@
 	import {
 		ArrowRight, Bot, KeyRound, FlaskConical, Webhook, ListTree, FileCode2, ShieldCheck, FilePen, UserCheck,
 		Unplug, Check, Eye, Building2, RotateCcw
-	} from 'lucide-svelte';
+	} from '@lucide/svelte';
 	import { MCP_TOOL_TOTAL } from '$lib/marketing/ai-data';
 
 	let { data } = $props();

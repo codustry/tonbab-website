@@ -16,6 +16,7 @@
  * staleness bound (matches the facet API's own 60s cache-control).
  */
 import { error } from "@sveltejs/kit";
+import * as m from "$lib/paraglide/messages";
 import { toLocale, SUPPORTED_LOCALES } from "$lib/i18n";
 import { canonicalUrl, resolveOrigin, type PageSeo } from "$lib/seo";
 import type { Locale } from "$lib/server/content/types";
@@ -119,10 +120,7 @@ export const load: PageServerLoad = async ({
 
   // ── SEO — indexable money landing page ──
   const settings = await locals.content.getSettings().catch(() => null);
-  const origin = resolveOrigin(
-    url,
-    env.PUBLIC_SITE_URL || settings?.cdnBaseUrl,
-  );
+  const origin = resolveOrigin(url, env.PUBLIC_SITE_URL);
   const canonical = canonicalUrl(
     origin,
     paged.page > 1
@@ -138,8 +136,11 @@ export const load: PageServerLoad = async ({
   );
   const siteName = settings?.siteName ?? "Tonbab";
   const seo: PageSeo = {
-    title: `${siteName} — Shop`,
-    description: `Browse all products from ${siteName}. Filter by collection, price, and availability.`,
+    title: m.shop_seo_products_title({ site: siteName }, { locale }),
+    description: m.shop_seo_products_description(
+      { site: siteName },
+      { locale },
+    ),
     canonical,
     locale,
     alternates,

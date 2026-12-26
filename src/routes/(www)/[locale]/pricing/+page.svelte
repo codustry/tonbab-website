@@ -18,7 +18,7 @@
 	 */
 	import * as m from '$lib/paraglide/messages';
 	import { localePath, toLocale } from '$lib/i18n';
-	import { Check, Minus, Plus, Building2, Sparkles, Mail, ArrowRight, LayoutGrid, Boxes, ShoppingBag, Handshake, Users, Wrench, FileText, Calculator, Plug, ShieldCheck } from 'lucide-svelte';
+	import { Check, Minus, Plus, Building2, Sparkles, Mail, ArrowRight, LayoutGrid, Boxes, ShoppingBag, Handshake, Users, Wrench, FileText, Calculator, Plug, ShieldCheck } from '@lucide/svelte';
 
 	let { data } = $props();
 	const locale = $derived.by(() => toLocale(data.locale));

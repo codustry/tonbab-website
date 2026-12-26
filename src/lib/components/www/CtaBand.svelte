@@ -2,7 +2,7 @@
 	import { ENTITY } from '$lib/seo/site';
 	import { localePath } from '$lib/i18n';
 	import type { Locale } from '$lib/server/content/types';
-	import { Phone, Mail } from 'lucide-svelte';
+	import { Phone, Mail } from '@lucide/svelte';
 
 	/** Closing call to action: start free + talk to sales (email / phone). */
 	let { locale, title, body }: { locale: Locale; title?: string; body?: string } = $props();

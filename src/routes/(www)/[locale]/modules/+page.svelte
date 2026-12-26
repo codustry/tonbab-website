@@ -2,7 +2,7 @@
 	import * as m from '$lib/paraglide/messages';
 	import { localePath, toLocale } from '$lib/i18n';
 	import { modulesContent } from '$lib/marketing/modules-data';
-	import { Factory, Users, Store, Handshake, KeyRound, Wrench, BookOpen, Calculator } from 'lucide-svelte';
+	import { Factory, Users, Store, Handshake, KeyRound, Wrench, BookOpen, Calculator } from '@lucide/svelte';
 	import { SUITE_THEME, type SuiteKey } from '$lib/marketing/suite-data';
 	let { data } = $props();
 	const locale = $derived.by(() => toLocale(data.locale));

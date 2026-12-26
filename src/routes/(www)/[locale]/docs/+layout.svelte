@@ -2,7 +2,7 @@
 	import type { LayoutData } from './$types';
 	import { localePath, toLocale } from '$lib/i18n';
 	import { page } from '$app/state';
-	import { Search, BookOpen, ChevronDown } from 'lucide-svelte';
+	import { Search, BookOpen, ChevronDown } from '@lucide/svelte';
 	import type { Snippet } from 'svelte';
 
 	let { data, children }: { data: LayoutData; children: Snippet } = $props();

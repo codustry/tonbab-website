@@ -7,7 +7,7 @@
 	import BrochureButton from '$lib/components/www/BrochureButton.svelte';
 	import BrowserFrame from '$lib/components/www/BrowserFrame.svelte';
 	import BrandIcon from '$lib/components/www/BrandIcon.svelte';
-	import { ArrowLeft, ArrowRight, Check, Mail } from 'lucide-svelte';
+	import { ArrowLeft, ArrowRight, Check, Mail } from '@lucide/svelte';
 
 	let { data } = $props();
 	const locale = $derived.by(() => toLocale(data.locale));

@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { localePath, toLocale } from '$lib/i18n';
-	import { ArrowLeft, ArrowRight } from 'lucide-svelte';
+	import { ArrowLeft, ArrowRight } from '@lucide/svelte';
 
 	let { data } = $props();
 	const locale = $derived(toLocale(data.locale));

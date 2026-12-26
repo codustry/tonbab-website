@@ -21,8 +21,9 @@
  */
 import hello from "$plugins/hello";
 import shop from "$plugins/shop";
-// reviews must come after shop: its registerNavItem targets the "shop"
-// nav group, which must already exist.
+// reviews targets the "shop" nav group with registerNavItem. Order here
+// is not load-bearing for that (the registry queues items for a group
+// that does not exist yet), but keeping it after shop reads naturally.
 import reviews from "$plugins/reviews";
 // careers registers nothing at module load (no nav group, no webhook
 // events) — it is listed here only to keep this file the single source
@@ -30,6 +31,11 @@ import reviews from "$plugins/reviews";
 // of $lib/components/admin/sidebar-nav, so it cannot participate in the
 // barrel-export/TDZ cycle documented there.
 import careers from "$plugins/careers";
+
+// ─── Tonbab deployment chrome (theme contract) ──────────────
+// Registers the header, footer and homepage body via setChrome().
+// Must live here so it runs in both the server and the client bundle.
+import "$lib/deployment/chrome";
 
 // Silence unused-import warnings — the import is the point (side effects).
 export const _pluginModules = [hello, shop, reviews, careers];
