@@ -195,8 +195,11 @@
 				{/each}
 			</div>
 		{:else if visual === 'chat'}
-			<div class="grid overflow-hidden rounded-xl border border-tnb-line bg-white text-[12.5px] shadow-[0_10px_30px_-12px_rgba(23,22,28,0.2)] sm:grid-cols-[13rem_1fr]">
-				<div class="border-b border-tnb-line sm:border-r sm:border-b-0">
+			<!-- Same md–lg rule as the channels card: on the home page the cards sit
+			     two-up from md, which left the chat column about 10 characters wide,
+			     so the thread stacks under the inbox list until lg. -->
+			<div class="grid overflow-hidden rounded-xl border border-tnb-line bg-white text-[12.5px] shadow-[0_10px_30px_-12px_rgba(23,22,28,0.2)] sm:grid-cols-[13rem_1fr] md:grid-cols-1 lg:grid-cols-[13rem_1fr]">
+				<div class="border-b border-tnb-line sm:border-r sm:border-b-0 md:border-r-0 md:border-b lg:border-r lg:border-b-0">
 					<p class="border-b border-tnb-line bg-tnb-mist px-3 py-2 text-xs font-semibold text-tnb-ink">{t({ en: 'Inbox · 3 open', th: 'กล่องแชท · เปิดอยู่ 3' })}</p>
 					{#each inbox as c (c.name.en)}
 						<div class="flex gap-2 border-b border-tnb-line px-3 py-2 last:border-b-0 {c.open ? 'bg-tnb-wash' : ''}">
