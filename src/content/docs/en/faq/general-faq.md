@@ -3,7 +3,7 @@ title: "Tonbab Frequently Asked Questions"
 description: "Short answers about Tonbab pricing, the free trial, unlimited users, accounting, data migration, Shopee and Lazada, mobile and security."
 section: faq
 order: 1
-updated: 2026-12-17
+updated: 2026-12-29
 ---
 
 Common questions customers ask about Tonbab, with links to the related guides. If your question isn't here, contact sales@codustry.com or 02-873-4448.
@@ -22,11 +22,11 @@ Starter ฿9,900/year, Standard ฿19,900/year, Business ฿49,900/year and Ente
 
 ### How many users does each plan include?
 
-Every plan has unlimited users. Plans are sized by employees (Starter up to 10, Standard 50, Business 200, Enterprise unlimited), storage and volume limits. Staff who sign in with a PIN on a POS or pack station device don't count as users.
+Every plan has unlimited users. Every plan has every core module and full Thai tax; Business and up add control features such as approval rules by amount, sales territories, cost centres and SSO. Storage and volume limits grow with the plan. Staff who sign in with a PIN on a POS or pack station device don't count as users.
 
 ### Can I use accounting right away?
 
-Yes, on every plan and during the free trial. Plans differ by size (employees, storage, documents), not by features. See [Accounting overview](/en/docs/accounting/accounting-overview).
+Yes, on every plan and during the free trial. Thai tax (VAT, withholding tax, 50 Tawi, bank reconciliation and RD e-filing files) is never locked behind a higher plan. See [Accounting overview](/en/docs/accounting/accounting-overview).
 
 ### Can I move my data from my current software?
 

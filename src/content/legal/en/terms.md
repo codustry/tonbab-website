@@ -22,7 +22,7 @@ These Terms of Use (the "**Terms**") are an agreement between **Codustry (Thaila
 
 2.1 Tonbab is a cloud ERP for Thai businesses: operations (purchasing, inventory, manufacturing), commerce (POS, orders, sales channels and chat), CRM, member programmes, people (HR, payroll and attendance), service, documents and accounting, with Tonbab AI, an API and an MCP connector.
 
-2.2 There are four plans: **Starter, Standard, Business and Enterprise**. Every plan includes every module; plans differ by size (users, storage, products, orders, AI credits and similar limits), and some security, audit-history and support items are limited to higher plans. The current limits are on [www.tonbab.com/en/pricing](/en/pricing) and form part of these Terms for the plan you choose.
+2.2 There are four plans: **Starter, Standard, Business and Enterprise**. Every plan includes every core module; plans differ by size (storage, products, orders, AI credits and similar limits), and some control, security, compliance, audit-history and support features are limited to higher plans or offered as paid add-ons. The current limits are on [www.tonbab.com/en/pricing](/en/pricing) and form part of these Terms for the plan you choose.
 
 2.3 When you reach a limit, existing records keep working, but you may be unable to add more until you upgrade or reduce usage. Monthly order limits warn administrators before they are reached.
 

@@ -3,14 +3,14 @@ title: "Add Users, Roles and Permissions in Tonbab"
 description: "How to add and invite users, assign roles, grant extra permissions to one person, protect sensitive and salary data, and how many users each plan includes."
 section: getting-started
 order: 2
-updated: 2026-11-18
+updated: 2026-12-29
 ---
 
 Admins add users in **User Settings** and give each person one or more **Roles**. A role is a baseline set of permissions. If someone needs more than their role allows, you can grant extra permissions to that one person under **Custom Access**.
 
 ## Users on every plan
 
-Users are unlimited on every plan, so you can add everyone who needs to sign in. Plans are sized by employees, storage and volume limits, not by user logins. Shop and warehouse staff who sign in with a PIN on a kiosk device (POS and pack station) **don't count as users**.
+Users are unlimited on every plan, so you can add everyone who needs to sign in. Plans never charge per user login. Shop and warehouse staff who sign in with a PIN on a kiosk device (POS and pack station) **don't count as users**.
 
 ## Add a user
 
@@ -38,6 +38,8 @@ A user can hold several roles. Their permissions are the combination of all of t
 
 The **Roles & Permissions** page lets you edit what each role grants. System roles can't be deleted, but their permissions can be adjusted. Create a new role with **Create role**, or click **Clone** on a similar role and edit it. High-risk permissions are marked, and Tonbab asks you to confirm before granting one. **Recent changes** at the bottom shows the edit history.
 
+Every plan has the built-in roles. Standard can create up to 3 custom roles; Business and Enterprise have unlimited custom roles.
+
 ## Custom Access for one person
 
 Open a user from the list and scroll to **Custom Access**. Permissions that come from a role are locked. Any other permission can be granted to this user only. Tonbab shows the **Effective permissions if saved** so you can check before saving.
@@ -57,4 +59,4 @@ On the user's page you'll find **Reset Password** (Tonbab generates a temporary 
 
 ## Single sign-on (SSO)
 
-On every plan, set up SSO on the **Single Sign-On** settings page.
+On Business and Enterprise, set up SSO on the **Single Sign-On** settings page. Two-factor sign-in, and requiring it for everyone, is on every plan.

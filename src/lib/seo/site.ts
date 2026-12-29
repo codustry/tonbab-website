@@ -28,7 +28,7 @@ export const SITE_ORIGIN = "https://www.tonbab.com";
  * sitemap uses it as <lastmod> (Google ignores lastmod values that change
  * on every crawl, so this must be a real date, bumped with real edits).
  */
-export const SITE_UPDATED = "2026-12-27";
+export const SITE_UPDATED = "2026-12-29";
 
 export const ENTITY = {
   name: "Tonbab",
@@ -59,13 +59,15 @@ export const ENTITY = {
 } as const;
 
 /**
- * Branch (สาขา) pricing, owner-approved 2026-12-20, yearly THB before VAT.
- * NOT built in the app yet: marketing says "coming soon". Mirrors the
- * pricing page "Branches" section and its FAQ.
+ * Branch (สาขา) pricing, owner-approved 2026-12-20; Business includes head
+ * office + 2 branches since 2026-12-29. Yearly THB before VAT. NOT built in
+ * the app yet: marketing says "coming soon". Mirrors the pricing page
+ * "Branches" section and its FAQ.
  */
 export const BRANCH_FACTS = {
   standardMax: 1,
-  businessMax: 3,
+  /** Branches included in Business on top of head office; more at perBranch each. */
+  businessIncluded: 2,
   perBranch: 12000,
   enterpriseIncluded: 5,
   enterpriseTier1: 10000, // branches 6–20
@@ -75,11 +77,20 @@ export const BRANCH_FACTS = {
 };
 
 /**
- * Add-on prices and brand limits, owner-final 2026-12-20, yearly THB before
- * VAT. Every add-on is open to every plan. Marketplace channels are no longer
- * an add-on: every brand gets every sales channel with unlimited stores.
+ * Add-on prices and brand limits, owner-final 2026-12-20 (business-feature
+ * add-ons added 2026-12-29), yearly THB before VAT. Volume add-ons are open to
+ * every plan. Marketplace channels are no longer an add-on: every brand gets
+ * every sales channel with unlimited stores.
  */
 export const ADDON_FACTS = {
+  /** Business features sold to Standard only, each per year (Business and Enterprise include them). */
+  approvalRules: 12000,
+  salesTeamPack: 12000,
+  costCentres: 12000,
+  /** +1,000 AI credits a month, any plan. */
+  aiCreditPack: 6000,
+  /** BOI stock / raw-material tracking: Business only, included in Enterprise. Not built yet: "coming soon". */
+  boiStock: 24000,
   extraBrand: 5000,
   extraPosShop: 2000,
   attendanceConnector: 2000, // per connected time-clock system; included in Enterprise
@@ -102,10 +113,16 @@ export const PLAN_FACTS: {
   /** Display hint only: yearly ÷ 12, rounded. */
   monthly: number;
   /**
-   * Company size the plan is sized for, in employees. `null` = unlimited
-   * (Enterprise). Users (logins) are unlimited on every plan (owner 2026-12-19).
+   * Employee records in HR & payroll (a size limit, enforced when adding an
+   * employee). `null` = unlimited. Shown ONLY as one row of the size limits,
+   * never as positioning (owner 2026-12-29). Users (logins) are unlimited on
+   * every plan (owner 2026-12-19).
    */
   employees: number | null;
+  /** One-liner on the plan card, JSON-LD and llms.txt (owner-approved 2026-12-29). */
+  summary: Bi;
+  /** "Who it's for", by business and needs, never by headcount. */
+  forWho: Bi;
   /** Own warehouses / POS shops included. `null` = unlimited. POS devices are unlimited on every plan. */
   warehouses: number | null;
   posShops: number | null;
@@ -128,6 +145,14 @@ export const PLAN_FACTS: {
     warehouses: 10,
     posShops: 2,
     aiCredits: 300,
+    summary: {
+      th: "เริ่มวางระบบให้ธุรกิจ ขาย ออกบิล คุมสต็อก และภาษีครบในที่เดียว",
+      en: "Get your business on one system: sell, bill, track stock and stay tax-ready.",
+    },
+    forWho: {
+      th: "ร้านค้าและธุรกิจที่เพิ่งเลิกใช้ Excel ขายหน้าร้านหรือออนไลน์แบรนด์เดียว อยากออกใบกำกับภาษีให้ถูกต้อง และส่งงานให้นักบัญชีได้ง่าย",
+      en: "Shops and new businesses leaving spreadsheets, with one brand in store or online, who want correct tax invoices and a clean handover to their accountant.",
+    },
   },
   {
     code: "standard",
@@ -138,6 +163,14 @@ export const PLAN_FACTS: {
     warehouses: 25,
     posShops: 5,
     aiCredits: 1000,
+    summary: {
+      th: "ธุรกิจที่มีหลายขั้นตอน จัดซื้อ ผลิต งานซ่อม และเงินเดือน ต่อกันเป็นระบบเดียว",
+      en: "For businesses with real processes: buying, making, repairs and payroll in one flow.",
+    },
+    forWho: {
+      th: "ผู้ผลิต ผู้ค้าส่ง และธุรกิจบริการที่มีหลายฝ่าย ต้องการใบขอซื้อ ใบสั่งผลิต งานช่าง และเงินเดือน ที่เชื่อมกับสต็อกและบัญชี",
+      en: "Manufacturers, wholesalers and service businesses with several teams that need purchasing, work orders, technician jobs and payroll tied to stock and the books.",
+    },
   },
   {
     code: "business",
@@ -148,6 +181,14 @@ export const PLAN_FACTS: {
     warehouses: 100,
     posShops: 15,
     aiCredits: 3000,
+    summary: {
+      th: "บริษัทที่โตขึ้นและต้องการการควบคุม อนุมัติตามวงเงิน หลายสาขา ทีมขายตามเขต และพร้อมตรวจ ISO",
+      en: "For growing companies that need control: approvals by amount, branches, sales territories and audit-ready records.",
+    },
+    forWho: {
+      th: "บริษัทที่เจ้าของไม่ได้อนุมัติเองทุกใบแล้ว มีหลายสาขาหรือหลายแบรนด์ มีทีมขายหลายเขต อยากเห็นต้นทุนตามแผนก เข้าสู่ระบบด้วยบัญชีองค์กร (SSO) และเตรียมตรวจ ISO, PDPA หรือ BOI",
+      en: "Companies where the owner no longer signs every document: several branches or brands, sales reps by territory, costs by department, sign-in with the company account (SSO), and getting ready for ISO, PDPA or BOI audits.",
+    },
   },
   {
     code: "enterprise",
@@ -158,9 +199,141 @@ export const PLAN_FACTS: {
     warehouses: null,
     posShops: null,
     aiCredits: 10000,
+    summary: {
+      th: "กลุ่มบริษัทที่ต้องการมาตรฐาน IT หลายบริษัทในบัญชีเดียว และสัญญาบริการรายปี",
+      en: "For groups of companies with IT requirements: several companies in one account and a yearly contract.",
+    },
+    forWho: {
+      th: "กลุ่มบริษัทที่มีหลายนิติบุคคล ฝ่าย IT ต้องคุมผู้ใช้และการเข้าถึงจากที่เดียว และอยากได้ทุกมาตรฐานและการเชื่อมต่อรวมในราคาเดียว",
+      en: "Groups with several legal entities, an IT team that controls users and access centrally, and every standard and connector included in one price.",
+    },
     from: true,
   },
 ];
+/**
+ * What every plan includes vs what Business and Enterprise add (owner-approved
+ * 2026-12-29). Core modules, unlimited users and Thai tax are never locked;
+ * higher plans add control for growing companies. Read by /pricing, JSON-LD
+ * and llms.txt so the three never disagree. Mirror of the app's plans.ts.
+ */
+export const EVERY_PLAN_INCLUDES: Bi[] = [
+  {
+    th: "ครบทุกโมดูลหลัก: Operation, Commerce และ POS, CRM, People, เวิร์กช็อป, Docs และบัญชี",
+    en: "Every core module: Operation, Commerce and POS, CRM, People, Workshop, Docs and Accounting",
+  },
+  { th: "ผู้ใช้ไม่จำกัด ไม่คิดค่าใช้งานต่อคน", en: "Unlimited users, no per-user fee" },
+  {
+    th: "ภาษีไทยครบ: VAT ภาษีหัก ณ ที่จ่าย 50 ทวิ กระทบยอดธนาคาร และไฟล์ยื่นภาษีออนไลน์ของกรมสรรพากร",
+    en: "Full Thai tax: VAT and WHT reports, 50 Tawi, bank reconciliation and Revenue Department e-filing files",
+  },
+  {
+    th: "นักบัญชีภายนอกเข้าใช้ฟรี 2 คน",
+    en: "2 free seats for your outside accountant",
+  },
+  {
+    th: "POS ร้านค้าออนไลน์ marketplace และกล่องแชทรวม",
+    en: "POS, online store, marketplaces and the shared chat inbox",
+  },
+  {
+    th: "เงินเดือน วันลา เวลาทำงาน และประกันสังคม",
+    en: "Payroll, leave, time and social security",
+  },
+  {
+    th: "การผลิต งานซ่อม ล็อตและซีเรียล และการนำเข้าพร้อมต้นทุนถึงคลัง",
+    en: "Manufacturing, repair jobs, lots and serials, and imports with landed cost",
+  },
+  {
+    th: "การอนุมัติพื้นฐาน: ลา OT เบิกค่าใช้จ่าย และใบขอซื้อ/ใบสั่งซื้อแบบผู้อนุมัติคนเดียว",
+    en: "Simple approvals: leave, overtime, expense claims and single-approver PR/PO",
+  },
+  {
+    th: "API และตัวเชื่อม AI (MCP) ตามโควตาของแพ็กเกจ",
+    en: "API and AI connector (MCP), within your plan's quota",
+  },
+  {
+    th: "ยืนยันตัวตน 2 ขั้น และบังคับใช้ทั้งบริษัทได้",
+    en: "Two-factor sign-in, and the option to require it for everyone",
+  },
+  {
+    th: "ซัพพอร์ตทางอีเมล โทรศัพท์ แชท และ LINE",
+    en: "Support by email, phone, chat and LINE",
+  },
+];
+
+/** Business and Enterprise only. Items marked "coming soon" are not built yet. */
+export const BUSINESS_ADDS: Bi[] = [
+  {
+    th: "อนุมัติตามวงเงินและหลายขั้น",
+    en: "Approval rules by amount, in several steps",
+  },
+  {
+    th: "สำนักงานใหญ่ + 2 สาขา (เร็วๆ นี้)",
+    en: "Head office + 2 branches (coming soon)",
+  },
+  {
+    th: "ทีมขาย: เขตการขาย คาดการณ์ยอด และค่าคอมมิชชัน",
+    en: "Sales team tools: territories, forecast and commission",
+  },
+  {
+    th: "ศูนย์ต้นทุน ศูนย์กำไร และงบประมาณ",
+    en: "Cost and profit centres, and budgets",
+  },
+  { th: "บทบาทกำหนดเองไม่จำกัด", en: "Unlimited custom roles" },
+  {
+    th: "เข้าสู่ระบบด้วยบัญชีองค์กร (SSO)",
+    en: "Sign in with your company account (SSO)",
+  },
+  { th: "งานคุณภาพ: ตรวจรับและใบ NCR", en: "Quality: inspection and NCR" },
+  {
+    th: "มาตรฐานและการตรวจประเมิน (early access)",
+    en: "Compliance & Audits (early access)",
+  },
+  {
+    th: "ทะเบียนบัตรส่งเสริม BOI และวันครบกำหนด (เร็วๆ นี้)",
+    en: "BOI certificate register and deadlines (coming soon)",
+  },
+  { th: "ประวัติการใช้งาน 1 ปี", en: "1-year activity history" },
+];
+
+/** Enterprise only. */
+export const ENTERPRISE_ADDS: Bi[] = [
+  { th: "หลายบริษัทในบัญชีเดียว", en: "Several companies in one account" },
+  {
+    th: "SCIM (เร็วๆ นี้) และจำกัด IP ที่เข้าระบบได้",
+    en: "SCIM (coming soon) and IP allow-list",
+  },
+  {
+    th: "ประวัติการใช้งาน 3 ปี ส่งออกได้",
+    en: "3-year activity history, exportable",
+  },
+  {
+    th: "รวมแล้ว: มาตรฐานทุกชุด การเชื่อมต่อระบบสแกนเวลา และติดตามสต็อก BOI (เร็วๆ นี้)",
+    en: "Included: every standard, the attendance connector and BOI stock tracking (coming soon)",
+  },
+];
+
+/**
+ * Starter launch promotion (owner-approved 2026-12-29): sign up between
+ * 1 Jan and 31 Dec 2027 and use Starter free for 12 months from the sign-up
+ * date, then the normal price. Shown from now (pre-announcement) until the
+ * end date; set `enabled: false` or let the date pass to switch it off
+ * everywhere (pricing page, docs note, llms.txt). JSON-LD keeps the real price.
+ */
+export const STARTER_PROMO = {
+  enabled: true,
+  signupFrom: "2027-01-01",
+  signupUntil: "2027-12-31",
+  freeMonths: 12,
+};
+/** True while the Starter promotion should be shown (Bangkok date <= signupUntil). */
+export function starterPromoActive(now: Date = new Date()): boolean {
+  if (!STARTER_PROMO.enabled) return false;
+  const bangkok = new Date(now.getTime() + 7 * 3600 * 1000)
+    .toISOString()
+    .slice(0, 10);
+  return bangkok <= STARTER_PROMO.signupUntil;
+}
+
 /** Priority support add-on (any plan, Enterprise included), per year before VAT. Support itself is included in every plan. */
 export const SUPPORT_YEARLY = 60000;
 /** One-time setup & go-live service, quoted by scope (before VAT). */
@@ -225,7 +398,7 @@ export function softwareJsonLd(locale: Locale): Record<string, unknown> {
     offers: PLAN_FACTS.map((p) => ({
       "@type": "Offer",
       name: p.name,
-      description: `Unlimited users, ${p.employees === null ? "unlimited employees" : `up to ${p.employees} employees`}, every module and feature, unlimited POS devices, ${p.aiCredits.toLocaleString("en-US")} AI credits a month, billed yearly`,
+      description: `${p.summary[th ? "th" : "en"]} ${th ? `ผู้ใช้ไม่จำกัด ครบทุกโมดูลหลักและภาษีไทย เครดิต AI ${p.aiCredits.toLocaleString("en-US")} ต่อเดือน ชำระรายปี` : `Unlimited users, every core module and Thai tax, ${p.aiCredits.toLocaleString("en-US")} AI credits a month, billed yearly.`}`,
       price: p.yearly,
       priceCurrency: "THB",
       url: `${SITE_ORIGIN}/${locale}/pricing`,

@@ -1,52 +1,68 @@
 ---
 title: "Tonbab Plans and Billing"
-description: "Compare Tonbab's 4 plans, Starter, Standard, Business and Enterprise, plus the 90-day free Business trial: every feature on every plan, yearly prices before VAT, unlimited users, employees, storage, AI credits, limits and add-ons."
+description: "Compare Tonbab's 4 plans, Starter, Standard, Business and Enterprise, plus the 90-day free Business trial: what every plan includes, what Business adds, yearly prices before VAT, limits and add-ons."
 section: getting-started
 order: 5
-updated: 2026-12-20
+updated: 2026-12-29
 ---
 
 Tonbab has 4 plans: Starter, Standard, Business and Enterprise. There is no free plan and no monthly billing; every plan is billed yearly. Every new company gets a free 90-day trial of Business, no card needed. All prices below are before 7% VAT.
 
 ## Prices and what you get
 
-| Plan | Per year | About per month | Users | Employees | Storage / per file | AI credits / month |
-|---|---|---|---|---|---|---|
-| Starter | ฿9,900 | ≈ ฿825 | Unlimited | Up to 10 | 15 GB / 200 MB | 300 |
-| Standard | ฿19,900 | ≈ ฿1,658 | Unlimited | Up to 50 | 50 GB / 1 GB | 1,000 |
-| Business | ฿49,900 | ≈ ฿4,158 | Unlimited | Up to 200 | 100 GB / 5 GB | 3,000 |
-| Enterprise | from ฿120,000 | ≈ ฿10,000 | Unlimited | Unlimited | 500 GB / 10 GB | 10,000 |
+| Plan | Per year | About per month | Storage / per file | AI credits / month | For |
+|---|---|---|---|---|---|
+| Starter | ฿9,900 | ≈ ฿825 | 15 GB / 200 MB | 300 | Getting your business on one system: sell, bill, track stock and stay tax-ready |
+| Standard | ฿19,900 | ≈ ฿1,658 | 50 GB / 1 GB | 1,000 | Businesses with real processes: buying, making, repairs and payroll in one flow |
+| Business | ฿49,900 | ≈ ฿4,158 | 100 GB / 5 GB | 3,000 | Growing companies that need control: approvals by amount, branches, sales territories and audit-ready records |
+| Enterprise | from ฿120,000 | ≈ ฿10,000 | 500 GB / 10 GB | 10,000 | Groups of companies with IT requirements: several companies in one account and a yearly contract |
 
-Every plan is paid once a year. The "about per month" column is the yearly price divided by 12, shown only to give you a sense of scale; you can't pay monthly. Each plan includes everything in the cheaper plans.
+> **Special offer (sign-ups in 2027):** sign up between 1 Jan and 31 Dec 2027 and use Starter free for 12 months from your sign-up date. After that it's ฿9,900 a year, or upgrade any time. Your data is never deleted.
+
+Users are unlimited on every plan. Every plan is paid once a year. The "about per month" column is the yearly price divided by 12, shown only to give you a sense of scale; you can't pay monthly. Each plan includes everything in the cheaper plans.
 
 ## The 90-day free trial
 
-When you sign up, your company starts on Business with every feature, free for 90 days and with no card needed. If you need longer to evaluate, contact us.
+When you sign up, your company starts on Business with everything Business includes, free for 90 days and with no card needed. If you need longer to evaluate, contact us.
 
 When the trial ends, the account becomes **read-only** until you choose a plan: you can still open and read your data, but you can't add or change anything. Nothing is deleted. Pick Starter, Standard, Business or Enterprise on the **Billing** page and the account works normally again.
 
-## Every feature on every plan
+## Included in every plan
 
-Every plan, and the free trial, has every module and feature. Users are unlimited on every plan, so add your whole team at no extra cost. Plans differ by size: employees, storage, AI credits and the limits below. This includes:
+Every plan, and the free trial, has every core module, unlimited users and full Thai tax. Staying legal is never an upgrade. This includes:
 
-- Accounting (tax invoices, VAT and withholding tax, ledger) and the connector for FlowAccount, PEAK or Express
-- Payroll and recruitment
-- Manufacturing (BOM, work orders and routing), lots and serials, RFQ price comparison
-- e-GP government tenders and field sales visits
-- Service estimates and quotes
+- Every core module: Operation, Commerce and POS, CRM, People, Workshop, Docs and Accounting
+- Accounting: tax invoices, VAT and withholding tax reports, 50 Tawi, bank reconciliation, Revenue Department e-filing files, ledger and financial statements, and the connector for FlowAccount, PEAK or Express
+- 2 free seats for your outside accountant (accounting and tax only, never payroll)
+- Payroll, leave, time and recruitment
+- Manufacturing (BOM, work orders and routing), repair jobs, lots and serials, RFQ price comparison, imports with landed cost
+- POS, online store, marketplaces and the shared chat inbox; Beam payments and your shop's own PromptPay QR; kitchen printing and a custom domain
+- e-GP government tenders, field sales visits and lead campaigns
+- Simple approvals: leave, overtime, expense claims and single-approver purchase requests and orders
+- Preset roles, with salary and cost fields hidden from roles that shouldn't see them
+- Two-factor sign-in, and the option to require it for everyone in the company
 - Public doc links and doc databases
-- Kitchen printing and a custom domain
-- Custom roles and SSO
-- Beam payments and your shop's own PromptPay QR
-- API and AI connectors (read data and create drafts and requests)
+- API and AI connectors (read data and create drafts and requests), within your plan's quota
+- Support by email, phone, chat and LINE
 
-## What still depends on the plan
+## What Business and Enterprise add
 
-| Item | Plan |
-|---|---|
-| 1-year audit history | Business and Enterprise |
-| Several companies with consolidated reports, SCIM, IP allow-list, enforced two-factor sign-in, 3-year audit history | Enterprise |
-| Attendance connector for time-clock systems | Included in Enterprise (add-on for every other plan) |
+Higher plans add control for growing companies.
+
+| Item | Starter | Standard | Business | Enterprise |
+|---|---|---|---|---|
+| Approval rules by amount, in several steps (PR, PO, discounts, quotations, credit limits) | — | Add-on ฿12,000/yr | Included | Included |
+| Sales team tools (territories, hand-over, forecast, commission) | — | Add-on ฿12,000/yr | Included | Included |
+| Cost and profit centres, and budgets | — | Add-on ฿12,000/yr | Included | Included |
+| Custom roles | Preset roles | Up to 3 | Unlimited | Unlimited |
+| Activity history | 90 days | 90 days | 1 year | 3 years, exportable |
+| Sign in with your company account (SSO) | — | — | Included | Included |
+| Quality (inspection lots and NCR) | — | — | Included | Included |
+| Compliance & Audits (invite-only early access) | — | — | PDPA pack; standards as add-ons | Every standard included |
+| BOI certificate register and deadlines (coming soon) | — | — | Included | Included |
+| BOI stock and raw-material tracking (coming soon) | — | — | Add-on ฿24,000/yr | Included |
+| Several companies in one account, IP allow-list, SCIM (coming soon) | — | — | — | Included |
+| Attendance connector for time-clock systems | Add-on | Add-on | Add-on | Included |
 
 ## Main limits
 
@@ -62,13 +78,13 @@ Every plan, and the free trial, has every module and feature. Users are unlimite
 | Orders per month | 1,000 | 3,000 | Unlimited | Unlimited |
 | CRM customers | 1,000 | 5,000 | Unlimited | Unlimited |
 | CRM open deals | 200 | 1,000 | Unlimited | Unlimited |
-| HR employees | 10 | 50 | 200 | Unlimited |
-| Service jobs per month | 50 | 200 | Unlimited | Unlimited |
+| Employees in HR & payroll | 10 | 50 | 200 | Unlimited |
+| Workshop service jobs per month | 50 | 200 | Unlimited | Unlimited |
 | Docs pages | 500 | 2,000 | Unlimited | Unlimited |
 
 Monthly order and purchase-order limits never block work: an admin gets a warning at 80% and at 100% of the limit, and the company can upgrade.
 
-Users are unlimited on every plan, so there's no extra-user add-on. Enterprise is a yearly contract for groups of companies, more than 200 employees, or more than 500 GB, quoted per company. API quotas per plan are in [API and MCP quickstart](/en/docs/api/api-and-mcp-quickstart).
+Users are unlimited on every plan, so there's no extra-user add-on. Enterprise is a yearly contract for groups of companies, quoted to the size of your group. API quotas per plan are in [API and MCP quickstart](/en/docs/api/api-and-mcp-quickstart).
 
 ## AI credits
 
@@ -82,7 +98,14 @@ Every plan includes a monthly allowance of AI credits for the AI features inside
 
 ## Add-ons
 
-Every add-on is open to every plan. Prices are per year, before VAT.
+Prices are per year, before VAT.
+
+For Standard, some Business features are sold one by one, ฿12,000/year each: approval rules, the sales team pack and cost centres & budgets. Business already includes all three. (Example: Standard + 2 add-ons = ฿43,900 a year; Business is ฿49,900 and also brings SSO, Quality, 2 branches and unlimited products, orders and customers.) SSO, Quality, Compliance & Audits, BOI and activity history beyond 90 days are not sold as add-ons.
+
+- AI credit pack: +1,000 AI credits a month, ฿6,000/year, any plan
+- BOI stock tracking: ฿24,000/year for Business, included in Enterprise. It is coming soon.
+
+These add-ons are open to every plan:
 
 - Extra brand: ฿5,000/year. Every brand gets every sales channel (Shopee, Lazada, TikTok Shop, Shopify, LINE SHOPPING and Meta) with unlimited stores. Brands included: Starter 1, Standard 2, Business 5, Enterprise unlimited. TikTok Shop is coming soon.
 - One extra POS shop (unlimited devices): ฿2,000/year
@@ -102,13 +125,13 @@ A branch is one more place of business (a shop, office or warehouse) under the s
 | Plan | Branches | Price per year, before VAT |
 |---|---|---|
 | Starter | Head office only | n/a |
-| Standard | 1 extra branch | ฿12,000 |
-| Business | Up to 3 extra branches | ฿12,000 each |
+| Standard | 1 extra branch (add-on) | ฿12,000 |
+| Business | Head office + 2 branches included | Included; more branches ฿12,000 each |
 | Enterprise | 5 branches included | ฿10,000 each for branches 6–20, ฿6,000 each from branch 21 |
 
 Example: 30 branches on Enterprise = ฿120,000 + 15 × ฿10,000 + 10 × ฿6,000 = ฿330,000 a year.
 
-Each paid branch includes its VAT branch code and social-security branch number, its own document numbers and reports, its own stock cost, 1 POS shop with unlimited devices (warehouses come from your plan's total), payroll and social-security filing per branch or combined, a checklist for opening a branch (DBD, ภ.พ.09 at least 15 days before opening, social security, signboard tax) and online setup help. Users stay unlimited, and the employee limit stays company-wide.
+Every branch includes its VAT branch code and social-security branch number, its own document numbers and reports, its own stock cost, 1 POS shop with unlimited devices (warehouses come from your plan's total), payroll and social-security filing per branch or combined, a checklist for opening a branch (DBD, ภ.พ.09 at least 15 days before opening, social security, signboard tax) and online setup help. Users stay unlimited, and the employee limit stays company-wide.
 
 Extra POS shops cost ฿2,000/year each with unlimited devices (Enterprise already has unlimited POS shops). Outside stock locations (subcontractor, consignment stock at a customer, in transit) are free and unlimited on every plan; 3PL / third-party warehouses are coming soon, also free and unlimited. On-site go-live at a branch (stock count, POS setup and staff training) is optional at ฿15,000 per day.
 

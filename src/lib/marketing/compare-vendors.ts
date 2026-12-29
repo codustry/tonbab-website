@@ -8,9 +8,11 @@
  *  - third-party estimates are labelled as estimates;
  *  - never claim Thai rivals lack Thai tax compliance (they are strong there);
  *  - say plainly when the other product is the better fit;
- *  - Tonbab facts mirror the product (plans.ts) — Accounting is included from
- *    every plan, and since 2026-11-18 EVERY feature is on every plan (plans
- *    differ by size); e-Tax Invoice is not supported yet.
+ *  - Tonbab facts mirror the product (plans.ts) — every core module, unlimited
+ *    users and Thai tax are on every plan; since 2026-12-29 Business and up add
+ *    control features (approval rules by amount, sales team tools, cost
+ *    centres, SSO, Quality, Compliance & Audits). Never position plans by
+ *    headcount; e-Tax Invoice is not supported yet.
  *
  * Tonbab repriced 2026-12-19 (Starter ฿9,900 · Standard ฿19,900 · Business ฿49,900; annual only; no Free plan; 90-day Business trial).
  *
@@ -125,13 +127,10 @@ const TONBAB_POS = bi(
   "On every plan — cards and PromptPay via Beam, your own PromptPay QR with slip photo, kitchen tickets",
 );
 const TONBAB_HR = bi(
-  "การลา เวลาทำงาน และเงินเดือน ทุกแพ็กเกจ (พนักงาน Starter 10 · Standard 50 · Business 200 คน)",
-  "Leave, attendance and payroll on every plan (10 staff on Starter · 50 on Standard · 200 on Business)",
+  "การลา เวลาทำงาน และเงินเดือน ทุกแพ็กเกจ",
+  "Leave, attendance and payroll on every plan",
 );
-const TONBAB_USERS = bi(
-  "Starter 5 · Standard 10 · Business 25 · Enterprise ไม่จำกัด",
-  "Starter 5 · Standard 10 · Business 25 · Enterprise unlimited",
-);
+const TONBAB_USERS = bi("ไม่จำกัดผู้ใช้ทุกแพ็กเกจ", "Unlimited users on every plan");
 const TONBAB_LANG = bi(
   "ไทยและอังกฤษครบทุกหน้า สลับได้ทันที",
   "Full Thai and English, switch any time",
@@ -336,8 +335,8 @@ export const vendorCompares: VendorCompare[] = [
         "≈ ฿8,480 per year + a separate CRM",
       ),
       tonbab: bi(
-        `Standard ${B.standard} — บัญชี สต็อก 25 คลัง ล็อต เงินเดือน 50 คน ผู้ใช้ไม่จำกัด พร้อม CRM และ POS`,
-        `Standard ${B.standard} — accounting, stock in 25 warehouses, lots, payroll for 50, unlimited users, with CRM and POS`,
+        `Standard ${B.standard} — บัญชี สต็อก 25 คลัง ล็อต เงินเดือน ผู้ใช้ไม่จำกัด พร้อม CRM และ POS`,
+        `Standard ${B.standard} — accounting, stock in 25 warehouses, lots, payroll, unlimited users, with CRM and POS`,
       ),
       tonbabTotal: bi(`${B.standard} ต่อปี`, `${B.standard} per year`),
       note: bi(
@@ -366,8 +365,8 @@ export const vendorCompares: VendorCompare[] = [
         ),
         p: [
           bi(
-            "FlowAccount แยกเงินเดือนและการเชื่อมช่องทางขายออนไลน์เป็นค่าใช้จ่ายเพิ่ม Tonbab คิดราคาต่อบริษัท ทุกแพ็กเกจได้ทุกโมดูล จำนวนผู้ใช้และขีดจำกัดเพิ่มตามแพ็กเกจ",
-            "FlowAccount charges extra for payroll and marketplace links. Tonbab prices per company: every plan includes every module, with users and limits growing by plan.",
+            "FlowAccount แยกเงินเดือนและการเชื่อมช่องทางขายออนไลน์เป็นค่าใช้จ่ายเพิ่ม Tonbab คิดราคาต่อบริษัท ทุกแพ็กเกจได้ครบทุกโมดูลหลักและไม่จำกัดผู้ใช้ ขีดจำกัดและการควบคุมเพิ่มตามแพ็กเกจ",
+            "FlowAccount charges extra for payroll and marketplace links. Tonbab prices per company: every plan includes every core module and unlimited users, with limits and controls growing by plan.",
           ),
         ],
       },
@@ -766,8 +765,8 @@ export const vendorCompares: VendorCompare[] = [
         "≈ ฿177,000 first year (accounting not included)",
       ),
       tonbab: bi(
-        `Standard ${B.standard} (ผู้ใช้ไม่จำกัด การผลิต บัญชี เงินเดือน ทุกฟีเจอร์) + บริการตั้งค่า ${B.setup} (ประเมินตามขอบเขต) ถ้าต้องการ`,
-        `Standard ${B.standard} (unlimited users, manufacturing, accounting, payroll — every feature) + optional setup service ${B.setup} (quoted by scope)`,
+        `Standard ${B.standard} (ผู้ใช้ไม่จำกัด การผลิต บัญชี เงินเดือน) + บริการตั้งค่า ${B.setup} (ประเมินตามขอบเขต) ถ้าต้องการ`,
+        `Standard ${B.standard} (unlimited users, manufacturing, accounting, payroll) + optional setup service ${B.setup} (quoted by scope)`,
       ),
       tonbabTotal: bi(
         `${baht(TONBAB_YEARLY.standard)} (ตั้งค่าเอง) หรือเริ่มที่ ${baht(TONBAB_YEARLY.standard + TONBAB_YEARLY.setup)} ปีแรก เมื่อใช้บริการตั้งค่า`,
@@ -796,8 +795,8 @@ export const vendorCompares: VendorCompare[] = [
         h: bi("ราคาและวิธีเริ่มต้น", "Price and how you start"),
         p: [
           bi(
-            `MineERP คิดตามจำนวนผู้ใช้ เริ่ม ฿46,800/ปี บวกค่าวางระบบ ฿50,000 ขึ้นไป Tonbab คิดต่อบริษัท ทุกแพ็กเกจได้ทุกฟีเจอร์ ต่างกันแค่ขนาด เช่น Standard ${B.standard}/ปี หรือ Business ${B.business}/ปี โดยทุกแพ็กเกจไม่จำกัดผู้ใช้ สมัครแล้วใช้ได้ทันทีพร้อมทดลอง 90 วัน`,
-            `MineERP prices by user tier from ฿46,800/yr plus onboarding from ฿50,000. Tonbab prices per company with every feature on every plan — e.g. Standard at ${B.standard}/yr or Business at ${B.business}/yr, with unlimited users on every plan — and you can start today with a 90-day trial.`,
+            `MineERP คิดตามจำนวนผู้ใช้ เริ่ม ฿46,800/ปี บวกค่าวางระบบ ฿50,000 ขึ้นไป Tonbab คิดต่อบริษัท ทุกแพ็กเกจได้ครบทุกโมดูลหลัก เช่น Standard ${B.standard}/ปี หรือ Business ${B.business}/ปี โดยทุกแพ็กเกจไม่จำกัดผู้ใช้ สมัครแล้วใช้ได้ทันทีพร้อมทดลอง 90 วัน`,
+            `MineERP prices by user tier from ฿46,800/yr plus onboarding from ฿50,000. Tonbab prices per company with every core module on every plan — e.g. Standard at ${B.standard}/yr or Business at ${B.business}/yr, with unlimited users on every plan — and you can start today with a 90-day trial.`,
           ),
         ],
       },
@@ -1410,8 +1409,8 @@ export const vendorCompares: VendorCompare[] = [
         "≈ US$4,056 per year (≈ ฿130,000 at about 33 THB/USD) + implementation",
       ),
       tonbab: bi(
-        `Business ${B.business} — ผู้ใช้ไม่จำกัด ทุกโมดูล`,
-        `Business ${B.business} — unlimited users, every module`,
+        `Business ${B.business} — ผู้ใช้ไม่จำกัด ทุกโมดูลหลัก พร้อมอนุมัติตามวงเงินและ SSO`,
+        `Business ${B.business} — unlimited users, every core module, plus approval rules and SSO`,
       ),
       tonbabTotal: bi(
         `${B.business} ต่อปี ตั้งค่าเอง (บริการตั้งค่าเริ่มที่ ${baht(TONBAB_YEARLY.setup)} ถ้าต้องการ)`,
@@ -1626,8 +1625,8 @@ export const vendorCompares: VendorCompare[] = [
           "Lite ฿690 · Basic ฿1,290 · Pro ฿3,090 per month (yearly = 10×)",
         ),
         bi(
-          `Standard ${B.standard}/ปี (พนักงาน 50 คน) รวมทุกโมดูล`,
-          `Standard ${B.standard}/yr (50 staff), every module included`,
+          `Standard ${B.standard}/ปี รวมทุกโมดูลหลัก`,
+          `Standard ${B.standard}/yr, every core module included`,
         ),
       ),
       row(
@@ -1708,8 +1707,8 @@ export const vendorCompares: VendorCompare[] = [
       ),
       themTotal: bi("฿12,900 ต่อปี (HR อย่างเดียว)", "฿12,900 per year (HR only)"),
       tonbab: bi(
-        `Standard ${B.standard} — เงินเดือน 50 คน การลา เวลาทำงาน พร้อมบัญชี สต็อก POS CRM`,
-        `Standard ${B.standard} — payroll for 50, leave, attendance, plus accounting, stock, POS, CRM`,
+        `Standard ${B.standard} — เงินเดือน การลา เวลาทำงาน พร้อมบัญชี สต็อก POS CRM`,
+        `Standard ${B.standard} — payroll, leave, attendance, plus accounting, stock, POS, CRM`,
       ),
       tonbabTotal: bi(`${B.standard} ต่อปี`, `${B.standard} per year`),
       note: bi(
@@ -2467,8 +2466,8 @@ export const vendorCompares: VendorCompare[] = [
         "Software and hosting from about US$240 per year + customisation and upkeep",
       ),
       tonbab: bi(
-        `Business ${B.business} — ผู้ใช้ไม่จำกัด ภาษีไทย เงินเดือน 200 คน ไม่ต้องดูแลเซิร์ฟเวอร์`,
-        `Business ${B.business} — unlimited users, Thai tax, payroll for 200, no servers to run`,
+        `Business ${B.business} — ผู้ใช้ไม่จำกัด ภาษีไทย เงินเดือน อนุมัติตามวงเงิน ไม่ต้องดูแลเซิร์ฟเวอร์`,
+        `Business ${B.business} — unlimited users, Thai tax, payroll, approval rules, no servers to run`,
       ),
       tonbabTotal: bi(
         `${B.business} ต่อปี ตั้งค่าเอง (บริการตั้งค่าเริ่มที่ ${baht(TONBAB_YEARLY.setup)} ถ้าต้องการ)`,
@@ -2559,8 +2558,8 @@ export const vendorCompares: VendorCompare[] = [
           "BASIC ฿590 · STANDARD ฿1,190 · ADVANCED ฿1,390 · PROFESSIONAL ฿1,890 per month (yearly = 10 months)",
         ),
         bi(
-          `Starter ${B.starter}/ปี (พนักงาน 10 คน) หรือ Standard ${B.standard}/ปี (50 คน) รวมทุกโมดูล`,
-          `Starter ${B.starter}/yr (10 staff) or Standard ${B.standard}/yr (50 staff), every module`,
+          `Starter ${B.starter}/ปี หรือ Standard ${B.standard}/ปี รวมทุกโมดูลหลัก`,
+          `Starter ${B.starter}/yr or Standard ${B.standard}/yr, every core module`,
         ),
       ),
       row(
@@ -2647,8 +2646,8 @@ export const vendorCompares: VendorCompare[] = [
       ),
       themTotal: bi("฿19,900 ต่อปี (HR อย่างเดียว)", "฿19,900 per year (HR only)"),
       tonbab: bi(
-        `Standard ${B.standard} — เงินเดือน 50 คน การลา เวลาทำงาน พร้อมบัญชี สต็อก POS CRM`,
-        `Standard ${B.standard} — payroll for 50, leave, attendance, plus accounting, stock, POS, CRM`,
+        `Standard ${B.standard} — เงินเดือน การลา เวลาทำงาน พร้อมบัญชี สต็อก POS CRM`,
+        `Standard ${B.standard} — payroll, leave, attendance, plus accounting, stock, POS, CRM`,
       ),
       tonbabTotal: bi(`${B.standard} ต่อปี`, `${B.standard} per year`),
       note: bi(
@@ -2950,8 +2949,8 @@ export const vendorCompares: VendorCompare[] = [
       ),
       themTotal: bi("฿9,588 ต่อปี (POS อย่างเดียว)", "฿9,588 per year (POS only)"),
       tonbab: bi(
-        `Starter ${B.starter} — 2 ร้าน POS เครื่องไม่จำกัด ใบสั่งครัว สต็อก จัดซื้อ บัญชี เงินเดือน 10 คน`,
-        `Starter ${B.starter} — 2 POS shops with unlimited devices, kitchen tickets, stock, purchasing, accounting, payroll for 10`,
+        `Starter ${B.starter} — 2 ร้าน POS เครื่องไม่จำกัด ใบสั่งครัว สต็อก จัดซื้อ บัญชี เงินเดือน`,
+        `Starter ${B.starter} — 2 POS shops with unlimited devices, kitchen tickets, stock, purchasing, accounting, payroll`,
       ),
       tonbabTotal: bi(`${B.starter} ต่อปี`, `${B.starter} per year`),
       note: bi(

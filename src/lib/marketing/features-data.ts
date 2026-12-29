@@ -5,9 +5,11 @@
  * HONESTY RULES (CLAUDE.md): every claim here was checked against the app
  * repo (codustry/workflow) on 2026-11-17 — routes, server modules and
  * plans.ts gates. Things that are not live say so with a `status` of
- * "dev" (in development) or "soon" (coming soon). Every feature is on every
- * plan — plans differ by size only (owner, 2026-11-18; Free plan retired 2026-12-19). Never
- * upgrade a status without the code.
+ * "dev" (in development) or "soon" (coming soon). Every core module, unlimited
+ * users and Thai tax are on every plan; Business and up add control features
+ * (owner 2026-12-29: SSO, approval rules by amount, unlimited custom roles,
+ * cost centres and budgets, sales team tools, Quality, Compliance & Audits,
+ * BOI). Never position plans by headcount. Never upgrade a status without the code.
  *
  * "ai-count" was checked against the app on 2026-11-19 (PRs #1497,
  * #1499–#1501, #1506: kiosk/warehouse/count, ai-credits.ts, plans.ts
@@ -222,8 +224,8 @@ export const features: FeatureContent[] = [
       },
     ],
     plan: {
-      th: "ทุกแพ็กเกจใช้ POS ได้ — Starter 1 ร้าน/2 เครื่อง, Standard 2/5, Business 5/10, Enterprise ไม่จำกัด",
-      en: "POS is in every plan — Starter 1 shop/2 devices, Standard 2/5, Business 5/10, Enterprise unlimited.",
+      th: "ทุกแพ็กเกจใช้ POS ได้ เครื่อง POS ไม่จำกัด ร้าน POS Starter 2 ร้าน, Standard 5, Business 15, Enterprise ไม่จำกัด",
+      en: "POS is in every plan with unlimited devices. POS shops: Starter 2, Standard 5, Business 15, Enterprise unlimited.",
     },
     faq: [
       {
@@ -682,8 +684,8 @@ export const features: FeatureContent[] = [
       },
     ],
     plan: {
-      th: "ทุกแพ็กเกจ รวมถึงล็อตและซีเรียล ต่างกันที่จำนวน — Starter 10 คลัง 1,000 สินค้า",
-      en: "Every plan, lots and serials included; plans differ by size — Starter has 10 warehouses and 1,000 products.",
+      th: "ทุกแพ็กเกจ รวมถึงล็อตและซีเรียล จำนวนคลังและสินค้าเพิ่มตามแพ็กเกจ (Starter 10 คลัง 1,000 สินค้า)",
+      en: "Every plan, lots and serials included; warehouses and products grow with the plan (Starter: 10 warehouses, 1,000 products).",
     },
     faq: [
       {
@@ -791,10 +793,30 @@ export const features: FeatureContent[] = [
           en: "Store dated agreed prices; stale prices never auto-create a PO.",
         },
       },
+      {
+        title: {
+          th: "ใบสรุปต้นทุนนำเข้า",
+          en: "Landed-cost sheet",
+        },
+        body: {
+          th: "พิมพ์ต้นทุนถึงคลังต่อรายการของใบสั่งซื้อนำเข้า พร้อมค่าใช้จ่ายทุกรายการ ใบขนสินค้า และอัตราแลกเปลี่ยนที่ใช้ ตรวจ VAT นำเข้า บันทึกค่าใช้จ่ายทีละส่วน และบิลผู้ขายเป็นเงินตราต่างประเทศได้",
+          en: "Print the landed cost per line of an import PO with every charge, the customs declarations and the exchange rates used. Check import VAT, record charges in parts and book supplier bills in foreign currency.",
+        },
+      },
+      {
+        title: {
+          th: "สิทธิ FTA และอากรที่ประหยัดได้",
+          en: "FTA origin and duty saved",
+        },
+        body: {
+          th: "ระบุประเทศกำเนิดรายบรรทัด เก็บทะเบียนหนังสือรับรองถิ่นกำเนิดสินค้า (CO) ดูอากรที่ประหยัดได้ รายงานสิทธิ FTA ที่พลาดไป และติดตามกำหนดขอคืนอากร",
+          en: "Set the origin per line, keep a certificate-of-origin register, see the duty saved, get a report of FTA savings you missed, and track duty refund deadlines.",
+        },
+      },
     ],
     plan: {
-      th: "ใบขอซื้อ ใบสั่งซื้อ และการเปรียบเทียบราคา RFQ ใช้ได้ทุกแพ็กเกจ ต่างกันที่จำนวนใบสั่งซื้อต่อเดือน (Starter 100)",
-      en: "Requests, POs and RFQ price comparison are in every plan; plans differ by POs per month (Starter: 100).",
+      th: "ใบขอซื้อ ใบสั่งซื้อ และการเปรียบเทียบราคา RFQ ใช้ได้ทุกแพ็กเกจ จำนวนใบสั่งซื้อต่อเดือนเพิ่มตามแพ็กเกจ (Starter 100) ส่วนการอนุมัติตามวงเงินและหลายขั้นอยู่ใน Business ขึ้นไป (Standard ซื้อเป็นส่วนเสริมได้)",
+      en: "Requests, POs and RFQ price comparison are in every plan, with POs per month growing by plan (Starter: 100). Approval rules by amount, in several steps, are on Business and up (an add-on for Standard).",
     },
     faq: [
       {
@@ -997,8 +1019,8 @@ export const features: FeatureContent[] = [
       },
     ],
     plan: {
-      th: "งานคุณภาพเป็นส่วนหนึ่งของ Operation ในทุกแพ็กเกจ กำหนดได้ว่าใครดู ใครตัดสิน และใครจัดการใบ NCR",
-      en: "Quality is part of Operation on every plan. Choose who can view, who can decide and who manages NCRs.",
+      th: "งานคุณภาพอยู่ในแพ็กเกจ Business และ Enterprise กำหนดได้ว่าใครดู ใครตัดสิน และใครจัดการใบ NCR",
+      en: "Quality is on Business and Enterprise. Choose who can view, who can decide and who manages NCRs.",
     },
     faq: [
       {
@@ -1063,8 +1085,8 @@ export const features: FeatureContent[] = [
       en: "Requirements, controlled documents, certificates and the records auditors ask for sit in the same system as purchasing, stock, production and HR. No chasing files before audit day.",
     },
     answer: {
-      th: "มาตรฐานและการตรวจประเมิน (Compliance & Audits) คือโมดูลใหม่ของ Tonbab สำหรับบริษัทที่ทำระบบมาตรฐาน มีข้อกำหนด ISO 9001:2015 ครบทุกข้อพร้อมคำแนะนำภาษาไทยและตัวอย่างหลักฐาน ทะเบียนใบรับรองพร้อมนับถอยหลังวันหมดอายุ Statement of Applicability ที่ส่งออกเป็น Excel ได้ และเอกสารควบคุมที่รันเลขเอกสาร ผ่านการทบทวนและอนุมัติ และมี Master List ส่วนชุด PDPA เริ่มจากโครงหัวข้อและจะเติมรายละเอียดระหว่างช่วง early access ตอนนี้เปิดแบบเชิญเท่านั้น สำหรับแพ็กเกจ Business และ Enterprise",
-      en: "Compliance & Audits is a new Tonbab module for companies that run a management system. It has every ISO 9001:2015 requirement with Thai guidance and evidence examples, a certificate register with expiry countdowns, a Statement of Applicability you can export to Excel, and controlled documents with numbering, review and approval, and a Master List. The PDPA pack starts as an outline and is filled in during early access. It is invite-only for now, on the Business and Enterprise plans.",
+      th: "มาตรฐานและการตรวจประเมิน (Compliance & Audits) คือโมดูลใหม่ของ Tonbab สำหรับบริษัทที่ทำระบบมาตรฐาน มีข้อกำหนด ISO 9001:2015 ครบทุกข้อพร้อมคำแนะนำภาษาไทยและตัวอย่างหลักฐาน ทะเบียนใบรับรองพร้อมนับถอยหลังวันหมดอายุ Statement of Applicability ที่ส่งออกเป็น Excel ได้ และเอกสารควบคุมที่รันเลขเอกสาร ผ่านการทบทวนและอนุมัติ และมี Master List ส่วนชุด PDPA มีข้อกำหนดพร้อมคำแนะนำภาษาไทย ตัวอย่างหลักฐาน และสิ่งที่ Tonbab บันทึกให้อยู่แล้ว (เนื้อหารอผู้เชี่ยวชาญตรวจทาน) ตอนนี้เปิดแบบเชิญเท่านั้น สำหรับแพ็กเกจ Business และ Enterprise",
+      en: "Compliance & Audits is a new Tonbab module for companies that run a management system. It has every ISO 9001:2015 requirement with Thai guidance and evidence examples, a certificate register with expiry countdowns, a Statement of Applicability you can export to Excel, and controlled documents with numbering, review and approval, and a Master List. The PDPA pack has every requirement with Thai guidance, evidence examples and what Tonbab already records for you (content awaiting expert review). It is invite-only for now, on the Business and Enterprise plans.",
     },
     visual: "compliance",
     highlights: [
@@ -1112,8 +1134,8 @@ export const features: FeatureContent[] = [
       {
         title: { th: "ชุด PDPA", en: "PDPA pack" },
         body: {
-          th: "เริ่มจากโครงหัวข้อของ พ.ร.บ.คุ้มครองข้อมูลส่วนบุคคล และเติมรายละเอียดระหว่าง early access รวมอยู่ในแพ็กเกจ Business ขึ้นไป",
-          en: "Starts as an outline of Thailand's Personal Data Protection Act and is filled in during early access. Included from the Business plan up.",
+          th: "ข้อกำหนดของ พ.ร.บ.คุ้มครองข้อมูลส่วนบุคคล พร้อมคำแนะนำภาษาไทย ตัวอย่างหลักฐาน และสิ่งที่ Tonbab บันทึกให้อยู่แล้ว เนื้อหารอผู้เชี่ยวชาญตรวจทาน รวมอยู่ในแพ็กเกจ Business ขึ้นไป",
+          en: "Thailand's Personal Data Protection Act requirements with Thai guidance, evidence examples and what Tonbab already records for you; the content is awaiting expert review. Included from the Business plan up.",
         },
       },
     ],
@@ -1156,8 +1178,8 @@ export const features: FeatureContent[] = [
           en: "Is it on the Starter or Standard plan?",
         },
         a: {
-          th: "ยังไม่ได้ครับ โมดูลนี้เป็นโมดูลเดียวที่เปิดเฉพาะแพ็กเกจ Business และ Enterprise ส่วนงานคุณภาพและบันทึกการฝึกอบรมใช้ได้ทุกแพ็กเกจ",
-          en: "No. This is the one module only on the Business and Enterprise plans. Quality inspections, NCRs and training records are on every plan.",
+          th: "ยังไม่ได้ครับ โมดูลนี้เปิดเฉพาะแพ็กเกจ Business และ Enterprise เช่นเดียวกับงานคุณภาพ (ล็อตตรวจและใบ NCR) ส่วนบันทึกการฝึกอบรมใช้ได้ทุกแพ็กเกจ",
+          en: "No. This module is only on the Business and Enterprise plans, like Quality (inspection lots and NCRs). Training records are on every plan.",
         },
       },
     ],
@@ -1264,8 +1286,8 @@ export const features: FeatureContent[] = [
           en: "Which plans include Accounting?",
         },
         a: {
-          th: "ทุกแพ็กเกจ แพ็กเกจต่างกันที่ขนาด เช่น จำนวนผู้ใช้ ไม่ใช่ฟีเจอร์ ถ้ายังใช้โปรแกรมบัญชีเดิมอยู่ Tonbab ก็ส่งออกเอกสารให้ได้",
-          en: "Every plan — plans differ by size, such as the number of users, not by features. If you keep your current accounting software, Tonbab still exports documents for it.",
+          th: "ทุกแพ็กเกจ ภาษีไทยไม่ถูกล็อกไว้ในแพ็กเกจที่แพงกว่า และผู้ใช้ไม่จำกัดทุกแพ็กเกจ ถ้ายังใช้โปรแกรมบัญชีเดิมอยู่ Tonbab ก็ส่งออกเอกสารให้ได้",
+          en: "Every plan. Thai tax is never locked behind a higher plan, and users are unlimited on every plan. If you keep your current accounting software, Tonbab still exports documents for it.",
         },
       },
     ],
@@ -1346,8 +1368,8 @@ export const features: FeatureContent[] = [
       },
     ],
     plan: {
-      th: "เงินเดือนใช้ได้ทุกแพ็กเกจ ต่างกันที่จำนวนพนักงาน (Starter 10 คน)",
-      en: "Payroll is in every plan; plans differ by number of employees (Starter: 10).",
+      th: "เงินเดือนใช้ได้ทุกแพ็กเกจ จำนวนพนักงานในระบบดูได้ในตารางเปรียบเทียบแพ็กเกจ",
+      en: "Payroll is in every plan. Employee limits per plan are in the plan comparison table.",
     },
     faq: [
       {
@@ -1837,8 +1859,8 @@ export const features: FeatureContent[] = [
       },
     ],
     plan: {
-      th: "ระบบสมาชิกอยู่ในโมดูล Commerce ทุกแพ็กเกจ แพ็กเกจต่างกันที่ขนาด ฟีเจอร์ AI ใช้เครดิต AI รายเดือน",
-      en: "Members is part of Commerce on every plan; plans differ by size. AI suggestions use the monthly AI credits.",
+      th: "ระบบสมาชิกอยู่ในโมดูล Commerce ทุกแพ็กเกจ ฟีเจอร์ AI ใช้เครดิต AI รายเดือน",
+      en: "Members is part of Commerce on every plan. AI suggestions use the monthly AI credits.",
     },
     faq: [
       {
@@ -1946,14 +1968,14 @@ export const features: FeatureContent[] = [
           en: "Territories and hand-over",
         },
         body: {
-          th: "แบ่งเขตตามภาค จังหวัด อำเภอ หรือลูกค้าต่างประเทศ ลูกค้าทุกรายมีเซลส์ดูแลเสมอ เมื่อเซลส์ย้ายงาน โอนเขตและลูกค้าได้ในครั้งเดียว",
-          en: "Territories by region, province, district or overseas customers; every customer always has a salesperson, and a hand-over moves territories and accounts in one go.",
+          th: "แบ่งเขตตามภาค จังหวัด อำเภอ หรือลูกค้าต่างประเทศ ลูกค้าทุกรายมีเซลส์ดูแลเสมอ เมื่อเซลส์ย้ายงาน โอนเขตและลูกค้าได้ในครั้งเดียว (Business ขึ้นไป หรือส่วนเสริมชุดทีมขายสำหรับ Standard)",
+          en: "Territories by region, province, district or overseas customers; every customer always has a salesperson, and a hand-over moves territories and accounts in one go (Business and up, or the sales team pack add-on on Standard).",
         },
       },
     ],
     plan: {
-      th: "แคมเปญลีดอยู่ใน CRM ทุกแพ็กเกจ (จำนวนลูกค้าตามขนาดแพ็กเกจ) การสแกนนามบัตรใช้เครดิต AI รายเดือน",
-      en: "Lead campaigns are in CRM on every plan (customer counts follow the plan size). Card scans use the monthly AI credits.",
+      th: "แคมเปญลีดอยู่ใน CRM ทุกแพ็กเกจ (จำนวนลูกค้าตามขนาดแพ็กเกจ) ส่วนเขตการขายอยู่ใน Business ขึ้นไป การสแกนนามบัตรใช้เครดิต AI รายเดือน",
+      en: "Lead campaigns are in CRM on every plan (customer counts follow the plan size); territories are on Business and up. Card scans use the monthly AI credits.",
     },
     faq: [
       {
@@ -2188,8 +2210,8 @@ export const features: FeatureContent[] = [
       {
         title: { th: "SSO บัญชีองค์กร", en: "Organisation SSO" },
         body: {
-          th: "เข้าระบบด้วยบัญชี Microsoft ขององค์กร (ทุกแพ็กเกจ)",
-          en: "Sign in with your organisation's Microsoft account (every plan).",
+          th: "เข้าระบบด้วยบัญชี Microsoft ขององค์กร (Business ขึ้นไป) ส่วนยืนยันตัวตน 2 ขั้นและการบังคับใช้ทั้งบริษัทมีในทุกแพ็กเกจ",
+          en: "Sign in with your organisation's Microsoft account (Business and up). Two-factor sign-in, and requiring it for everyone, is on every plan.",
         },
       },
       {

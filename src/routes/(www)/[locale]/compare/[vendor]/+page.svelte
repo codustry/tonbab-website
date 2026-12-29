@@ -14,10 +14,10 @@
 	const others = $derived(relatedCompares(v));
 	const baht = (n: number) => '฿' + n.toLocaleString('en-US');
 	const tonbabPlans = $derived([
-		{ name: 'Starter', price: baht(TONBAB_YEARLY.starter), note: th ? 'ผู้ใช้ไม่จำกัด · พนักงาน 10 คน · สินค้า 1,000 รายการ · ออเดอร์ 1,000/เดือน' : 'Unlimited users · 10 employees · 1,000 products · 1,000 orders/mo' },
-		{ name: 'Standard', price: baht(TONBAB_YEARLY.standard), note: th ? 'ผู้ใช้ไม่จำกัด · สินค้า 5,000 รายการ · พนักงาน 50 คน' : 'Unlimited users · 5,000 products · 50 employees' },
-		{ name: 'Business', price: baht(TONBAB_YEARLY.business), note: th ? 'ผู้ใช้ไม่จำกัด · ไม่จำกัดสินค้าและออเดอร์ · พนักงาน 200 คน' : 'Unlimited users · unlimited products and orders · 200 employees' },
-		{ name: 'Enterprise', price: (th ? 'เริ่ม ' : 'from ') + baht(TONBAB_YEARLY.enterprise), note: th ? 'ไม่จำกัดผู้ใช้ · หลายบริษัท' : 'Unlimited users · several companies' }
+		{ name: 'Starter', price: baht(TONBAB_YEARLY.starter), note: th ? 'ทุกโมดูลหลักและภาษีไทย · สินค้า 1,000 รายการ · ออเดอร์ 1,000/เดือน' : 'Every core module and Thai tax · 1,000 products · 1,000 orders/mo' },
+		{ name: 'Standard', price: baht(TONBAB_YEARLY.standard), note: th ? 'สินค้า 5,000 รายการ · บทบาทกำหนดเอง 3 บทบาท · ซื้อส่วนเสริมได้' : '5,000 products · 3 custom roles · add-ons available' },
+		{ name: 'Business', price: baht(TONBAB_YEARLY.business), note: th ? 'อนุมัติตามวงเงิน · ทีมขาย · ศูนย์ต้นทุน · SSO · ไม่จำกัดสินค้าและออเดอร์' : 'Approval rules · sales team tools · cost centres · SSO · unlimited products and orders' },
+		{ name: 'Enterprise', price: (th ? 'เริ่ม ' : 'from ') + baht(TONBAB_YEARLY.enterprise), note: th ? 'หลายบริษัทในบัญชีเดียว · จำกัด IP · ประวัติ 3 ปี' : 'Several companies in one account · IP allow-list · 3-year history' }
 	]);
 </script>
 
@@ -78,7 +78,7 @@
 								<li class="py-3"><div class="flex flex-wrap items-baseline justify-between gap-x-3"><span class="font-medium text-tnb-ink">{p.name}</span><span class="text-tnb-ink">{p.price}{th ? '/ปี' : '/yr'}</span></div><p class="mt-0.5 text-sm text-tnb-ink-soft">{p.note}</p></li>
 							{/each}
 						</ul>
-						<p class="mt-3 text-sm leading-relaxed text-tnb-ink-soft">{th ? 'ราคาต่อบริษัท ไม่ใช่ต่อคน ทุกแพ็กเกจได้ทุกโมดูลและทุกฟีเจอร์ ต่างกันแค่ขนาด' : 'Per company, not per user. Every plan gets every module and feature — plans differ only by size.'} <a href={localePath(locale, '/pricing')} class="font-medium text-tnb-blue hover:underline">{th ? 'ดูราคาทั้งหมด' : 'Full pricing'}</a></p>
+						<p class="mt-3 text-sm leading-relaxed text-tnb-ink-soft">{th ? 'ราคาต่อบริษัท ไม่ใช่ต่อคน ทุกแพ็กเกจได้ครบทุกโมดูลหลัก ผู้ใช้ไม่จำกัด และภาษีไทยครบ แพ็กเกจที่สูงขึ้นเพิ่มการควบคุมสำหรับบริษัทที่โตขึ้น' : 'Per company, not per user. Every plan has every core module, unlimited users and full Thai tax; higher plans add control for growing companies.'} <a href={localePath(locale, '/pricing')} class="font-medium text-tnb-blue hover:underline">{th ? 'ดูราคาทั้งหมด' : 'Full pricing'}</a></p>
 					</div>
 				</div>
 			</div>
