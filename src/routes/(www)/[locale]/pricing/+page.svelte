@@ -145,9 +145,18 @@
 				{ label: m.pr_r_acc_sales, v: from(0) },
 				{ label: m.pr_r_acc_bills, v: from(0) },
 				{ label: m.pr_r_acc_tax, v: from(0) },
-				{ label: m.pr_r_acc_books, v: from(0) }
+				// No tax / compliance paywall (owner 2026-12-27, app plans.ts TAX_COMPLIANCE_FEATURES): every plan.
+				// Inline strings, like the Compliance group, to stay clear of the Khao Pad engine sync PR.
+				{ label: () => (locale === 'th' ? 'กระทบยอดเงินฝากธนาคาร' : 'Bank reconciliation'), v: from(0) },
+				{ label: () => (locale === 'th' ? 'ชุดไฟล์ยื่นภาษีรายเดือนให้กรมสรรพากร (CSV และ Excel)' : 'Monthly Revenue Department filing pack (CSV and Excel)'), v: from(0) },
+				{ label: m.pr_r_acc_books, v: from(0) },
+				// FREE_ACCOUNTANT_SEATS = 2 in the app (owner 2026-12-27).
+				{ label: () => (locale === 'th' ? 'ที่นั่งฟรีสำหรับนักบัญชีภายนอก' : 'Free seats for your outside accountant'), v: ['2', '2', '2', '2'] }
 			],
-			note: m.pr_accounting_body,
+			note: () =>
+				locale === 'th'
+					? 'บัญชีและภาษีอยู่ในทุกแพ็กเกจ ไม่ต้องอัปเกรดเพื่อทำให้ถูกกฎหมาย: รายงาน VAT และภาษีหัก ณ ที่จ่าย 50 ทวิ กระทบยอดธนาคาร และไฟล์ยื่นกรมสรรพากร เชิญสำนักงานบัญชีของคุณเข้าใช้ฟรีได้ 2 คน เห็นเฉพาะงานบัญชีและภาษี ไม่เห็นเงินเดือน แพ็กเกจต่างกันแค่ขนาด'
+					: "Accounting and tax are in every plan. Staying legal is never an upgrade: VAT and WHT reports, 50 Tawi certificates, bank reconciliation and RD filing files. Invite up to 2 outside accountants free; they see accounting and tax only, never payroll. Plans differ only by size.",
 			link: { href: '/modules/accounting', label: m.pr_accounting_cta }
 		},
 		{
