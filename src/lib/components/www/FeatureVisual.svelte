@@ -131,7 +131,9 @@
 				<p class="border-t border-tnb-line px-4 py-2 text-[11px] text-tnb-ink-soft">{t({ en: 'Landed = price × FX + freight + duty + clearance', th: 'ต้นทุนถึงคลัง = ราคา × อัตราแลกเปลี่ยน + ค่าขนส่ง + อากร + พิธีการ' })}</p>
 			</div>
 		{:else if visual === 'channels'}
-			<div class="grid gap-3 rounded-xl border border-tnb-line bg-white p-4 shadow-[0_10px_30px_-12px_rgba(23,22,28,0.2)] sm:grid-cols-[1fr_auto_1fr] sm:items-center">
+			<!-- Three columns only when the card is wide: on the home page the cards sit
+			     two-up from md, so md–lg stacks (the row overflowed the page at 768). -->
+			<div class="grid gap-3 rounded-xl border border-tnb-line bg-white p-4 shadow-[0_10px_30px_-12px_rgba(23,22,28,0.2)] sm:grid-cols-[1fr_auto_1fr] sm:items-center md:grid-cols-1 lg:grid-cols-[1fr_auto_1fr]">
 				<div class="space-y-1.5">
 					<p class="text-[11px] font-semibold uppercase tracking-wider text-tnb-ink-soft">{t({ en: 'Sales channels', th: 'ช่องทางขาย' })}</p>
 					{#each channels as c (c.name)}<div class="flex items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-[13px] ring-1 {stateStyle[c.s]}"><span class="flex items-center gap-2 font-medium">{#if brandKeyFor(c.name)}<BrandIcon brand={brandKeyFor(c.name)!} size={20} />{/if}{c.name}</span><span class="text-[10.5px]">{t(stateLabel[c.s])}</span></div>{/each}
