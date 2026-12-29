@@ -6,7 +6,7 @@ order: 1
 updated: 2026-11-18
 ---
 
-The Service module handles after-sales work end to end: taking a machine in, inspecting, estimating, issuing parts, repairing and handing back, plus scheduled maintenance plans and machines you rent out or lend.
+The repair side of the Workshop module (formerly Service) handles after-sales work end to end: taking a machine in, inspecting, estimating, issuing parts, repairing and handing back, plus scheduled maintenance plans and machines you rent out or lend.
 
 ## Open a new job
 

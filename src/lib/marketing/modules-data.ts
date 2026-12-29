@@ -1,6 +1,7 @@
 /**
  * /modules/[module] content — bilingual pairs inline (same pattern and
- * rationale as compare-data.ts). Every feature listed here SHIPS TODAY in
+ * rationale as compare-data.ts). Every feature listed here SHIPS TODAY (or says
+ * "coming soon" in its title) in
  * the product (verified against the app's routes and release history) —
  * the honesty rules in CLAUDE.md apply to feature claims too.
  *
@@ -220,8 +221,8 @@ export const modulesContent: ModuleContent[] = [
           {
             title: { en: "Approval by amount", th: "อนุมัติตามวงเงิน" },
             body: {
-              en: "Company thresholds decide who approves each PR and PO, and a PO re-approves per line when it drifts from its PR or price tolerance.",
-              th: "กำหนดวงเงินของบริษัทว่าใครอนุมัติ PR และ PO แต่ละใบ และ PO ต้องอนุมัติซ้ำรายบรรทัดเมื่อราคาหรือจำนวนเกินจาก PR หรือเกณฑ์ที่ตั้งไว้",
+              en: "Company thresholds decide who approves each PR and PO, and a PO re-approves per line when it drifts from its PR or price tolerance. Business and up; an add-on on Standard. Simple one-approver PRs and POs are on every plan.",
+              th: "กำหนดวงเงินของบริษัทว่าใครอนุมัติ PR และ PO แต่ละใบ และ PO ต้องอนุมัติซ้ำรายบรรทัดเมื่อราคาหรือจำนวนเกินจาก PR หรือเกณฑ์ที่ตั้งไว้ มีใน Business ขึ้นไป และซื้อเพิ่มได้ใน Standard ส่วนการอนุมัติ PR และ PO แบบผู้อนุมัติคนเดียวมีทุกแพ็กเกจ",
             },
           },
           {
@@ -290,6 +291,78 @@ export const modulesContent: ModuleContent[] = [
               th: "วางใบแจ้งหนี้ ใบตราส่ง หรือใบขนสินค้า แล้ว AI ร่างรายการค่าใช้จ่ายให้ตรวจ",
             },
             ai: true,
+          },
+          {
+            title: { en: "Landed-cost sheet", th: "ใบสรุปต้นทุนนำเข้า" },
+            body: {
+              en: "A printable landed-cost sheet per import PO: goods, freight, duty and fees per line, estimate next to actual.",
+              th: "พิมพ์ใบสรุปต้นทุนนำเข้าของ PO แต่ละใบได้ แสดงค่าสินค้า ค่าขนส่ง อากร และค่าธรรมเนียมรายบรรทัด เทียบประมาณการกับค่าจริง",
+            },
+          },
+          {
+            title: {
+              en: "Customs receipt and import VAT check",
+              th: "ใบเสร็จศุลกากรและตรวจฐาน VAT นำเข้า",
+            },
+            body: {
+              en: "Record the customs receipt with duty, excise and interior taxes; Tonbab checks the import VAT base. Partial actual charges draw down their estimate, so nothing is counted twice.",
+              th: "บันทึกใบเสร็จศุลกากรพร้อมอากร ภาษีสรรพสามิต และภาษีมหาดไทย ระบบตรวจฐาน VAT นำเข้าให้ ค่าใช้จ่ายจริงที่มาทีละส่วนจะหักจากยอดประมาณการ ไม่นับซ้ำ",
+            },
+          },
+          {
+            title: {
+              en: "Supplier bills in their currency",
+              th: "บิลผู้ขายต่างประเทศในสกุลเงินของเขา",
+            },
+            body: {
+              en: "Bill an import PO in the supplier's currency; the baht value and exchange difference follow.",
+              th: "ตั้งบิลจาก PO นำเข้าในสกุลเงินของผู้ขาย ระบบคิดมูลค่าเป็นบาทและผลต่างอัตราแลกเปลี่ยนให้",
+            },
+          },
+        ],
+      },
+      {
+        title: {
+          en: "Import advantage (FTA and duty refunds)",
+          th: "สิทธิประโยชน์นำเข้า (FTA และคืนอากร)",
+        },
+        features: [
+          {
+            title: {
+              en: "Origin on every line",
+              th: "ประเทศกำเนิดทุกบรรทัด",
+            },
+            body: {
+              en: "Each PO and customs line carries its origin, the trade agreement you expect and the duty saved against the normal rate.",
+              th: "ทุกบรรทัดของ PO และใบขนสินค้ามีประเทศกำเนิด ความตกลงการค้าที่จะใช้ และอากรที่ประหยัดได้เทียบกับอัตราปกติ",
+            },
+          },
+          {
+            title: {
+              en: "Certificate of origin register",
+              th: "ทะเบียนหนังสือรับรองถิ่นกำเนิด (C/O)",
+            },
+            body: {
+              en: "Keep every C/O with its scan and validity, linked to the shipments it covers.",
+              th: "เก็บ C/O ทุกใบพร้อมไฟล์สแกนและวันหมดอายุ ผูกกับชิปเมนต์ที่ใช้",
+            },
+          },
+          {
+            title: {
+              en: '"FTA savings missed" report',
+              th: "รายงานสิทธิ FTA ที่ไม่ได้ใช้",
+            },
+            body: {
+              en: "Shows imports that paid the normal rate when a preference rate was available. Rates come only from rates you confirmed or your own past declarations.",
+              th: "แสดงรายการนำเข้าที่เสียอากรอัตราปกติ ทั้งที่ใช้สิทธิลดอากรได้ อัตราที่ใช้มาจากอัตราที่คุณยืนยันหรือใบขนในอดีตของบริษัทเท่านั้น",
+            },
+          },
+          {
+            title: { en: "Duty refund tracker", th: "ติดตามการขอคืนอากร" },
+            body: {
+              en: "Refund claims with their legal deadline clocks, so a refund right isn't lost by waiting too long.",
+              th: "บันทึกคำขอคืนอากรพร้อมนับถอยหลังถึงกำหนดตามกฎหมาย ไม่เสียสิทธิเพราะยื่นช้า",
+            },
           },
         ],
       },
@@ -417,6 +490,53 @@ export const modulesContent: ModuleContent[] = [
         ],
       },
       {
+        title: {
+          en: "Quality (Business and up)",
+          th: "คุณภาพ (Business ขึ้นไป)",
+        },
+        features: [
+          {
+            title: {
+              en: "Inspection lots & usage decision",
+              th: "ล็อตตรวจและการตัดสินผล",
+            },
+            body: {
+              en: "Held goods receipts and QC work orders open an inspection lot. Accept, reject or rework, with a reason, decided once.",
+              th: "การรับของที่กักไว้และใบสั่งผลิตที่รอ QC เปิดล็อตตรวจให้เอง ตัดสิน ผ่าน ไม่ผ่าน หรือแก้ไข พร้อมเหตุผล ตัดสินครั้งเดียว",
+            },
+            href: "/features/quality-ncr",
+          },
+          {
+            title: {
+              en: "NCR (non-conformance report)",
+              th: "ใบ NCR (รายงานสิ่งที่ไม่เป็นไปตามข้อกำหนด)",
+            },
+            body: {
+              en: "Rejects open a numbered NCR: rework, scrap, return to vendor (a draft vendor return) or use as is, plus a corrective action with an owner and due date.",
+              th: "ของไม่ผ่านได้ใบ NCR พร้อมเลขที่ เลือกแก้ไข ทิ้ง คืนผู้ขาย (ได้ร่างใบคืนสินค้า) หรือใช้ตามสภาพ พร้อมการแก้ไขป้องกัน ผู้รับผิดชอบ และวันครบกำหนด",
+            },
+          },
+          {
+            title: { en: "Supplier NCR record", th: "ประวัติ NCR ของผู้ขาย" },
+            body: {
+              en: "Each supplier page shows its NCRs, open ones and quantity affected over the last 12 months.",
+              th: "หน้าผู้ขายแสดงจำนวน NCR ที่เปิดอยู่ และจำนวนของที่มีปัญหา ย้อนหลัง 12 เดือน",
+            },
+          },
+          {
+            title: {
+              en: "Compliance & Audits (early access)",
+              th: "มาตรฐานและการตรวจประเมิน (early access)",
+            },
+            body: {
+              en: "ISO 9001 requirements in Thai, a certificate register, a Statement of Applicability and controlled documents. Invite-only, Business and Enterprise.",
+              th: "ข้อกำหนด ISO 9001 ภาษาไทย ทะเบียนใบรับรอง Statement of Applicability และเอกสารควบคุม เปิดแบบเชิญ สำหรับแพ็กเกจ Business และ Enterprise",
+            },
+            href: "/features/compliance-audits",
+          },
+        ],
+      },
+      {
         title: { en: "Job costing & delivery", th: "ต้นทุนงานและการส่งมอบ" },
         features: [
           {
@@ -441,6 +561,53 @@ export const modulesContent: ModuleContent[] = [
             body: {
               en: "Close the job with clean, exportable numbers for your accounting software — or post to Tonbab Accounting (every plan).",
               th: "ปิดงานด้วยตัวเลขสะอาดพร้อมส่งออกให้โปรแกรมบัญชีของคุณ — หรือลงโมดูลบัญชีของ Tonbab (ทุกแพ็กเกจ)",
+            },
+          },
+          {
+            title: {
+              en: "Cost and profit centres",
+              th: "ศูนย์ต้นทุนและศูนย์กำไร",
+            },
+            body: {
+              en: "P&L by department and by profit centre, with allocation rules and a review queue. Business and up; an add-on on Standard. Choosing a department on a PR or PO works on every plan.",
+              th: "ดูกำไรขาดทุนแยกตามแผนกและศูนย์กำไร พร้อมกฎปันส่วนและหน้าตรวจทาน มีใน Business ขึ้นไป และซื้อเพิ่มได้ใน Standard ส่วนการเลือกแผนกบน PR และ PO ใช้ได้ทุกแพ็กเกจ",
+            },
+          },
+        ],
+      },
+      {
+        title: { en: "Assets & fleet", th: "ทรัพย์สินและยานพาหนะ" },
+        features: [
+          {
+            title: { en: "Asset register", th: "ทะเบียนทรัพย์สิน" },
+            body: {
+              en: "Machines, tools and vehicles with photos, QR tags, history and who holds them.",
+              th: "เครื่องจักร เครื่องมือ และยานพาหนะ พร้อมรูปถ่าย ป้าย QR ประวัติ และผู้ถือครอง",
+            },
+          },
+          {
+            title: {
+              en: "Documents with expiry",
+              th: "เอกสารพร้อมวันหมดอายุ",
+            },
+            body: {
+              en: "Tax, insurance and inspection papers with reminders 30 and 7 days ahead, on one expiry board.",
+              th: "ภาษีรถ ประกัน และใบตรวจสภาพ แจ้งเตือนล่วงหน้า 30 และ 7 วัน รวมไว้ในบอร์ดเดียว",
+            },
+          },
+          {
+            title: { en: "Meters and maintenance", th: "เลขไมล์และการซ่อมบำรุง" },
+            body: {
+              en: "Odometer and hour readings drive preventive maintenance; breakdowns become repair jobs in Workshop, with cost per asset.",
+              th: "เลขไมล์และชั่วโมงใช้งานกำหนดรอบซ่อมบำรุง งานเสียกลายเป็นงานซ่อมในเวิร์กช็อป และเห็นต้นทุนต่อทรัพย์สิน",
+            },
+            href: "/modules/workshop",
+          },
+          {
+            title: { en: "Fuel and toll cards", th: "บัตรน้ำมันและบัตรทางด่วน" },
+            body: {
+              en: "Import card statements, match them to vehicles and drivers, and spot entries that don't add up.",
+              th: "นำเข้ารายการบัตร จับคู่กับรถและคนขับ และเห็นรายการที่ผิดปกติ",
             },
           },
         ],
@@ -527,8 +694,8 @@ export const modulesContent: ModuleContent[] = [
           th: "งานนำเข้าเอาอยู่จริงไหม",
         },
         a: {
-          en: "Yes — the Import Cost Card carries FX, Incoterms, HS codes, duty and freight, estimates landed cost at order time, and reconciles against actual charges after the shipment arrives.",
-          th: "ได้จริง — Import Cost Card เก็บ FX, Incoterms, HS code, อากร และค่าขนส่ง ประมาณต้นทุนถึงคลังตั้งแต่ตอนสั่ง และกระทบยอดกับค่าใช้จ่ายจริงหลังของถึง",
+          en: "Yes — the Import Cost Card carries FX, Incoterms, HS codes, duty and freight, estimates landed cost at order time, and reconciles against actual charges after the shipment arrives. It also tracks origin and certificates of origin, shows FTA savings you missed, and counts down duty refund deadlines.",
+          th: "ได้จริง — Import Cost Card เก็บ FX, Incoterms, HS code, อากร และค่าขนส่ง ประมาณต้นทุนถึงคลังตั้งแต่ตอนสั่ง และกระทบยอดกับค่าใช้จ่ายจริงหลังของถึง นอกจากนี้ยังเก็บประเทศกำเนิดและ C/O แสดงสิทธิ FTA ที่ไม่ได้ใช้ และนับถอยหลังกำหนดขอคืนอากรให้ด้วย",
         },
       },
       {
@@ -537,23 +704,23 @@ export const modulesContent: ModuleContent[] = [
           th: "ต้องใช้ทุกอย่างพร้อมกันเลยไหม",
         },
         a: {
-          en: "No. Modules are enabled per organization — many teams start with purchasing and inventory, then switch on manufacturing and job costing when ready.",
-          th: "ไม่ต้อง โมดูลเปิดใช้เป็นรายองค์กร หลายทีมเริ่มจากจัดซื้อกับคลังสินค้า แล้วค่อยเปิดการผลิตและต้นทุนงานเมื่อพร้อม",
+          en: "No. Every core module is in every plan, but you choose what to use — many teams start with purchasing and inventory, then add manufacturing and job costing when ready.",
+          th: "ไม่ต้อง ทุกแพ็กเกจมีโมดูลหลักครบ แต่เลือกใช้ได้ตามความพร้อม หลายทีมเริ่มจากจัดซื้อกับคลังสินค้า แล้วค่อยเพิ่มการผลิตและต้นทุนงาน",
         },
       },
     ],
-    related: ["crm", "commerce"],
+    related: ["crm", "commerce", "workshop"],
   },
   {
     key: "people",
     name: { en: "People — Thai HR", th: "People — งานบุคคลแบบไทย" },
     tagline: {
-      en: "Employees, leave, time, and recruitment — built on Thai labour law, not translated onto it.",
-      th: "พนักงาน วันลา เวลาทำงาน และการสรรหา — สร้างบนกฎหมายแรงงานไทย ไม่ใช่แค่แปลทับ",
+      en: "Employees, leave, time, recruitment and payroll — built on Thai labour law, not translated onto it.",
+      th: "พนักงาน วันลา เวลาทำงาน การสรรหา และเงินเดือน — สร้างบนกฎหมายแรงงานไทย ไม่ใช่แค่แปลทับ",
     },
     intro: {
-      en: "Leave types seeded from Thai law, clock in/out with OT approval, recruitment with public careers pages, and payroll-ready monthly exports your payroll provider can consume directly.",
-      th: "ประเภทวันลาตั้งต้นตามกฎหมายไทย ลงเวลาเข้า-ออกพร้อมอนุมัติ OT ระบบสรรหาพร้อมหน้ารับสมัครงานสาธารณะ และไฟล์สรุปรายเดือนที่ส่งให้ผู้ทำเงินเดือนได้ทันที",
+      en: "Leave types seeded from Thai law, clock in/out with OT approval, recruitment with public careers pages, training records, offboarding, and payroll with PND 1, social security and 50 Tawi. Payroll is on every plan.",
+      th: "ประเภทวันลาตั้งต้นตามกฎหมายไทย ลงเวลาเข้า-ออกพร้อมอนุมัติ OT ระบบสรรหาพร้อมหน้ารับสมัครงาน ประวัติการอบรม การพ้นสภาพพนักงาน และเงินเดือนพร้อม ภ.ง.ด.1 ประกันสังคม และ 50 ทวิ เงินเดือนมีในทุกแพ็กเกจ",
     },
     heroArt: "/api/media/tnb-art-module-people",
     heroArtAlt: {
@@ -617,12 +784,12 @@ export const modulesContent: ModuleContent[] = [
       },
       {
         title: {
-          en: "Month-end: export to payroll",
-          th: "สิ้นเดือน: ส่งออกให้ทำเงินเดือน",
+          en: "Month-end: run payroll",
+          th: "สิ้นเดือน: ทำเงินเดือน",
         },
         body: {
-          en: "One export of the month's time, leave and OT as PDF/Excel for your payroll provider. Tonbab does not calculate payroll — it hands your provider clean inputs.",
-          th: "ส่งออกเวลา วันลา และ OT ของเดือนเป็น PDF/Excel ให้ผู้ทำเงินเดือนในไฟล์เดียว Tonbab ไม่ได้คำนวณเงินเดือนเอง — แต่ส่งข้อมูลตั้งต้นสะอาด ๆ ให้ผู้ทำเงินเดือนของคุณ",
+          en: "Time, leave and OT flow into the pay run. Tonbab works out social security and withholding, produces PND 1 and SSO files, and each employee sees their payslip and own 50 Tawi under My pay. Prefer an outside payroll provider? Export the month's inputs instead.",
+          th: "เวลา วันลา และ OT ไหลเข้ารอบเงินเดือน ระบบคำนวณประกันสังคมและภาษีหัก ณ ที่จ่าย ออกไฟล์ ภ.ง.ด.1 และ สปส. พนักงานดูสลิปและ 50 ทวิของตัวเองได้ในเมนูเงินเดือนของฉัน ถ้าใช้ผู้ทำเงินเดือนภายนอก ก็ส่งออกข้อมูลของเดือนให้ได้เช่นกัน",
         },
       },
     ],
@@ -652,8 +819,8 @@ export const modulesContent: ModuleContent[] = [
         sub: { en: "claims + advances", th: "เบิกจ่าย + เงินทดรอง" },
       },
       {
-        label: { en: "Payroll export", th: "ส่งออกเงินเดือน" },
-        sub: { en: "PDF / Excel", th: "PDF / Excel" },
+        label: { en: "Payroll", th: "เงินเดือน" },
+        sub: { en: "PND 1 · SSO · 50 Tawi", th: "ภ.ง.ด.1 · สปส. · 50 ทวิ" },
       },
     ],
     featureGroups: [
@@ -695,6 +862,16 @@ export const modulesContent: ModuleContent[] = [
             },
           },
           {
+            title: {
+              en: "Training & certification records",
+              th: "ประวัติการฝึกอบรมและใบรับรอง",
+            },
+            body: {
+              en: "Record each course with provider, hours, cost and the certificate file. Expiring certificates show on the People home 60 days ahead, and a yearly hours report per employee exports to CSV.",
+              th: "บันทึกหลักสูตร ผู้สอน ชั่วโมง ค่าใช้จ่าย และไฟล์ใบรับรองของพนักงานแต่ละคน ใบที่ใกล้หมดอายุขึ้นเตือนที่หน้า People ล่วงหน้า 60 วัน และมีรายงานชั่วโมงอบรมรายปีต่อคน ส่งออก CSV ได้",
+            },
+          },
+          {
             title: { en: "Org chart", th: "ผังองค์กร" },
             body: {
               en: "Hierarchy view of who reports to whom, plus anniversaries and new-hire dashboards.",
@@ -726,8 +903,8 @@ export const modulesContent: ModuleContent[] = [
           {
             title: { en: "Request & approve in-app", th: "ขอ-อนุมัติในแอป" },
             body: {
-              en: "Staff see their remaining balance and request from a phone; approvers act from theirs.",
-              th: "พนักงานเห็นวันลาคงเหลือและยื่นขอจากมือถือ ผู้อนุมัติกดอนุมัติจากมือถือเช่นกัน",
+              en: "Request leave from any page in a quick sheet that shows the balance after; the approver sees the balance after too.",
+              th: "ขอลาได้จากทุกหน้าผ่านหน้าต่างสั้น ๆ ที่แสดงวันลาคงเหลือหลังลา ผู้อนุมัติก็เห็นยอดคงเหลือหลังลาเช่นกัน",
             },
           },
         ],
@@ -767,8 +944,8 @@ export const modulesContent: ModuleContent[] = [
           {
             title: { en: "Expense claims", th: "เบิกค่าใช้จ่าย" },
             body: {
-              en: "Employees file claims with receipts; approvals happen in the same app.",
-              th: "พนักงานยื่นเบิกพร้อมใบเสร็จ อนุมัติในแอปเดียวกัน",
+              en: "Employees file claims with receipts, domestic or overseas (foreign currency and per-diem), plus travel and mileage claims; approvals happen in the same app.",
+              th: "พนักงานยื่นเบิกพร้อมใบเสร็จ แยกในประเทศและต่างประเทศ (สกุลเงินต่างประเทศและเบี้ยเลี้ยง) รวมถึงค่าเดินทางและค่าระยะทาง อนุมัติในแอปเดียวกัน",
             },
           },
           {
@@ -788,10 +965,56 @@ export const modulesContent: ModuleContent[] = [
             },
           },
           {
-            title: { en: "Payroll-ready exports", th: "ไฟล์พร้อมทำเงินเดือน" },
+            title: { en: "Payroll and tax forms", th: "เงินเดือนและแบบภาษี" },
             body: {
-              en: "Monthly time + leave PDF/Excel summaries for your payroll provider — Tonbab does not replace them, it feeds them clean data.",
-              th: "สรุปเวลา + วันลารายเดือนเป็น PDF/Excel ให้ผู้ทำเงินเดือนของคุณ — Tonbab ไม่ได้มาแทน แต่ส่งข้อมูลสะอาดให้",
+              en: "Pay runs with social security, PND 1, PND 1 Kor, SSO files and per-employee 50 Tawi. Or export the month's time and leave for an outside provider.",
+              th: "รอบเงินเดือนพร้อมประกันสังคม ภ.ง.ด.1 ภ.ง.ด.1ก ไฟล์ สปส. และ 50 ทวิรายคน หรือส่งออกเวลาและวันลาของเดือนให้ผู้ทำเงินเดือนภายนอก",
+            },
+            href: "/features/payroll",
+          },
+          {
+            title: {
+              en: "My pay: tax documents",
+              th: "เงินเดือนของฉัน: เอกสารภาษี",
+            },
+            body: {
+              en: "Each employee downloads their own 50 Tawi and sees year totals once HR releases the year.",
+              th: "พนักงานดาวน์โหลด 50 ทวิของตัวเองและดูยอดรวมทั้งปีได้ เมื่อฝ่ายบุคคลเปิดให้ดูปีนั้นแล้ว",
+            },
+          },
+        ],
+      },
+      {
+        title: {
+          en: "Joining, training and leaving",
+          th: "เริ่มงาน อบรม และพ้นสภาพ",
+        },
+        features: [
+          {
+            title: { en: "Welcome sheet", th: "ใบต้อนรับพนักงานใหม่" },
+            body: {
+              en: "A one-page bilingual hand-out with the new hire's sign-in details and first steps.",
+              th: "เอกสารหน้าเดียวสองภาษา มีข้อมูลเข้าระบบและสิ่งที่ต้องทำในวันแรก",
+            },
+          },
+          {
+            title: {
+              en: "Training and certificates",
+              th: "ประวัติการอบรมและใบรับรอง",
+            },
+            body: {
+              en: "Training per employee with hours, cost and certificate files. Expiry dates raise renewal alerts, and an hours-per-year report exports to CSV.",
+              th: "บันทึกการอบรมรายคน ชั่วโมง ค่าใช้จ่าย และไฟล์ใบรับรอง ใบที่มีวันหมดอายุจะแจ้งเตือนให้ต่ออายุ และส่งออกรายงานชั่วโมงอบรมต่อปีเป็น CSV ได้",
+            },
+          },
+          {
+            title: {
+              en: "Probation and offboarding",
+              th: "ทดลองงานและการพ้นสภาพ",
+            },
+            body: {
+              en: "Probation tracker, offboarding checklists, return of company property, final pay, the employment certificate and SSO forms.",
+              th: "ติดตามการทดลองงาน เช็กลิสต์ออกจากงาน คืนทรัพย์สินบริษัท เงินเดือนงวดสุดท้าย หนังสือรับรองการทำงาน และแบบฟอร์มประกันสังคม",
             },
           },
         ],
@@ -886,8 +1109,8 @@ export const modulesContent: ModuleContent[] = [
         th: "บริษัทที่กำลังโตและรับคนสม่ำเสมอ อยากได้หน้ารับสมัครงานและ ATS จริง ๆ โดยไม่ต้องจ่ายค่าบริการเพิ่มอีกระบบ",
       },
       {
-        en: "Teams that already outsource payroll and just need clean monthly inputs for it.",
-        th: "ทีมที่จ้างทำเงินเดือนภายนอกอยู่แล้ว และต้องการข้อมูลรายเดือนที่สะอาดส่งให้เท่านั้น",
+        en: "Companies that want payroll, social security and 50 Tawi in the same system as time and leave.",
+        th: "บริษัทที่อยากทำเงินเดือน ประกันสังคม และ 50 ทวิ ในระบบเดียวกับเวลาทำงานและวันลา",
       },
     ],
     faq: [
@@ -897,8 +1120,8 @@ export const modulesContent: ModuleContent[] = [
           th: "Tonbab คำนวณเงินเดือนไหม",
         },
         a: {
-          en: "No. Tonbab prepares the inputs — time, leave, OT — as monthly PDF/Excel exports for your payroll provider or accountant. Payroll tax filing stays with the experts you already use.",
-          th: "ไม่ Tonbab เตรียมข้อมูลตั้งต้น — เวลา วันลา OT — เป็นไฟล์ PDF/Excel รายเดือนให้ผู้ทำเงินเดือนหรือนักบัญชีของคุณ การยื่นภาษีเงินเดือนยังอยู่กับมืออาชีพที่คุณใช้อยู่แล้ว",
+          en: "Yes, on every plan. Pay runs work out social security and withholding tax and produce PND 1, PND 1 Kor, SSO files and each employee's 50 Tawi. If you prefer an outside payroll provider, export the month's time, leave and OT for them instead.",
+          th: "คำนวณได้ในทุกแพ็กเกจ รอบเงินเดือนคิดประกันสังคมและภาษีหัก ณ ที่จ่าย ออก ภ.ง.ด.1 ภ.ง.ด.1ก ไฟล์ สปส. และ 50 ทวิของพนักงานแต่ละคน ถ้าใช้ผู้ทำเงินเดือนภายนอก ก็ส่งออกเวลา วันลา และ OT ของเดือนให้ได้",
         },
       },
       {
@@ -982,8 +1205,8 @@ export const modulesContent: ModuleContent[] = [
           th: "รับออเดอร์จากทุกช่องทาง",
         },
         body: {
-          en: "Shopee, Lazada, Shopify and LINE SHOPPING orders pull in automatically after a one-time per-shop connection; BigSeller users can import its exports instead. Staff can also key chat orders, send a PromptPay QR and check the transfer slip, or send a payment link — payment is confirmed and stock cut exactly once.",
-          th: "ออเดอร์จาก Shopee, Lazada, Shopify และ LINE SHOPPING ดึงเข้ามาอัตโนมัติหลังเชื่อมต่อร้านครั้งเดียว ร้านที่ใช้ BigSeller นำเข้าไฟล์แทนได้ พนักงานยังเปิดออเดอร์จากแชท ส่ง PromptPay QR แล้วตรวจสลิป หรือส่งลิงก์ชำระเงินได้ — ยืนยันการจ่ายและตัดสต็อกเพียงครั้งเดียวแน่นอน",
+          en: "Shopee, Lazada, Shopify, LINE SHOPPING and Khao Pad web store orders pull in automatically after a one-time per-shop connection; BigSeller users can import its exports instead. Staff can also key chat orders, send a PromptPay QR and check the transfer slip, or send a payment link — payment is confirmed and stock cut exactly once.",
+          th: "ออเดอร์จาก Shopee, Lazada, Shopify, LINE SHOPPING และเว็บไซต์ร้านค้า Khao Pad ดึงเข้ามาอัตโนมัติหลังเชื่อมต่อร้านครั้งเดียว ร้านที่ใช้ BigSeller นำเข้าไฟล์แทนได้ พนักงานยังเปิดออเดอร์จากแชท ส่ง PromptPay QR แล้วตรวจสลิป หรือส่งลิงก์ชำระเงินได้ — ยืนยันการจ่ายและตัดสต็อกเพียงครั้งเดียวแน่นอน",
         },
       },
       {
@@ -1071,8 +1294,29 @@ export const modulesContent: ModuleContent[] = [
               th: "PromptPay QR และบัตรผ่าน Beam",
             },
             body: {
-              en: "Cashless payments confirm by webhook and cut stock idempotently — a retried webhook never double-sells.",
-              th: "การชำระไร้เงินสดยืนยันผ่าน webhook และตัดสต็อกแบบไม่ซ้ำ — webhook ยิงซ้ำก็ไม่ตัดของสองรอบ",
+              en: "Cashless payments confirm by webhook and cut stock idempotently — a retried webhook never double-sells. Pick the gateway per payment method (Beam or SCB for PromptPay) and copy the payment link from any QR screen.",
+              th: "การชำระไร้เงินสดยืนยันผ่าน webhook และตัดสต็อกแบบไม่ซ้ำ — webhook ยิงซ้ำก็ไม่ตัดของสองรอบ เลือกผู้ให้บริการได้ต่อวิธีชำระ (Beam หรือ SCB สำหรับ PromptPay) และคัดลอกลิงก์ชำระเงินจากหน้าจอ QR ได้",
+            },
+          },
+          {
+            title: {
+              en: "Beam Bolt+ card terminal (Beta)",
+              th: "เครื่องรูดบัตร Beam Bolt+ (เบต้า)",
+            },
+            body: {
+              en: "Pair a Bolt+ with a register; the amount goes to the terminal and the bill closes itself when the customer pays. Card payments on the terminal are in a pilot.",
+              th: "จับคู่ Bolt+ กับเครื่อง POS ยอดเงินส่งไปที่เครื่องรูดเอง และบิลปิดเองเมื่อลูกค้าจ่ายสำเร็จ การรับบัตรผ่านเครื่องยังอยู่ในช่วงนำร่อง",
+            },
+            href: "/features/pos",
+          },
+          {
+            title: {
+              en: "Per-product VAT and POS names",
+              th: "VAT รายสินค้าและชื่อบน POS",
+            },
+            body: {
+              en: "Set per product whether the price includes VAT (one cart can mix both), and give products a short name for the till while tax invoices keep the full name.",
+              th: "ตั้งได้ทีละสินค้าว่าราคารวม VAT หรือไม่ (ตะกร้าเดียวมีทั้งสองแบบได้) และตั้งชื่อสั้นสำหรับหน้าจอขาย ส่วนใบกำกับภาษียังใช้ชื่อเต็ม",
             },
           },
           {
@@ -1088,8 +1332,8 @@ export const modulesContent: ModuleContent[] = [
           {
             title: { en: "Receipts & e-receipts", th: "ใบเสร็จและ e-receipt" },
             body: {
-              en: "80mm printed receipts or digital receipts, plus line discounts recorded per sale.",
-              th: "ใบเสร็จพิมพ์ 80mm หรือใบเสร็จดิจิทัล พร้อมบันทึกส่วนลดรายบรรทัดทุกการขาย",
+              en: "80mm printed or digital receipts with line discounts. Each receipt carries a QR code the buyer scans to request a full tax invoice.",
+              th: "ใบเสร็จพิมพ์ 80mm หรือใบเสร็จดิจิทัล พร้อมส่วนลดรายบรรทัด ทุกใบมี QR ให้ลูกค้าสแกนขอใบกำกับภาษีเต็มรูปเองได้",
             },
           },
           {
@@ -1098,8 +1342,8 @@ export const modulesContent: ModuleContent[] = [
               th: "ใบกำกับภาษีเต็มรูป",
             },
             body: {
-              en: "Full-form tax invoices with branch IDs and VAT-inclusive pricing modes.",
-              th: "ใบกำกับภาษีเต็มรูปพร้อมรหัสสาขา และโหมดราคารวม VAT",
+              en: "Full-form tax invoices with branch IDs and VAT-inclusive pricing modes. One buyer form (person or company, RD lookup) at the till, on staff orders and on the order page, with a request window you set per company.",
+              th: "ใบกำกับภาษีเต็มรูปพร้อมรหัสสาขา และโหมดราคารวม VAT ใช้ฟอร์มผู้ซื้อแบบเดียวกัน (บุคคลหรือนิติบุคคล ค้นข้อมูลกรมสรรพากรได้) ทั้งที่หน้าร้าน ออเดอร์ที่พนักงานสร้าง และหน้าออเดอร์ลูกค้า กำหนดระยะเวลาที่ลูกค้าขอได้เองรายบริษัท",
             },
           },
           {
@@ -1166,6 +1410,16 @@ export const modulesContent: ModuleContent[] = [
               th: "ข้อมูลลูกค้าพร้อมประวัติการซื้อ และแดชบอร์ดสรุปยอดขายฝั่ง Commerce",
             },
           },
+          {
+            title: {
+              en: "Sales fees per channel",
+              th: "ค่าธรรมเนียมการขายรายช่องทาง",
+            },
+            body: {
+              en: "Record each channel's and payment provider's fees, so margin per channel is real. Staff only; customers never see them.",
+              th: "ตั้งค่าธรรมเนียมของแต่ละช่องทางขายและผู้ให้บริการรับชำระ กำไรรายช่องทางจึงเป็นตัวเลขจริง เห็นเฉพาะพนักงาน ลูกค้าไม่เห็น",
+            },
+          },
         ],
       },
       {
@@ -1191,6 +1445,17 @@ export const modulesContent: ModuleContent[] = [
               en: "Orders from your Shopify store and LINE SHOPPING land in the same order hub, with SKU mapping, 7% VAT and customer matching.",
               th: "ออเดอร์จากร้าน Shopify และ LINE SHOPPING เข้าศูนย์ออเดอร์เดียวกัน พร้อมจับคู่ SKU คิด VAT 7% และจับคู่ลูกค้า",
             },
+          },
+          {
+            title: {
+              en: "Khao Pad web store",
+              th: "เว็บไซต์ร้านค้า Khao Pad",
+            },
+            body: {
+              en: "Stores on Khao Pad sync orders and refunds in, send stock and tracking numbers back, and post web sales as one daily accounting voucher with VAT.",
+              th: "ร้านที่ใช้เว็บ Khao Pad ดึงออเดอร์และการคืนเงินเข้ามา ส่งสต็อกและเลขพัสดุกลับไปที่เว็บ และลงยอดขายเว็บเป็นใบสำคัญรายวันพร้อม VAT",
+            },
+            href: "/features/sales-channels",
           },
           {
             title: { en: "BigSeller bridge", th: "สะพานข้อมูล BigSeller" },
@@ -1237,6 +1502,16 @@ export const modulesContent: ModuleContent[] = [
           },
           {
             title: {
+              en: "Chat bubble for your website",
+              th: "ปุ่มแชทบนเว็บไซต์ของคุณ",
+            },
+            body: {
+              en: "Paste one script and visitors chat with you from your website. A short pre-chat form with PDPA consent creates a CRM contact and lead, with business hours and an away message.",
+              th: "วางสคริปต์บรรทัดเดียว ผู้เข้าชมเว็บไซต์ก็แชทกับคุณได้ ฟอร์มสั้น ๆ ก่อนเริ่มแชทพร้อมความยินยอม PDPA สร้างผู้ติดต่อและลีดใน CRM ให้ ตั้งเวลาทำการและข้อความนอกเวลาได้",
+            },
+          },
+          {
+            title: {
               en: "Assignment, notes, tickets",
               th: "มอบหมาย โน้ต และติดตามเรื่อง",
             },
@@ -1267,6 +1542,26 @@ export const modulesContent: ModuleContent[] = [
             body: {
               en: "The customer’s orders and details sit next to the conversation — no tab-switching to answer “where is my order?”",
               th: "ออเดอร์และข้อมูลลูกค้าอยู่ข้างบทสนทนา — ตอบคำถาม “ของถึงไหนแล้ว” ได้โดยไม่ต้องสลับแท็บ",
+            },
+          },
+          {
+            title: {
+              en: "Mine / Unassigned / All, with shortcuts",
+              th: "ของฉัน / ยังไม่มอบหมาย / ทั้งหมด พร้อมคีย์ลัด",
+            },
+            body: {
+              en: "Tabs with counts, a compact list, a details rail you can hide, and keyboard shortcuts (J/K, R, N, A) to work through chats fast.",
+              th: "แท็บพร้อมจำนวน รายการกระชับ แถบข้อมูลด้านขวาที่ซ่อนได้ และคีย์ลัด (J/K, R, N, A) ไล่ตอบแชทได้เร็ว",
+            },
+          },
+          {
+            title: {
+              en: "LINE photos, files and profile pictures",
+              th: "รูป ไฟล์ และรูปโปรไฟล์จาก LINE",
+            },
+            body: {
+              en: "Images, videos and files customers send on LINE open right in the chat, next to their LINE profile picture.",
+              th: "รูป วิดีโอ และไฟล์ที่ลูกค้าส่งทาง LINE เปิดดูในแชทได้เลย พร้อมรูปโปรไฟล์ LINE ของลูกค้า",
             },
           },
         ],
@@ -1642,7 +1937,10 @@ export const modulesContent: ModuleContent[] = [
         ],
       },
       {
-        title: { en: "Territories & team", th: "เขตการขายและทีม" },
+        title: {
+          en: "Sales team tools (Business and up)",
+          th: "เครื่องมือทีมขาย (Business ขึ้นไป)",
+        },
         features: [
           {
             title: { en: "Flexible territories", th: "เขตการขายยืดหยุ่น" },
@@ -1675,18 +1973,28 @@ export const modulesContent: ModuleContent[] = [
               th: "หน้าตรวจสิทธิ์อธิบายว่าแต่ละคนเห็นข้อมูล CRM อะไรเพราะอะไร มีบทบาท Sales Support ช่วยงานทีมโดยไม่เห็นค่าคอมมิชชัน",
             },
           },
-        ],
-      },
-      {
-        title: { en: "Forecast & control", th: "พยากรณ์และการควบคุม" },
-        features: [
+          {
+            title: { en: "Commission plans", th: "แผนค่าคอมมิชชัน" },
+            body: {
+              en: "Private commission plans per rep, potential commission on each deal, a My commission page and Excel export.",
+              th: "แผนค่าคอมของเซลส์แต่ละคนแบบส่วนตัว เห็นค่าคอมที่คาดว่าจะได้บนแต่ละดีล มีหน้าค่าคอมของฉัน และส่งออก Excel ได้",
+            },
+          },
           {
             title: { en: "Forecast commit", th: "ยืนยันยอดพยากรณ์" },
             body: {
-              en: "Reps commit their number, managers roll it up, and a weekly pipeline snapshot keeps history.",
-              th: "เซลส์ยืนยันยอดของตัวเอง ผู้จัดการรวมยอดทีม และเก็บภาพรวมไปป์ไลน์รายสัปดาห์ไว้เป็นประวัติ",
+              en: "Reps commit their number, managers roll it up and adjust, and a weekly pipeline snapshot keeps history. Sales team tools are on Business and up, or an add-on on Standard.",
+              th: "เซลส์ยืนยันยอดของตัวเอง ผู้จัดการรวมยอดทีมและปรับได้ และเก็บภาพรวมไปป์ไลน์รายสัปดาห์ไว้เป็นประวัติ เครื่องมือทีมขายมีใน Business ขึ้นไป หรือซื้อเพิ่มได้ใน Standard",
             },
           },
+        ],
+      },
+      {
+        title: {
+          en: "Forecast, reports & control",
+          th: "พยากรณ์ รายงาน และการควบคุม",
+        },
+        features: [
           {
             title: {
               en: "Win probability with reasons",
@@ -1710,8 +2018,8 @@ export const modulesContent: ModuleContent[] = [
           {
             title: { en: "Approval matrix", th: "เมทริกซ์การอนุมัติ" },
             body: {
-              en: "Discount, quotation and credit-override approvals by rule.",
-              th: "อนุมัติส่วนลด ใบเสนอราคา และการขายเกินวงเงินตามกฎที่ตั้งไว้",
+              en: "Discount, quotation and credit-override approvals by rule. Business and up; an add-on on Standard.",
+              th: "อนุมัติส่วนลด ใบเสนอราคา และการขายเกินวงเงินตามกฎที่ตั้งไว้ มีใน Business ขึ้นไป และซื้อเพิ่มได้ใน Standard",
             },
           },
           {
@@ -1799,13 +2107,14 @@ export const modulesContent: ModuleContent[] = [
           },
           {
             title: {
-              en: "Service quotes in the pipeline",
-              th: "ใบเสนอราคางานบริการในไปป์ไลน์",
+              en: "Repair quotes in the pipeline",
+              th: "ใบเสนอราคางานซ่อมในไปป์ไลน์",
             },
             body: {
-              en: "Repair quotes from the Service module appear as deals, so after-sales revenue is forecast too.",
-              th: "ใบเสนอราคางานซ่อมจากโมดูล Service ขึ้นเป็นดีล รายได้หลังการขายจึงอยู่ในพยากรณ์ด้วย",
+              en: "Repair quotes from Workshop appear as deals, so after-sales revenue is forecast too.",
+              th: "ใบเสนอราคางานซ่อมจากเวิร์กช็อปขึ้นเป็นดีล รายได้หลังการขายจึงอยู่ในพยากรณ์ด้วย",
             },
+            href: "/modules/workshop",
           },
         ],
       },
@@ -1884,226 +2193,288 @@ export const modulesContent: ModuleContent[] = [
         },
       },
     ],
-    related: ["operation", "commerce"],
+    related: ["operation", "commerce", "workshop"],
   },
   {
-    key: "service",
+    key: "workshop",
     name: {
-      en: "Service — after-sales & repair",
-      th: "Service — บริการหลังการขายและงานซ่อม",
+      en: "Workshop: build, repair and maintain in one system",
+      th: "เวิร์กช็อป: ผลิต ซ่อม และดูแลเครื่องจักร ในระบบเดียว",
     },
     tagline: {
-      en: "Every repair, from the machine arriving to the customer signing it back out.",
-      th: "ทุกงานซ่อม ตั้งแต่รับเครื่องเข้าจนลูกค้าเซ็นรับกลับ",
+      en: "Work orders, repair jobs, rentals and maintenance on one engine, with every job costed on a Job Control.",
+      th: "ใบสั่งผลิต งานซ่อม งานเช่า และงานซ่อมบำรุง บนระบบเดียว ต้นทุนทุกงานลง Job Control",
     },
     intro: {
-      en: "Service jobs run on a seven-stage track — intake, inspect, quote, repair, test, ready, returned. Quotes become CRM deals, parts come from stock or a purchase request, warranty is checked at the door, and the cost lands on a Job Control like any other work.",
-      th: "งานบริการเดินตาม 7 ขั้น — รับเครื่อง ตรวจเช็ก เสนอราคา ซ่อม ทดสอบ พร้อมส่ง ส่งคืน ใบเสนอราคากลายเป็นดีลใน CRM อะไหล่มาจากสต็อกหรือใบขอซื้อ ตรวจประกันตั้งแต่รับเครื่อง และต้นทุนลงที่ Job Control เหมือนงานอื่น ๆ",
+      en: "Workshop runs two tracks on one engine. Build: a BOM becomes a work order, passes QC and lands in stock at its real cost. Repair: a customer's machine is taken in, inspected, quoted, repaired and handed back. Technicians work from their phone, parts come from stock, and every job's cost lands on a Job Control.",
+      th: "เวิร์กช็อปมีสองเส้นทางบนระบบเดียว งานผลิต: BOM กลายเป็นใบสั่งผลิต ผ่าน QC แล้วเข้าสต็อกด้วยต้นทุนจริง งานซ่อม: รับเครื่องลูกค้า ตรวจเช็ก เสนอราคา ซ่อม แล้วส่งคืน ช่างทำงานจากมือถือ อะไหล่ตัดจากสต็อก และต้นทุนของทุกงานลงที่ Job Control",
     },
     screenshotCaption: {
-      en: "A service job — the stage track, checklist, photos and the one next step",
-      th: "หน้างานบริการ — แถบขั้นตอน เช็กลิสต์ รูปถ่าย และขั้นตอนถัดไป",
+      en: "A Workshop job — stage bar, checklist, photos and the one next step",
+      th: "หน้างานในเวิร์กช็อป — แถบขั้นตอน เช็กลิสต์ รูปถ่าย และขั้นตอนถัดไป",
     },
     workflow: [
       {
-        title: { en: "Open the job", th: "เปิดงาน" },
-        body: {
-          en: "Log the customer's machine — on site or brought into the workshop. A template fills the checklist and standard quote lines, and the warranty check runs immediately: our repair warranty beats the maker's.",
-          th: "บันทึกเครื่องของลูกค้า — ซ่อมนอกสถานที่หรือนำเข้าศูนย์ เทมเพลตเติมเช็กลิสต์และรายการเสนอราคามาตรฐานให้ และตรวจประกันทันที: ประกันงานซ่อมของเรามาก่อนประกันผู้ผลิต",
+        title: {
+          en: "Build: BOM to work order",
+          th: "ผลิต: จาก BOM เป็นใบสั่งผลิต",
         },
-      },
-      {
-        title: { en: "Inspect with photos", th: "ตรวจเช็กพร้อมรูปถ่าย" },
         body: {
-          en: "The technician works from their phone: visit times, checklist, photos and a failure code, so later reports can show what actually breaks.",
-          th: "ช่างทำงานจากมือถือ: เวลาเข้างาน เช็กลิสต์ รูปถ่าย และรหัสอาการเสีย รายงานภายหลังจึงบอกได้ว่าอะไรเสียบ่อยจริง",
+          en: "Release a work order from a BOM. Materials are reserved, shortages become draft PRs, and the planned cost is kept so you can compare it with actual.",
+          th: "ปล่อยใบสั่งผลิตจาก BOM ระบบจองวัตถุดิบ ของที่ขาดกลายเป็นร่างใบขอซื้อ และเก็บต้นทุนตามแผนไว้เทียบกับต้นทุนจริง",
         },
       },
       {
         title: {
-          en: "Quote — straight into the pipeline",
-          th: "เสนอราคา — เข้าไปป์ไลน์ทันที",
+          en: "Build: routing, QC, into stock",
+          th: "ผลิต: ขั้นตอนผลิต QC และเข้าสต็อก",
         },
         body: {
-          en: "Parts, labour and transport become a printable quote that is also a CRM deal. Declined? An inspection fee can still be billed, once.",
-          th: "อะไหล่ ค่าแรง และค่าขนส่ง กลายเป็นใบเสนอราคาที่พิมพ์ได้และเป็นดีลใน CRM ด้วย ลูกค้าไม่อนุมัติ? ยังเก็บค่าตรวจเช็กได้หนึ่งครั้ง",
+          en: "Steps run in-house or at a subcontractor, on a schedule board by work centre. QC passes or holds the lot, and finished goods enter stock at their true cost.",
+          th: "แต่ละขั้นตอนทำเองหรือส่งผู้รับจ้างช่วง จัดคิวบนบอร์ดตามศูนย์งาน QC ปล่อยผ่านหรือกักล็อต แล้วสินค้าสำเร็จรูปเข้าสต็อกด้วยต้นทุนจริง",
         },
       },
       {
         title: {
-          en: "Parts from stock or a PR",
-          th: "อะไหล่จากสต็อกหรือใบขอซื้อ",
+          en: "Repair: intake and inspect",
+          th: "ซ่อม: รับเครื่องและตรวจเช็ก",
         },
         body: {
-          en: "Issue parts from stock at average cost, or raise a purchase request for local or imported parts — it follows the normal PO and goods-receipt flow back to this job.",
-          th: "เบิกอะไหล่จากสต็อกที่ต้นทุนถัวเฉลี่ย หรือเปิดใบขอซื้อสำหรับอะไหล่ในประเทศหรือนำเข้า — เดินตามขั้นตอน PO และรับของตามปกติกลับมาที่งานนี้",
+          en: "Log the machine on site or at the counter, print an intake label with a QR code, and check warranty at once. The technician records the checklist, photos and a failure code.",
+          th: "บันทึกเครื่องที่หน้างานหรือที่เคาน์เตอร์ พิมพ์ป้ายรับเครื่องพร้อม QR และตรวจประกันทันที ช่างบันทึกเช็กลิสต์ รูปถ่าย และรหัสอาการเสีย",
         },
       },
       {
-        title: { en: "Repair, test, sign", th: "ซ่อม ทดสอบ เซ็นรับ" },
+        title: { en: "Repair: quote", th: "ซ่อม: เสนอราคา" },
         body: {
-          en: "Complete with a customer signature, produce the hand-over document and a billing summary with withholding tax worked out for your accounting team.",
-          th: "ปิดงานด้วยลายเซ็นลูกค้า ออกใบส่งมอบงานซ่อม และสรุปค่าบริการพร้อมคำนวณภาษีหัก ณ ที่จ่ายให้ฝ่ายบัญชี",
+          en: "Parts, labour and transport become a printable quote that is also a CRM deal. If the customer declines, an inspection fee can still be billed.",
+          th: "อะไหล่ ค่าแรง และค่าขนส่ง กลายเป็นใบเสนอราคาที่พิมพ์ได้และเป็นดีลใน CRM ด้วย ถ้าลูกค้าไม่อนุมัติ ก็ยังเก็บค่าตรวจเช็กได้",
+        },
+      },
+      {
+        title: { en: "Repair: fix and test", th: "ซ่อม: ซ่อมและทดสอบ" },
+        body: {
+          en: "Parts come from stock at average cost or through a purchase request. Time and parts are logged against the job.",
+          th: "อะไหล่เบิกจากสต็อกที่ต้นทุนเฉลี่ย หรือเปิดใบขอซื้อ เวลาและอะไหล่บันทึกเข้างานนั้น",
         },
       },
       {
         title: {
-          en: "Hand back — and come back on schedule",
-          th: "ส่งคืน — และกลับมาตามรอบ",
+          en: "Repair: hand back and bill",
+          th: "ซ่อม: ส่งคืนและเรียกเก็บเงิน",
         },
         body: {
-          en: "Returning the machine starts the repair warranty. Maintenance plans open the next preventive job when it is due.",
-          th: "เมื่อส่งคืนเครื่อง ประกันงานซ่อมเริ่มนับ แผนบำรุงรักษาจะเปิดงานป้องกันครั้งถัดไปให้เมื่อถึงกำหนด",
+          en: "The customer signs and the repair warranty starts. The billing summary, one invoice or goods and service split, with withholding tax worked out, goes to accounting, and the invoice is issued in Tonbab Accounting.",
+          th: "ลูกค้าเซ็นรับ ประกันงานซ่อมเริ่มนับ สรุปค่าบริการ (ใบเดียว หรือแยกค่าของกับค่าบริการ) พร้อมคำนวณภาษีหัก ณ ที่จ่าย ส่งต่อให้ฝ่ายบัญชี แล้วออกใบแจ้งหนี้ในระบบบัญชีของ Tonbab",
         },
       },
     ],
     diagram: [
       {
-        label: { en: "Intake", th: "รับเครื่อง" },
-        sub: { en: "warranty check", th: "ตรวจประกัน" },
+        label: { en: "Build: BOM", th: "ผลิต: BOM" },
+        sub: { en: "materials + cost", th: "วัตถุดิบ + ต้นทุน" },
       },
       {
-        label: { en: "Inspect", th: "ตรวจเช็ก" },
-        sub: { en: "photos + failure code", th: "รูป + รหัสอาการ" },
+        label: { en: "Work order", th: "ใบสั่งผลิต" },
+        sub: { en: "routing", th: "ขั้นตอนผลิต" },
       },
       {
-        label: { en: "Quote", th: "เสนอราคา" },
+        label: { en: "QC → stock", th: "QC → สต็อก" },
+        sub: { en: "true cost", th: "ต้นทุนจริง" },
+      },
+      {
+        label: { en: "Repair: intake", th: "ซ่อม: รับเครื่อง" },
+        sub: { en: "label + warranty", th: "ป้าย + ตรวจประกัน" },
+      },
+      {
+        label: { en: "Inspect → quote", th: "ตรวจ → เสนอราคา" },
         sub: { en: "= CRM deal", th: "= ดีลใน CRM" },
       },
       {
-        label: { en: "Parts", th: "อะไหล่" },
-        sub: { en: "stock or PR", th: "สต็อกหรือ PR" },
+        label: { en: "Repair", th: "ซ่อม" },
+        sub: { en: "parts + time", th: "อะไหล่ + เวลา" },
       },
       {
-        label: { en: "Repair & test", th: "ซ่อมและทดสอบ" },
-        sub: { en: "technician app", th: "แอปช่าง" },
-      },
-      {
-        label: { en: "Ready", th: "พร้อมส่ง" },
-        sub: { en: "signature + billing", th: "ลายเซ็น + สรุปค่าบริการ" },
-      },
-      {
-        label: { en: "Returned", th: "ส่งคืน" },
-        sub: { en: "warranty starts", th: "เริ่มประกัน" },
+        label: { en: "Return", th: "ส่งคืน" },
+        sub: { en: "signature + invoice", th: "ลายเซ็น + ใบแจ้งหนี้" },
       },
     ],
     featureGroups: [
       {
-        title: { en: "Jobs & technicians", th: "งานและช่าง" },
+        title: { en: "Work orders & BOM", th: "ใบสั่งผลิตและ BOM" },
         features: [
           {
-            title: { en: "Seven-stage job track", th: "ขั้นตอนงาน 7 ขั้น" },
+            title: { en: "BOM and BOM costs", th: "BOM และต้นทุน BOM" },
             body: {
-              en: "Every job shows its stage and one clear next step, on desktop and phone.",
-              th: "ทุกงานแสดงขั้นตอนปัจจุบันและขั้นตอนถัดไปที่ชัดเจน ทั้งบนคอมพิวเตอร์และมือถือ",
+              en: "Multi-level BOMs with alternates, an OEM parts-list importer and a BOM cost view.",
+              th: "BOM หลายระดับพร้อมวัตถุดิบทดแทน นำเข้ารายการอะไหล่จากผู้ผลิต และหน้าดูต้นทุน BOM",
             },
           },
           {
-            title: { en: "Technician day view", th: "หน้างานช่างรายวัน" },
+            title: { en: "Work orders", th: "ใบสั่งผลิต" },
             body: {
-              en: "Today's visits for each technician, with checklist, photos and signature capture.",
-              th: "งานวันนี้ของช่างแต่ละคน พร้อมเช็กลิสต์ รูปถ่าย และการเซ็นรับ",
+              en: "A stage bar and one next step, materials by BOM, yield and scrap, and planned against actual cost.",
+              th: "แถบขั้นตอนพร้อมขั้นตอนถัดไป วัตถุดิบตาม BOM ผลผลิตและของเสีย และต้นทุนแผนเทียบกับจริง",
+            },
+          },
+          {
+            title: { en: "Schedule board", th: "บอร์ดจัดคิวผลิต" },
+            body: {
+              en: "Work centres, assignees and an auto-schedule that AI can explain.",
+              th: "ศูนย์งาน ผู้รับผิดชอบ และการจัดคิวอัตโนมัติที่ AI อธิบายเหตุผลได้",
+            },
+            ai: true,
+          },
+          {
+            title: { en: "Subcontract steps", th: "ขั้นตอนจ้างผลิตภายนอก" },
+            body: {
+              en: "Send a step to a subcontractor with a PO priced per piece or per run; a work order can't close with unpriced lines.",
+              th: "ส่งขั้นตอนให้ผู้รับจ้างช่วงพร้อม PO คิดราคาต่อชิ้นหรือทั้งล็อต ใบสั่งผลิตปิดไม่ได้ถ้ายังมีรายการที่ไม่ได้ใส่ราคา",
+            },
+          },
+        ],
+      },
+      {
+        title: { en: "Repair jobs & technicians", th: "งานซ่อมและช่าง" },
+        features: [
+          {
+            title: {
+              en: "Job track and intake labels",
+              th: "ขั้นตอนงานและป้ายรับเครื่อง",
+            },
+            body: {
+              en: "Intake, inspect, quote, repair, test, ready and returned. Each unit gets a QR label that opens its job, and a counter kiosk can take machines in.",
+              th: "รับเครื่อง ตรวจเช็ก เสนอราคา ซ่อม ทดสอบ พร้อมส่ง และส่งคืน เครื่องแต่ละตัวมีป้าย QR เปิดงานได้ทันที และรับเครื่องผ่านเครื่องคีออสก์หน้าเคาน์เตอร์ได้",
             },
           },
           {
             title: {
-              en: "Templates & failure codes",
+              en: "My work and the week calendar",
+              th: "งานของฉันและปฏิทินสัปดาห์",
+            },
+            body: {
+              en: "Each technician sees their queue, logs time and parts, and checks the week for themselves or the whole team.",
+              th: "ช่างแต่ละคนเห็นคิวงานของตัวเอง บันทึกเวลาและอะไหล่ และดูปฏิทินรายสัปดาห์ของตัวเองหรือทั้งทีม",
+            },
+          },
+          {
+            title: {
+              en: "Templates and failure codes",
               th: "เทมเพลตและรหัสอาการเสีย",
             },
             body: {
-              en: "Reusable checklists and quote lines; coded failures for reporting.",
-              th: "เช็กลิสต์และรายการเสนอราคาที่ใช้ซ้ำได้ รหัสอาการเสียสำหรับทำรายงาน",
+              en: "Reusable checklists and quote lines; coded failures feed the reports on volume, turnaround and margin.",
+              th: "เช็กลิสต์และรายการเสนอราคาที่ใช้ซ้ำได้ รหัสอาการเสียใช้ทำรายงานจำนวนงาน ระยะเวลา และกำไร",
             },
           },
           {
-            title: { en: "Activity timeline", th: "ไทม์ไลน์กิจกรรม" },
+            title: {
+              en: "Warranty and supplier claims",
+              th: "ประกันและเคลมกับผู้ผลิต",
+            },
             body: {
-              en: "Status changes, assignments and notes on one timeline per job.",
-              th: "การเปลี่ยนสถานะ การมอบหมาย และบันทึก อยู่บนไทม์ไลน์เดียวของแต่ละงาน",
+              en: "Repair and maker's warranty checked at intake; claim from the manufacturer and see the recovery in job margin.",
+              th: "ตรวจประกันงานซ่อมและประกันผู้ผลิตตอนรับเครื่อง เคลมกับผู้ผลิตและเห็นยอดที่ได้คืนในกำไรของงาน",
             },
           },
         ],
       },
       {
-        title: {
-          en: "Quotes, parts & billing",
-          th: "ใบเสนอราคา อะไหล่ และค่าบริการ",
-        },
+        title: { en: "Rentals & loaners", th: "เช่าและเครื่องสำรอง" },
         features: [
           {
-            title: { en: "Quotes as CRM deals", th: "ใบเสนอราคาเป็นดีลใน CRM" },
-            body: {
-              en: "Revisions, accept or decline with reason, inspection fee on decline.",
-              th: "แก้ไขเป็นเวอร์ชัน อนุมัติหรือปฏิเสธพร้อมเหตุผล เก็บค่าตรวจเช็กเมื่อปฏิเสธ",
-            },
-          },
-          {
             title: {
-              en: "Parts from stock or purchase",
-              th: "อะไหล่จากสต็อกหรือจัดซื้อ",
+              en: "Rental units by serial",
+              th: "เครื่องให้เช่าตามหมายเลขซีเรียล",
             },
             body: {
-              en: "Stock issue at average cost, or a PR → PO → GR for local and imported parts.",
-              th: "เบิกจากสต็อกที่ต้นทุนถัวเฉลี่ย หรือ PR → PO → รับของ สำหรับอะไหล่ในประเทศและนำเข้า",
-            },
-          },
-          {
-            title: {
-              en: "Billing summary with WHT",
-              th: "สรุปค่าบริการพร้อมหัก ณ ที่จ่าย",
-            },
-            body: {
-              en: "Parts and labour split for withholding tax, ready to hand to your accounting software.",
-              th: "แยกค่าอะไหล่และค่าแรงสำหรับหัก ณ ที่จ่าย พร้อมส่งต่อโปรแกรมบัญชี",
-            },
-          },
-          {
-            title: { en: "Job cost & margin", th: "ต้นทุนและกำไรของงาน" },
-            body: {
-              en: "Every job posts to a Job Control, so service margin is visible like any project.",
-              th: "ทุกงานลงที่ Job Control กำไรงานบริการจึงเห็นได้เหมือนโปรเจกต์อื่น",
-            },
-          },
-        ],
-      },
-      {
-        title: {
-          en: "Warranty, loaners & plans",
-          th: "ประกัน เครื่องสำรอง และแผนบำรุงรักษา",
-        },
-        features: [
-          {
-            title: { en: "Warranty at intake", th: "ตรวจประกันตอนรับเครื่อง" },
-            body: {
-              en: "Repair warranty and maker's warranty checked when the job opens; warranty jobs bill nothing.",
-              th: "ตรวจประกันงานซ่อมและประกันผู้ผลิตเมื่อเปิดงาน งานในประกันไม่เรียกเก็บเงิน",
+              en: "Add rental units by serial number with photo galleries, take a deposit, and keep check-out and return photos as evidence.",
+              th: "เพิ่มเครื่องให้เช่าตามหมายเลขซีเรียลพร้อมแกลเลอรีรูป รับเงินมัดจำ และเก็บรูปตอนส่งออกและรับคืนเป็นหลักฐาน",
             },
           },
           {
             title: { en: "Loaner units", th: "เครื่องสำรองให้ยืม" },
             body: {
-              en: "Lend a unit by serial number and track it out and back as a real stock transfer.",
-              th: "ให้ยืมเครื่องตามหมายเลขซีเรียล และติดตามการยืม-คืนเป็นการโอนสต็อกจริง",
+              en: "Lend a unit while the customer's machine is in repair, tracked out and back as a stock transfer.",
+              th: "ให้ลูกค้ายืมเครื่องระหว่างซ่อม ติดตามการยืม-คืนเป็นการโอนสต็อกจริง",
+            },
+          },
+        ],
+      },
+      {
+        title: {
+          en: "Asset & preventive maintenance",
+          th: "ซ่อมบำรุงทรัพย์สินและเชิงป้องกัน",
+        },
+        features: [
+          {
+            title: {
+              en: "Preventive and corrective jobs",
+              th: "งานซ่อมบำรุงเชิงป้องกันและแก้ไข",
+            },
+            body: {
+              en: 'Plans by days, months or meter reading open the next job when due; "report a problem" opens a repair job for your own machines and vehicles.',
+              th: "แผนตามจำนวนวัน เดือน หรือเลขไมล์/ชั่วโมง เปิดงานถัดไปเมื่อถึงกำหนด และปุ่มแจ้งปัญหาเปิดงานซ่อมให้เครื่องจักรและรถของบริษัท",
             },
           },
           {
             title: {
-              en: "Supplier warranty claims",
-              th: "เคลมประกันกับผู้ผลิต",
+              en: "Maintenance plans for customers",
+              th: "แผนบำรุงรักษาให้ลูกค้า",
             },
             body: {
-              en: "Claim from the manufacturer and see the recovery in job margin.",
-              th: "เคลมกับผู้ผลิตและเห็นยอดที่ได้คืนในกำไรของงาน",
+              en: "Service plans for customers' machines open the next visit on schedule.",
+              th: "แผนบำรุงรักษาเครื่องของลูกค้าเปิดงานเข้าตรวจครั้งถัดไปตามรอบ",
+            },
+          },
+          {
+            title: { en: "Cost per asset", th: "ต้นทุนต่อทรัพย์สิน" },
+            body: {
+              en: "Maintenance, parts and bills add up per asset, with cost per km or per hour.",
+              th: "ค่าซ่อม อะไหล่ และบิลต่าง ๆ รวมเป็นต้นทุนต่อทรัพย์สิน พร้อมต้นทุนต่อกิโลเมตรหรือต่อชั่วโมง",
+            },
+            href: "/modules/operation",
+          },
+        ],
+      },
+      {
+        title: { en: "Contracts", th: "สัญญาและงานจ้าง" },
+        features: [
+          {
+            title: { en: "Service acceptance", th: "ใบตรวจรับงาน" },
+            body: {
+              en: "Accept PO service lines by quantity or percent, with the right withholding tax and service VAT timing carried to the bill and payment.",
+              th: "ตรวจรับงานบริการตามจำนวนหรือเปอร์เซ็นต์ พร้อมภาษีหัก ณ ที่จ่ายและจังหวะ VAT งานบริการที่ถูกต้องต่อไปถึงบิลและการจ่ายเงิน",
             },
           },
           {
             title: {
-              en: "Maintenance plans & reports",
-              th: "แผนบำรุงรักษาและรายงาน",
+              en: "Subcontracts, retention and advances",
+              th: "งานจ้างเหมา เงินประกันผลงาน และเงินล่วงหน้า",
             },
             body: {
-              en: "Preventive plans open the next job when due; reports show volume, turnaround and margin.",
-              th: "แผนบำรุงรักษาเปิดงานถัดไปเมื่อถึงกำหนด รายงานแสดงจำนวนงาน ระยะเวลา และกำไร",
+              en: "Progress claims linked to the BOQ, retention held and released, and advances recovered, with balances per job.",
+              th: "เบิกงวดงานผูกกับ BOQ หักและคืนเงินประกันผลงาน และหักคืนเงินล่วงหน้า พร้อมยอดคงเหลือรายงาน",
+            },
+          },
+        ],
+      },
+      {
+        title: { en: "Quality (Business and up)", th: "คุณภาพ (Business ขึ้นไป)" },
+        features: [
+          {
+            title: { en: "Inspection lots", th: "ล็อตตรวจ" },
+            body: {
+              en: "Held receipts and QC work orders open an inspection lot; accept, reject or rework with a reason.",
+              th: "การรับของที่กักไว้และใบสั่งผลิตที่รอ QC เปิดล็อตตรวจให้ ตัดสินผ่าน ไม่ผ่าน หรือแก้ไข พร้อมเหตุผล",
+            },
+            href: "/features/quality-ncr",
+          },
+          {
+            title: { en: "NCR", th: "ใบ NCR" },
+            body: {
+              en: "Rejects open a numbered NCR with a disposition and a corrective action with an owner and due date.",
+              th: "ของไม่ผ่านได้ใบ NCR พร้อมเลขที่ วิธีจัดการ และการแก้ไขป้องกันที่มีผู้รับผิดชอบและวันครบกำหนด",
             },
           },
         ],
@@ -2111,31 +2482,31 @@ export const modulesContent: ModuleContent[] = [
     ],
     whoFor: [
       {
-        en: "Machinery and equipment sellers who also repair what they sell.",
-        th: "ผู้ขายเครื่องจักรและอุปกรณ์ที่ซ่อมสินค้าที่ตัวเองขายด้วย",
+        en: "Factories and assemblers that build to order and need true cost per work order.",
+        th: "โรงงานผลิตและประกอบตามสั่ง ที่ต้องรู้ต้นทุนจริงของใบสั่งผลิตแต่ละใบ",
       },
       {
-        en: "Service teams that juggle on-site visits and a workshop.",
-        th: "ทีมบริการที่ต้องบริหารทั้งงานนอกสถานที่และงานในศูนย์ซ่อม",
+        en: "Machinery dealers that also repair and service what they sell.",
+        th: "ผู้ขายเครื่องจักรที่รับซ่อมและดูแลสินค้าที่ตัวเองขายด้วย",
       },
       {
-        en: "Owners who want repair quotes forecast alongside sales.",
-        th: "เจ้าของกิจการที่อยากเห็นใบเสนอราคางานซ่อมในพยากรณ์ยอดขาย",
+        en: "Rental companies that track units by serial with photo evidence.",
+        th: "ธุรกิจให้เช่าเครื่องที่ต้องติดตามเครื่องตามซีเรียลพร้อมรูปหลักฐาน",
       },
       {
-        en: "Anyone tracking warranties and loaners in a spreadsheet today.",
-        th: "ทุกคนที่ยังติดตามประกันและเครื่องสำรองด้วย Excel",
+        en: "Contractors with subcontracts, retention and progress claims.",
+        th: "ผู้รับเหมาที่มีงานจ้างช่วง เงินประกันผลงาน และการเบิกงวดงาน",
       },
     ],
     faq: [
       {
         q: {
-          en: "Does Service issue tax invoices?",
-          th: "Service ออกใบกำกับภาษีไหม",
+          en: "Can Workshop issue the tax invoice?",
+          th: "เวิร์กช็อปออกใบกำกับภาษีได้ไหม",
         },
         a: {
-          en: "Not from Service itself — it produces the hand-over document and a billing summary with withholding tax worked out. The tax invoice comes from your accounting software (or Tonbab Accounting, included in every plan).",
-          th: "Service ไม่ได้ออกเอง — Service ออกใบส่งมอบงานซ่อมและสรุปค่าบริการพร้อมคำนวณหัก ณ ที่จ่าย ส่วนใบกำกับภาษีออกจากโปรแกรมบัญชีของคุณ (หรือโมดูลบัญชีของ Tonbab ซึ่งรวมอยู่ในทุกแพ็กเกจ)",
+          en: "Yes, through Accounting. Workshop sends a billing summary with withholding tax worked out, and the invoice / tax invoice is issued from the job's accepted quote in Tonbab Accounting, which is in every plan.",
+          th: "ได้ ผ่านระบบบัญชี เวิร์กช็อปส่งสรุปค่าบริการที่คำนวณภาษีหัก ณ ที่จ่ายแล้วให้ฝ่ายบัญชี และออกใบแจ้งหนี้/ใบกำกับภาษีจากใบเสนอราคาที่ลูกค้าอนุมัติในระบบบัญชีของ Tonbab ซึ่งมีในทุกแพ็กเกจ",
         },
       },
       {
@@ -2144,22 +2515,32 @@ export const modulesContent: ModuleContent[] = [
           th: "เครื่องของลูกค้านับเป็นสต็อกของเราไหม",
         },
         a: {
-          en: "No — customer machines are recorded as custody, never as received stock. Only loaners you lend out move through your inventory.",
-          th: "ไม่ — เครื่องของลูกค้าบันทึกเป็นการรับฝาก ไม่ใช่การรับเข้าสต็อก มีเพียงเครื่องสำรองที่ให้ยืมเท่านั้นที่เคลื่อนไหวในคลังของคุณ",
+          en: "No. Customer machines are recorded as custody, never as received stock. Only your own loaners and rental units move through inventory.",
+          th: "ไม่นับ เครื่องของลูกค้าบันทึกเป็นการรับฝาก ไม่ใช่การรับเข้าสต็อก มีเพียงเครื่องสำรองและเครื่องให้เช่าของคุณเองที่เคลื่อนไหวในคลัง",
         },
       },
       {
         q: {
-          en: "Do we need CRM to use Service?",
-          th: "ต้องใช้ CRM ก่อนถึงจะใช้ Service ได้ไหม",
+          en: "Which plans include Workshop?",
+          th: "แพ็กเกจไหนมีเวิร์กช็อป",
         },
         a: {
-          en: "Quotes are stored as deals so sales can forecast them; Service works alongside the Operation core and turns on per company.",
-          th: "ใบเสนอราคาเก็บเป็นดีลเพื่อให้ทีมขายพยากรณ์ได้ Service ทำงานคู่กับแกน Operation และเปิดใช้ได้รายบริษัท",
+          en: "Every plan has work orders, repair jobs, rentals and maintenance. Plans set the number of repair jobs a month (50 on Starter, 200 on Standard, unlimited from Business). Quality inspection and NCR are on Business and up.",
+          th: "ทุกแพ็กเกจมีใบสั่งผลิต งานซ่อม งานเช่า และงานซ่อมบำรุง แพ็กเกจกำหนดจำนวนงานซ่อมต่อเดือน (Starter 50 งาน Standard 200 งาน ตั้งแต่ Business ไม่จำกัด) ส่วนการตรวจคุณภาพและ NCR มีใน Business ขึ้นไป",
+        },
+      },
+      {
+        q: {
+          en: "Where did the Service module go?",
+          th: "โมดูล Service ไปอยู่ไหน",
+        },
+        a: {
+          en: "It is now Workshop. Repair jobs and work orders share one engine, so after-sales service and production sit together.",
+          th: "เปลี่ยนชื่อเป็นเวิร์กช็อปแล้ว งานซ่อมและใบสั่งผลิตใช้ระบบเดียวกัน งานบริการหลังการขายและงานผลิตจึงอยู่ด้วยกัน",
         },
       },
     ],
-    related: ["operation", "crm"],
+    related: ["operation", "accounting", "compliance"],
   },
   {
     key: "docs",
@@ -2451,8 +2832,8 @@ export const modulesContent: ModuleContent[] = [
       {
         title: { en: "Tax reports", th: "รายงานภาษี" },
         body: {
-          en: "VAT reports for ภ.พ.30 and withholding-tax reports for ภ.ง.ด.3 / ภ.ง.ด.53, ready to export for filing.",
-          th: "รายงานภาษีซื้อ-ขายสำหรับ ภ.พ.30 และรายงานภาษีหัก ณ ที่จ่ายสำหรับ ภ.ง.ด.3 / ภ.ง.ด.53 พร้อมส่งออกไปยื่น",
+          en: "VAT reports and the ภ.พ.30 form, and the ภ.ง.ด.3 / ภ.ง.ด.53 upload file in the Revenue Department's e-Filing format. You upload it yourself; rows the RD would reject are listed first.",
+          th: "รายงานภาษีซื้อ-ขายและแบบ ภ.พ.30 พร้อมไฟล์ ภ.ง.ด.3 / ภ.ง.ด.53 ตามรูปแบบ e-Filing ของกรมสรรพากร คุณอัปโหลดยื่นเอง และระบบแจ้งรายการที่กรมสรรพากรจะไม่รับให้แก้ก่อน",
         },
       },
       {
@@ -2534,8 +2915,8 @@ export const modulesContent: ModuleContent[] = [
               th: "รายงานภาษีมูลค่าเพิ่ม (ภ.พ.30)",
             },
             body: {
-              en: "Input and output VAT reports for the monthly return.",
-              th: "รายงานภาษีซื้อและภาษีขาย สำหรับยื่นแบบรายเดือน",
+              en: "Input and output VAT reports and the ภ.พ.30 form. Marking it filed posts the VAT settlement entry for you.",
+              th: "รายงานภาษีซื้อ ภาษีขาย และแบบ ภ.พ.30 เมื่อกดว่ายื่นแล้ว ระบบลงรายการปิดภาษีซื้อ-ขายให้เอง",
             },
           },
           {
@@ -2544,8 +2925,25 @@ export const modulesContent: ModuleContent[] = [
               th: "ภาษีหัก ณ ที่จ่าย (ภ.ง.ด.)",
             },
             body: {
-              en: "WHT certificates and ภ.ง.ด.3 / ภ.ง.ด.53 reports.",
-              th: "หนังสือรับรองการหักภาษี ณ ที่จ่าย และรายงาน ภ.ง.ด.3 / ภ.ง.ด.53",
+              en: "WHT certificates and ภ.ง.ด.3 / ภ.ง.ด.53 reports, with the e-Filing upload file.",
+              th: "หนังสือรับรองการหักภาษี ณ ที่จ่าย และรายงาน ภ.ง.ด.3 / ภ.ง.ด.53 พร้อมไฟล์สำหรับยื่น e-Filing",
+            },
+          },
+          {
+            title: { en: "50 Tawi at scale", th: "50 ทวิ ทีละมาก ๆ" },
+            body: {
+              en: "Print, zip or email up to 100 certificates at once. A tracker shows which customers still owe you their 50 Tawi, with a reminder list.",
+              th: "พิมพ์ ดาวน์โหลด ZIP หรืออีเมลหนังสือรับรองได้ครั้งละ 100 ใบ และติดตามว่าลูกค้ารายไหนยังไม่ส่ง 50 ทวิให้ พร้อมรายการทวงถาม",
+            },
+          },
+          {
+            title: {
+              en: "Tax invoice checklist (ม.86/4)",
+              th: "เช็กลิสต์ใบกำกับภาษี (ม.86/4)",
+            },
+            body: {
+              en: "A live checklist of the items section 86/4 requires; a tax invoice missing one can't be issued. Tax-ID lookup while you type.",
+              th: "เช็กลิสต์รายการที่ ม.86/4 กำหนดแบบสด ใบกำกับภาษีที่ขาดรายการใดจะออกไม่ได้ และค้นเลขผู้เสียภาษีได้ระหว่างพิมพ์",
             },
           },
         ],
@@ -2590,6 +2988,63 @@ export const modulesContent: ModuleContent[] = [
         ],
       },
       {
+        title: { en: "Money in and money owed", th: "เงินเข้าและยอดค้างรับ" },
+        features: [
+          {
+            title: { en: "Action-first home", th: "หน้าแรกที่บอกว่าต้องทำอะไร" },
+            body: {
+              en: "Bank and cash cards, lines to reconcile, last month's tax returns with their due dates, and money owed and due.",
+              th: "การ์ดเงินฝากและเงินสด รายการที่ต้องกระทบยอด แบบภาษีเดือนก่อนพร้อมวันครบกำหนด และยอดค้างรับค้างจ่าย",
+            },
+          },
+          {
+            title: {
+              en: "Deposits and overpayments",
+              th: "เงินมัดจำและรับเงินเกิน",
+            },
+            body: {
+              en: "Customer deposits, receipt overpayments and unapplied credits, used against later invoices.",
+              th: "เงินมัดจำลูกค้า รับเงินเกิน และเครดิตที่ยังไม่ได้ใช้ นำไปหักกับใบแจ้งหนี้ถัดไปได้",
+            },
+          },
+          {
+            title: {
+              en: "Marketplace payouts and COD",
+              th: "ยอดโอนจากมาร์เก็ตเพลสและ COD",
+            },
+            body: {
+              en: "Marketplace settlements post to the ledger, and bank deposits match to payouts and COD remittances.",
+              th: "ยอดชำระจากมาร์เก็ตเพลสลงบัญชีให้ และจับคู่เงินเข้าธนาคารกับยอดโอนและเงิน COD",
+            },
+          },
+        ],
+      },
+      {
+        title: { en: "For accounting offices", th: "สำหรับสำนักงานบัญชี" },
+        features: [
+          {
+            title: {
+              en: "2 free accountant seats",
+              th: "ที่นั่งนักบัญชีฟรี 2 ที่",
+            },
+            body: {
+              en: "Every plan can invite up to 2 outside accountants free. They see accounting and tax only, never payroll.",
+              th: "ทุกแพ็กเกจเชิญนักบัญชีภายนอกเข้าใช้ฟรีได้ 2 คน เห็นเฉพาะงานบัญชีและภาษี ไม่เห็นเงินเดือน",
+            },
+          },
+          {
+            title: {
+              en: "Office dashboard for all clients (coming soon)",
+              th: "แดชบอร์ดสำนักงานบัญชีรวมทุกลูกค้า (เร็วๆ นี้)",
+            },
+            body: {
+              en: "An accounting office links its client companies, assigns staff, and sees each client's status in one row. Every visit is recorded in the client's activity log.",
+              th: "สำนักงานบัญชีเชื่อมบริษัทลูกค้า มอบหมายพนักงานดูแล และเห็นสถานะของลูกค้าแต่ละรายในแถวเดียว ทุกครั้งที่เข้าดูข้อมูลจะบันทึกในประวัติของบริษัทลูกค้า",
+            },
+          },
+        ],
+      },
+      {
         title: { en: "Connected to operations", th: "เชื่อมกับงานปฏิบัติการ" },
         features: [
           {
@@ -2602,8 +3057,8 @@ export const modulesContent: ModuleContent[] = [
           {
             title: { en: "Bank", th: "ธนาคาร" },
             body: {
-              en: "Bank accounts, money in and money out, matched to documents.",
-              th: "บัญชีธนาคาร เงินเข้า-ออก จับคู่กับเอกสาร",
+              en: "Bank accounts, money in and money out, and bank reconciliation that learns your matches. On every plan.",
+              th: "บัญชีธนาคาร เงินเข้า-ออก และกระทบยอดธนาคารที่จำการจับคู่ของคุณได้ มีในทุกแพ็กเกจ",
             },
           },
           {
@@ -2629,6 +3084,10 @@ export const modulesContent: ModuleContent[] = [
         en: "Owners who want VAT and WHT numbers without waiting for month-end.",
         th: "เจ้าของกิจการที่อยากเห็นตัวเลข VAT และภาษีหัก ณ ที่จ่ายโดยไม่ต้องรอสิ้นเดือน",
       },
+      {
+        en: "Accounting offices that want to work inside their clients' books instead of chasing documents.",
+        th: "สำนักงานบัญชีที่อยากทำงานในระบบของลูกค้าโดยตรง แทนการตามขอเอกสาร",
+      },
     ],
     faq: [
       {
@@ -2637,8 +3096,8 @@ export const modulesContent: ModuleContent[] = [
           th: "แพ็กเกจไหนมีโมดูลบัญชี",
         },
         a: {
-          en: "Every plan — Starter, Standard, Business and Enterprise. Plans differ by size (users, storage, documents), not by features, and Accounting is ticked for you when you sign up.",
-          th: "ทุกแพ็กเกจ — Starter, Standard, Business และ Enterprise แพ็กเกจต่างกันที่ขนาด (ผู้ใช้ พื้นที่ จำนวนเอกสาร) ไม่ใช่ฟีเจอร์ และตอนสมัครระบบเลือกโมดูลบัญชีไว้ให้แล้ว",
+          en: "Every plan — Starter, Standard, Business and Enterprise, with unlimited users. VAT and WHT reports, 50 Tawi, bank reconciliation, the e-Filing files and 2 free accountant seats are on every plan too: staying legal is never an upgrade.",
+          th: "ทุกแพ็กเกจ ทั้ง Starter, Standard, Business และ Enterprise และไม่จำกัดผู้ใช้ รายงาน VAT และภาษีหัก ณ ที่จ่าย 50 ทวิ กระทบยอดธนาคาร ไฟล์ยื่น e-Filing และที่นั่งนักบัญชีฟรี 2 ที่ ก็มีในทุกแพ็กเกจ ไม่ต้องอัปเกรดเพื่อทำให้ถูกกฎหมาย",
         },
       },
       {
@@ -2653,16 +3112,219 @@ export const modulesContent: ModuleContent[] = [
       },
       {
         q: {
-          en: "Is it certified or connected to the Revenue Department?",
-          th: "ได้รับการรับรองหรือเชื่อมกับกรมสรรพากรหรือยัง",
+          en: "Is it connected to the Revenue Department?",
+          th: "เชื่อมกับกรมสรรพากรหรือยัง",
         },
         a: {
-          en: "Not at this stage. Tonbab prepares the reports and documents; your accountant files them as usual.",
-          th: "ยังไม่ได้ในตอนนี้ Tonbab จัดทำรายงานและเอกสารให้ ส่วนการยื่นแบบ นักบัญชีของคุณยังยื่นตามปกติ",
+          en: "Tonbab produces the files in the RD's e-Filing format (ภ.ง.ด.3 / ภ.ง.ด.53) and the ภ.พ.30 form; you or your accountant upload them on the RD website. Tonbab does not submit to the RD for you, and e-Tax Invoice is not supported yet.",
+          th: "Tonbab จัดทำไฟล์ตามรูปแบบ e-Filing ของกรมสรรพากร (ภ.ง.ด.3 / ภ.ง.ด.53) และแบบ ภ.พ.30 ให้ คุณหรือนักบัญชีนำไปอัปโหลดที่เว็บไซต์กรมสรรพากร Tonbab ไม่ได้ยื่นแทน และยังไม่รองรับ e-Tax Invoice",
         },
       },
     ],
-    related: ["operation", "service"],
+    related: ["operation", "workshop"],
+  },
+  {
+    key: "compliance",
+    name: {
+      en: "Compliance & Audits: ISO 9001 and PDPA",
+      th: "มาตรฐานและการตรวจประเมิน: ISO 9001 และ PDPA",
+    },
+    tagline: {
+      en: "Get audit-ready from the records your team already keeps. Business and up, invite-only for now.",
+      th: "พร้อมรับการตรวจจากบันทึกที่ทีมทำอยู่ทุกวัน สำหรับแพ็กเกจ Business ขึ้นไป ตอนนี้เปิดแบบเชิญ",
+    },
+    intro: {
+      en: "Compliance & Audits holds the requirements, controlled documents, certificates and Statement of Applicability for ISO 9001 and PDPA. The evidence comes from the rest of Tonbab: training records, inspections, NCRs and approvals. It is its own module on the Business and Enterprise plans, opened one company at a time during early access.",
+      th: "มาตรฐานและการตรวจประเมินเก็บข้อกำหนด เอกสารควบคุม ใบรับรอง และ Statement of Applicability ของ ISO 9001 และ PDPA ส่วนหลักฐานมาจากงานใน Tonbab ทั้งประวัติการอบรม ผลตรวจคุณภาพ ใบ NCR และการอนุมัติ เป็นโมดูลแยกสำหรับแพ็กเกจ Business และ Enterprise ช่วง early access เปิดให้ทีละบริษัท",
+    },
+    screenshotCaption: {
+      en: "A standard in Compliance — clauses with Thai guidance and evidence status",
+      th: "หน้ามาตรฐานในโมดูล — ข้อกำหนดพร้อมคำแนะนำภาษาไทยและสถานะหลักฐาน",
+    },
+    workflow: [
+      {
+        title: { en: "Add a standard", th: "เพิ่มมาตรฐาน" },
+        body: {
+          en: "Start ISO 9001 or the PDPA pack. Every clause comes with Thai guidance and examples of the evidence auditors ask for.",
+          th: "เริ่มจาก ISO 9001 หรือชุด PDPA ทุกข้อกำหนดมีคำแนะนำภาษาไทยและตัวอย่างหลักฐานที่ผู้ตรวจมักขอ",
+        },
+      },
+      {
+        title: { en: "Decide what applies", th: "เลือกข้อที่นำมาใช้" },
+        body: {
+          en: "Mark each clause applicable or excluded with a reason. Tonbab AI can suggest statuses from your company data for you to confirm.",
+          th: "ระบุว่าข้อไหนนำมาใช้หรือยกเว้นพร้อมเหตุผล Tonbab AI ช่วยเสนอสถานะจากข้อมูลบริษัทให้คุณยืนยันได้",
+        },
+      },
+      {
+        title: { en: "Control your documents", th: "ควบคุมเอกสาร" },
+        body: {
+          en: "Number manuals and procedures with your own pattern, send them for review and approval, and keep every revision on a Master List.",
+          th: "รันเลขคู่มือและขั้นตอนการทำงานตามรูปแบบของคุณ ส่งทบทวนและอนุมัติ และเก็บทุกฉบับแก้ไขไว้ใน Master List",
+        },
+      },
+      {
+        title: { en: "Show the evidence", th: "แสดงหลักฐาน" },
+        body: {
+          en: "Training, inspection decisions and NCRs your team records every day are the records auditors ask for. Export the SoA and Master List to Excel.",
+          th: "ประวัติการอบรม ผลตรวจคุณภาพ และใบ NCR ที่ทีมบันทึกทุกวัน คือบันทึกที่ผู้ตรวจขอ ส่งออก SoA และ Master List เป็น Excel ได้",
+        },
+      },
+      {
+        title: {
+          en: "Keep the certificate current",
+          th: "ดูแลใบรับรองให้ไม่หมดอายุ",
+        },
+        body: {
+          en: "The certificate register counts down to expiry, so renewal never comes as a surprise.",
+          th: "ทะเบียนใบรับรองนับถอยหลังถึงวันหมดอายุ การต่ออายุจึงไม่มาแบบกะทันหัน",
+        },
+      },
+    ],
+    diagram: [
+      {
+        label: { en: "Standard", th: "มาตรฐาน" },
+        sub: { en: "ISO 9001 · PDPA", th: "ISO 9001 · PDPA" },
+      },
+      {
+        label: { en: "SoA", th: "SoA" },
+        sub: { en: "applies or excluded", th: "ใช้หรือยกเว้น" },
+      },
+      {
+        label: { en: "Documents", th: "เอกสารควบคุม" },
+        sub: { en: "review + approval", th: "ทบทวน + อนุมัติ" },
+      },
+      {
+        label: { en: "Evidence", th: "หลักฐาน" },
+        sub: { en: "from daily work", th: "จากงานประจำวัน" },
+      },
+      {
+        label: { en: "Audit", th: "ตรวจประเมิน" },
+        sub: { en: "certificate register", th: "ทะเบียนใบรับรอง" },
+      },
+    ],
+    featureGroups: [
+      {
+        title: { en: "Standards", th: "มาตรฐาน" },
+        features: [
+          {
+            title: { en: "ISO 9001 in Thai", th: "ISO 9001 ภาษาไทย" },
+            body: {
+              en: "Every ISO 9001:2015 requirement with a Thai explanation and evidence examples.",
+              th: "ข้อกำหนด ISO 9001:2015 ครบทุกข้อ พร้อมคำอธิบายภาษาไทยและตัวอย่างหลักฐาน",
+            },
+            href: "/features/compliance-audits",
+          },
+          {
+            title: { en: "PDPA pack", th: "ชุด PDPA" },
+            body: {
+              en: "Guidance and evidence for Thailand's Personal Data Protection Act, with links to the places in Tonbab that hold the records.",
+              th: "คำแนะนำและหลักฐานตาม พ.ร.บ.คุ้มครองข้อมูลส่วนบุคคล พร้อมลิงก์ไปยังจุดใน Tonbab ที่เก็บบันทึกนั้น",
+            },
+          },
+          {
+            title: {
+              en: "Statement of Applicability",
+              th: "Statement of Applicability",
+            },
+            body: {
+              en: "Applicable or excluded per clause with a reason, AI suggestions to confirm, and Excel export.",
+              th: "ระบุใช้หรือยกเว้นรายข้อพร้อมเหตุผล AI เสนอสถานะให้ยืนยัน และส่งออก Excel ได้",
+            },
+            ai: true,
+          },
+        ],
+      },
+      {
+        title: { en: "Documents & certificates", th: "เอกสารและใบรับรอง" },
+        features: [
+          {
+            title: { en: "Controlled documents", th: "เอกสารควบคุม" },
+            body: {
+              en: "Your own numbering (QM-01, QP-PU-01), document change requests with approval, every revision kept, Master List export and Excel import.",
+              th: "รันเลขตามรูปแบบของคุณ (QM-01, QP-PU-01) ใบขอแก้ไขเอกสารพร้อมการอนุมัติ เก็บทุกฉบับแก้ไข ส่งออก Master List และนำเข้าจาก Excel ได้",
+            },
+          },
+          {
+            title: { en: "Certificate register", th: "ทะเบียนใบรับรอง" },
+            body: {
+              en: "Each certificate's body, scope and expiry with a countdown.",
+              th: "หน่วยรับรอง ขอบเขต และวันหมดอายุของใบรับรองแต่ละใบ พร้อมนับถอยหลัง",
+            },
+          },
+        ],
+      },
+      {
+        title: { en: "Evidence and partners", th: "หลักฐานและที่ปรึกษา" },
+        features: [
+          {
+            title: { en: "Evidence from real work", th: "หลักฐานจากงานจริง" },
+            body: {
+              en: "Training records, inspection lots and NCRs are the records for clauses 7.2, 8.6, 8.7 and 10.2.",
+              th: "ประวัติการอบรม ล็อตตรวจ และใบ NCR คือบันทึกสำหรับข้อ 7.2, 8.6, 8.7 และ 10.2",
+            },
+            href: "/features/quality-ncr",
+          },
+          {
+            title: {
+              en: "Your ISO consultant inside (coming soon)",
+              th: "ที่ปรึกษา ISO เข้ามาช่วยในระบบ (เร็วๆ นี้)",
+            },
+            body: {
+              en: "Invite your ISO consultant with their own role. They see the standards and documents you share, and a dashboard of all their client companies.",
+              th: "เชิญที่ปรึกษา ISO ของคุณเข้ามาด้วยบทบาทเฉพาะ เห็นเฉพาะมาตรฐานและเอกสารที่คุณให้สิทธิ์ และมีแดชบอร์ดรวมบริษัทลูกค้าทั้งหมดของที่ปรึกษา",
+            },
+          },
+        ],
+      },
+    ],
+    whoFor: [
+      {
+        en: "Factories getting ISO 9001 certified for the first time, or keeping it.",
+        th: "โรงงานที่กำลังขอ ISO 9001 ครั้งแรก หรือต้องรักษาใบรับรองไว้",
+      },
+      {
+        en: "Suppliers whose customers ask for ISO or PDPA evidence.",
+        th: "ซัพพลายเออร์ที่ลูกค้าขอหลักฐาน ISO หรือ PDPA",
+      },
+      {
+        en: "Quality managers tired of chasing files before audit day.",
+        th: "ผู้จัดการคุณภาพที่เบื่อการไล่รวมไฟล์ก่อนวันตรวจ",
+      },
+    ],
+    faq: [
+      {
+        q: {
+          en: "Which plans include Compliance & Audits?",
+          th: "แพ็กเกจไหนมีโมดูลนี้",
+        },
+        a: {
+          en: "Business and Enterprise. It is in invite-only early access: we switch it on one company at a time. The PDPA pack is included from Business; pricing for each further standard will be announced before general release.",
+          th: "Business และ Enterprise ตอนนี้เป็น early access แบบเชิญ เปิดให้ทีละบริษัท ชุด PDPA รวมในแพ็กเกจ Business ขึ้นไป ส่วนราคามาตรฐานอื่นจะแจ้งก่อนเปิดใช้งานทั่วไปครับ",
+        },
+      },
+      {
+        q: {
+          en: "Does Tonbab issue ISO certificates?",
+          th: "Tonbab ออกใบรับรอง ISO ให้ไหม",
+        },
+        a: {
+          en: "No. Certificates come from a certification body. Tonbab keeps your requirements, documents and evidence ready for the audit.",
+          th: "ไม่ครับ ใบรับรองออกโดยหน่วยรับรอง Tonbab ช่วยให้ข้อกำหนด เอกสาร และหลักฐานพร้อมสำหรับการตรวจ",
+        },
+      },
+      {
+        q: {
+          en: "How do I get access?",
+          th: "ขอใช้งานได้อย่างไร",
+        },
+        a: {
+          en: "Email sales@codustry.com with your company name, your standards and your next audit date, or use the request button on the feature page.",
+          th: "อีเมลมาที่ sales@codustry.com บอกชื่อบริษัท มาตรฐานที่ใช้ และกำหนดตรวจครั้งถัดไป หรือกดปุ่มขอสิทธิ์ในหน้าฟีเจอร์ครับ",
+        },
+      },
+    ],
+    related: ["workshop", "operation", "people"],
   },
 ];
 

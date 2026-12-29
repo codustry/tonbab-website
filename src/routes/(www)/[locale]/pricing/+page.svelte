@@ -1,16 +1,19 @@
 <script lang="ts">
 	/**
-	 * Pricing (2026-11-16, owner-approved plans, repriced 2026-12-19). Numbers mirror the
-	 * product's single source, codustry/workflow src/lib/shared/plans.ts —
-	 * change them there first, then here. Layout after notion.com/pricing: two
-	 * plan panels (annual billing only — no monthly plan, no Free plan), "everything in X, and:" lists,
-	 * then a comparison
-	 * table grouped by module, each module in its own colour (the same colours
-	 * the app uses), add-ons, FAQ.
+	 * Pricing (2026-11-16, owner-approved plans, repriced 2026-12-19, tiered by
+	 * control 2026-12-29). Numbers mirror the product's single source,
+	 * codustry/tonbab src/lib/shared/plans.ts, and $lib/seo/site.ts (PLAN_FACTS,
+	 * EVERY_PLAN_INCLUDES, BUSINESS_ADDS, ADDON_FACTS, BRANCH_FACTS) — change them
+	 * there first, then here.
 	 *
-	 * AI credits (plans.ts `ai_credits`, 2026-11-19): a monthly allowance per plan,
-	 * shown as a core row, a bullet on each plan card and FAQ 9. Size, not a
-	 * feature gate — every AI feature is on every plan.
+	 * Positioning (owner 2026-12-29): every plan has every core module, unlimited
+	 * users and full Thai tax; Business and up add control for growing companies.
+	 * Plans are described by business and needs, never by headcount: employees
+	 * appear only as one row of the size limits.
+	 *
+	 * Order: hero, plan cards, who each plan is for, "Included in every plan"
+	 * band, comparison (Control & governance, Growth tools, Group & IT, Size
+	 * limits), add-ons, branches (coming soon), support, FAQ.
 	 *
 	 * Every plan button goes to self-serve signup (app.tonbab.com/signup — a new
 	 * company starts on the 90-day Business trial, then the account is read-only
@@ -19,158 +22,133 @@
 	import * as m from '$lib/paraglide/messages';
 	import { baht } from '$lib/marketing/website-services-data';
 	import { localePath, toLocale } from '$lib/i18n';
+	import { ADDON_FACTS, BRANCH_FACTS, EVERY_PLAN_INCLUDES, PLAN_FACTS, starterPromoActive } from '$lib/seo/site';
 	import LIcon from '$lib/components/www/LIcon.svelte';
 	import { PRICING_SPRITE } from '$lib/components/www/home-sprite.generated';
 
 	let { data } = $props();
 	const locale = $derived.by(() => toLocale(data.locale));
-		type Cell = boolean | string;
+	type Cell = boolean | string;
 	/** One value per plan, cheapest first: Starter, Standard, Business, Enterprise. */
 	type Row = { label: () => string; v: [Cell, Cell, Cell, Cell] };
-	type Tone = 'slate' | 'blue' | 'orange' | 'fuchsia' | 'violet' | 'teal' | 'sky' | 'indigo' | 'cyan' | 'emerald';
-	type Group = { key: string; title: () => string; tone: Tone; icon: string; rows: Row[]; note?: () => string; link?: { href: string; label: () => string } };
+	type Tone = 'slate' | 'blue' | 'emerald' | 'violet';
+	type Group = { key: string; title: () => string; tone: Tone; icon: string; rows: Row[]; notes?: { text: () => string; link?: { href: string; label: () => string } }[] };
 
 	const thb = (n: number) => '฿' + n.toLocaleString('en-US');
 	const mailto = (subject: string) => `mailto:sales@codustry.com?subject=${encodeURIComponent(subject)}`;
 	const U = () => m.pr_unlimited();
 	/** Included from plan number `i` upward (0 = Starter … 3 = Enterprise). */
 	const from = (i: number): Row['v'] => [0 >= i, 1 >= i, 2 >= i, 3 >= i];
+	/** A Business feature that Standard can buy as an add-on. */
+	const stdAddon = (price: number): Row['v'] => [false, m.pr_addon_cell({ price: thb(price) }), true, true];
 
-	// One colour per module — the app's own module colours. Full class names so Tailwind keeps them.
-	const TONE: Record<Tone, { band: string; chip: string; bar: string; tick: string; dot: string }> = {
-		slate: { band: 'bg-slate-200 text-slate-800', chip: 'bg-slate-100 text-slate-700 hover:bg-slate-200', bar: 'border-l-slate-400', tick: 'text-slate-600', dot: 'bg-slate-500' },
-		blue: { band: 'bg-blue-100 text-blue-800', chip: 'bg-blue-50 text-blue-700 hover:bg-blue-100', bar: 'border-l-blue-500', tick: 'text-blue-600', dot: 'bg-blue-500' },
-		orange: { band: 'bg-orange-100 text-orange-800', chip: 'bg-orange-50 text-orange-700 hover:bg-orange-100', bar: 'border-l-orange-500', tick: 'text-orange-600', dot: 'bg-orange-500' },
-		fuchsia: { band: 'bg-fuchsia-100 text-fuchsia-800', chip: 'bg-fuchsia-50 text-fuchsia-700 hover:bg-fuchsia-100', bar: 'border-l-fuchsia-500', tick: 'text-fuchsia-600', dot: 'bg-fuchsia-500' },
-		violet: { band: 'bg-violet-100 text-violet-800', chip: 'bg-violet-50 text-violet-700 hover:bg-violet-100', bar: 'border-l-violet-500', tick: 'text-violet-600', dot: 'bg-violet-500' },
-		teal: { band: 'bg-teal-100 text-teal-800', chip: 'bg-teal-50 text-teal-700 hover:bg-teal-100', bar: 'border-l-teal-500', tick: 'text-teal-600', dot: 'bg-teal-500' },
-		sky: { band: 'bg-sky-100 text-sky-800', chip: 'bg-sky-50 text-sky-700 hover:bg-sky-100', bar: 'border-l-sky-500', tick: 'text-sky-600', dot: 'bg-sky-500' },
-		indigo: { band: 'bg-indigo-100 text-indigo-800', chip: 'bg-indigo-50 text-indigo-700 hover:bg-indigo-100', bar: 'border-l-indigo-500', tick: 'text-indigo-600', dot: 'bg-indigo-500' },
-		cyan: { band: 'bg-cyan-100 text-cyan-800', chip: 'bg-cyan-50 text-cyan-700 hover:bg-cyan-100', bar: 'border-l-cyan-500', tick: 'text-cyan-600', dot: 'bg-cyan-500' },
-		emerald: { band: 'bg-emerald-100 text-emerald-800', chip: 'bg-emerald-50 text-emerald-700 hover:bg-emerald-100', bar: 'border-l-emerald-500', tick: 'text-emerald-600', dot: 'bg-emerald-500' }
+	// Full class names so Tailwind keeps them.
+	const TONE: Record<Tone, { band: string; chip: string; bar: string; tick: string }> = {
+		slate: { band: 'bg-slate-200 text-slate-800', chip: 'bg-slate-100 text-slate-700 hover:bg-slate-200', bar: 'border-l-slate-400', tick: 'text-slate-600' },
+		blue: { band: 'bg-blue-100 text-blue-800', chip: 'bg-blue-50 text-blue-700 hover:bg-blue-100', bar: 'border-l-blue-500', tick: 'text-blue-600' },
+		emerald: { band: 'bg-emerald-100 text-emerald-800', chip: 'bg-emerald-50 text-emerald-700 hover:bg-emerald-100', bar: 'border-l-emerald-500', tick: 'text-emerald-600' },
+		violet: { band: 'bg-violet-100 text-violet-800', chip: 'bg-violet-50 text-violet-700 hover:bg-violet-100', bar: 'border-l-violet-500', tick: 'text-violet-600' }
 	};
 
 	const groups: Group[] = [
 		{
-			key: 'core', title: m.pr_g_core, tone: 'slate', icon: 'LayoutGrid',
+			// The Business story: who approves what, places of business, roles, history, sign-in policy.
+			key: 'control', title: m.pr_g_control, tone: 'blue', icon: 'ShieldCheck',
 			rows: [
-				{ label: m.pr_r_members, v: [U(), U(), U(), U()] },
-				{ label: m.pr_r_storage, v: ['15 GB', '50 GB', '100 GB', '500 GB'] },
-				{ label: m.pr_r_backup, v: [m.pr_br_soon(), m.pr_br_soon(), m.pr_br_soon(), m.pr_br_soon()] },
-				{ label: m.pr_r_file, v: ['200 MB', '1 GB', '5 GB', '10 GB'] },
-				{ label: m.pr_r_ai_credits, v: ['300', '1,000', '3,000', '10,000'] },
-				{ label: m.pr_r_multi_company, v: from(3) },
-				{ label: m.pr_r_branches, v: [m.pr_br_cmp_starter(), m.pr_br_cmp_standard(), m.pr_br_cmp_business(), m.pr_br_cmp_enterprise()] }
+				{ label: m.pr_r_approvals, v: stdAddon(ADDON_FACTS.approvalRules) },
+				{ label: m.pr_r_branches, v: [m.pr_br_cmp_starter(), m.pr_br_cmp_standard(), m.pr_br_cmp_business(), m.pr_br_cmp_enterprise()] },
+				{ label: m.pr_r_roles, v: [m.pr_roles_preset(), '3', U(), U()] },
+				{ label: m.pr_r_audit, v: [m.pr_r_audit_90d(), m.pr_r_audit_90d(), m.pr_r_audit_1y(), m.pr_r_audit_3y()] },
+				{ label: m.pr_r_sso, v: from(2) },
+				// Every company can require 2FA (app tenants.mfa_required): a security floor, not a plan feature.
+				{ label: m.pr_r_2fa, v: from(0) },
+				{ label: m.pr_r_ip, v: from(3) }
+			]
+		},
+		{
+			key: 'growth', title: m.pr_g_growth, tone: 'emerald', icon: 'TrendingUp',
+			rows: [
+				{ label: m.pr_r_sales_team, v: stdAddon(ADDON_FACTS.salesTeamPack) },
+				{ label: m.pr_r_cost_centres, v: stdAddon(ADDON_FACTS.costCentres) },
+				{ label: m.pr_r_quality, v: from(2) },
+				// Compliance & Audits (app plans.ts, owner 2026-12-26): Business buys standards as add-ons
+				// (prices not announced yet); Enterprise includes them; PDPA pack from Business. Invite-only early access.
+				{ label: m.pr_r_iso, v: [false, false, m.pr_iso_addon(), m.pr_included()] },
+				{ label: m.pr_r_pdpa, v: from(2) },
+				{ label: m.pr_r_boi, v: from(2) },
+				{ label: m.pr_r_boi_stock, v: [false, false, m.pr_addon_cell({ price: thb(ADDON_FACTS.boiStock) }), m.pr_included()] }
 			],
-			note: m.pr_ai_note,
-			link: { href: '/features/ai-count', label: m.pr_ai_link }
+			notes: [{ text: m.pr_growth_note, link: { href: '/modules/compliance', label: m.pr_growth_link } }]
 		},
 		{
-			key: 'operation', title: m.pr_g_operation, tone: 'blue', icon: 'Boxes',
+			key: 'group', title: m.pr_g_group, tone: 'violet', icon: 'Building2',
 			rows: [
-				{ label: m.pr_r_products, v: ['1,000', '5,000', U(), U()] },
-				{ label: m.pr_r_warehouses, v: ['10', '25', '100', U()] },
-				{ label: m.pr_r_outside_stock, v: [U(), U(), U(), U()] },
-				{ label: m.pr_r_pos_month, v: ['100', '300', U(), U()] },
-				{ label: m.pr_r_lots, v: from(0) },
-				{ label: m.pr_r_rfq, v: from(0) },
-				{ label: m.pr_r_manufacturing, v: from(0) },
-				{ label: m.pr_r_accounting, v: from(0) }
-			]
-		},
-		{
-			key: 'commerce', title: m.pr_g_commerce, tone: 'orange', icon: 'ShoppingBag',
-			rows: [
-				{ label: m.pr_r_brands, v: ['1', '2', '5', U()] },
-				{ label: m.pr_r_shops, v: ['2', '5', '15', U()] },
-				{ label: m.pr_r_pos_devices, v: [U(), U(), U(), U()] },
-				{ label: m.pr_r_orders, v: ['1,000', '3,000', U(), U()] },
-				{ label: m.pr_r_beam, v: from(0) },
-				{ label: m.pr_r_promptpay, v: from(0) },
-				{ label: m.pr_r_kitchen, v: from(0) },
-				{ label: m.pr_r_channels, v: from(0) },
-				{ label: m.pr_r_domain, v: from(0) }
-			]
-		},
-		{
-			key: 'crm', title: m.pr_g_crm, tone: 'fuchsia', icon: 'Handshake',
-			rows: [
-				{ label: m.pr_r_customers, v: ['1,000', '5,000', U(), U()] },
-				{ label: m.pr_r_deals, v: ['200', '1,000', U(), U()] },
-				{ label: m.pr_r_egp, v: from(0) },
-				{ label: m.pr_r_visits, v: from(0) }
-			]
-		},
-		{
-			key: 'people', title: m.pr_g_people, tone: 'violet', icon: 'Users',
-			rows: [
-				{ label: m.pr_r_employees, v: ['10', '50', '200', U()] },
-				{ label: m.pr_r_payroll, v: from(0) },
-				{ label: m.pr_r_recruit, v: from(0) },
+				{ label: m.pr_r_multi_company, v: from(3) },
+				{ label: m.pr_r_scim, v: from(3) },
 				{ label: m.pr_r_hik, v: [m.pr_addon(), m.pr_addon(), m.pr_addon(), m.pr_included()] }
 			]
 		},
 		{
-			key: 'service', title: m.pr_g_service, tone: 'teal', icon: 'Wrench',
+			key: 'size', title: m.pr_g_size, tone: 'slate', icon: 'LayoutGrid',
 			rows: [
+				{ label: m.pr_r_members, v: [U(), U(), U(), U()] },
+				{ label: m.pr_r_storage, v: ['15 GB', '50 GB', '100 GB', '500 GB'] },
+				{ label: m.pr_r_file, v: ['200 MB', '1 GB', '5 GB', '10 GB'] },
+				{ label: m.pr_r_backup, v: [m.pr_br_soon(), m.pr_br_soon(), m.pr_br_soon(), m.pr_br_soon()] },
+				{ label: m.pr_r_ai_credits, v: ['300', '1,000', '3,000', '10,000'] },
+				{ label: m.pr_r_products, v: ['1,000', '5,000', U(), U()] },
+				{ label: m.pr_r_warehouses, v: ['10', '25', '100', U()] },
+				{ label: m.pr_r_outside_stock, v: [U(), U(), U(), U()] },
+				{ label: m.pr_r_pos_month, v: ['100', '300', U(), U()] },
+				{ label: m.pr_r_brands, v: ['1', '2', '5', U()] },
+				{ label: m.pr_r_shops, v: ['2', '5', '15', U()] },
+				{ label: m.pr_r_pos_devices, v: [U(), U(), U(), U()] },
+				{ label: m.pr_r_orders, v: ['1,000', '3,000', U(), U()] },
+				{ label: m.pr_r_customers, v: ['1,000', '5,000', U(), U()] },
+				{ label: m.pr_r_deals, v: ['200', '1,000', U(), U()] },
+				{ label: m.pr_r_employees, v: ['10', '50', '200', U()] },
 				{ label: m.pr_r_jobs, v: ['50', '200', U(), U()] },
-				{ label: m.pr_r_quotes, v: from(0) }
-			]
-		},
-		{
-			key: 'docs', title: m.pr_g_docs, tone: 'sky', icon: 'FileText',
-			rows: [
 				{ label: m.pr_r_pages, v: ['500', '2,000', U(), U()] },
-				{ label: m.pr_r_share, v: from(0) },
-				{ label: m.pr_r_dbs, v: from(0) }
-			]
-		},
-		{
-			// plans.ts F('accounting', 'free') — owner, 2026-11-18: every feature on every plan.
-			key: 'accounting', title: m.pr_g_accounting, tone: 'indigo', icon: 'Calculator',
-			rows: [
-				{ label: m.pr_r_acc_sales, v: from(0) },
-				{ label: m.pr_r_acc_bills, v: from(0) },
-				{ label: m.pr_r_acc_tax, v: from(0) },
-				{ label: m.pr_r_acc_books, v: from(0) }
-			],
-			note: m.pr_accounting_body,
-			link: { href: '/modules/accounting', label: m.pr_accounting_cta }
-		},
-		{
-			// Mirrors plans.ts API_LIMITS. Every plan can read and create drafts.
-			key: 'api', title: m.pr_g_api, tone: 'cyan', icon: 'Plug',
-			rows: [
-				{ label: m.pr_r_api_access, v: from(0) },
-				{ label: m.pr_r_api_drafts, v: from(0) },
+				// Mirrors plans.ts API_LIMITS. Every plan can read and create drafts.
 				{ label: m.pr_r_api_keys, v: ['2', '3', '5', U()] },
 				{ label: m.pr_r_api_webhooks, v: ['1', '2', '3', '20'] },
 				{ label: m.pr_r_api_rpm, v: ['30', '60', '60', '600'] },
 				{ label: m.pr_r_api_daily, v: ['3,000', '10,000', '20,000', '500,000'] }
 			],
-			note: m.pr_api_note,
-			link: { href: '/developers', label: m.pr_api_link }
-		},
-		{
-			key: 'security', title: m.pr_g_security, tone: 'emerald', icon: 'ShieldCheck',
-			rows: [
-				{ label: m.pr_r_roles, v: from(0) },
-				{ label: m.pr_r_sso, v: from(0) },
-				{ label: m.pr_r_audit, v: [false, false, m.pr_r_audit_1y(), m.pr_r_audit_3y()] },
-				{ label: m.pr_r_support, v: from(0) },
-				{ label: m.pr_r_scim, v: from(3) }
+			notes: [
+				{ text: m.pr_ai_note, link: { href: '/features/ai-count', label: m.pr_ai_link } },
+				{ text: m.pr_api_note, link: { href: '/developers', label: m.pr_api_link } }
 			]
 		}
 	];
 
-	const addOns: { name: () => string; detail?: () => string; price: number; priceText?: () => string; unitText?: () => string; once?: boolean; everyPlan?: boolean; enterprise?: boolean; inEnterprise?: boolean; supportTag?: boolean }[] = [
-		{ name: m.pr_ao_storage, detail: m.pr_ao_storage_d, price: 1000, everyPlan: true },
-		{ name: m.pr_ao_storage_tb, detail: m.pr_ao_storage_tb_d, price: 8000, everyPlan: true },
-		{ name: m.pr_ao_shop, price: 2000, everyPlan: true },
-		{ name: m.pr_ao_brand, detail: m.pr_ao_brand_d, price: 5000, everyPlan: true },
-		{ name: m.pr_ao_hik, detail: m.pr_ao_hik_d, price: 2000, everyPlan: true, inEnterprise: true },
-		{ name: m.pr_ao_onboarding, detail: m.pr_ao_onboarding_d, price: 30000, priceText: m.pr_ao_onboarding_price, unitText: m.pr_ao_onboarding_unit, once: true },
-		{ name: m.pr_ao_support, detail: m.pr_ao_support_d, price: 60000, supportTag: true }
+	/** The "Included in every plan" detail, by module: every row here is on every plan (app plans.ts). */
+	const everyPlanDetail: { title: () => string; items: (() => string)[] }[] = [
+		{ title: m.pr_g_operation, items: [m.pr_r_lots, m.pr_r_rfq, m.pr_r_manufacturing, m.pr_r_accounting] },
+		{ title: m.pr_g_commerce, items: [m.pr_r_beam, m.pr_r_promptpay, m.pr_r_kitchen, m.pr_r_channels, m.pr_r_domain] },
+		{ title: m.pr_g_crm, items: [m.pr_r_egp, m.pr_r_visits] },
+		{ title: m.pr_g_people, items: [m.pr_r_payroll, m.pr_r_recruit] },
+		{ title: m.pr_g_service, items: [m.pr_r_quotes] },
+		{ title: m.pr_g_docs, items: [m.pr_r_share, m.pr_r_dbs] },
+		{ title: m.pr_g_accounting, items: [m.pr_r_acc_sales, m.pr_r_acc_bills, m.pr_r_acc_tax, m.pr_r_acc_bank, m.pr_r_acc_efiling, m.pr_r_acc_books, m.pr_r_acc_seats] },
+		{ title: m.pr_g_api, items: [m.pr_r_api_access, m.pr_r_api_drafts] }
+	];
+
+	type AddOn = { name: () => string; detail?: () => string; price: number; priceText?: () => string; unitText?: () => string; once?: boolean; tags: (() => string)[]; included?: (() => string)[]; soon?: boolean };
+	const addOns: AddOn[] = [
+		{ name: m.pr_ao_approvals, detail: m.pr_ao_approvals_d, price: ADDON_FACTS.approvalRules, tags: [m.pr_addon_standard], included: [m.pr_addon_in_business] },
+		{ name: m.pr_ao_sales, detail: m.pr_ao_sales_d, price: ADDON_FACTS.salesTeamPack, tags: [m.pr_addon_standard], included: [m.pr_addon_in_business] },
+		{ name: m.pr_ao_cost, detail: m.pr_ao_cost_d, price: ADDON_FACTS.costCentres, tags: [m.pr_addon_standard], included: [m.pr_addon_in_business] },
+		{ name: m.pr_ao_branch, detail: m.pr_ao_branch_d, price: BRANCH_FACTS.perBranch, tags: [m.pr_addon_std_bus], soon: true },
+		{ name: m.pr_ao_ai, detail: m.pr_ao_ai_d, price: ADDON_FACTS.aiCreditPack, tags: [m.pr_addon_every] },
+		{ name: m.pr_ao_boi, detail: m.pr_ao_boi_d, price: ADDON_FACTS.boiStock, tags: [m.pr_addon_business], included: [m.pr_addon_in_enterprise], soon: true },
+		{ name: m.pr_ao_storage, detail: m.pr_ao_storage_d, price: ADDON_FACTS.storage100Gb, tags: [m.pr_addon_every] },
+		{ name: m.pr_ao_storage_tb, detail: m.pr_ao_storage_tb_d, price: ADDON_FACTS.storage1Tb, tags: [m.pr_addon_every] },
+		{ name: m.pr_ao_shop, price: ADDON_FACTS.extraPosShop, tags: [m.pr_addon_every] },
+		{ name: m.pr_ao_brand, detail: m.pr_ao_brand_d, price: ADDON_FACTS.extraBrand, tags: [m.pr_addon_every] },
+		{ name: m.pr_ao_hik, detail: m.pr_ao_hik_d, price: ADDON_FACTS.attendanceConnector, tags: [m.pr_addon_every], included: [m.pr_addon_in_enterprise] },
+		{ name: m.pr_ao_onboarding, detail: m.pr_ao_onboarding_d, price: 30000, priceText: m.pr_ao_onboarding_price, unitText: m.pr_ao_onboarding_unit, once: true, tags: [m.pr_addon_every] },
+		{ name: m.pr_ao_support, detail: m.pr_ao_support_d, price: 60000, tags: [m.pr_addon_support] }
 	];
 
 	/** Included support vs the Priority support add-on: [label, included, priority]. */
@@ -185,6 +163,7 @@
 	];
 
 	const faqs: [() => string, () => string][] = [
+		[m.pr_q12, m.pr_a12],
 		[m.pr_q1, m.pr_a1],
 		[m.pr_q2, m.pr_a2],
 		[m.pr_q3, m.pr_a3],
@@ -198,7 +177,7 @@
 		[m.pr_q11, m.pr_a11]
 	];
 
-	/** Branch (สาขา) pricing, owner-approved 2026-12-20 — not built in the app yet, so the section is badged "coming soon". */
+	/** Branch (สาขา) pricing, owner-approved 2026-12-20 (Business includes 2 since 2026-12-29) — not built in the app yet, so the section is badged "coming soon". */
 	const branchRows: { plan: () => string; branches: () => string; price: () => string }[] = [
 		{ plan: m.pr_plan_starter, branches: m.pr_br_row_starter, price: m.pr_br_row_starter_p },
 		{ plan: m.pr_plan_standard, branches: m.pr_br_row_standard, price: m.pr_br_row_standard_p },
@@ -207,18 +186,23 @@
 	];
 	const branchIncludes = [m.pr_br_inc_1, m.pr_br_inc_2, m.pr_br_inc_3, m.pr_br_inc_4, m.pr_br_inc_5, m.pr_br_inc_6, m.pr_br_inc_7, m.pr_br_inc_8, m.pr_br_inc_9];
 	const branchExtras: { name: () => string; price: number }[] = [
-		{ name: m.pr_br_ext_shop, price: 2000 }
+		{ name: m.pr_br_ext_shop, price: BRANCH_FACTS.extraPosShop }
 	];
 
 	/** Plan-card bullet for the monthly AI credits (plans.ts `ai_credits`). */
 	const ai = (n: string) => () => m.pr_b_ai({ n });
-	/** `monthly` is the "≈ per month" hint only (yearly ÷ 12, rounded); every plan is billed yearly. */
-	type Plan = { key: string; name: () => string; yearly: number; monthly: number; desc: () => string; lead: () => string; bullets: (() => string)[]; best?: boolean; quoted?: boolean };
+	/** One-liner and "who it's for" come from site.ts PLAN_FACTS (also used by JSON-LD and llms.txt). */
+	/** Starter launch promotion (sign up in 2027, 12 months free); switched off by STARTER_PROMO in site.ts. */
+	const promo = starterPromoActive();
+	const isPromo = (p: { key: string }) => promo && p.key === 'starter';
+	const fact = (code: string) => PLAN_FACTS.find((p) => p.code === code)!;
+	/** `monthly` is the "≈ per month" hint only (yearly ÷ 12, rounded); every plan is billed yearly. Features first, one size line last. */
+	type Plan = { key: string; name: () => string; yearly: number; monthly: number; lead: () => string; bullets: (() => string)[]; best?: boolean; quoted?: boolean };
 	const plans: Plan[] = [
-		{ key: 'starter', name: m.pr_plan_starter, yearly: 9900, monthly: 825, desc: m.pr_starter_desc, lead: m.pr_includes, bullets: [m.pr_b_sta_1, ai('300'), m.pr_b_base_all, m.pr_b_sta_2, m.pr_b_sta_3, m.pr_b_brands_1, m.pr_b_base_pay, m.pr_b_base_app, m.pr_b_base_support, m.pr_b_sta_5] },
-		{ key: 'standard', name: m.pr_plan_standard, yearly: 19900, monthly: 1658, desc: m.pr_standard_desc, lead: m.pr_everything_starter, bullets: [m.pr_b_std_1, ai('1,000'), m.pr_b_std_2, m.pr_b_std_3, m.pr_b_brands_2, m.pr_b_std_5] },
-		{ key: 'business', name: m.pr_plan_business, yearly: 49900, monthly: 4158, desc: m.pr_business_desc, lead: m.pr_everything_standard, bullets: [m.pr_b_bus_1, m.pr_b_bus_2, ai('3,000'), m.pr_b_bus_3, m.pr_b_bus_5, m.pr_b_brands_5, m.pr_b_bus_6, m.pr_b_bus_7], best: true },
-		{ key: 'enterprise', name: m.pr_plan_enterprise, yearly: 120000, monthly: 10000, desc: m.pr_enterprise_desc, lead: m.pr_everything_business, bullets: [m.pr_b_ent_1, m.pr_b_ent_2, ai('10,000'), m.pr_b_ent_3, m.pr_b_brands_u, m.pr_b_ent_4, m.pr_b_ent_5, m.pr_b_ent_7], quoted: true }
+		{ key: 'starter', name: m.pr_plan_starter, yearly: 9900, monthly: 825, lead: m.pr_includes, bullets: [m.pr_b_base_all, m.pr_b_tax, m.pr_b_accountant, m.pr_b_brands_1, m.pr_b_base_pay, m.pr_b_sta_5, ai('300'), m.pr_b_base_support, m.pr_b_sta_size] },
+		{ key: 'standard', name: m.pr_plan_standard, yearly: 19900, monthly: 1658, lead: m.pr_everything_starter, bullets: [m.pr_b_std_roles, m.pr_b_std_addons, m.pr_b_brands_2, m.pr_b_std_3, ai('1,000'), m.pr_b_std_size] },
+		{ key: 'business', name: m.pr_plan_business, yearly: 49900, monthly: 4158, lead: m.pr_everything_standard, bullets: [m.pr_b_bus_approvals, m.pr_b_bus_branches, m.pr_b_bus_sales, m.pr_b_bus_cost, m.pr_b_bus_sso, m.pr_b_bus_quality, m.pr_b_bus_7, ai('3,000'), m.pr_b_brands_5, m.pr_b_bus_size], best: true },
+		{ key: 'enterprise', name: m.pr_plan_enterprise, yearly: 120000, monthly: 10000, lead: m.pr_everything_business, bullets: [m.pr_b_ent_multi, m.pr_b_ent_it, m.pr_b_ent_history, m.pr_b_ent_7, m.pr_b_ent_branches, ai('10,000'), m.pr_b_ent_size], quoted: true }
 	];
 </script>
 
@@ -243,15 +227,24 @@
 			{p.name()}
 			{#if p.best}<span class="rounded-full bg-tnb-blue/10 px-2 py-0.5 text-xs font-medium text-tnb-blue">{m.pr_recommended()}</span>{/if}
 		</h2>
-		<p class="mt-1 flex flex-wrap items-baseline gap-x-1.5">
-			{#if p.quoted}<span class="text-sm text-tnb-ink-soft">{m.pr_from()}</span>{/if}
-			<span class="text-3xl font-bold tracking-tight tabular-nums text-tnb-ink">{thb(p.yearly)}</span>
-			<span class="text-sm text-tnb-ink-soft">{m.pr_per_year()}</span>
-		</p>
+		{#if isPromo(p)}
+			<p class="mt-1 flex flex-wrap items-baseline gap-x-2">
+				<span class="sr-only">{m.pr_promo_sr({ price: thb(p.yearly) })}</span>
+				<span aria-hidden="true" class="text-xl font-semibold tabular-nums text-tnb-ink-soft line-through decoration-2">{thb(p.yearly)}</span>
+				<span aria-hidden="true" class="text-3xl font-bold tracking-tight text-tnb-ink">{m.pr_promo_free()}</span>
+			</p>
+			<p class="mt-2 inline-flex w-fit rounded-full bg-tnb-amber/15 px-2.5 py-1 text-xs font-semibold leading-snug text-tnb-ink">{m.pr_promo_badge()}</p>
+		{:else}
+			<p class="mt-1 flex flex-wrap items-baseline gap-x-1.5">
+				{#if p.quoted}<span class="text-sm text-tnb-ink-soft">{m.pr_from()}</span>{/if}
+				<span class="text-3xl font-bold tracking-tight tabular-nums text-tnb-ink">{thb(p.yearly)}</span>
+				<span class="text-sm text-tnb-ink-soft">{m.pr_per_year()}</span>
+			</p>
+		{/if}
 		<p class="text-xs leading-snug text-tnb-ink-soft md:min-h-12">
-			{m.pr_monthly_hint({ price: thb(p.monthly) })}{#if p.quoted}<br />{m.pr_enterprise_price_note()}{/if}
+			{#if isPromo(p)}{m.pr_promo_small()}{:else}{m.pr_monthly_hint({ price: thb(p.monthly) })}{/if}{#if p.quoted}<br />{m.pr_enterprise_price_note()}{/if}
 		</p>
-		<p class="mt-2 text-[15px] leading-snug text-tnb-ink-soft md:min-h-24">{p.desc()}</p>
+		<p class="mt-2 text-[15px] leading-snug text-tnb-ink-soft md:min-h-24">{fact(p.key).summary[locale]}</p>
 		{#if p.key === 'enterprise'}
 			<a href={mailto(m.pr_mail_subject_enterprise())} class="mt-5 inline-flex w-full items-center justify-center rounded-lg bg-tnb-paper px-4 py-2.5 font-semibold text-tnb-blue-deep transition hover:bg-white/70">{m.pr_cta_enterprise()}</a>
 		{:else}
@@ -291,6 +284,130 @@
 		</div>
 	</div>
 	<p class="mt-4 text-sm text-tnb-ink-soft">{m.pr_trial_note()}</p>
+</section>
+
+<!-- Who each plan is for: by business and needs, never by headcount -->
+<section class="container mx-auto max-w-7xl px-4 pt-20">
+	<h2 class="text-3xl font-bold tracking-tight text-tnb-ink sm:text-4xl">{m.pr_for_title()}</h2>
+	<div class="mt-8 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+		{#each plans as p (p.key)}
+			<div class="rounded-2xl p-5 sm:p-6 {p.best ? 'bg-tnb-wash' : 'bg-tnb-mist'}">
+				<p class="font-semibold {p.best ? 'text-tnb-blue' : 'text-tnb-ink'}">{p.name()}</p>
+				<p class="mt-2 text-[15px] leading-relaxed text-tnb-ink">{fact(p.key).forWho[locale]}</p>
+			</div>
+		{/each}
+	</div>
+</section>
+
+<!-- Included in every plan: shown once here, not as ticks in every row -->
+<section id="every-plan" class="container mx-auto max-w-7xl px-4 pt-20">
+	<div class="rounded-2xl border border-tnb-hair bg-tnb-paper p-6 sm:p-10">
+		<h2 class="text-3xl font-bold tracking-tight text-tnb-ink sm:text-4xl">{m.pr_every_title()}</h2>
+		<p class="mt-3 max-w-3xl text-tnb-ink-soft">{m.pr_every_sub()}</p>
+		<ul class="mt-8 grid gap-x-8 gap-y-3 sm:grid-cols-2 lg:grid-cols-3">
+			{#each EVERY_PLAN_INCLUDES as item (item.en)}
+				<li class="flex gap-2.5 text-[15px] leading-snug text-tnb-ink"><LIcon name="Check" class="mt-0.5 h-4 w-4 shrink-0 text-tnb-blue" aria-hidden="true" />{item[locale]}</li>
+			{/each}
+		</ul>
+		<details class="group mt-8 border-t border-tnb-hair pt-5">
+			<summary class="flex cursor-pointer list-none items-center gap-2 text-[15px] font-medium text-tnb-ink [&::-webkit-details-marker]:hidden">
+				<LIcon name="Plus" class="h-4 w-4 shrink-0 text-tnb-ink-soft transition group-open:rotate-45" aria-hidden="true" />{m.pr_every_details()}
+			</summary>
+			<div class="mt-6 grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
+				{#each everyPlanDetail as d (d.title())}
+					<div>
+						<p class="text-sm font-semibold text-tnb-ink">{d.title()}</p>
+						<ul class="mt-2 space-y-1.5">
+							{#each d.items as it (it())}
+								<li class="flex gap-2 text-sm leading-snug text-tnb-ink-soft"><LIcon name="Check" class="mt-0.5 h-3.5 w-3.5 shrink-0 text-tnb-ink-soft" aria-hidden="true" />{it()}</li>
+							{/each}
+						</ul>
+					</div>
+				{/each}
+			</div>
+		</details>
+		<a href={localePath(locale, '/modules')} class="mt-8 inline-flex items-center gap-1 text-sm font-medium text-tnb-blue hover:underline">{m.pr_every_link()}<LIcon name="ArrowRight" class="h-3.5 w-3.5" aria-hidden="true" /></a>
+	</div>
+</section>
+
+<!-- Comparison: Control & governance, Growth tools, Group & IT, Size limits -->
+<section class="container mx-auto max-w-7xl px-4 pt-24">
+	<h2 class="text-3xl font-bold tracking-tight text-tnb-ink sm:text-4xl">{m.pr_compare_title()}</h2>
+	<nav class="mt-6 flex flex-wrap items-center gap-2" aria-label={m.pr_jump()}>
+		<span class="text-sm text-tnb-ink-soft">{m.pr_jump()}</span>
+		{#each groups as g (g.key)}
+			<a href="#cmp-{g.key}" class="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-sm font-medium transition {TONE[g.tone].chip}"><LIcon name={g.icon} class="h-3.5 w-3.5" aria-hidden="true" />{g.title()}</a>
+		{/each}
+	</nav>
+	<div class="mt-6 overflow-x-auto lg:overflow-visible">
+		<table class="w-full min-w-[640px] table-fixed sm:min-w-[760px] border-separate border-spacing-0 text-left">
+			<colgroup><col class="w-[150px] sm:w-[27%]" /><col /><col /><col /><col /></colgroup>
+			<thead>
+				<tr>
+					<th class="sticky left-0 z-10 border-b border-tnb-hair bg-tnb-paper py-3 lg:top-16"><span class="sr-only">{m.pr_compare_title()}</span></th>
+					{#each plans as p (p.key)}
+						<th class="z-10 border-b border-tnb-hair bg-tnb-paper px-2 py-3 align-bottom lg:sticky lg:top-16">
+							<div class="text-sm font-semibold {p.best ? 'text-tnb-blue' : 'text-tnb-ink'}">{p.name()}</div>
+							<div class="text-xs font-normal tabular-nums text-tnb-ink-soft">{#if isPromo(p)}<span class="sr-only">{m.pr_promo_sr({ price: thb(p.yearly) })}</span><span aria-hidden="true"><s>{thb(p.yearly)}</s> {m.pr_promo_free()}</span>{:else}{#if p.quoted}{m.pr_from()} {/if}{thb(p.yearly)} {m.pr_per_year()}{/if}</div>
+						</th>
+					{/each}
+				</tr>
+			</thead>
+			{#each groups as g (g.key)}
+				{@const t = TONE[g.tone]}
+				<tbody id="cmp-{g.key}" class="scroll-mt-36">
+					<tr><td colspan="5" class="h-6"></td></tr>
+					<tr>
+						<th colspan="5" class="rounded-lg px-3 py-2.5 {t.band}">
+							<span class="sticky left-3 inline-flex items-center gap-2 text-sm font-semibold"><LIcon name={g.icon} class="h-4 w-4" aria-hidden="true" />{g.title()}</span>
+						</th>
+					</tr>
+					{#each g.rows as r (r.label())}
+						<tr>
+							<th scope="row" class="sticky left-0 z-[5] border-b border-l-4 border-b-tnb-hair bg-tnb-paper py-3 pl-3 pr-4 text-sm font-medium text-tnb-ink sm:text-[15px] lg:static {t.bar}">{r.label()}</th>
+							{#each r.v as v, i (i)}
+								<td class="border-b border-tnb-hair px-2 py-3 {i === 2 ? 'bg-tnb-wash/50' : ''}">{@render cell(v, t.tick)}</td>
+							{/each}
+						</tr>
+					{/each}
+					{#each g.notes ?? [] as n (n.text())}
+						<tr>
+							<td colspan="5" class="pt-3 text-sm leading-relaxed text-tnb-ink-soft">
+								{n.text()}
+								{#if n.link}<a href={localePath(locale, n.link.href)} class="ml-1 inline-flex items-center gap-0.5 font-medium text-tnb-blue hover:underline">{n.link.label()}<LIcon name="ArrowRight" class="h-3.5 w-3.5" aria-hidden="true" /></a>{/if}
+							</td>
+						</tr>
+					{/each}
+				</tbody>
+			{/each}
+		</table>
+	</div>
+	<p class="mt-4 text-sm text-tnb-ink-soft">{m.pr_vat_note()}</p>
+</section>
+
+<!-- Add-ons -->
+<section class="container mx-auto max-w-7xl px-4 pt-24">
+	<h2 class="text-3xl font-bold tracking-tight text-tnb-ink sm:text-4xl">{m.pr_addons_title()}</h2>
+	<p class="mt-3 max-w-2xl text-tnb-ink-soft">{m.pr_addons_sub()}</p>
+	<p class="mt-4 max-w-3xl rounded-xl bg-tnb-wash px-4 py-3 text-[15px] leading-snug text-tnb-blue-deep">{m.pr_addons_note()}</p>
+	<ul class="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+		{#each addOns as a (a.name())}
+			<li class="flex flex-col rounded-2xl bg-tnb-mist p-5">
+				<div class="flex items-start justify-between gap-3">
+					<p class="font-semibold text-tnb-ink">{a.name()}{#if a.soon}<span class="ml-2 whitespace-nowrap rounded-full bg-tnb-blue/10 px-2 py-0.5 align-middle text-xs font-medium text-tnb-blue">{m.pr_br_soon()}</span>{/if}</p>
+					<p class="shrink-0 text-right">
+						<span class="font-semibold tabular-nums text-tnb-ink">{a.priceText ? a.priceText() : thb(a.price)}</span>
+						<span class="block text-xs text-tnb-ink-soft">{a.unitText ? a.unitText() : a.once ? m.pr_one_time() : m.pr_per_year()}</span>
+					</p>
+				</div>
+				{#if a.detail}<p class="mt-1 text-sm text-tnb-ink-soft">{a.detail()}</p>{/if}
+				<div class="mt-auto flex flex-wrap gap-1.5 pt-4">
+					{#each a.tags as t (t())}<span class="rounded-full bg-tnb-paper px-2 py-0.5 text-xs text-tnb-ink-soft">{t()}</span>{/each}
+					{#each a.included ?? [] as t (t())}<span class="rounded-full bg-tnb-wash px-2 py-0.5 text-xs text-tnb-blue-deep">{t()}</span>{/each}
+				</div>
+			</li>
+		{/each}
+	</ul>
 </section>
 
 <!-- Branches (coming soon): one company, more places of business -->
@@ -349,87 +466,6 @@
 		</div>
 	</div>
 	<p class="mt-4 text-sm text-tnb-ink-soft">{m.pr_br_vat()}</p>
-</section>
-
-<!-- Comparison: one colour per module -->
-<section class="container mx-auto max-w-7xl px-4 pt-24">
-	<h2 class="text-3xl font-bold tracking-tight text-tnb-ink sm:text-4xl">{m.pr_compare_title()}</h2>
-	<nav class="mt-6 flex flex-wrap items-center gap-2" aria-label={m.pr_jump()}>
-		<span class="text-sm text-tnb-ink-soft">{m.pr_jump()}</span>
-		{#each groups as g (g.key)}
-			<a href="#cmp-{g.key}" class="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-sm font-medium transition {TONE[g.tone].chip}"><LIcon name={g.icon} class="h-3.5 w-3.5" aria-hidden="true" />{g.title()}</a>
-		{/each}
-	</nav>
-	<div class="mt-6 overflow-x-auto lg:overflow-visible">
-		<table class="w-full min-w-[640px] table-fixed sm:min-w-[760px] border-separate border-spacing-0 text-left">
-			<colgroup><col class="w-[150px] sm:w-[27%]" /><col /><col /><col /><col /></colgroup>
-			<thead>
-				<tr>
-					<th class="sticky left-0 z-10 border-b border-tnb-hair bg-tnb-paper py-3 lg:top-16"><span class="sr-only">{m.pr_compare_title()}</span></th>
-					{#each plans as p (p.key)}
-						<th class="z-10 border-b border-tnb-hair bg-tnb-paper px-2 py-3 align-bottom lg:sticky lg:top-16">
-							<div class="text-sm font-semibold {p.best ? 'text-tnb-blue' : 'text-tnb-ink'}">{p.name()}</div>
-							<div class="text-xs font-normal tabular-nums text-tnb-ink-soft">{#if p.quoted}{m.pr_from()} {/if}{thb(p.yearly)} {m.pr_per_year()}</div>
-						</th>
-					{/each}
-				</tr>
-			</thead>
-			{#each groups as g (g.key)}
-				{@const t = TONE[g.tone]}
-				<tbody id="cmp-{g.key}" class="scroll-mt-36">
-					<tr><td colspan="5" class="h-6"></td></tr>
-					<tr>
-						<th colspan="5" class="rounded-lg px-3 py-2.5 {t.band}">
-							<span class="sticky left-3 inline-flex items-center gap-2 text-sm font-semibold"><LIcon name={g.icon} class="h-4 w-4" aria-hidden="true" />{g.title()}</span>
-						</th>
-					</tr>
-					{#each g.rows as r (r.label())}
-						<tr>
-							<th scope="row" class="sticky left-0 z-[5] border-b border-l-4 border-b-tnb-hair bg-tnb-paper py-3 pl-3 pr-4 text-sm font-medium text-tnb-ink sm:text-[15px] lg:static {t.bar}">{r.label()}</th>
-							{#each r.v as v, i (i)}
-								<td class="border-b border-tnb-hair px-2 py-3 {i === 2 ? 'bg-tnb-wash/50' : ''}">{@render cell(v, t.tick)}</td>
-							{/each}
-						</tr>
-					{/each}
-					{#if g.note || g.link}
-						<tr>
-							<td colspan="5" class="pt-3 text-sm leading-relaxed text-tnb-ink-soft">
-								{#if g.note}{g.note()}{/if}
-								{#if g.link}<a href={localePath(locale, g.link.href)} class="ml-1 inline-flex items-center gap-0.5 font-medium text-tnb-blue hover:underline">{g.link.label()}<LIcon name="ArrowRight" class="h-3.5 w-3.5" aria-hidden="true" /></a>{/if}
-							</td>
-						</tr>
-					{/if}
-				</tbody>
-			{/each}
-		</table>
-	</div>
-	<p class="mt-4 text-sm text-tnb-ink-soft">{m.pr_vat_note()}</p>
-</section>
-
-<!-- Add-ons -->
-<section class="container mx-auto max-w-7xl px-4 pt-24">
-	<h2 class="text-3xl font-bold tracking-tight text-tnb-ink sm:text-4xl">{m.pr_addons_title()}</h2>
-	<p class="mt-3 max-w-2xl text-tnb-ink-soft">{m.pr_addons_sub()}</p>
-	<ul class="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-		{#each addOns as a (a.name())}
-			<li class="flex flex-col rounded-2xl bg-tnb-mist p-5">
-				<div class="flex items-start justify-between gap-3">
-					<p class="font-semibold text-tnb-ink">{a.name()}</p>
-					<p class="shrink-0 text-right">
-						<span class="font-semibold tabular-nums text-tnb-ink">{a.priceText ? a.priceText() : thb(a.price)}</span>
-						<span class="block text-xs text-tnb-ink-soft">{a.unitText ? a.unitText() : a.once ? m.pr_one_time() : m.pr_per_year()}</span>
-					</p>
-				</div>
-				{#if a.detail}<p class="mt-1 text-sm text-tnb-ink-soft">{a.detail()}</p>{/if}
-				<div class="mt-auto flex flex-wrap gap-1.5 pt-4">
-					{#if a.everyPlan}<span class="rounded-full bg-tnb-paper px-2 py-0.5 text-xs text-tnb-ink-soft">{m.pr_addon_every()}</span>{/if}
-					{#if a.supportTag}<span class="rounded-full bg-tnb-paper px-2 py-0.5 text-xs text-tnb-ink-soft">{m.pr_addon_support()}</span>{/if}
-					{#if a.enterprise}<span class="rounded-full bg-tnb-paper px-2 py-0.5 text-xs text-tnb-ink-soft">{m.pr_addon_enterprise()}</span>{/if}
-					{#if a.inEnterprise}<span class="rounded-full bg-tnb-wash px-2 py-0.5 text-xs text-tnb-blue-deep">{m.pr_addon_in_enterprise()}</span>{/if}
-				</div>
-			</li>
-		{/each}
-	</ul>
 </section>
 
 <!-- Support: included vs Priority support add-on -->

@@ -9,18 +9,25 @@
 	import PhoneFrame from '$lib/components/www/PhoneFrame.svelte';
 	import { MODULE_SHOTS, SHOTS } from '$lib/marketing/screenshots';
 	import ProductMock from '$lib/components/www/ProductMock.svelte';
+	import FeatureVisual from '$lib/components/www/FeatureVisual.svelte';
 	import { SUITE_THEME, type SuiteKey } from '$lib/marketing/suite-data';
 	let { data } = $props();
 	const locale = $derived.by(() => toLocale(data.locale));
 	const t = $derived.by(() => (b: { en: string; th: string }) => (locale === 'th' ? b.th : b.en));
 	const mod = $derived.by(() => getModule(data.moduleKey)!);
-	const mockKey = $derived(mod.key as Exclude<SuiteKey, 'platform'>);
+	/** Page key → the suite colour/mock key. Workshop keeps the suite's former "service" teal and mock. */
+	const SUITE_KEY: Record<string, Exclude<SuiteKey, 'platform'>> = { workshop: 'service' };
+	const mockKey = $derived(SUITE_KEY[mod.key] ?? (mod.key as Exclude<SuiteKey, 'platform'>));
 	const MODULE_LABEL: Record<string, { en: string; th: string }> = {
 		crm: { en: 'CRM', th: 'CRM' },
-		accounting: { en: 'Accounting', th: 'บัญชี' }
+		accounting: { en: 'Accounting', th: 'บัญชี' },
+		workshop: { en: 'Workshop', th: 'เวิร์กช็อป' },
+		compliance: { en: 'Compliance & Audits', th: 'มาตรฐานและการตรวจประเมิน' }
 	};
+	/** Compliance is its own module outside the suite grid: emerald, like the app and /pricing. */
+	const COMPLIANCE_THEME = { solid: 'bg-emerald-600', text: 'text-emerald-700' };
 	const moduleLabel = $derived(MODULE_LABEL[mod.key] ? t(MODULE_LABEL[mod.key]) : mod.key[0].toUpperCase() + mod.key.slice(1));
-	const theme = $derived(SUITE_THEME[mockKey]);
+	const theme = $derived(mod.key === 'compliance' ? COMPLIANCE_THEME : SUITE_THEME[mockKey]);
 	const shots = $derived(MODULE_SHOTS[mod.key]);
 	const relatedMods = $derived.by(() =>
 		mod.related.flatMap((k) => {
@@ -43,7 +50,12 @@
 				<h1 class="max-w-3xl text-4xl leading-tight font-extrabold tracking-tight text-balance text-tnb-ink sm:text-5xl">{t(mod.name)}</h1>
 				<p class="mt-4 max-w-2xl text-lg leading-relaxed text-tnb-ink-soft sm:text-xl">{t(mod.tagline)}</p>
 				<div class="mt-7 flex flex-wrap gap-3">
-					<a href="https://app.tonbab.com/signup" class="btn-amber px-6 py-3">{m.mkt_start_free()}<ArrowRight class="h-4 w-4" aria-hidden="true" /></a>
+					{#if mod.key === 'compliance'}
+						<!-- Invite-only early access: ask for access instead of the self-serve trial. -->
+						<a href={localePath(locale, '/features/compliance-audits')} class="btn-amber px-6 py-3">{locale === 'th' ? 'ขอสิทธิ์ใช้งาน' : 'Request access'}<ArrowRight class="h-4 w-4" aria-hidden="true" /></a>
+					{:else}
+						<a href="https://app.tonbab.com/signup" class="btn-amber px-6 py-3">{m.mkt_start_free()}<ArrowRight class="h-4 w-4" aria-hidden="true" /></a>
+					{/if}
 					<a href={localePath(locale, '/pricing')} class="btn-soft px-5 py-3">{m.mod_cta_pricing()}</a>
 				</div>
 			</div>
@@ -56,6 +68,8 @@
 						<PhoneFrame shot={shots.phone} {locale} sizes="(min-width: 1024px) 190px, 32vw" />
 					</div>
 				</div>
+			{:else if mod.key === 'compliance'}
+				<div class="min-w-0"><FeatureVisual visual="compliance" {locale} /></div>
 			{:else}
 				<div class="min-w-0"><ProductMock module={mockKey} {locale} compact /></div>
 			{/if}

@@ -43,7 +43,7 @@
 		people: { en: 'People', th: 'People' },
 		commerce: { en: 'Commerce', th: 'Commerce' },
 		crm: { en: 'CRM', th: 'CRM' },
-		service: { en: 'Service', th: 'Service' },
+		service: { en: 'Workshop', th: 'เวิร์กช็อป' },
 		docs: { en: 'Docs', th: 'Docs' },
 		accounting: { en: 'Accounting', th: 'บัญชี' },
 		platform: { en: 'Platform', th: 'แพลตฟอร์ม' }
@@ -155,10 +155,12 @@
 	const activeStop = $derived(TOUR[tour]);
 
 	// ── App directory: every app, grouped by module (8 groups instead of 40 cards)
+	/** Suite key → module page. The suite's "service" key is the Workshop page (renamed 29 Dec 2026). */
+	const modPath = (key: string) => `/modules/${key === 'service' ? 'workshop' : key}`;
 	const GROUPS: SuiteKey[] = ['operation', 'people', 'commerce', 'crm', 'service', 'docs', 'accounting', 'platform'];
 	const appGroups = GROUPS.map((key) => ({ key, apps: suiteApps.filter((a) => a.module === key) }));
 	const appHref = (a: (typeof suiteApps)[number]) =>
-		localePath(locale, a.href ?? (a.module === 'platform' ? '/modules' : `/modules/${a.module}`));
+		localePath(locale, a.href ?? (a.module === 'platform' ? '/modules' : modPath(a.module)));
 
 	// ── Connected loop stepper
 	let step = $state(0);
@@ -270,7 +272,7 @@
 				{@const Icon = MODULE_ICON[sm.key]}
 				{@const th = SUITE_THEME[sm.key]}
 				<li class="w-[42%] shrink-0 snap-start sm:w-[28%] lg:w-auto">
-					<a href={localePath(locale, `/modules/${sm.key}`)} class="group flex h-full flex-col items-center gap-2 rounded-2xl p-4 text-center ring-1 ring-tnb-hair transition hover:-translate-y-0.5 hover:bg-tnb-mist hover:shadow-md">
+					<a href={localePath(locale, modPath(sm.key))} class="group flex h-full flex-col items-center gap-2 rounded-2xl p-4 text-center ring-1 ring-tnb-hair transition hover:-translate-y-0.5 hover:bg-tnb-mist hover:shadow-md">
 						<span class="flex h-12 w-12 items-center justify-center rounded-2xl {th.chip} transition group-hover:scale-110"><LIcon name={Icon} class="h-6 w-6" aria-hidden="true" /></span>
 						<span class="font-semibold text-tnb-ink">{t(sm.name)}</span>
 						<span class="text-[13px] leading-snug text-tnb-ink-soft">{t(sm.short)}</span>
@@ -453,7 +455,7 @@
 						{#if g.key === 'platform'}
 							<span class="min-w-0 font-semibold text-tnb-ink">{t(MODULE_LABEL[g.key])}</span>
 						{:else}
-							<a href={localePath(locale, `/modules/${g.key}`)} class="min-w-0 font-semibold text-tnb-ink hover:underline">{t(MODULE_LABEL[g.key])}</a>
+							<a href={localePath(locale, modPath(g.key))} class="min-w-0 font-semibold text-tnb-ink hover:underline">{t(MODULE_LABEL[g.key])}</a>
 						{/if}
 						<span class="ml-auto text-xs text-tnb-ink-soft">{g.apps.length}<span class="sr-only"> {t({ en: 'apps', th: 'แอป' })}</span></span>
 					</h3>

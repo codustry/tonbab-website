@@ -12,7 +12,7 @@
 <section class="relative overflow-hidden bg-tnb-ink">
 	<div class="relative container mx-auto max-w-6xl px-4 py-16 text-center">
 		<h2 class="text-3xl font-bold tracking-tight text-balance text-white sm:text-4xl">{title ?? (th ? 'ทดลองใช้ Tonbab ฟรี 90 วัน' : 'Try Tonbab free for 90 days')}</h2>
-		<p class="mx-auto mt-4 max-w-xl leading-relaxed text-white/70">{body ?? (th ? `สมัครแล้วทดลองแพ็กเกจ Business ฟรี 90 วัน ไม่ต้องใช้บัตร ข้อมูลไม่หาย` : `Sign up free with a 30-day Business trial; afterwards you continue on Free and keep your data.`)}</p>
+		<p class="mx-auto mt-4 max-w-xl leading-relaxed text-white/70">{body ?? (th ? `สมัครแล้วทดลองแพ็กเกจ Business ฟรี 90 วัน ไม่ต้องใช้บัตร ข้อมูลไม่หาย` : `Sign up and try the Business plan free for 90 days. No card needed, and your data stays.`)}</p>
 		<div class="mt-8 flex flex-wrap items-center justify-center gap-3">
 			<a href={ENTITY.signupUrl} class="btn-amber px-7 py-3.5 text-base">{th ? 'ทดลองใช้ฟรี' : 'Start free trial'}</a>
 			<a href={localePath(locale, '/pricing')} class="inline-flex items-center rounded-lg px-6 py-3 text-base font-semibold text-white ring-1 ring-white/25 transition hover:bg-white/10">{th ? 'ดูราคา' : 'See pricing'}</a>

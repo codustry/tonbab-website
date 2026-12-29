@@ -18,6 +18,7 @@ import { getDoc, listDocs } from "$lib/server/docs";
 import { getLegalPage } from "$lib/server/legal";
 import { migrationFaq } from "$lib/marketing/migration-data";
 import { websiteServicesFaq } from "$lib/marketing/website-services-data";
+import { releases } from "$lib/marketing/whats-new-data";
 import { whatFaq } from "$lib/marketing/about-data";
 import {
   aiFaq,
@@ -46,8 +47,12 @@ import {
   ENTITY,
   ADDON_FACTS as A,
   BRANCH_FACTS as B,
+  BUSINESS_ADDS,
+  ENTERPRISE_ADDS,
+  EVERY_PLAN_INCLUDES,
   PLAN_FACTS,
   SITE_ORIGIN,
+  starterPromoActive,
   SITE_UPDATED,
   SUPPORT_YEARLY,
   SETUP_SERVICE_MIN,
@@ -71,16 +76,60 @@ export function pricingMd(l: Locale): string {
   const th = l === "th";
   const rows = PLAN_FACTS.map(
     (p) =>
-      `| ${p.name} | ${th ? "ไม่จำกัด" : "Unlimited"} | ${p.employees ?? (th ? "ไม่จำกัด" : "Unlimited")} | ${p.from ? (th ? "เริ่มต้น " : "from ") : ""}${baht(p.yearly)} | ≈ ${baht(p.monthly)} | ${p.aiCredits.toLocaleString("en-US")} |`,
+      `| ${p.name} | ${p.from ? (th ? "เริ่มต้น " : "from ") : ""}${baht(p.yearly)} | ≈ ${baht(p.monthly)} | ${p.aiCredits.toLocaleString("en-US")} | ${p.summary[l]} |`,
   ).join("\n");
-  return `${th ? "| แพ็กเกจ | ผู้ใช้ | พนักงาน | รายปี | เฉลี่ยต่อเดือน (≈) | เครดิต AI ต่อเดือน |" : "| Plan | Users | Employees | Yearly | ≈ Per month | AI credits / month |"}
-|---|---|---|---|---|---|
+  const list = (items: Bi[]) => items.map((i) => `- ${i[l]}`).join("\n");
+  const of4 = (v: (number | null)[]) =>
+    v
+      .map((n) =>
+        n === null ? (th ? "ไม่จำกัด" : "unlimited") : n.toLocaleString("en-US"),
+      )
+      .join(" / ");
+  return `${th ? "| แพ็กเกจ | รายปี | เฉลี่ยต่อเดือน (≈) | เครดิต AI ต่อเดือน | เหมาะกับ |" : "| Plan | Yearly | ≈ Per month | AI credits / month | For |"}
+|---|---|---|---|---|
 ${rows}
+
+${th ? "ผู้ใช้ไม่จำกัดในทุกแพ็กเกจ" : "Users are unlimited on every plan."}${
+    starterPromoActive()
+      ? th
+        ? "\n\n**ข้อเสนอพิเศษ Starter:** สมัครระหว่าง 1 ม.ค.–31 ธ.ค. 2570 ใช้แพ็กเกจ Starter ฟรี 12 เดือนนับจากวันสมัคร หลังจากนั้น ฿9,900 ต่อปี หรืออัปเกรดได้ทุกเมื่อ ข้อมูลของคุณไม่ถูกลบ"
+        : "\n\n**Starter special offer:** sign up between 1 Jan and 31 Dec 2027 and use Starter free for 12 months from your sign-up date. After that it's ฿9,900 a year, or upgrade any time. Your data is never deleted."
+      : ""
+  }
+
+## ${th ? "มีในทุกแพ็กเกจ" : "Included in every plan"}
+${list(EVERY_PLAN_INCLUDES)}
+
+## ${th ? "Business และ Enterprise เพิ่ม" : "Business and Enterprise add"}
+${list(BUSINESS_ADDS)}
+
+## ${th ? "Enterprise เพิ่ม" : "Enterprise adds"}
+${list(ENTERPRISE_ADDS)}
+
+## ${th ? "ส่วนเสริมสำหรับฟีเจอร์ Business" : "Business-feature add-ons"}
+${
+  th
+    ? `- Standard ซื้อเพิ่มได้ รายการละ ${baht(A.approvalRules)}/ปี: อนุมัติตามวงเงินและหลายขั้น, ชุดทีมขาย (เขตการขาย คาดการณ์ยอด ค่าคอมมิชชัน), ศูนย์ต้นทุนและงบประมาณ (รวมใน Business แล้ว)
+- เครดิต AI เพิ่ม 1,000 เครดิตต่อเดือน ${baht(A.aiCreditPack)}/ปี ทุกแพ็กเกจ
+- ติดตามสต็อก BOI ${baht(A.boiStock)}/ปี สำหรับ Business รวมใน Enterprise (เร็วๆ นี้)
+- SSO งานคุณภาพ มาตรฐานและการตรวจประเมิน BOI และประวัติการใช้งานเกิน 90 วัน ไม่ขายเป็นส่วนเสริม มีใน Business ขึ้นไป`
+    : `- Standard can buy, ${baht(A.approvalRules)}/yr each: approval rules, the sales team pack (territories, forecast, commission), cost centres and budgets (all included in Business)
+- AI credit pack: +1,000 credits a month, ${baht(A.aiCreditPack)}/yr, any plan
+- BOI stock tracking: ${baht(A.boiStock)}/yr for Business, included in Enterprise (coming soon)
+- SSO, Quality, Compliance & Audits, BOI and activity history beyond 90 days are not sold as add-ons: Business and up`
+}
+
+## ${th ? "ขีดจำกัดตามขนาด (Starter / Standard / Business / Enterprise)" : "Size limits (Starter / Standard / Business / Enterprise)"}
+- ${th ? "ผู้ใช้" : "Users"}: ${th ? "ไม่จำกัดทุกแพ็กเกจ" : "unlimited on every plan"}
+- ${th ? "คลังสินค้าของบริษัทเอง" : "Own warehouses"}: ${of4(PLAN_FACTS.map((p) => p.warehouses))}
+- ${th ? "ร้าน POS" : "POS shops"}: ${of4(PLAN_FACTS.map((p) => p.posShops))}
+- ${th ? "พนักงานในระบบ HR และเงินเดือน" : "Employees in HR & payroll"}: ${of4(PLAN_FACTS.map((p) => p.employees))}
+- ${th ? "ประวัติการใช้งาน" : "Activity history"}: ${th ? "90 วัน / 90 วัน / 1 ปี / 3 ปี" : "90 days / 90 days / 1 year / 3 years"}
 
 ${
   th
-    ? `ราคาต่อบริษัท ก่อน VAT 7% · ทุกแพ็กเกจได้ทุกโมดูลและทุกฟีเจอร์ รวมถึงบัญชี ต่างกันที่ขนาด (หลายบริษัทและการควบคุมความปลอดภัยระดับองค์กรอยู่ใน Enterprise) · เครดิต AI: งาน AI ส่วนใหญ่ใช้ 1 เครดิต งานที่หนักกว่าใช้มากกว่านั้น (นับของจากรูปด้วย AI Count ใช้ 1–2 เครดิตต่อรูป ไม่ว่าจะนับได้กี่ชิ้น) เริ่มนับใหม่ทุกเดือนตามเวลาประเทศไทย · ทดลองแพ็กเกจ Business ฟรี ${TRIAL_DAYS} วัน หลังจากนั้นบัญชีเป็นแบบอ่านอย่างเดียวจนกว่าจะเลือกแพ็กเกจ (ไม่มีแพ็กเกจฟรี และชำระรายปีเท่านั้น) · ซัพพอร์ตรวมอยู่ในทุกแพ็กเกจ ทั้งช่วงทดลองและ Enterprise: อีเมล โทรศัพท์ แชท และ LINE จันทร์–ศุกร์ 8:00–17:00 และแชทกับ LINE เสาร์–อาทิตย์ 8:00–17:00 (ไม่ระบุเวลาตอบกลับ ปิดทำการในวันหยุดนักขัตฤกษ์ รวม Priority support) · บริการเสริม Priority support ${baht(SUPPORT_YEARLY)}/ปี ใช้ได้กับทุกแพ็กเกจรวม Enterprise (สายโทรศัพท์และ LINE เฉพาะทุกวัน 8:00–17:00 ช่วยปรับตั้งค่า 2 ชั่วโมงต่อเดือน ตรวจเช็กระบบทางไกลทุก 3 เดือน อบรมออนไลน์ปีละ 1 ครั้ง รับประกันระบบพร้อมใช้ 99.5%) · การตั้งค่าและเริ่มต้นใช้งาน (Onboarding) แยกต่างหาก ${baht(SETUP_SERVICE_MIN)}–${baht(SETUP_SERVICE_MAX)} ครั้งเดียว ประเมินตามขอบเขตงาน ติดต่อทีมงาน (ตั้งค่าเองด้วยเครื่องมือนำเข้าฟรี) · แบรนด์ที่รวมในแพ็กเกจ ${A.brands.map((n) => n ?? "ไม่จำกัด").join(" / ")} (Starter / Standard / Business / Enterprise) ทุกแบรนด์ได้ทุกช่องทางขาย (Shopee, Lazada, TikTok Shop, Shopify, LINE SHOPPING, Meta) และร้านค้าไม่จำกัด ไม่มีค่าช่องทางขายแยก · บริการเสริมซื้อได้ทุกแพ็กเกจ: แบรนด์เพิ่ม ${baht(A.extraBrand)}/ปี, ร้าน POS เพิ่ม ${baht(A.extraPosShop)}/ปี, เชื่อมต่อระบบสแกนเวลา (time-clock) ${baht(A.attendanceConnector)}/ปี ต่อระบบ (รวมใน Enterprise), พื้นที่เพิ่ม 100 GB ${baht(A.storage100Gb)}/ปี และ 1 TB ${baht(A.storage1Tb)}/ปี (การสำรองข้อมูลรวมในพื้นที่จัดเก็บ ไม่คิดเพิ่ม เร็วๆ นี้) · เครื่อง POS ไม่จำกัดทุกแพ็กเกจ คลังสินค้าของบริษัทเอง ${PLAN_FACTS.map((p) => p.warehouses ?? "ไม่จำกัด").join(" / ")} และร้าน POS ${PLAN_FACTS.map((p) => p.posShops ?? "ไม่จำกัด").join(" / ")} (Starter / Standard / Business / Enterprise) ที่เก็บสต็อกภายนอก (ผู้รับจ้างช่วง อยู่ที่ลูกค้า ระหว่างขนส่ง) ฟรีไม่จำกัด คลัง 3PL เร็วๆ นี้ · สาขา (เร็วๆ นี้ บริษัทและเลขผู้เสียภาษีเดียวที่มีสถานประกอบการเพิ่ม แต่ละสาขามีรหัสสาขา VAT เลขที่เอกสาร สต็อก ต้นทุนสต็อก และรายงานของตัวเอง): Starter สำนักงานใหญ่เท่านั้น Standard เพิ่มได้ ${B.standardMax} สาขา ${baht(B.perBranch)}/ปี Business เพิ่มได้ไม่เกิน ${B.businessMax} สาขา สาขาละ ${baht(B.perBranch)}/ปี Enterprise รวม ${B.enterpriseIncluded} สาขา สาขาที่ 6–20 สาขาละ ${baht(B.enterpriseTier1)}/ปี ตั้งแต่สาขาที่ 21 สาขาละ ${baht(B.enterpriseTier2)}/ปี ทุกสาขามีร้าน POS 1 ร้านที่ใช้เครื่องได้ไม่จำกัด (คลังสินค้านับรวมในโควตาของแพ็กเกจ) ร้าน POS เพิ่ม ${baht(B.extraPosShop)}/ปี เครื่องไม่จำกัด ไปช่วยเริ่มใช้งานที่สาขา (ไม่บังคับ) ${baht(B.onSiteDay)}/วัน · ขีดจำกัดออเดอร์และใบสั่งซื้อต่อเดือนไม่หยุดงาน ผู้ดูแลได้รับแจ้งเตือนที่ 80% และ 100% และอัปเกรดได้`
-    : `Per company, before 7% VAT · every plan includes every module and feature, Accounting included; plans differ by size (several companies and enterprise IT controls are Enterprise) · AI credits: most AI actions use 1 credit, heavier ones more (AI Count: 1–2 credits per photo, however many items), reset every month on Bangkok time · ${TRIAL_DAYS}-day free Business trial, then the account is read-only until a plan is chosen (no free plan; billed yearly only) · support is included in every plan, trial and Enterprise included: email, phone, chat and LINE Mon–Fri 8:00–17:00, chat and LINE also Sat–Sun 8:00–17:00 (no response-time promises; closed on Thai public holidays, Priority support included) · optional Priority support add-on ${baht(SUPPORT_YEARLY)}/yr for any plan, Enterprise included (dedicated phone line and LINE every day 8:00–17:00, 2 hours a month of setup help, remote check-up every 3 months, 1 online training a year, 99.5% uptime promise) · onboarding is separate: setup & go-live service ${baht(SETUP_SERVICE_MIN)}–${baht(SETUP_SERVICE_MAX)} once, quoted by scope, contact us (self-serve setup with the import tools is free) · brands included ${A.brands.map((n) => n ?? "unlimited").join(" / ")} (Starter / Standard / Business / Enterprise), every brand with every sales channel (Shopee, Lazada, TikTok Shop, Shopify, LINE SHOPPING, Meta) and unlimited stores, no separate channel fee · add-ons open to every plan: extra brand ${baht(A.extraBrand)}/yr, extra POS shop ${baht(A.extraPosShop)}/yr, attendance connector (time-clock system) ${baht(A.attendanceConnector)}/yr per connected system (included in Enterprise), +100 GB storage ${baht(A.storage100Gb)}/yr and +1 TB ${baht(A.storage1Tb)}/yr (backup is included in storage at no extra cost, coming soon) · POS devices are unlimited on every plan; own warehouses ${PLAN_FACTS.map((p) => p.warehouses ?? "unlimited").join(" / ")} and POS shops ${PLAN_FACTS.map((p) => p.posShops ?? "unlimited").join(" / ")} (Starter / Standard / Business / Enterprise); outside stock locations (subcontractor, at a customer, in transit) are free and unlimited, 3PL / third-party warehouses coming soon · branches (coming soon; one company and tax ID with more places of business, each with its own VAT branch code, document numbers, stock, stock cost and reports): Starter head office only, Standard +${B.standardMax} branch ${baht(B.perBranch)}/yr, Business up to +${B.businessMax} branches ${baht(B.perBranch)}/yr each, Enterprise ${B.enterpriseIncluded} included then ${baht(B.enterpriseTier1)}/yr each for branches 6–20 and ${baht(B.enterpriseTier2)}/yr each from branch 21; each branch includes 1 POS shop with unlimited devices (warehouses come from the plan's total); extra POS shop ${baht(B.extraPosShop)}/yr with unlimited devices; optional on-site go-live ${baht(B.onSiteDay)}/day · monthly order and purchase-order limits never block work: the admin is warned at 80% and 100% and can upgrade`
+    ? `ราคาต่อบริษัท ก่อน VAT 7% · ทุกแพ็กเกจได้ครบทุกโมดูลหลัก ผู้ใช้ไม่จำกัด และภาษีไทยครบ แพ็กเกจที่สูงขึ้นเพิ่มการควบคุมสำหรับบริษัทที่โตขึ้น · เครดิต AI: งาน AI ส่วนใหญ่ใช้ 1 เครดิต งานที่หนักกว่าใช้มากกว่านั้น (นับของจากรูปด้วย AI Count ใช้ 1–2 เครดิตต่อรูป ไม่ว่าจะนับได้กี่ชิ้น) เริ่มนับใหม่ทุกเดือนตามเวลาประเทศไทย · ทดลองแพ็กเกจ Business ฟรี ${TRIAL_DAYS} วัน หลังจากนั้นบัญชีเป็นแบบอ่านอย่างเดียวจนกว่าจะเลือกแพ็กเกจ (ไม่มีแพ็กเกจฟรี และชำระรายปีเท่านั้น) · ซัพพอร์ตรวมอยู่ในทุกแพ็กเกจ ทั้งช่วงทดลองและ Enterprise: อีเมล โทรศัพท์ แชท และ LINE จันทร์–ศุกร์ 8:00–17:00 และแชทกับ LINE เสาร์–อาทิตย์ 8:00–17:00 (ไม่ระบุเวลาตอบกลับ ปิดทำการในวันหยุดนักขัตฤกษ์ รวม Priority support) · บริการเสริม Priority support ${baht(SUPPORT_YEARLY)}/ปี ใช้ได้กับทุกแพ็กเกจรวม Enterprise (สายโทรศัพท์และ LINE เฉพาะทุกวัน 8:00–17:00 ช่วยปรับตั้งค่า 2 ชั่วโมงต่อเดือน ตรวจเช็กระบบทางไกลทุก 3 เดือน อบรมออนไลน์ปีละ 1 ครั้ง รับประกันระบบพร้อมใช้ 99.5%) · การตั้งค่าและเริ่มต้นใช้งาน (Onboarding) แยกต่างหาก ${baht(SETUP_SERVICE_MIN)}–${baht(SETUP_SERVICE_MAX)} ครั้งเดียว ประเมินตามขอบเขตงาน ติดต่อทีมงาน (ตั้งค่าเองด้วยเครื่องมือนำเข้าฟรี) · แบรนด์ที่รวมในแพ็กเกจ ${A.brands.map((n) => n ?? "ไม่จำกัด").join(" / ")} (Starter / Standard / Business / Enterprise) ทุกแบรนด์ได้ทุกช่องทางขาย (Shopee, Lazada, TikTok Shop, Shopify, LINE SHOPPING, Meta) และร้านค้าไม่จำกัด ไม่มีค่าช่องทางขายแยก · บริการเสริมตามปริมาณ ซื้อได้ทุกแพ็กเกจ: แบรนด์เพิ่ม ${baht(A.extraBrand)}/ปี, ร้าน POS เพิ่ม ${baht(A.extraPosShop)}/ปี, เชื่อมต่อระบบสแกนเวลา (time-clock) ${baht(A.attendanceConnector)}/ปี ต่อระบบ (รวมใน Enterprise), พื้นที่เพิ่ม 100 GB ${baht(A.storage100Gb)}/ปี และ 1 TB ${baht(A.storage1Tb)}/ปี (การสำรองข้อมูลรวมในพื้นที่จัดเก็บ ไม่คิดเพิ่ม เร็วๆ นี้) · เครื่อง POS ไม่จำกัดทุกแพ็กเกจ คลังสินค้าของบริษัทเอง ${PLAN_FACTS.map((p) => p.warehouses ?? "ไม่จำกัด").join(" / ")} และร้าน POS ${PLAN_FACTS.map((p) => p.posShops ?? "ไม่จำกัด").join(" / ")} (Starter / Standard / Business / Enterprise) ที่เก็บสต็อกภายนอก (ผู้รับจ้างช่วง อยู่ที่ลูกค้า ระหว่างขนส่ง) ฟรีไม่จำกัด คลัง 3PL เร็วๆ นี้ · สาขา (เร็วๆ นี้ บริษัทและเลขผู้เสียภาษีเดียวที่มีสถานประกอบการเพิ่ม แต่ละสาขามีรหัสสาขา VAT เลขที่เอกสาร สต็อก ต้นทุนสต็อก และรายงานของตัวเอง): Starter สำนักงานใหญ่เท่านั้น Standard เพิ่มได้ ${B.standardMax} สาขา ${baht(B.perBranch)}/ปี Business รวมสำนักงานใหญ่ + ${B.businessIncluded} สาขา สาขาเพิ่มสาขาละ ${baht(B.perBranch)}/ปี Enterprise รวม ${B.enterpriseIncluded} สาขา สาขาที่ 6–20 สาขาละ ${baht(B.enterpriseTier1)}/ปี ตั้งแต่สาขาที่ 21 สาขาละ ${baht(B.enterpriseTier2)}/ปี ทุกสาขามีร้าน POS 1 ร้านที่ใช้เครื่องได้ไม่จำกัด (คลังสินค้านับรวมในโควตาของแพ็กเกจ) ร้าน POS เพิ่ม ${baht(B.extraPosShop)}/ปี เครื่องไม่จำกัด ไปช่วยเริ่มใช้งานที่สาขา (ไม่บังคับ) ${baht(B.onSiteDay)}/วัน · ขีดจำกัดออเดอร์และใบสั่งซื้อต่อเดือนไม่หยุดงาน ผู้ดูแลได้รับแจ้งเตือนที่ 80% และ 100% และอัปเกรดได้`
+    : `Per company, before 7% VAT · every plan includes every core module, unlimited users and full Thai tax; higher plans add control for growing companies · AI credits: most AI actions use 1 credit, heavier ones more (AI Count: 1–2 credits per photo, however many items), reset every month on Bangkok time · ${TRIAL_DAYS}-day free Business trial, then the account is read-only until a plan is chosen (no free plan; billed yearly only) · support is included in every plan, trial and Enterprise included: email, phone, chat and LINE Mon–Fri 8:00–17:00, chat and LINE also Sat–Sun 8:00–17:00 (no response-time promises; closed on Thai public holidays, Priority support included) · optional Priority support add-on ${baht(SUPPORT_YEARLY)}/yr for any plan, Enterprise included (dedicated phone line and LINE every day 8:00–17:00, 2 hours a month of setup help, remote check-up every 3 months, 1 online training a year, 99.5% uptime promise) · onboarding is separate: setup & go-live service ${baht(SETUP_SERVICE_MIN)}–${baht(SETUP_SERVICE_MAX)} once, quoted by scope, contact us (self-serve setup with the import tools is free) · brands included ${A.brands.map((n) => n ?? "unlimited").join(" / ")} (Starter / Standard / Business / Enterprise), every brand with every sales channel (Shopee, Lazada, TikTok Shop, Shopify, LINE SHOPPING, Meta) and unlimited stores, no separate channel fee · volume add-ons open to every plan: extra brand ${baht(A.extraBrand)}/yr, extra POS shop ${baht(A.extraPosShop)}/yr, attendance connector (time-clock system) ${baht(A.attendanceConnector)}/yr per connected system (included in Enterprise), +100 GB storage ${baht(A.storage100Gb)}/yr and +1 TB ${baht(A.storage1Tb)}/yr (backup is included in storage at no extra cost, coming soon) · POS devices are unlimited on every plan; own warehouses ${PLAN_FACTS.map((p) => p.warehouses ?? "unlimited").join(" / ")} and POS shops ${PLAN_FACTS.map((p) => p.posShops ?? "unlimited").join(" / ")} (Starter / Standard / Business / Enterprise); outside stock locations (subcontractor, at a customer, in transit) are free and unlimited, 3PL / third-party warehouses coming soon · branches (coming soon; one company and tax ID with more places of business, each with its own VAT branch code, document numbers, stock, stock cost and reports): Starter head office only, Standard +${B.standardMax} branch ${baht(B.perBranch)}/yr, Business includes head office + ${B.businessIncluded} branches, more at ${baht(B.perBranch)}/yr each, Enterprise ${B.enterpriseIncluded} included then ${baht(B.enterpriseTier1)}/yr each for branches 6–20 and ${baht(B.enterpriseTier2)}/yr each from branch 21; each branch includes 1 POS shop with unlimited devices (warehouses come from the plan's total); extra POS shop ${baht(B.extraPosShop)}/yr with unlimited devices; optional on-site go-live ${baht(B.onSiteDay)}/day · monthly order and purchase-order limits never block work: the admin is warned at 80% and 100% and can upgrade`
 }`;
 }
 
@@ -315,15 +364,16 @@ export function llmsTxt(): string {
     `- [${title}](${url(l, p)})${note ? `: ${note}` : ""}`;
   return `# Tonbab (ต้นแบบ)
 
-> Tonbab (ต้นแบบ) is a Thai-first cloud ERP for SMEs by Codustry (Thailand) Co., Ltd. One database for purchasing, inventory, manufacturing, POS, sales channels and chat, CRM, field service, HR and payroll, a company wiki, and Thai accounting (included in every plan). Thai and English, on web, iOS and Android. 90-day free trial (no free plan); plans from ฿9,900/year before VAT, billed yearly. Sign up at ${ENTITY.signupUrl}. Sales: ${ENTITY.email}, ${ENTITY.phoneDisplay}.
+> Tonbab (ต้นแบบ) is a Thai-first cloud ERP for SMEs by Codustry (Thailand) Co., Ltd. One database for purchasing, inventory, manufacturing, POS, sales channels and chat, CRM, a workshop for production, repairs and maintenance, HR and payroll, a company wiki, and Thai accounting (included in every plan). Thai and English, on web, iOS and Android. 90-day free trial (no free plan); plans from ฿9,900/year before VAT, billed yearly. Sign up at ${ENTITY.signupUrl}. Sales: ${ENTITY.email}, ${ENTITY.phoneDisplay}.
 
 Facts are current as of ${SITE_UPDATED}. Full content in one file: ${SITE_ORIGIN}/llms-full.txt. Every page also has a Markdown version under ${SITE_ORIGIN}/md/<locale>/<path> (e.g. ${SITE_ORIGIN}/md/en/features/pos).
 
 ## Overview
 ${link("en", "/what-is-tonbab", "What is Tonbab?", "definition, key facts, pricing table, FAQ")}
 ${link("th", "/what-is-tonbab", "Tonbab คืออะไร (ภาษาไทย)")}
-${link("en", "/pricing", "Pricing", `Starter ฿9,900, Standard ฿19,900, Business ฿49,900, Enterprise from ฿120,000 per year; unlimited users on every plan, sized by employees (10 / 50 / 200 / unlimited), billed yearly; branches coming soon (+1 on Standard, up to +3 on Business at ${baht(B.perBranch)}/yr each, 5 included on Enterprise); 90-day free Business trial; monthly AI credits ${PLAN_FACTS.map((p) => p.aiCredits.toLocaleString("en-US")).join(" / ")}`)}
+${link("en", "/pricing", "Pricing", `Starter ฿9,900, Standard ฿19,900, Business ฿49,900, Enterprise from ฿120,000 per year; unlimited users, every core module and full Thai tax on every plan; Business and up add control (approval rules, sales team tools, cost centres, SSO, Quality, Compliance & Audits), billed yearly; branches coming soon (+1 on Standard at ${baht(B.perBranch)}/yr, head office + ${B.businessIncluded} included on Business, 5 included on Enterprise); 90-day free Business trial; monthly AI credits ${PLAN_FACTS.map((p) => p.aiCredits.toLocaleString("en-US")).join(" / ")}`)}
 ${link("en", "/customers", "Customers")}
+${link("en", "/whats-new", "What's new", `product changelog; latest ${releases[0].date}: ${releases[0].summary.en}`)}
 
 ## Modules
 ${modulesContent.map((m) => link("en", `/modules/${m.key}`, m.name.en, m.tagline.en)).join("\n")}
@@ -422,6 +472,20 @@ export function pageMarkdown(l: Locale, path: string): string | null {
         .map((q) => `**${tr(q.q, l)}**\n${tr(q.a, l)}`)
         .join("\n\n")
     );
+  if (p === "whats-new")
+    return [
+      `# ${l === "th" ? "อัปเดตล่าสุดของ Tonbab" : "What's new in Tonbab"}`,
+      ...releases.map(
+        (r) =>
+          `## ${tr(r.title, l)} (${r.date})\n\n${tr(r.summary, l)}\n\n` +
+          r.items
+            .map(
+              (it) =>
+                `- **${tr(it.title, l)}${it.earlyAccess ? " (early access)" : ""}:** ${tr(it.body, l)}${it.href ? ` ${url(l, it.href)}` : ""}`,
+            )
+            .join("\n"),
+      ),
+    ].join("\n\n");
   if (p === "terms" || p === "privacy") {
     const lp = getLegalPage(l, p);
     return lp ? `# ${lp.title}\n\n${lp.body.trim()}` : null;

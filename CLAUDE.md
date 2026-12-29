@@ -6,9 +6,11 @@ The public marketing website for **Tonbab (ต้นแบบ)** — the Thai-fi
 all-in-one ERP by Codustry — at **tonbab.com**. Bilingual, **Thai-first**
 (default locale `th`, full English mirror — bare `/` always lands on `/th`
 unless the visitor picked English with the header toggle). Showcases the
-modules (Operation, People, Commerce+POS, CRM, Service, Docs, and Accounting
+modules (Operation, People, Commerce+POS, CRM, Workshop (เวิร์กช็อป, was
+"Service": /modules/service 301s to /modules/workshop), Docs, and Accounting
 — owner 2026-11-18: no longer invitation-only; included in every plan
-and pre-ticked at signup; never call it early access), the API + MCP AI
+and pre-ticked at signup; never call it early access — plus Compliance &
+Audits, Business and up, invite-only early access), the API + MCP AI
 connector at /developers, compares Tonbab honestly against Thai and global
 ERPs, and hosts product docs, FAQ, and a blog.
 
@@ -54,42 +56,74 @@ accent only, never the button colour. Demo-booking runs on Khao Pad Forms.
 ## Honesty rules (from the build proposal)
 
 - **Never invent traction stats.** Use real production numbers only.
-- **Plans** (owner, 2026-11-16, re-priced 2026-12-19): Starter ฿9,900/yr (5
-  users), Standard ฿19,900/yr (10), Business ฿49,900/yr (25), Enterprise from
-  ฿120,000/yr (100+, quoted). **Annual billing only — no monthly plan, no Free
-  plan.** A small "≈ ฿825 / month" hint (yearly ÷ 12, rounded) sits under each
-  price, never as a payable price. Every new company gets a **90-day free
-  Business trial**; afterwards the account is **read-only until a plan is
-  chosen**. **Support is included in every plan** (trial and Enterprise too): email,
+- **Plans** (owner, 2026-11-16, re-priced 2026-12-19, tiered by control
+  2026-12-29): Starter ฿9,900/yr, Standard ฿19,900/yr, Business ฿49,900/yr,
+  Enterprise from ฿120,000/yr (quoted). **Users are unlimited on every
+  plan.** **Annual billing only — no monthly plan, no Free plan.** A small
+  "≈ ฿825 / month" hint (yearly ÷ 12, rounded) sits under each price, never
+  as a payable price. Every new company gets a **90-day free Business
+  trial**; afterwards the account is **read-only until a plan is chosen**.
+  **Support is included in every plan** (trial and Enterprise too): email,
   phone, chat and LINE Mon–Fri 8:00–17:00; Sat–Sun chat and LINE 8:00–17:00;
   **closed on Thai public holidays, for everyone incl. Priority support**.
-  **No response-time numbers anywhere.** One paid add-on, **Priority support
-  ฿60,000/yr** (any plan incl. Enterprise): dedicated phone + LINE every day
-  8–17, 2 h/month setup help, quarterly remote check-up, 1 online training a
-  year, 99.5% uptime promise. (No success manager, 99.9%, 24/7 or Enterprise
-  support package — removed 2026-12-19.)
+  **No response-time numbers anywhere.** **Priority support ฿60,000/yr**
+  (any plan incl. Enterprise): dedicated phone + LINE every day 8–17,
+  2 h/month setup help, quarterly remote check-up, 1 online training a
+  year, 99.5% uptime promise. (No success manager, 99.9%, 24/7 or
+  Enterprise support package — removed 2026-12-19.)
   **Onboarding / go-live is separate**: ฿30,000–100,000 one-time, quoted by
   scope — all prices **excl. 7% VAT**.
-  **Every feature on every plan — plans differ by SIZE only**
-  (owner 2026-11-18, product PR codustry/workflow#1485): users, storage, file
-  size, products, warehouses, POs/month, shops, POS devices, orders/month, CRM
-  customers/open deals, employees, service jobs/month, doc pages, API quotas.
-  Accounting, payroll, manufacturing, lots/serials, RFQ, custom roles, SSO,
-  recruitment, e-GP, field visits, service quotes, public doc links, doc
-  databases, kitchen printing, custom domain and the accounting connector are
-  on every plan — never write "Standard and up", "Business ขึ้นไป" etc. for
-  them. Still tiered: several companies + consolidated reports, SCIM, IP
-  allow-list, enforced 2FA, 3-year audit history → Enterprise; 1-year audit
-  history → Business.
+- **Starter launch promotion (owner 2026-12-29):** sign up 1 Jan–31 Dec 2027,
+  Starter free for 12 months from sign-up, then ฿9,900/yr. Shown with the
+  price struck through while `starterPromoActive()` (site.ts `STARTER_PROMO`)
+  is true; JSON-LD keeps the real price. The docs plans page carries a static
+  note: remove it when the offer ends.
+- **Positioning (owner 2026-12-29): NEVER "every feature on every plan" and
+  NEVER headcount.** Say: every plan has every core module, unlimited users
+  and full Thai tax; higher plans add control for growing companies. Plan
+  one-liners and "who it's for" live in `src/lib/seo/site.ts` `PLAN_FACTS`
+  (summary, forWho) — by business and needs ("approvals by amount,
+  branches, sales territories"), never "up to N employees". Employees appear
+  only as ONE row of the size-limits table ("พนักงานในระบบ HR และเงินเดือน").
+- **Every plan** (`EVERY_PLAN_INCLUDES` in site.ts): every core module;
+  unlimited users; VAT/WHT reports, 50 ทวิ, bank reconciliation, RD e-filing
+  files, ledger and statements; 2 free outside-accountant seats; POS,
+  marketplaces and the chat inbox; payroll; manufacturing, repair jobs,
+  lots/serials, RFQ, imports with landed cost and FTA; simple approvals
+  (leave, OT, claims, single-approver PR/PO); preset roles with salary/cost
+  hiding; API + MCP within quota; **2-factor sign-in incl. requiring it
+  for the whole company** (not an Enterprise feature); support. Staying legal
+  is never an upgrade.
+- **Business and up** (`BUSINESS_ADDS`): SSO (sign in with company account);
+  approval rules by amount / multi-step (PR, PO, CRM discount, quotation,
+  credit); unlimited custom roles (Starter preset only, Standard up to 3);
+  activity history (Starter/Standard 90 days, Business 1 year, Enterprise
+  3 years); cost/profit centres and budgets; sales team tools
+  (territories, hand-over, forecast, commission); Quality (inspection lots,
+  NCR); Compliance & Audits (invite-only early access; Business buys
+  standards as add-ons, Enterprise includes them); BOI certificate register
+  and deadlines (coming soon); head office + 2 branches (branches coming
+  soon). **Enterprise**: several companies in one account, IP allow-list,
+  SCIM (coming soon), 3-year history, every standard + attendance connector
+  + BOI stock tracking included. **No "consolidated reports" claim** (not
+  built).
+- **Business-feature add-ons** (`ADDON_FACTS`): for Standard only,
+  ฿12,000/yr each: approval rules, sales team pack, cost centres & budgets.
+  AI credit pack +1,000/month ฿6,000/yr (any plan). BOI stock tracking
+  ฿24,000/yr (Business; included in Enterprise; coming soon). SSO, Quality,
+  Compliance, BOI register and history >90 days are NOT sold as add-ons.
+  Branches: Starter HQ only; Standard +1 ฿12,000 (add-on); Business HQ + 2
+  included, more ฿12,000 each; Enterprise 5 included, then ฿10,000 (6–20)
+  and ฿6,000 (21+). All "coming soon" until built.
   We sell no slip checks (shops connect their own EasySlip/Thunder/SlipOK key)
-  and no response-time SLA. Add-ons (owner-final 2026-12-20, every plan):
+  and no response-time SLA. Volume add-ons (owner-final 2026-12-20, every plan):
   extra brand ฿5,000/yr (brands included 1/2/5/unlimited; every brand gets
   every sales channel with unlimited stores, so there is NO channels
   add-on), extra POS shop ฿2,000/yr, attendance connector ฿2,000/yr per
   connected time-clock system (included in Enterprise), +100 GB ฿1,000/yr,
   +1 TB ฿8,000/yr (backup is included in storage, marked coming soon).
   API: every plan can read and create drafts. **No extra-user
-  add-on** — more users means the next plan. The single
+  add-on** — users are unlimited on every plan. The single
   source is the product repo's `src/lib/shared/plans.ts`; /pricing and
   `src/lib/seo/site.ts` (PLAN_FACTS → JSON-LD, llms.txt) mirror it — change the
   product first, then both. Still no self-host and no public-GitHub claims.

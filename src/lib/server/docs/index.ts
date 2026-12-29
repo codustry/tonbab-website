@@ -66,7 +66,10 @@ export const DOC_SECTIONS: { key: string; label: Bi }[] = [
       en: "People — HR and payroll",
     },
   },
-  { key: "service", label: { th: "Service — งานบริการ", en: "Service" } },
+  {
+    key: "service",
+    label: { th: "เวิร์กช็อป — งานซ่อม", en: "Workshop (repair)" },
+  },
   {
     key: "docs",
     label: { th: "Docs — คลังความรู้", en: "Docs — company wiki" },

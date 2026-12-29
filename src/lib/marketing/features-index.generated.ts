@@ -84,6 +84,24 @@ export const featureTags: FeatureTag[] = [
     ai: false,
   },
   {
+    key: "quality-ncr",
+    module: "operation",
+    keyword: {
+      th: "ระบบตรวจคุณภาพ QC และ NCR",
+      en: "Quality inspection and NCR software",
+    },
+    ai: false,
+  },
+  {
+    key: "compliance-audits",
+    module: "operation",
+    keyword: {
+      th: "ระบบจัดการมาตรฐาน ISO 9001 และ PDPA",
+      en: "ISO 9001 and PDPA compliance software",
+    },
+    ai: false,
+  },
+  {
     key: "thai-tax",
     module: "accounting",
     keyword: {

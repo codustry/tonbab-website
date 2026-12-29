@@ -3,12 +3,12 @@ title: "Tonbab Accounting: Getting Started"
 description: "Tonbab's Thai accounting, included in every plan: chart of accounts, sales and purchase documents, tax, bank rec and year-end close."
 section: accounting
 order: 1
-updated: 2026-11-18
+updated: 2026-12-29
 ---
 
 Tonbab Accounting covers Thai bookkeeping from the chart of accounts and sales and purchase documents to withholding tax, VAT, financial statements and year-end close.
 
-> **Plans:** Accounting is included in every plan; plans differ only by size, such as the number of employees. It's on for every company and already ticked when you sign up. The starter chart of accounts and depreciation rates are drafts, so have your auditor review them before relying on them.
+> **Plans:** Accounting, with VAT and WHT reports, 50 Tawi, bank reconciliation and RD e-filing files, is included in every plan. It's on for every company and already ticked when you sign up. The starter chart of accounts and depreciation rates are drafts, so have your auditor review them before relying on them.
 
 ## Accounting menus
 

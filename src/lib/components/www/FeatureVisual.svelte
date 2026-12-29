@@ -31,6 +31,8 @@
 		chat: { en: 'Shared inbox: every channel, an owner per chat, saved replies (example data)', th: 'กล่องแชทรวม: ทุกช่องทาง มีคนดูแลทุกแชท ตอบด้วยข้อความสำเร็จรูป (ข้อมูลตัวอย่าง)' },
 		members: { en: 'Member card and a campaign QR, followed to the first order (example data)', th: 'บัตรสมาชิกและ QR แคมเปญ ติดตามถึงออเดอร์แรก (ข้อมูลตัวอย่าง)' },
 		leads: { en: 'Lead campaign: a QR per salesperson and the funnel to won value (example data)', th: 'แคมเปญลีด: QR ต่อเซลส์ และฟันเนลถึงยอดปิด (ข้อมูลตัวอย่าง)' },
+		quality: { en: 'Inspection lot decision and the NCR it opens (example data)', th: 'ตัดสินผลล็อตตรวจ และใบ NCR ที่เปิดให้ (ข้อมูลตัวอย่าง)' },
+		compliance: { en: 'ISO 9001 program: certificate countdown and clause status (example data)', th: 'โปรแกรม ISO 9001: นับถอยหลังใบรับรองและสถานะข้อกำหนด (ข้อมูลตัวอย่าง)' },
 		receipt: { en: 'Receipt scan: fields filled, checked and highlighted, saved as a draft (example data)', th: 'สแกนใบเสร็จ: กรอกให้ ตรวจให้ ไฮไลต์ช่องที่ต้องดู แล้วเก็บเป็นฉบับร่าง (ข้อมูลตัวอย่าง)' }
 	};
 
@@ -85,6 +87,19 @@
 		{ label: { en: 'Deals', th: 'ดีล' }, n: '24', w: 26 },
 		{ label: { en: 'Won', th: 'ปิดได้' }, n: '฿1.2M', w: 16 }
 	];
+	// Compliance drawing: ISO 9001 clause groups with applicability / evidence state.
+	const clauses: { no: string; name: Bi; s: 'ok' | 'todo' | 'na' }[] = [
+		{ no: '7.2', name: { en: 'Competence', th: 'ความสามารถ' }, s: 'ok' },
+		{ no: '7.5', name: { en: 'Documented information', th: 'เอกสารสารสนเทศ' }, s: 'ok' },
+		{ no: '8.3', name: { en: 'Design and development', th: 'การออกแบบและพัฒนา' }, s: 'na' },
+		{ no: '8.7', name: { en: 'Nonconforming outputs', th: 'ผลผลิตที่ไม่เป็นไปตามข้อกำหนด' }, s: 'ok' },
+		{ no: '9.2', name: { en: 'Internal audit', th: 'การตรวจติดตามภายใน' }, s: 'todo' }
+	];
+	const clauseState = {
+		ok: { cls: 'bg-emerald-50 text-emerald-700 ring-emerald-200', l: { en: 'Applies', th: 'นำมาใช้' } },
+		todo: { cls: 'bg-amber-50 text-amber-800 ring-amber-200', l: { en: 'Evidence due', th: 'รอหลักฐาน' } },
+		na: { cls: 'bg-slate-50 text-slate-600 ring-slate-200', l: { en: 'Excluded', th: 'ยกเว้น' } }
+	} as const;
 	const stateLabel: Record<keyof typeof stateStyle, Bi> = {
 		live: { en: 'Live', th: 'ใช้งานได้' },
 		dev: { en: 'In development', th: 'กำลังพัฒนา' },
@@ -280,6 +295,47 @@
 				<div class="flex flex-wrap items-center justify-between gap-2 border-t border-tnb-line px-4 py-2.5 text-[12px]">
 					<span class="text-tnb-ink-soft">{t({ en: 'AI counted 23 · tap to add the one it missed', th: 'AI นับได้ 23 · แตะเพิ่มชิ้นที่พลาด' })}</span>
 					<span class="rounded-lg bg-tnb-ink px-2.5 py-1 font-semibold text-white">{t({ en: 'Save to history', th: 'เก็บในประวัติ' })}</span>
+				</div>
+			</div>
+		{:else if visual === 'quality'}
+			<div class="grid gap-3 sm:grid-cols-2">
+				<div class="min-w-0 rounded-xl border border-tnb-line bg-white p-4 text-[12.5px] shadow-[0_10px_30px_-12px_rgba(23,22,28,0.2)]">
+					<div class="flex items-center justify-between gap-2"><p class="truncate font-semibold text-tnb-ink">{t({ en: 'Inspection lot IL-0087', th: 'ล็อตตรวจ IL-0087' })}</p><span class="shrink-0 rounded-full bg-amber-50 px-2 py-0.5 text-[11px] font-semibold text-amber-800 ring-1 ring-amber-200">{t({ en: 'On hold', th: 'กักไว้' })}</span></div>
+					<p class="mt-1 truncate text-tnb-ink-soft">{t({ en: 'GR-0412 · Steel bracket · 200 pcs', th: 'GR-0412 · ขาเหล็ก · 200 ชิ้น' })}</p>
+					<p class="mt-3 text-[11px] font-semibold tracking-wide text-tnb-ink-soft uppercase">{t({ en: 'Usage decision', th: 'ตัดสินผล' })}</p>
+					<div class="mt-1.5 grid grid-cols-3 gap-1.5 text-center text-[12px] font-semibold">
+						<span class="rounded-lg bg-tnb-mist px-1 py-2 text-tnb-ink">{t({ en: 'Accept', th: 'ผ่าน' })}</span>
+						<span class="rounded-lg bg-red-600 px-1 py-2 text-white">{t({ en: 'Reject', th: 'ไม่ผ่าน' })}</span>
+						<span class="rounded-lg bg-tnb-mist px-1 py-2 text-tnb-ink">{t({ en: 'Rework', th: 'แก้ไข' })}</span>
+					</div>
+					<p class="mt-2 rounded-lg bg-tnb-mist px-2.5 py-2 text-tnb-ink-soft">{t({ en: 'Reason: holes 2 mm off drawing', th: 'เหตุผล: รูเจาะคลาดจากแบบ 2 มม.' })}</p>
+				</div>
+				<div class="min-w-0 rounded-xl border border-tnb-line bg-white p-4 text-[12.5px] shadow-[0_10px_30px_-12px_rgba(23,22,28,0.2)]">
+					<div class="flex items-center justify-between gap-2"><p class="truncate font-semibold text-tnb-ink">NCR-2026-0019</p><span class="shrink-0 rounded-full bg-sky-50 px-2 py-0.5 text-[11px] font-semibold text-sky-700 ring-1 ring-sky-200">{t({ en: 'Open', th: 'เปิดอยู่' })}</span></div>
+					{#each [{ l: { en: 'Disposition', th: 'วิธีจัดการ' }, v: { en: 'Return to vendor', th: 'คืนผู้ขาย' } }, { l: { en: 'Vendor return', th: 'ใบคืนสินค้า' }, v: { en: 'Draft ready', th: 'ร่างพร้อมแล้ว' } }, { l: { en: 'Corrective action', th: 'การแก้ไขป้องกัน' }, v: { en: 'Due 15 Jan', th: 'ครบ 15 ม.ค.' } }] as r (r.l.en)}
+						<div class="mt-2 flex items-center justify-between gap-2 rounded-lg bg-tnb-mist px-2.5 py-2"><span class="shrink-0 text-tnb-ink-soft">{t(r.l)}</span><span class="min-w-0 truncate text-right font-semibold text-tnb-ink">{t(r.v)}</span></div>
+					{/each}
+					<p class="mt-3 text-[11px] text-tnb-ink-soft">{t({ en: 'Supplier: 3 NCRs in 12 months', th: 'ผู้ขายรายนี้: NCR 3 ใบใน 12 เดือน' })}</p>
+				</div>
+			</div>
+		{:else if visual === 'compliance'}
+			<div class="overflow-hidden rounded-xl border border-tnb-line bg-white shadow-[0_10px_30px_-12px_rgba(23,22,28,0.2)]">
+				<div class="flex items-center justify-between gap-2 border-b border-tnb-line bg-emerald-50 px-4 py-2.5 text-xs">
+					<span class="flex min-w-0 items-center gap-2 font-semibold text-emerald-900"><span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-gradient-to-br from-[#5ee6a0] to-[#0b7a55] text-white">✓</span><span class="truncate">ISO 9001:2015</span></span>
+					<span class="shrink-0 rounded-full bg-white px-2 py-0.5 font-semibold text-emerald-800 ring-1 ring-emerald-200">{t({ en: 'Certificate: 142 days left', th: 'ใบรับรอง: เหลือ 142 วัน' })}</span>
+				</div>
+				<ul class="divide-y divide-tnb-line text-[12.5px]">
+					{#each clauses as c (c.no)}
+						<li class="flex items-center gap-3 px-4 py-2.5">
+							<span class="w-8 shrink-0 font-mono text-tnb-ink-soft">{c.no}</span>
+							<span class="min-w-0 flex-1 truncate font-medium text-tnb-ink">{t(c.name)}</span>
+							<span class="shrink-0 rounded-full px-2 py-0.5 text-[11px] font-semibold ring-1 {clauseState[c.s].cls}">{t(clauseState[c.s].l)}</span>
+						</li>
+					{/each}
+				</ul>
+				<div class="flex flex-wrap items-center justify-between gap-2 border-t border-tnb-line px-4 py-2.5 text-[12px]">
+					<span class="text-tnb-ink-soft">{t({ en: 'Statement of Applicability', th: 'Statement of Applicability' })}</span>
+					<span class="rounded-lg bg-tnb-ink px-2.5 py-1 font-semibold text-white">{t({ en: 'Export Excel', th: 'ส่งออก Excel' })}</span>
 				</div>
 			</div>
 		{:else if visual === 'pos'}
