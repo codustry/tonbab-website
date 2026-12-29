@@ -1,7 +1,7 @@
 {
-  "bytes": 215711,
+  "bytes": 215793,
   "fileCount": 11,
-  "classCount": 1942,
+  "classCount": 1943,
   "varCount": 329,
   "classes": [
     "-bottom-24",
@@ -1036,6 +1036,7 @@
     "lg:grid-cols-[1fr_24rem]",
     "lg:grid-cols-[1fr_28rem]",
     "lg:grid-cols-[1fr_2fr]",
+    "lg:grid-cols-[1fr_auto_1fr]",
     "lg:grid-cols-[2.5rem_minmax(0,1fr)_minmax(0,1.3fr)_minmax(0,1fr)]",
     "lg:grid-cols-[220px_1fr]",
     "lg:grid-cols-[2fr_1fr]",
@@ -1157,6 +1158,7 @@
     "md:col-span-2",
     "md:flex-col",
     "md:gap-8",
+    "md:grid-cols-1",
     "md:grid-cols-2",
     "md:grid-cols-3",
     "md:grid-cols-5",
@@ -1359,7 +1361,6 @@
     "pt-14",
     "pt-16",
     "pt-2",
-    "pt-2.5",
     "pt-20",
     "pt-24",
     "pt-3",

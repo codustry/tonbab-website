@@ -258,7 +258,8 @@
 										</span>
 									</a>
 								{/each}
-								<a href={localePath(loc, '/modules')} class="mt-1 flex items-center gap-1 rounded-lg border-t border-tnb-line px-3 pb-2 pt-2.5 font-semibold text-tnb-blue hover:bg-tnb-mist">{m.mkt_nav_all_modules()}<ArrowRight class="h-4 w-4" aria-hidden="true" /></a>
+								<div class="mx-1 my-1 h-px bg-tnb-line" aria-hidden="true"></div>
+								<a href={localePath(loc, '/modules')} class="flex items-center gap-1 rounded-lg px-3 py-2 font-semibold text-tnb-blue hover:bg-tnb-mist">{m.mkt_nav_all_modules()}<ArrowRight class="h-4 w-4" aria-hidden="true" /></a>
 							</div>
 							<div class="self-start border-l border-tnb-hair pl-2">
 								<p class="px-3 pb-1 pt-1 text-xs font-semibold uppercase tracking-wide text-tnb-ink-soft">{m.mkt_nav_more()}</p>
@@ -284,7 +285,8 @@
 									</span>
 								</a>
 							{/each}
-							<a href={localePath(loc, '/industries')} class="mt-1 flex items-center gap-1 rounded-lg border-t border-tnb-line px-3 pb-2 pt-2.5 font-semibold text-tnb-blue hover:bg-tnb-mist">{m.mkt_nav_all_industries()}<ArrowRight class="h-4 w-4" aria-hidden="true" /></a>
+							<div class="mx-1 my-1 h-px bg-tnb-line" aria-hidden="true"></div>
+							<a href={localePath(loc, '/industries')} class="flex items-center gap-1 rounded-lg px-3 py-2 font-semibold text-tnb-blue hover:bg-tnb-mist">{m.mkt_nav_all_industries()}<ArrowRight class="h-4 w-4" aria-hidden="true" /></a>
 						</div>
 					{/if}
 				</div>
@@ -299,7 +301,8 @@
 							{#each resourceLinks as rl (rl.href)}
 								<a href={rl.external ? rl.href : localePath(loc, rl.href)} class="flex items-center gap-3 rounded-lg px-3 py-1.5 font-medium text-tnb-ink hover:bg-tnb-mist">{@render tile(rl.icon, false, true)}{rl.label()}{rl.external ? ' ↗' : ''}</a>
 							{/each}
-							<a href={brochureHref('main', loc)} download class="mt-1 flex items-center gap-2 rounded-lg border-t border-tnb-line px-3 pb-2 pt-2.5 font-semibold text-tnb-blue hover:bg-tnb-mist"><FileDown class="h-4 w-4" aria-hidden="true" />{m.mkt_nav_brochure()}</a>
+							<div class="mx-1 my-1 h-px bg-tnb-line" aria-hidden="true"></div>
+							<a href={brochureHref('main', loc)} download class="flex items-center gap-2 rounded-lg px-3 py-2 font-semibold text-tnb-blue hover:bg-tnb-mist"><FileDown class="h-4 w-4" aria-hidden="true" />{m.mkt_nav_brochure()}</a>
 						</div>
 					{/if}
 				</div>
