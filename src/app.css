@@ -642,3 +642,13 @@
     display: none !important;
   }
 }
+
+/*
+ * FORK (tonbab.com): hide the Tonbab chat bubble (and its greeting) while the
+ * mobile menu is open, so it never sits on the menu's Log in / Start free
+ * buttons. Header.svelte sets data-nav-open on <html> while the drawer shows.
+ */
+html[data-nav-open] .tbwc-bubble,
+html[data-nav-open] .tbwc-teaser {
+  display: none !important;
+}
