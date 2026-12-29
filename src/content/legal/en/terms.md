@@ -1,12 +1,12 @@
 ---
 title: Terms of Use
 description: The terms for using www.tonbab.com and the Tonbab service from Codustry (Thailand) Co., Ltd. — accounts, plans and billing, AI credits, acceptable use, data and liability.
-updated: 2026-12-19
-effective: 19 December 2026
-version: "2.0"
+updated: 2026-12-29
+effective: 29 December 2026
+version: "2.1"
 ---
 
-**Effective date:** 19 December 2026 · **Version:** 2.0 (replaces the August 2026 terms)
+**Effective date:** 29 December 2026 · **Version:** 2.1 (replaces version 2.0 of 19 December 2026)
 
 These Terms of Use (the "**Terms**") are an agreement between **Codustry (Thailand) Co., Ltd.** ("**Codustry**", "**we**", "**us**") and the organisation or person that uses Tonbab ("**Customer**", "**you**"). They cover the website **www.tonbab.com**, the cloud service **Tonbab (ต้นแบบ)** at **app.tonbab.com**, its iOS, Android, POS and kiosk apps, the member pages a Customer offers to its own customers, the public API and MCP connector, and related support (together the "**Service**").
 
@@ -22,7 +22,7 @@ These Terms of Use (the "**Terms**") are an agreement between **Codustry (Thaila
 
 2.1 Tonbab is a cloud ERP for Thai businesses: operations (purchasing, inventory, manufacturing), commerce (POS, orders, sales channels and chat), CRM, member programmes, people (HR, payroll and attendance), service, documents and accounting, with Tonbab AI, an API and an MCP connector.
 
-2.2 There are four plans: **Starter, Standard, Business and Enterprise**. Every plan includes every module; plans differ by size (users, storage, products, orders, AI credits and similar limits), and some security, audit-history and support items are limited to higher plans. The current limits are on [www.tonbab.com/en/pricing](/en/pricing) and form part of these Terms for the plan you choose.
+2.2 There are four plans: **Starter, Standard, Business and Enterprise**. Every plan includes every core module; plans differ by size (storage, products, orders, AI credits and similar limits), and some control, security, compliance, audit-history and support features are limited to higher plans or offered as paid add-ons. The current limits are on [www.tonbab.com/en/pricing](/en/pricing) and form part of these Terms for the plan you choose.
 
 2.3 When you reach a limit, existing records keep working, but you may be unable to add more until you upgrade or reduce usage. Monthly order limits warn administrators before they are reached.
 
@@ -40,7 +40,7 @@ These Terms of Use (the "**Terms**") are an agreement between **Codustry (Thaila
 
 4.1 **Prices** are in Thai baht and **exclude 7% VAT**, which is added to each invoice. We issue a tax invoice for every payment. At the effective date the yearly list prices are: Starter ฿9,900; Standard ฿19,900; Business ฿49,900; Enterprise from ฿120,000 (quoted). Plans are billed yearly; there is no monthly billing. The pricing page shows current prices.
 
-4.2 **Trial.** A new company receives the Business plan free for 90 days, without a card. There is no free plan. When the trial ends the company becomes read-only until you buy a plan: you can still view and export your data, but cannot add or change it. Nothing is deleted when a trial ends.
+4.2 **Trial.** A new company receives the Business plan free for 90 days, without a card. There is no free plan. When the trial ends the company becomes read-only until you buy a plan: you can still view and export your data, but cannot add or change it. Nothing is deleted when a trial ends. **2027 offer:** a company that signs up between 1 January and 31 December 2027 (Thailand time) may use the Starter plan free for 12 months from its sign-up date, with the normal Starter limits. After 12 months you can renew at the normal price or upgrade at any time; if you do not renew, the company becomes read-only as described in this clause, and nothing is deleted. We may end the offer for new sign-ups early, but not for companies that have already taken it.
 
 4.3 **Add-ons and services.** Add-ons (for example extra brands, extra POS shops, extra storage or the time-attendance connector) and the optional Priority support add-on (section 12.2) are priced on the pricing page. The setup service below is separate from Priority support. An optional setup service (company setup, data import and training) is quoted in writing by scope before work starts.
 
