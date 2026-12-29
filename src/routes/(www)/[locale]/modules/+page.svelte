@@ -2,12 +2,14 @@
 	import * as m from '$lib/paraglide/messages';
 	import { localePath, toLocale } from '$lib/i18n';
 	import { modulesContent } from '$lib/marketing/modules-data';
-	import { Factory, Users, Store, Handshake, KeyRound, Wrench, BookOpen, Calculator } from 'lucide-svelte';
+	import { Factory, Users, Store, Handshake, KeyRound, Wrench, BookOpen, Calculator, BadgeCheck } from 'lucide-svelte';
 	import { SUITE_THEME, type SuiteKey } from '$lib/marketing/suite-data';
 	let { data } = $props();
 	const locale = $derived.by(() => toLocale(data.locale));
 	const t = $derived.by(() => (b: { en: string; th: string }) => (locale === 'th' ? b.th : b.en));
-	const icons: Record<string, typeof Factory> = { operation: Factory, people: Users, commerce: Store, crm: Handshake, service: Wrench, docs: BookOpen, accounting: Calculator };
+	const icons: Record<string, typeof Factory> = { operation: Factory, people: Users, commerce: Store, crm: Handshake, workshop: Wrench, docs: BookOpen, accounting: Calculator, compliance: BadgeCheck };
+	/** Page key → suite colour key (Workshop keeps the suite's teal); Compliance is emerald, like the app. */
+	const chipFor = (key: string) => (key === 'compliance' ? 'bg-emerald-50 text-emerald-700' : SUITE_THEME[(key === 'workshop' ? 'service' : key) as SuiteKey].chip);
 </script>
 
 <section class="bg-tnb-wash">
@@ -22,12 +24,11 @@
 		<div class="grid gap-6 sm:grid-cols-2">
 			{#each modulesContent as mod (mod.key)}
 				{@const Icon = icons[mod.key]}
-				{@const th = SUITE_THEME[mod.key as SuiteKey]}
 				<a
 					href={localePath(locale, `/modules/${mod.key}`)}
 					class="group rounded-2xl border border-tnb-line p-8 shadow-[0_1px_3px_rgba(23,22,28,0.06)] transition hover:-translate-y-1 hover:shadow-[0_14px_34px_-14px_rgba(23,22,28,0.25)]"
 				>
-					<span class="inline-flex h-12 w-12 items-center justify-center rounded-xl transition group-hover:scale-105 {th.chip}">
+					<span class="inline-flex h-12 w-12 items-center justify-center rounded-xl transition group-hover:scale-105 {chipFor(mod.key)}">
 						<Icon class="h-6 w-6" aria-hidden="true" />
 					</span>
 					<h2 class="mt-4 flex flex-wrap items-center gap-2 text-xl font-bold text-tnb-ink">

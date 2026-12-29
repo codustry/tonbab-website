@@ -75,7 +75,8 @@
 	const activeNav: Record<string, number> = { operation: 0, people: 2, commerce: 2, crm: 1, service: 1, docs: 2, accounting: 1 };
 	const moduleLabel: Record<string, Bi> = {
 		crm: { en: 'CRM', th: 'CRM' },
-		accounting: { en: 'Accounting', th: 'บัญชี' }
+		accounting: { en: 'Accounting', th: 'บัญชี' },
+		service: { en: 'Workshop', th: 'เวิร์กช็อป' }
 	};
 	const label = $derived(moduleLabel[module] ? t(moduleLabel[module]) : module[0].toUpperCase() + module.slice(1));
 

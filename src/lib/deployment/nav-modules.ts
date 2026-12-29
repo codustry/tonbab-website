@@ -7,7 +7,8 @@ export const navModules: { key: string; label: () => string }[] = [
   { key: "people", label: m.mkt_mod_people_short },
   { key: "commerce", label: m.mkt_mod_commerce_short },
   { key: "crm", label: m.mkt_mod_crm_short },
-  { key: "service", label: m.mkt_mod_service_short },
+  { key: "workshop", label: m.mkt_mod_service_short },
   { key: "docs", label: m.mkt_mod_docs_short },
   { key: "accounting", label: m.mkt_mod_accounting_short },
+  { key: "compliance", label: m.mkt_mod_compliance_short },
 ];

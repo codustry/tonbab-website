@@ -36,6 +36,8 @@ const MOD_COLOR: Record<string, string> = {
   commerce: "#f97316",
   crm: "#c026d3",
   service: "#0d9488",
+  workshop: "#0d9488",
+  compliance: "#059669",
   docs: "#0ea5e9",
   accounting: "#4f46e5",
 };
@@ -58,8 +60,8 @@ const cards: Card[] = [
     slug: "modules",
     eyebrow: { th: "7 โมดูล ฐานข้อมูลเดียว", en: "7 modules, one database" },
     title: {
-      th: "จัดซื้อ สต็อก POS CRM HR บริการ บัญชี",
-      en: "Purchasing, stock, POS, CRM, HR, service, accounting",
+      th: "จัดซื้อ สต็อก POS CRM HR เวิร์กช็อป บัญชี",
+      en: "Purchasing, stock, POS, CRM, HR, workshop, accounting",
     },
   },
   ...modulesContent.map((m) => ({

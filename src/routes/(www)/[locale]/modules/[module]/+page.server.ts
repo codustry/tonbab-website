@@ -1,7 +1,8 @@
-import { error } from "@sveltejs/kit";
+import { error, redirect } from "@sveltejs/kit";
 import type { PageServerLoad } from "./$types";
 import { marketingContext } from "$lib/server/marketing/page";
 import { getModule } from "$lib/marketing/modules-data";
+import { toLocale } from "$lib/i18n";
 import { HOME_CRUMB, faqJsonLd, marketingSeo, type Bi } from "$lib/seo/site";
 
 /**
@@ -54,15 +55,26 @@ const SEO: Record<string, { title: Bi; description: Bi; crumb: Bi }> = {
       en: "People is Tonbab's HR: bilingual employee records, statutory leave, time, recruitment, performance and payroll with PND 1, SSO and 50 Tawi — sensitive data behind its own permissions.",
     },
   },
-  service: {
-    crumb: { th: "Service", en: "Service" },
+  workshop: {
+    crumb: { th: "เวิร์กช็อป", en: "Workshop" },
     title: {
-      th: "ระบบงานบริการและซ่อมบำรุง: ใบงานช่าง ภาคสนาม เช่าอุปกรณ์ | Tonbab",
-      en: "Field Service & Maintenance Software: Jobs, Technicians, Rentals | Tonbab",
+      th: "ระบบงานผลิตและงานซ่อม: ใบสั่งผลิต งานช่าง เช่าเครื่อง ซ่อมบำรุง | Tonbab",
+      en: "Workshop Software: Work Orders, Repair Jobs, Rentals, Maintenance | Tonbab",
     },
     description: {
-      th: "Service จัดการงานบริการหลังการขาย: รับแจ้ง ใบงาน มอบหมายช่าง เช็คอินหน้างาน ลายเซ็นลูกค้า อะไหล่จากสต็อก ประเมินราคา และการเช่าอุปกรณ์ ในระบบเดียวกับการขาย",
-      en: "Service runs after-sales work: tickets, job orders, technician dispatch, on-site check-in, customer signature, parts from stock, estimates and equipment rental — in the same system as sales.",
+      th: "เวิร์กช็อปของ Tonbab: BOM และใบสั่งผลิต งานซ่อมพร้อมแอปช่าง เครื่องให้เช่าตามซีเรียล ซ่อมบำรุงเชิงป้องกัน ใบตรวจรับงานและเงินประกันผลงาน ต้นทุนลง Job Control",
+      en: "Tonbab Workshop: BOMs and work orders, repair jobs with a technician app, rentals by serial, preventive maintenance, service acceptance and retention, all costed on a Job Control.",
+    },
+  },
+  compliance: {
+    crumb: { th: "มาตรฐานและการตรวจประเมิน", en: "Compliance & Audits" },
+    title: {
+      th: "ระบบเตรียมตรวจ ISO 9001 และ PDPA: เอกสารควบคุม SoA ใบรับรอง | Tonbab",
+      en: "ISO 9001 & PDPA Audit Readiness: Documents, SoA, Certificates | Tonbab",
+    },
+    description: {
+      th: "มาตรฐานและการตรวจประเมินใน Tonbab: ข้อกำหนด ISO 9001 ภาษาไทย ชุด PDPA เอกสารควบคุม SoA และทะเบียนใบรับรอง หลักฐานจากงานจริง สำหรับแพ็กเกจ Business ขึ้นไป early access",
+      en: "Compliance & Audits in Tonbab: ISO 9001 in Thai, a PDPA pack, controlled documents, SoA and a certificate register, with evidence from daily work. Business and up, early access.",
     },
   },
   docs: {
@@ -90,6 +102,10 @@ const SEO: Record<string, { title: Bi; description: Bi; crumb: Bi }> = {
 };
 
 export const load: PageServerLoad = async (event) => {
+  // Service was renamed Workshop (29 Dec 2026): keep old links and search results working.
+  if (event.params.module === "service") {
+    redirect(301, `/${toLocale(event.params.locale)}/modules/workshop`);
+  }
   const { locale, cdnBaseUrl } = await marketingContext(event);
   const mod = getModule(event.params.module);
   if (!mod) error(404, "Not found");

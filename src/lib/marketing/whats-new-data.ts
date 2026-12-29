@@ -33,7 +33,7 @@ export const MODULE_LABEL: Record<ReleaseItem["module"], Bi> = {
   people: { th: "People", en: "People" },
   commerce: { th: "Commerce", en: "Commerce" },
   crm: { th: "CRM", en: "CRM" },
-  service: { th: "Service", en: "Service" },
+  service: { th: "เวิร์กช็อป", en: "Workshop" },
   docs: { th: "Docs", en: "Docs" },
   accounting: { th: "บัญชี", en: "Accounting" },
   platform: { th: "ทั้งระบบ", en: "Platform" },

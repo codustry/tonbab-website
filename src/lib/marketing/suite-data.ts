@@ -109,7 +109,7 @@ export const heroWords: { word: Bi; key: SuiteKey }[] = [
   { word: { en: "people", th: "ฝ่ายบุคคล" }, key: "people" },
   { word: { en: "store", th: "หน้าร้าน" }, key: "commerce" },
   { word: { en: "sales team", th: "ทีมขาย" }, key: "crm" },
-  { word: { en: "service crew", th: "ทีมบริการ" }, key: "service" },
+  { word: { en: "workshop", th: "งานซ่อม" }, key: "service" },
 ];
 
 export interface SuiteModule {
@@ -218,11 +218,11 @@ export const suiteModules: SuiteModule[] = [
   },
   {
     key: "service",
-    name: { en: "Service", th: "Service" },
-    short: { en: "After-sales & repair", th: "บริการหลังการขายและงานซ่อม" },
+    name: { en: "Workshop", th: "เวิร์กช็อป" },
+    short: { en: "Build, repair & maintain", th: "ผลิต ซ่อม และซ่อมบำรุง" },
     pitch: {
-      en: "Repair and field-service jobs from intake to hand-back: quotes, parts, warranty, signatures.",
-      th: "งานซ่อมและงานบริการนอกสถานที่ ตั้งแต่รับเครื่องถึงส่งคืน: ใบเสนอราคา อะไหล่ ประกัน ลายเซ็น",
+      en: "Work orders, repair jobs, rentals and maintenance on one engine: quotes, parts, warranty, signatures.",
+      th: "ใบสั่งผลิต งานซ่อม งานเช่า และงานซ่อมบำรุง บนระบบเดียว: ใบเสนอราคา อะไหล่ ประกัน ลายเซ็น",
     },
     points: [
       {
@@ -608,11 +608,11 @@ export const suiteApps: SuiteApp[] = [
       th: "เซลส์ยืนยันยอด โอกาสปิดดีล เป้าหมายรายคน รายงานตั้งเวลาส่ง",
     },
   },
-  // Service
+  // Workshop (suite key "service")
   {
     module: "service",
     icon: "Wrench",
-    name: { en: "Service jobs", th: "งานบริการ" },
+    name: { en: "Repair jobs", th: "งานซ่อม" },
     body: {
       en: "Intake → inspect → quote → repair → test → hand back, on one job.",
       th: "รับเครื่อง → ตรวจ → เสนอราคา → ซ่อม → ทดสอบ → ส่งคืน ในงานเดียว",
