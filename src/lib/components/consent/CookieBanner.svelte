@@ -136,7 +136,7 @@
 
 	// Equal weight: Accept all and Reject all share one class string.
 	const choiceBtn =
-		'min-h-11 flex-1 rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:opacity-90 disabled:opacity-50 sm:flex-none';
+		'min-h-11 flex-1 rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:opacity-90 disabled:opacity-50 md:min-h-10 md:flex-none';
 	// FORK (tonbab.com): the secondary "Customize" action is 36px tall on phones
 	// (WCAG 2.2 target minimum is 24px) and the copy is text-xs, so the banner
 	// takes less of a phone screen. Accept / Reject keep the
@@ -159,8 +159,15 @@
 <svelte:window onkeydown={onKeydown} />
 
 {#if prompt && !manageOpen}
+	<!--
+		FORK (tonbab.com): compact banner. Phones: a small floating card at the
+		bottom (inset, rounded). md+: one thin bar — short copy on one line,
+		then the links and the two equal choices. The long explanation lives in
+		the "Manage choices" sheet and the privacy policy. Reject all and
+		Accept all keep one shared class (equal weight, PDPA).
+	-->
 	<div
-		class="fixed inset-x-0 bottom-0 z-50 border-t border-border bg-background/95 backdrop-blur-sm shadow-lg"
+		class="fixed inset-x-3 bottom-3 z-50 rounded-2xl border border-border bg-background/95 shadow-lg backdrop-blur-sm md:inset-x-0 md:bottom-0 md:rounded-none md:border-x-0 md:border-b-0"
 		role="region"
 		aria-live="polite"
 		aria-label={m.cookie_banner_title()}
@@ -168,40 +175,38 @@
 		bind:offsetHeight={bannerHeight}
 	>
 		<div
-			class="container mx-auto max-w-7xl px-4 py-3 sm:py-4 flex flex-col gap-2.5 sm:gap-3 lg:flex-row lg:items-center lg:justify-between lg:pr-24"
+			class="container mx-auto flex max-w-7xl flex-col gap-2.5 px-4 py-3 md:flex-row md:items-center md:gap-4 md:py-2.5 lg:pr-24"
 		>
-			<!--
-				max-w-prose on the copy: without it this paragraph ran the full
-				viewport width (163 characters per line on a 1920px display,
-				against the 45-75ch guideline) — the worst property for text
-				asking someone to make a privacy decision.
-			-->
-			<div class="flex-1 max-w-prose text-xs sm:text-sm text-muted-foreground">
-				<p class="font-medium text-foreground mb-1">{m.cookie_banner_title()}</p>
+			<div class="min-w-0 flex-1 text-xs leading-relaxed text-muted-foreground sm:text-[13px]">
 				<p>
-					{reprompt ? m.cookie_reprompt_body() : m.cookie_banner_body()}
+					<span class="sr-only">{m.cookie_banner_title()}. </span>
+					{reprompt ? m.cookie_reprompt_body() : m.cookie_banner_short()}
+				</p>
+				<p class="mt-1 flex flex-wrap gap-x-4 gap-y-1">
 					{#if privacyHref}
 						<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- privacy href is operator-supplied; not a build-time route -->
-						<a href={privacyHref} class="underline hover:text-foreground"
+						<a href={privacyHref} class="underline underline-offset-2 hover:text-foreground"
 							>{m.cookie_banner_learn_more()}</a
 						>
 					{/if}
+					<button
+						type="button"
+						onclick={openSheet}
+						class="font-medium text-foreground underline underline-offset-2 hover:opacity-80"
+					>
+						{m.cookie_customize()}
+					</button>
 				</p>
 				{#if failed}
-					<p class="mt-2 text-destructive" role="alert">{m.cookie_save_failed()}</p>
+					<p class="mt-1 text-destructive" role="alert">{m.cookie_save_failed()}</p>
 				{/if}
 			</div>
-			<div class="flex flex-col gap-2 sm:flex-row sm:items-center shrink-0">
-				<div class="flex gap-2">
-					<button type="button" disabled={saving} onclick={() => save('none')} class={choiceBtn}>
-						{m.cookie_reject()}
-					</button>
-					<button type="button" disabled={saving} onclick={() => save('all')} class={choiceBtn}>
-						{m.cookie_accept_all()}
-					</button>
-				</div>
-				<button type="button" onclick={openSheet} class={quietBtn}>
-					{m.cookie_customize()}
+			<div class="flex shrink-0 gap-2">
+				<button type="button" disabled={saving} onclick={() => save('none')} class={choiceBtn}>
+					{m.cookie_reject()}
+				</button>
+				<button type="button" disabled={saving} onclick={() => save('all')} class={choiceBtn}>
+					{m.cookie_accept_all()}
 				</button>
 			</div>
 		</div>

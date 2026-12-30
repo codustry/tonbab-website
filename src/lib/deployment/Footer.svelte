@@ -83,6 +83,34 @@
 	// The support chat bubble comes from app.tonbab.com/widget.js and has no
 	// public open() API, so press its button. If it has not loaded (blocked,
 	// offline), fall back to email.
+	// The chat widget's greeting card waits for the visitor: app.css keeps it
+	// hidden until <html data-chat-greet> is set, which happens once they
+	// scroll past the first section (the hero) or after 15 s. CSS also hides
+	// it while the cookie banner is open, and always on phones (round button
+	// only). Once set it stays for the rest of the visit.
+	$effect(() => {
+		const root = document.documentElement;
+		if (root.hasAttribute('data-chat-greet')) return;
+		const allow = () => {
+			root.setAttribute('data-chat-greet', '');
+			cleanup();
+		};
+		const onScroll = () => {
+			const first = document.querySelector('#main-content > section, #main-content section');
+			const limit = first
+				? first.getBoundingClientRect().bottom + window.scrollY
+				: window.innerHeight;
+			if (window.scrollY + window.innerHeight * 0.25 > limit) allow();
+		};
+		const timer = setTimeout(allow, 15000);
+		window.addEventListener('scroll', onScroll, { passive: true });
+		function cleanup() {
+			clearTimeout(timer);
+			window.removeEventListener('scroll', onScroll);
+		}
+		return cleanup;
+	});
+
 	function openChat() {
 		const bubble = document.querySelector<HTMLButtonElement>('.tbwc-bubble');
 		if (bubble) bubble.click();
