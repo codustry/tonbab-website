@@ -14,7 +14,7 @@ These docs explain how to use Tonbab step by step, from signing up and setting u
 2. [Add users and set permissions](/en/docs/getting-started/users-roles-permissions)
 3. [Move your data from your current software](/en/docs/migration/migrate-from-other-software)
 
-Then open the section that matches your work. Purchasing teams can start with [purchase requests](/en/docs/operation/purchase-requests), shops with [POS](/en/docs/commerce/pos), and HR with [employees](/en/docs/people/employees).
+Then open the section that matches your work. Purchasing teams can start with [purchase requests](/en/docs/operation/purchase-requests), importers with [importing in Tonbab](/en/docs/trade/import-overview), shops with [POS](/en/docs/commerce/pos), and HR with [employees](/en/docs/people/employees).
 
 ## Contact us
 
