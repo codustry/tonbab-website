@@ -14,11 +14,11 @@ export const load: PageServerLoad = async (event) => {
       locale,
       path: "/migration",
       title: th
-        ? "ย้ายข้อมูลจากโปรแกรมบัญชีเดิม FlowAccount PEAK Express Xero | Tonbab"
-        : "Migrate from FlowAccount, PEAK, Express, Xero, QuickBooks | Tonbab",
+        ? "ย้ายข้อมูลจากโปรแกรมบัญชีเดิมมา Tonbab | Tonbab"
+        : "Migrate from your current accounting software | Tonbab",
       description: th
-        ? "บริการย้ายข้อมูลมา Tonbab จาก FlowAccount, PEAK, Express, Xero, QuickBooks และโปรแกรมบัญชีอื่น ผ่าน Excel: ลูกค้า ผู้ขาย สินค้า ยอดยกมา สมุดรายวันและเอกสารย้อนหลัง"
-        : "Move to Tonbab from FlowAccount, PEAK, Express, Xero, QuickBooks and other software via Excel: customers, vendors, products, opening balances, past journals and documents.",
+        ? "ย้ายข้อมูลจากโปรแกรมบัญชีและ CRM เดิมมา Tonbab ด้วย Excel หรือ API และผู้ช่วย AI: ลูกค้า ผู้ขาย สินค้า ยอดยกมา เอกสารและประวัติย้อนหลัง"
+        : "Move your accounting and CRM data to Tonbab with Excel, or the API and an AI assistant: customers, vendors, products, opening balances, documents and history.",
       breadcrumbs: [
         { name: th ? HOME_CRUMB.th : HOME_CRUMB.en, path: "" },
         { name: th ? "ย้ายข้อมูล" : "Migration", path: "/migration" },

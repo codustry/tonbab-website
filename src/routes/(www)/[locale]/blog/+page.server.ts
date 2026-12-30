@@ -134,15 +134,20 @@ export const load: PageServerLoad = async ({
   const seo: PageSeo = {
     title: filterLabel
       ? `${filterLabel} — ${settings?.siteName ?? "Tonbab"}`
-      : `${settings?.siteName ?? "Tonbab"} — Blog`,
+      : `${settings?.siteName ?? "Tonbab"} — ${locale === "th" ? "บล็อก" : "Blog"}`,
     description: filterLabel
-      ? `Articles tagged ${filterLabel}.`
-      : "Latest articles.",
+      ? locale === "th"
+        ? `บทความเรื่อง ${filterLabel}`
+        : `Articles tagged ${filterLabel}.`
+      : locale === "th"
+        ? "บทความล่าสุดจาก Tonbab"
+        : "Latest articles from Tonbab.",
     canonical,
     locale,
     alternates,
     ogType: "website",
-    robots: q ? "noindex,follow" : undefined,
+    // Keep an empty listing out of the index until there is something on it.
+    robots: q || articles.items.length === 0 ? "noindex,follow" : undefined,
   };
 
   // v1.8: track the blog index view + log the search term (when set).

@@ -23,8 +23,8 @@ export const load: PageServerLoad = async (event) => {
         ? `${offer.name.th}: เว็บไซต์ และร้านค้าออนไลน์ ฟรีโดเมนและโฮสติ้งปีแรก`
         : `${offer.name.en}: websites and online stores, free domain and hosting for year 1`,
       description: th
-        ? "Codustry ผู้พัฒนา Tonbab รับทำเว็บไซต์และร้านค้าออนไลน์บน Khao Pad ฟรีโดเมนและโฮสติ้งปีแรก ขอใบเสนอราคาได้ฟรี ไม่มีการเรียกเก็บเงินตอนส่งแบบฟอร์ม"
-        : "Codustry, the company behind Tonbab, builds websites and online stores on Khao Pad with a free domain and hosting for the first year. Ask for a free quote; nothing is charged when you send the form.",
+        ? `Codustry ผู้พัฒนา Tonbab รับทำเว็บไซต์และร้านค้าออนไลน์บน Khao Pad ฟรีโดเมนและโฮสติ้งปีแรก ขอใบเสนอราคาได้ฟรี${offer.enabled ? " ไม่มีการเรียกเก็บเงินตอนส่งแบบฟอร์ม" : "ทางอีเมล"}`
+        : `Codustry, the company behind Tonbab, builds websites and online stores on Khao Pad with a free domain and hosting for the first year. ${offer.enabled ? "Ask for a free quote; nothing is charged when you send the form." : "Ask for a free quote by email."}`,
       breadcrumbs: [
         { name: th ? HOME_CRUMB.th : HOME_CRUMB.en, path: "" },
         {

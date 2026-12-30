@@ -1,14 +1,14 @@
 ---
 title: Terms of Use
 description: The terms for using www.tonbab.com and the Tonbab service from Codustry (Thailand) Co., Ltd. — accounts, plans and billing, AI credits, acceptable use, data and liability.
-updated: 2026-12-29
-effective: 29 December 2026
-version: "2.1"
+updated: 2026-12-30
+effective: 30 December 2026
+version: "2.2"
 ---
 
-**Effective date:** 29 December 2026 · **Version:** 2.1 (replaces version 2.0 of 19 December 2026)
+**Effective date:** 30 December 2026 · **Version:** 2.2 (replaces version 2.1 of 29 December 2026)
 
-These Terms of Use (the "**Terms**") are an agreement between **Codustry (Thailand) Co., Ltd.** ("**Codustry**", "**we**", "**us**") and the organisation or person that uses Tonbab ("**Customer**", "**you**"). They cover the website **www.tonbab.com**, the cloud service **Tonbab (ต้นแบบ)** at **app.tonbab.com**, its iOS, Android, POS and kiosk apps, the member pages a Customer offers to its own customers, the public API and MCP connector, and related support (together the "**Service**").
+These Terms of Use (the "**Terms**") are an agreement between **Codustry (Thailand) Co., Ltd.** ("**Codustry**", "**we**", "**us**") and the organisation or person that uses Tonbab ("**Customer**", "**you**"). They cover the website **[www.tonbab.com](https://www.tonbab.com)**, the cloud service **Tonbab (ต้นแบบ)** at **app.tonbab.com**, its iOS, Android, POS and kiosk apps, the member pages a Customer offers to its own customers, the public API and MCP connector, and related support (together the "**Service**").
 
 ## 1. Accepting these Terms
 
@@ -40,7 +40,7 @@ These Terms of Use (the "**Terms**") are an agreement between **Codustry (Thaila
 
 4.1 **Prices** are in Thai baht and **exclude 7% VAT**, which is added to each invoice. We issue a tax invoice for every payment. At the effective date the yearly list prices are: Starter ฿9,900; Standard ฿19,900; Business ฿49,900; Enterprise from ฿120,000 (quoted). Plans are billed yearly; there is no monthly billing. The pricing page shows current prices.
 
-4.2 **Trial.** A new company receives the Business plan free for 90 days, without a card. There is no free plan. When the trial ends the company becomes read-only until you buy a plan: you can still view and export your data, but cannot add or change it. Nothing is deleted when a trial ends. **2027 offer:** a company that signs up between 1 January and 31 December 2027 (Thailand time) may use the Starter plan free for 12 months from its sign-up date, with the normal Starter limits. After 12 months you can renew at the normal price or upgrade at any time; if you do not renew, the company becomes read-only as described in this clause, and nothing is deleted. We may end the offer for new sign-ups early, but not for companies that have already taken it.
+4.2 **Trial.** A new company receives the Business plan free for 90 days, without a card. There is no free plan. When the trial ends the company becomes read-only until you buy a plan: you can still view and export your data, but cannot add or change it. Nothing is deleted when a trial ends. **2027 offer:** a company that signs up between 1 January and 31 December 2027 (Thailand time) may use the Starter plan free for 12 months from its sign-up date, with the normal Starter limits. The offer is not applied automatically: it is claimed with the button in Billing, and claiming it switches the company to Starter at once, which ends the rest of the Business trial. It cannot be claimed while the company is on a paid plan. The free period still ends 12 months after sign-up. After that you can renew at the normal price or upgrade at any time; if you do not renew, the company becomes read-only as described in this clause, and nothing is deleted. We may end the offer for new sign-ups early, but not for companies that have already taken it.
 
 4.3 **Add-ons and services.** Add-ons (for example extra brands, extra POS shops, extra storage or the time-attendance connector) and the optional Priority support add-on (section 12.2) are priced on the pricing page. The setup service below is separate from Priority support. An optional setup service (company setup, data import and training) is quoted in writing by scope before work starts.
 
@@ -110,13 +110,13 @@ Each party will keep the other's non-public information confidential, use it onl
 
 ## 11. Intellectual property
 
-The Service, its software, design and documentation, and the **Tonbab** and **ต้นแบบ** marks belong to Codustry or its licensors. We grant you a limited, non-exclusive, non-transferable right to use the Service for your internal business during your subscription. We may freely use feedback you give us. The content of www.tonbab.com is for information about Tonbab; you may not copy it for commercial reuse without our permission.
+The Service, its software, design and documentation, and the **Tonbab** and **ต้นแบบ** marks belong to Codustry or its licensors. We grant you a limited, non-exclusive, non-transferable right to use the Service for your internal business during your subscription. We may freely use feedback you give us. The content of [www.tonbab.com](https://www.tonbab.com) is for information about Tonbab; you may not copy it for commercial reuse without our permission.
 
 ## 12. Availability and support
 
 12.1 We work to keep the Service available and to fix problems promptly, but the Service is provided **"as available"** and, unless you have bought Priority support or a signed order says otherwise, without an uptime guarantee. We may carry out maintenance and will try to give notice of planned downtime.
 
-12.2 Help articles are at www.tonbab.com/docs. **Support** is included in every plan, including the trial and Enterprise: email, phone, chat and LINE Monday to Friday 8:00–17:00 (Thailand time), and chat and LINE on Saturday and Sunday 8:00–17:00. We do not promise response times. Support, including Priority support, is closed on Thai public holidays. **Priority support** is an optional add-on for any plan, including Enterprise, at the price on the pricing page (currently ฿60,000 a year, billed yearly). It adds a dedicated phone line and LINE every day, weekdays and weekends, 8:00–17:00; 2 hours a month of setup help; a remote check-up every 3 months; 1 online training session a year; and a **99.5% uptime promise**. Onboarding and go-live is a separate service and is not part of Priority support.
+12.2 Help articles are at [www.tonbab.com/docs](https://www.tonbab.com/docs). **Support** is included in every plan, including the trial and Enterprise: email, phone, chat and LINE Monday to Friday 8:00–17:00 (Thailand time), and chat and LINE on Saturday and Sunday 8:00–17:00. We do not promise response times. Support, including Priority support, is closed on Thai public holidays. **Priority support** is an optional add-on for any plan, including Enterprise, at the price on the pricing page (currently ฿60,000 a year, billed yearly). It adds a dedicated phone line and LINE every day, weekdays and weekends, 8:00–17:00; 2 hours a month of setup help; a remote check-up every 3 months; 1 online training session a year; and a **99.5% uptime promise**. Onboarding and go-live is a separate service and is not part of Priority support.
 
 12.3 We keep backups for our own recovery. You remain responsible for exporting records you must keep for legal or business reasons.
 

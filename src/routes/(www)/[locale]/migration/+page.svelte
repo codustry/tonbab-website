@@ -11,7 +11,17 @@
 	const th = $derived(locale === 'th');
 	const t = (b: Bi) => (locale === 'th' ? b.th : b.en);
 
-	const sources = ['FlowAccount', 'PEAK', 'Express', 'Xero', 'QuickBooks', 'Excel'];
+	const sources: Bi[] = [
+		{ th: 'ไฟล์ Excel / CSV', en: 'Excel / CSV files' },
+		{ th: 'API และผู้ช่วย AI', en: 'API and AI assistant' }
+	];
+	const tools: Bi[] = [
+		{ th: 'เชื่อมระบบบัญชีเดิมผ่าน API และผู้ช่วย AI: ผังบัญชี ผู้ติดต่อ เอกสาร การรับจ่าย แล้วกระทบยอดงบทดลอง', en: 'Connect your old accounting system through the API and an AI assistant: chart of accounts, contacts, documents and payments, then reconcile the trial balance' },
+		{ th: 'ย้ายประวัติ CRM ด้วยวิธีเดียวกัน: ลูกค้า ลีด ดีล และกิจกรรม', en: 'Move CRM history the same way: customers, leads, deals and activities' },
+		{ th: 'ซิงก์บัญชีรายวันจนถึงวันตัดยอด', en: 'Daily accounting sync until cut-over' },
+		{ th: 'ศูนย์นำเข้าข้อมูล: แม่แบบ Excel และทดลองตรวจก่อนบันทึกจริง', en: 'Import hub: Excel templates and a dry run before anything is saved' },
+		{ th: 'นำเข้าประวัติเงินเดือนด้วยไฟล์ CSV', en: 'Payroll history import from CSV' }
+	];
 	const what: Bi[] = [
 		{ th: 'รายชื่อลูกค้าและผู้ขาย พร้อมเลขผู้เสียภาษีและที่อยู่', en: 'Customers and vendors with tax IDs and addresses' },
 		{ th: 'สินค้า หน่วยนับ และยอดสต็อกยกมาพร้อมต้นทุน', en: 'Products, units and opening stock with cost' },
@@ -32,12 +42,10 @@
 	<div class="container mx-auto max-w-6xl px-4 pt-8 pb-14">
 		<Breadcrumbs {locale} items={[{ name: th ? 'ย้ายข้อมูล' : 'Migration' }]} />
 		<h1 class="mt-8 max-w-3xl text-4xl leading-tight font-bold tracking-tight text-balance text-tnb-ink sm:text-5xl">{th ? 'ย้ายมา Tonbab ได้ โดยไม่ทิ้งประวัติเดิม' : 'Move to Tonbab without leaving your history behind'}</h1>
-		<p class="mt-5 max-w-2xl text-lg leading-relaxed text-tnb-ink-soft">{th ? 'ย้ายข้อมูลจาก FlowAccount, PEAK, Express, Xero, QuickBooks และโปรแกรมบัญชีอื่น ๆ (ผ่าน Excel) ทั้งข้อมูลหลักและเอกสารย้อนหลัง ทำเองได้ฟรี หรือให้ทีมเราย้ายให้' : 'Bring your data from FlowAccount, PEAK, Express, Xero, QuickBooks and other accounting software (via Excel) — master data and past documents. Do it yourself for free, or let our team do it.'}</p>
-		<ul class="mt-8 flex flex-wrap gap-2" aria-label={th ? 'ระบบต้นทาง' : 'Source systems'}>
-			{#each sources as s (s)}<li class="inline-flex items-center gap-1.5 rounded-full bg-tnb-mist px-3.5 py-1.5 text-sm font-semibold text-tnb-ink"><FileSpreadsheet class="h-4 w-4 text-tnb-blue" aria-hidden="true" />{s}</li>{/each}
-			<li class="rounded-full px-3.5 py-1.5 text-sm text-tnb-ink-soft">{th ? 'และโปรแกรมอื่น ๆ' : 'and others'}</li>
+		<p class="mt-5 max-w-2xl text-lg leading-relaxed text-tnb-ink-soft">{th ? 'ย้ายข้อมูลหลักและเอกสารย้อนหลังจากโปรแกรมบัญชีที่ใช้อยู่ ทำเองได้ฟรี หรือให้ทีมเราย้ายให้' : 'Bring master data and past documents from your current accounting software. Do it yourself for free, or let our team do it.'}</p>
+		<ul class="mt-8 flex flex-wrap gap-2" aria-label={th ? 'วิธีนำข้อมูลเข้า' : 'Ways to bring data in'}>
+			{#each sources as s (s.en)}<li class="inline-flex items-center gap-1.5 rounded-full bg-tnb-mist px-3.5 py-1.5 text-sm font-semibold text-tnb-ink"><FileSpreadsheet class="h-4 w-4 text-tnb-blue" aria-hidden="true" />{t(s)}</li>{/each}
 		</ul>
-		<p class="mt-3 text-xs text-tnb-ink-soft">{th ? 'ชื่อโปรแกรมเป็นเครื่องหมายการค้าของเจ้าของแต่ละราย Tonbab ไม่มีความเกี่ยวข้องกับผู้พัฒนาเหล่านั้น' : 'Product names are trademarks of their owners; Tonbab is not affiliated with them.'}</p>
 	</div>
 </section>
 
@@ -62,6 +70,12 @@
 </section>
 
 <section class="bg-tnb-paper">
+	<div class="container mx-auto max-w-6xl px-4 pt-16">
+		<h2 class="text-2xl font-bold tracking-tight text-tnb-ink">{th ? 'เครื่องมือในระบบ' : 'Tools in the app'}</h2>
+		<ul class="mt-6 grid gap-3 lg:grid-cols-2">
+			{#each tools as x (x.en)}<li class="flex gap-2.5 text-tnb-ink"><Check class="mt-1 h-4 w-4 shrink-0 text-emerald-600" aria-hidden="true" />{t(x)}</li>{/each}
+		</ul>
+	</div>
 	<div class="container mx-auto max-w-3xl px-4 py-16">
 		<h2 class="text-2xl font-bold tracking-tight text-tnb-ink sm:text-3xl">{th ? 'คำถามที่พบบ่อยเรื่องการย้ายข้อมูล' : 'Migration FAQ'}</h2>
 		<div class="mt-8 space-y-3">

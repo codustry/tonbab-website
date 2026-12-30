@@ -31,5 +31,8 @@ export function getAlternateLocale(current: Locale): Locale {
 
 /** Build a localized path */
 export function localePath(locale: Locale, path: string): string {
+  // The home page is "/en", not "/en/" (which answers with a 308).
+  if (path === "" || path === "/") return `/${locale}`;
+  if (/^\/?[?#]/.test(path)) return `/${locale}${path.replace(/^\//, "")}`;
   return `/${locale}${path.startsWith("/") ? path : `/${path}`}`;
 }
