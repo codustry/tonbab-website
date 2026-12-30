@@ -3,10 +3,10 @@ title: "e-GP Government Tenders: Leads from Thai Procurement Notices"
 description: "Pull Thai government procurement notices from e-GP twice a day by keyword and watched agency, then add the best ones to your pipeline."
 section: crm
 order: 4
-updated: 2026-11-18
+updated: 2026-12-30
 ---
 
-The **Government tenders** menu pulls procurement notices from the Comptroller General's e-GP system automatically, based on your keywords and the agencies you watch. Reps can move promising notices into the pipeline in one click. This feature is in every plan.
+The **Government tenders** menu pulls procurement notices from the Comptroller General's e-GP system automatically, based on your keywords and the agencies you watch. Reps can move promising notices into the pipeline in one click. Government tenders come with the Business and Enterprise plans; on Standard you can add them for ฿12,000 a year. Starter does not include them. Without the feature, the menu opens a page that explains how to get it. See [Plans and billing](/en/docs/getting-started/plans-and-billing).
 
 ## How notices come in
 

@@ -3,7 +3,7 @@ title: "Tonbab Plans and Billing"
 description: "Compare Tonbab's 4 plans, Starter, Standard, Business and Enterprise, plus the 90-day free Business trial: what every plan includes, what Business adds, yearly prices before VAT, limits and add-ons."
 section: getting-started
 order: 5
-updated: 2026-12-29
+updated: 2026-12-30
 ---
 
 Tonbab has 4 plans: Starter, Standard, Business and Enterprise. There is no free plan and no monthly billing; every plan is billed yearly. Every new company gets a free 90-day trial of Business, no card needed. All prices below are before 7% VAT.
@@ -37,7 +37,7 @@ Every plan, and the free trial, has every core module, unlimited users and full 
 - Payroll, leave, time and recruitment
 - Manufacturing (BOM, work orders and routing), repair jobs, lots and serials, RFQ price comparison, imports with landed cost
 - POS, online store, marketplaces and the shared chat inbox; Beam payments and your shop's own PromptPay QR; kitchen printing and a custom domain
-- e-GP government tenders, field sales visits and lead campaigns
+- Field sales visits and lead campaigns
 - Simple approvals: leave, overtime, expense claims and single-approver purchase requests and orders
 - Preset roles, with salary and cost fields hidden from roles that shouldn't see them
 - Two-factor sign-in, and the option to require it for everyone in the company
@@ -54,6 +54,7 @@ Higher plans add control for growing companies.
 | Approval rules by amount, in several steps (PR, PO, discounts, quotations, credit limits) | — | Add-on ฿12,000/yr | Included | Included |
 | Sales team tools (territories, hand-over, forecast, commission) | — | Add-on ฿12,000/yr | Included | Included |
 | Cost and profit centres, and budgets | — | Add-on ฿12,000/yr | Included | Included |
+| e-GP government tenders (watched agencies, keyword matches, past awards) | — | Add-on ฿12,000/yr | Included | Included |
 | Custom roles | Preset roles | Up to 3 | Unlimited | Unlimited |
 | Activity history | 90 days | 90 days | 1 year | 3 years, exportable |
 | Sign in with your company account (SSO) | — | — | Included | Included |
@@ -100,7 +101,7 @@ Every plan includes a monthly allowance of AI credits for the AI features inside
 
 Prices are per year, before VAT.
 
-For Standard, some Business features are sold one by one, ฿12,000/year each: approval rules, the sales team pack and cost centres & budgets. Business already includes all three. (Example: Standard + 2 add-ons = ฿43,900 a year; Business is ฿49,900 and also brings SSO, Quality, 2 branches and unlimited products, orders and customers.) SSO, Quality, Compliance & Audits, BOI and activity history beyond 90 days are not sold as add-ons.
+For Standard, some Business features are sold one by one, ฿12,000/year each: approval rules, the sales team pack, cost centres & budgets and e-GP government tenders. Business already includes all four. Starter does not get these; its next step is Standard. (Example: Standard + 2 add-ons = ฿43,900 a year; Business is ฿49,900 and also brings SSO, Quality, 2 branches and unlimited products, orders and customers.) SSO, Quality, Compliance & Audits, BOI and activity history beyond 90 days are not sold as add-ons.
 
 - AI credit pack: +1,000 AI credits a month, ฿6,000/year, any plan
 - BOI stock tracking: ฿24,000/year for Business, included in Enterprise. It is coming soon.

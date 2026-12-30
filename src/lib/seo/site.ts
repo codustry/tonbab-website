@@ -87,6 +87,8 @@ export const ADDON_FACTS = {
   approvalRules: 12000,
   salesTeamPack: 12000,
   costCentres: 12000,
+  /** e-GP government tenders (owner 2026-12-30): Business+, Standard add-on, not Starter. Proposed price. */
+  egpTenders: 12000,
   /** +1,000 AI credits a month, any plan. */
   aiCreditPack: 6000,
   /** BOI stock / raw-material tracking: Business only, included in Enterprise. Not built yet: "coming soon". */
@@ -277,6 +279,10 @@ export const BUSINESS_ADDS: Bi[] = [
   {
     th: "ศูนย์ต้นทุน ศูนย์กำไร และงบประมาณ",
     en: "Cost and profit centres, and budgets",
+  },
+  {
+    th: "งานประมูลภาครัฐ e-GP",
+    en: "e-GP government tenders",
   },
   { th: "บทบาทกำหนดเองไม่จำกัด", en: "Unlimited custom roles" },
   {
