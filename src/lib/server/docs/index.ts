@@ -79,6 +79,10 @@ export const DOC_SECTIONS: { key: string; label: Bi }[] = [
     label: { th: "บัญชี", en: "Accounting" },
   },
   {
+    key: "compliance",
+    label: { th: "มาตรฐานและการตรวจประเมิน", en: "Compliance & Audits" },
+  },
+  {
     key: "thai-compliance",
     label: { th: "ภาษีและกฎหมายไทย", en: "Thai tax and labour law" },
   },

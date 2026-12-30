@@ -1,9 +1,9 @@
 ---
 title: "Leave, Holidays and Comp Time under Thai Labour Law"
-description: "Thai statutory leave types ready to use, including 120-day maternity leave. Staff request leave, managers approve, comp days instead of OT."
+description: "Thai statutory leave types ready to use, including 120-day maternity leave. Staff request leave from anywhere and see the balance after, managers approve, set days by year with carry-over, comp days instead of OT."
 section: people
 order: 2
-updated: 2026-11-17
+updated: 2026-12-30
 ---
 
 Tonbab sets up leave types that follow Thai labour law for every company from the start. Staff request leave from their phone, managers approve, and Tonbab deducts the balance automatically.
@@ -22,18 +22,48 @@ Tonbab sets up leave types that follow Thai labour law for every company from th
 
 Change entitlements or add types under **Settings** › **Leave types**. Check them against your company policy and legal advice before going live.
 
+## Days by year, probation and carry-over
+
+A leave type can give different days in different years, for example annual leave of 6 days in 2026 and 10 days from 2027. Without year rules, the days set on the type apply every year.
+
+1. Go to **Leave types** and edit the type.
+2. Under **Days by year**, click **Add year rule** and fill in:
+   - **From year** and **Days a year**
+   - **Carry over at most**: unused days that move to the next year
+   - **Max in a year (with carry-over)**
+   - **Pro-rate the first year by month**: someone who joins mid-year gets part of the year's days
+   - **Only after probation is passed**: no days in the join year until probation is passed
+3. Click **Save rule**. The latest rule at or before the leave year applies.
+
+Under **Year-end carry-over**, Tonbab sets each active employee's days for the new year and carries over what was left, up to the cap and the yearly max. It runs by itself at 00:30 on 1 January. HR can also click **Run year-end carry-over** for a coming year; past and current years keep their balances.
+
+If someone tries to take annual leave before passing probation, Tonbab refuses the request and asks them to check with HR.
+
 ## Requesting leave
 
-1. Go to **My time & leave** and click **Request leave**.
-2. Pick the leave type and the from and to dates.
-3. For half a day, choose **Morning (AM)** or **Afternoon (PM)**.
-4. Add a reason and an attachment (such as a medical certificate), then submit.
+Click **Request leave** from the home page, the command palette (⌘K), **My time & leave**, a balance card or a day on the calendar. A sheet opens on top of the page you're on (from the bottom on a phone).
 
-Balances are shown under **My balances**.
+1. Pick the leave type. Each card shows what is left now. Under the type you see a short hint on the legal rule, for example a medical certificate for sick leave of 3 working days or more.
+2. Pick the dates on the calendar: tap the first day, then the last day. Weekends and public holidays are greyed out and not counted. For half a day, choose **Morning (AM)** or **Afternoon (PM)**.
+3. Check **Balance after this leave**. It shows, for every leave type, how many days these dates use and what is left. Days over the balance show in red, and days beyond the paid limit show as unpaid. Tap a row to switch to that type.
+4. Add a reason and attachments, then click **Send request**.
+
+What Tonbab checks before sending:
+
+- **Over your balance:** you can still send it after ticking **I understand — send the request anyway**. Your approver sees that it goes over.
+- **Sick leave of 3 working days or more in a row:** attach the **Medical certificate**, or tick **I'll attach the certificate later**.
+- **Overlap** with another request, or annual leave **before probation**: the request can't be sent.
+- **Maternity leave** counts calendar days, weekends and holidays included (up to 120 days, of which the company pays up to 60).
+- **Comp days off** are full days only.
+- **Work away** needs the place you'll be working.
+
+Balances are shown under **My balances** on **My time & leave**.
 
 ## Approving leave
 
 Managers and HR go to **Manage** › **Leave**, tab **Requests** › **Pending approvals**, and click **Approve** or **Reject**. Leave requests also appear on the **Approvals** page with other approvals.
+
+Pending requests on **Approvals**, the leave queue and the request page show how many days would be left after approval, in red when it goes over the balance. LINE and email approval notices carry the same **Left after approval** line (days only, never the reason).
 
 ## Leave settings
 
@@ -52,6 +82,8 @@ If staff work on a rest day, your company can let them take a day off instead of
 1. Turn it on in **Company Settings** › **Compensatory time off** › **Allow "exchange for a day off"** (off by default).
 2. When an employee requests overtime for rest-day work, they choose **Take as**: **Overtime pay** or **A day off (comp time)**.
 3. Banked comp days expire at year end. HR can extend them for an individual.
+
+A comp day off (วันหยุดชดเชย) is not leave. It doesn't use any leave quota and isn't counted in leave days in reports, the leave year summary or prints. It has its own card on **My time & leave** with days earned, used and left, the rest days worked and when they expire, and its own colour on the calendars. When you request one, the sheet shows which rest days it uses.
 
 ## Work away
 

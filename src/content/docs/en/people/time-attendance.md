@@ -3,7 +3,7 @@ title: "Time and Attendance, Overtime and HikCentral Devices"
 description: "Clock in on Tonbab or connect HikCentral scanners, set start time and late grace, fix missing scans and approve overtime for payroll."
 section: people
 order: 3
-updated: 2026-11-17
+updated: 2026-12-30
 ---
 
 The **Time** menu shows staff check-ins and check-outs, lets you fix exceptions, approve overtime and review the monthly summary before payroll. Time data comes from clocking in on Tonbab or from HikCentral scanners.
@@ -31,6 +31,8 @@ Go to **Manage** › **Time**. The **Time & attendance** page has:
 2. **Days to review**: click **Mark reviewed** day by day, or **Approve period**.
 3. **Pending overtime**: choose **Pay as OT** or **Not OT**. A late check-out never becomes overtime automatically.
 4. **Monthly summary** to check before payroll.
+
+Nobody can edit their own attendance or approve their own overtime: ask HR or your manager. A comp day off shows as its own status on the attendance calendar and in the monthly report, not as absent and not as leave. See [Leave and holidays](/en/docs/people/leave-and-holidays#comp-time).
 
 ## Overtime rates
 

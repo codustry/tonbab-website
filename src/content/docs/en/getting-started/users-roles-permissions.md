@@ -3,7 +3,7 @@ title: "Add Users, Roles and Permissions in Tonbab"
 description: "How to add and invite users, assign roles, grant extra permissions to one person, protect sensitive and salary data, and how many users each plan includes."
 section: getting-started
 order: 2
-updated: 2026-12-29
+updated: 2026-12-30
 ---
 
 Admins add users in **User Settings** and give each person one or more **Roles**. A role is a baseline set of permissions. If someone needs more than their role allows, you can grant extra permissions to that one person under **Custom Access**.
@@ -17,7 +17,11 @@ Users are unlimited on every plan, so you can add everyone who needs to sign in.
 1. Go to **User Settings** and click **Add User**.
 2. Enter **Display Name**, **Email**, phone and **Department**.
 3. Pick at least one role under **Roles**.
-4. Click **Add User**. Tonbab emails the person an invitation to set a password and sign in.
+4. Click **Add User**. Tonbab emails the person how to sign in. They set their own password the first time they sign in.
+
+## Invite your outside accountant free
+
+Every plan has **2 free seats for an outside accountant**. Under **User Settings**, click **Invite accountant**. The person gets the **External accountant** role: accounting, tax and business partners, plus CSV export. They don't see payroll, HR, stock, CRM or settings, unless you grant payroll or salary to that person. The page shows how many free accountant seats are used.
 
 ## Built-in roles
 
