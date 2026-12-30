@@ -9,12 +9,14 @@
 
 <ul class="grid grid-cols-2 gap-3 sm:grid-cols-4">
 	{#each customers as c (c.name.en)}
-		<li class="flex flex-col items-center justify-center rounded-xl px-4 py-5 text-center ring-1 {c.darkTile ? 'bg-tnb-ink ring-tnb-ink' : 'bg-white ring-tnb-line'}">
+		<li class="flex flex-col items-center justify-center rounded-xl px-3 py-3 text-center sm:px-4 sm:py-5 ring-1 {c.darkTile ? 'bg-tnb-ink ring-tnb-ink' : 'bg-white ring-tnb-line'}">
 			<div class="flex h-12 items-center justify-center">
 				{#if c.logo}
 					<img src={c.logo} alt={c.brand ? `${c.brand} — ${t(c.name)}` : t(c.name)} class="max-h-10 w-auto max-w-[9rem] object-contain" loading="lazy" decoding="async" width={c.w ?? 144} height={c.h ?? 40} />
 				{:else}
-					<span class="text-[15px] leading-tight font-bold tracking-tight text-tnb-ink-soft uppercase">{c.name.en}</span>
+					<!-- Text-only customers: one wordmark style (same box height as the
+					     image logos, two lines at most, balanced) so the row reads as a set. -->
+					<span class="line-clamp-2 max-w-[10rem] text-[15px] leading-[1.2] font-semibold tracking-tight text-balance text-tnb-ink/70">{c.name.en}</span>
 				{/if}
 			</div>
 			{#if showIndustry}

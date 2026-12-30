@@ -15,11 +15,11 @@
 	import PhoneFrame from '$lib/components/www/PhoneFrame.svelte';
 	import type { ShotKey } from '$lib/marketing/screenshots';
 	import {
-		SUITE_THEME, suiteModules, suiteApps, loopSteps, thaiPoints, realStats, kiosks,
+		SUITE_THEME, suiteModules, loopSteps, thaiPoints, realStats, kiosks,
 		type SuiteKey
 	} from '$lib/marketing/suite-data';
 	import type { Bi } from '$lib/marketing/compare-data';
-	import { featureTags, featureHomeCards } from '$lib/marketing/features-index.generated';
+	import { featureHomeCards } from '$lib/marketing/features-index.generated';
 	import LogoWall from '$lib/components/www/LogoWall.svelte';
 	import FeatureVisual from '$lib/components/www/FeatureVisual.svelte';
 	import { assistantKeys, builtInLiveCards } from '$lib/marketing/ai-index.generated';
@@ -154,13 +154,8 @@
 	let tour = $state(0);
 	const activeStop = $derived(TOUR[tour]);
 
-	// ── App directory: every app, grouped by module (8 groups instead of 40 cards)
 	/** Suite key → module page. The suite's "service" key is the Workshop page (renamed 29 Dec 2026). */
 	const modPath = (key: string) => `/modules/${key === 'service' ? 'workshop' : key}`;
-	const GROUPS: SuiteKey[] = ['operation', 'people', 'commerce', 'crm', 'service', 'docs', 'accounting', 'platform'];
-	const appGroups = GROUPS.map((key) => ({ key, apps: suiteApps.filter((a) => a.module === key) }));
-	const appHref = (a: (typeof suiteApps)[number]) =>
-		localePath(locale, a.href ?? (a.module === 'platform' ? '/modules' : modPath(a.module)));
 
 	// ── Connected loop stepper
 	let step = $state(0);
@@ -204,7 +199,7 @@
 	<div aria-hidden="true" class="blueprint pointer-events-none absolute inset-0"></div>
 	<div aria-hidden="true" class="hero-glow pointer-events-none absolute inset-0"></div>
 	<div class="relative container mx-auto max-w-6xl grid items-center gap-12 px-4 pt-12 pb-16 sm:pt-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] lg:gap-10 lg:pb-24">
-		<div class="text-center lg:text-left">
+		<div class="min-w-0 text-center lg:text-left">
 			<p class="mb-5 inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-1.5 text-sm font-medium text-tnb-ink-soft shadow-sm ring-1 ring-tnb-line">
 				<span class="flex gap-0.5" aria-hidden="true">
 					{#each suiteModules as sm (sm.key)}<span class="h-2 w-2 rounded-full {SUITE_THEME[sm.key].solid}"></span>{/each}
@@ -225,7 +220,11 @@
 				<a href="https://app.tonbab.com/signup" class="btn-amber px-7 py-3.5 text-base">{m.mkt_start_free()}<LIcon name="ArrowRight" class="h-4 w-4" aria-hidden="true" /></a>
 				<a href="#tour" class="btn-soft px-6 py-3.5 text-base"><LIcon name="Play" class="h-4 w-4" aria-hidden="true" />{t({ en: 'See the real screens', th: 'ดูหน้าจอจริง' })}</a>
 			</div>
-			<div class="mt-4 flex justify-center lg:justify-start"><BrochureButton slug="main" {locale} /></div>
+			<!-- Each " · " fact stays on one line, so the Thai never splits mid-phrase. -->
+			<p class="mt-4 text-sm font-medium text-tnb-ink">
+				{#each m.mkt_hero_offer().split(' · ') as part, i (part)}{#if i > 0}<span class="mx-1.5 text-tnb-ink-soft" aria-hidden="true">·</span><wbr />{/if}<span class="whitespace-nowrap">{part}</span>{/each}
+			</p>
+			<p class="mt-2"><BrochureButton slug="main" {locale} variant="link" /></p>
 			<ul class="mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm text-tnb-ink-soft lg:justify-start">
 				{#each trust as tr (tr)}
 					<li class="inline-flex items-center gap-1.5"><LIcon name="Check" class="h-4 w-4 text-emerald-600" aria-hidden="true" />{tr()}</li>
@@ -263,9 +262,18 @@
 	</div>
 </section>
 
+<!-- ───────────────────── Customers: proof right under the hero ───────────────────── -->
+<section class="border-t border-tnb-hair bg-white" aria-labelledby="customers-title">
+	<div class="container mx-auto max-w-6xl px-4 pt-10 pb-6">
+		<h2 id="customers-title" class="text-center text-sm font-semibold tracking-wider text-tnb-ink-soft uppercase">{t({ en: 'Thai companies running on Tonbab every day', th: 'บริษัทไทยที่ทำงานบน Tonbab ทุกวัน' })}</h2>
+		<div class="mt-6"><LogoWall {locale} /></div>
+		<p class="mt-5 text-center"><a href={localePath(locale, '/customers')} class="text-sm font-medium text-tnb-blue hover:underline">{t({ en: 'Meet our customers', th: 'ดูลูกค้าของเรา' })} →</a></p>
+	</div>
+</section>
+
 <!-- ───────────────────── Module strip: what runs in one app ───────────────────── -->
-<section class="border-y border-tnb-hair bg-white" aria-labelledby="strip-title">
-	<div class="container mx-auto max-w-6xl px-4 py-10">
+<section class="border-b border-tnb-hair bg-white" aria-labelledby="strip-title">
+	<div class="container mx-auto max-w-6xl px-4 pt-6 pb-10">
 		<h2 id="strip-title" class="text-center text-sm font-semibold text-tnb-ink-soft">{t({ en: 'Seven modules, one database — switch on what you need', th: '7 ระบบ ข้อมูลชุดเดียว เลือกเปิดเฉพาะที่ใช้' })}</h2>
 		<ul class="no-scrollbar -mx-4 mt-6 flex snap-x gap-3 overflow-x-auto px-4 pb-2 lg:mx-0 lg:grid lg:grid-cols-7 lg:overflow-visible lg:px-0">
 			{#each suiteModules as sm (sm.key)}
@@ -329,18 +337,9 @@
 	</div>
 </section>
 
-<!-- ───────────────────── Customers ───────────────────── -->
-<section class="border-t border-tnb-hair bg-tnb-mist" aria-labelledby="customers-title">
-	<div class="container mx-auto max-w-6xl px-4 pt-14 pb-10">
-		<h2 id="customers-title" class="text-center text-sm font-semibold tracking-wider text-tnb-ink-soft uppercase">{t({ en: 'Thai companies running on Tonbab every day', th: 'บริษัทไทยที่ทำงานบน Tonbab ทุกวัน' })}</h2>
-		<div class="mt-6"><LogoWall {locale} /></div>
-		<p class="mt-5 text-center"><a href={localePath(locale, '/customers')} class="text-sm font-medium text-tnb-blue hover:underline">{t({ en: 'Meet our customers', th: 'ดูลูกค้าของเรา' })} →</a></p>
-	</div>
-</section>
-
 <!-- ───────────────────── Real numbers ───────────────────── -->
-<section class="bg-tnb-mist">
-	<div class="container mx-auto max-w-6xl px-4 pt-4 pb-16">
+<section class="border-t border-tnb-hair bg-tnb-mist">
+	<div class="container mx-auto max-w-6xl px-4 py-14">
 		<div class="grid grid-cols-2 gap-8 text-center sm:grid-cols-4">
 			{#each realStats as s (s.value)}
 				<div>
@@ -437,46 +436,6 @@
 	</div>
 </section>
 
-<!-- ───────────────────── One platform: every app ───────────────────── -->
-<section id="apps" class="scroll-mt-20 bg-tnb-mist" aria-labelledby="apps-title">
-	<div class="container mx-auto max-w-6xl px-4 py-20">
-		<h2 id="apps-title" class="section-title">{t({ en: 'One platform. Every app your business runs on.', th: 'แพลตฟอร์มเดียว ครบทุกแอปที่ธุรกิจต้องใช้' })}</h2>
-		<p class="section-lede">{t({ en: 'Turn modules on as you grow. They share one customer list, one product catalogue and one stock ledger.', th: 'เปิดโมดูลเพิ่มได้ตามการเติบโต ทุกโมดูลใช้รายชื่อลูกค้า แคตตาล็อกสินค้า และบัญชีสต็อกชุดเดียวกัน' })}</p>
-
-		<!-- One quiet card per module with a plain icon + name list: the whole suite scans
-		     at a glance instead of 40 bordered cards. Every app still links to its page. -->
-		<div class="mt-12 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-			{#each appGroups as g (g.key)}
-				{@const th = SUITE_THEME[g.key]}
-				{@const ModIcon = MODULE_ICON[g.key]}
-				<div class="rounded-2xl bg-white p-4 ring-1 ring-tnb-hair sm:p-5">
-					<h3 class="flex items-center gap-2">
-						<span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg {th.chip}"><LIcon name={ModIcon} class="h-4 w-4" aria-hidden="true" /></span>
-						{#if g.key === 'platform'}
-							<span class="min-w-0 font-semibold text-tnb-ink">{t(MODULE_LABEL[g.key])}</span>
-						{:else}
-							<a href={localePath(locale, modPath(g.key))} class="min-w-0 font-semibold text-tnb-ink hover:underline">{t(MODULE_LABEL[g.key])}</a>
-						{/if}
-						<span class="ml-auto text-xs text-tnb-ink-soft">{g.apps.length}<span class="sr-only"> {t({ en: 'apps', th: 'แอป' })}</span></span>
-					</h3>
-					<ul class="mt-3 space-y-0.5 border-t border-tnb-hair pt-3">
-						{#each g.apps as app (app.name.en)}
-							{@const Icon = ICONS[app.icon] ?? 'Layers'}
-							<li>
-								<a href={appHref(app)} title={t(app.body)} class="group -mx-2 flex items-start gap-2 rounded-md px-2 py-1 text-[14px] leading-snug text-tnb-ink-soft transition hover:bg-tnb-mist hover:text-tnb-ink">
-									<LIcon name={Icon} class="mt-0.5 h-4 w-4 shrink-0 {th.text} opacity-80 group-hover:opacity-100" aria-hidden="true" />
-									<span class="min-w-0">{t(app.name)}</span>
-								</a>
-							</li>
-						{/each}
-					</ul>
-				</div>
-			{/each}
-		</div>
-		<p class="mt-8 text-center"><a href={localePath(locale, '/modules')} class="btn-soft">{t({ en: `Explore all ${suiteApps.length} apps`, th: `ดูทั้ง ${suiteApps.length} แอป` })}<LIcon name="ArrowRight" class="h-4 w-4" aria-hidden="true" /></a></p>
-	</div>
-</section>
-
 <!-- ───────────────────── Connected loop ───────────────────── -->
 <section class="bg-white">
 	<div class="container mx-auto max-w-6xl px-4 py-20">
@@ -485,19 +444,19 @@
 
 		<div class="mx-auto mt-12 max-w-5xl">
 			<div class="relative">
-				<div aria-hidden="true" class="absolute top-5 right-5 left-5 h-0.5 bg-tnb-line"></div>
-				<div aria-hidden="true" class="absolute top-5 right-5 left-5 h-0.5 origin-left bg-tnb-ink/70 transition-transform duration-500" style="transform:scaleX({step / (loopSteps.length - 1)})"></div>
+				<div aria-hidden="true" class="absolute top-4 right-4 left-4 h-0.5 bg-tnb-line sm:top-5 sm:right-5 sm:left-5"></div>
+				<div aria-hidden="true" class="absolute top-4 right-4 left-4 h-0.5 origin-left sm:top-5 sm:right-5 sm:left-5 bg-tnb-ink/70 transition-transform duration-500" style="transform:scaleX({step / (loopSteps.length - 1)})"></div>
 				<ol class="relative flex justify-between">
 					{#each loopSteps as s, i (i)}
 						{@const th = SUITE_THEME[s.module]}
 						<!-- Edge labels hang inward so the w-24 caption never pokes past the page edge. -->
-						<li class="flex w-10 flex-col {i === 0 ? 'items-start' : i === loopSteps.length - 1 ? 'items-end' : 'items-center'}">
+						<li class="flex w-8 flex-col sm:w-10 {i === 0 ? 'items-start' : i === loopSteps.length - 1 ? 'items-end' : 'items-center'}">
 							<button
 								type="button"
 								onclick={() => { step = i; playing = false; }}
 								aria-current={step === i ? 'step' : undefined}
 								aria-label={t(s.doc)}
-								class="flex h-10 w-10 items-center justify-center rounded-full text-xs font-bold ring-4 ring-white transition
+								class="flex h-8 w-8 items-center justify-center rounded-full text-xs font-bold ring-4 sm:h-10 sm:w-10 ring-white transition
 									{i <= step ? `${th.solid} text-white` : 'bg-tnb-line text-tnb-ink-soft hover:bg-tnb-wash-deep'} {step === i ? 'scale-110 shadow-lg' : ''}"
 							>{i + 1}</button>
 							<span class="mt-2 hidden w-24 text-[11.5px] leading-tight font-medium md:block {i === 0 ? 'text-left' : i === loopSteps.length - 1 ? 'text-right' : 'text-center'} {step === i ? th.text : 'text-tnb-ink-soft'}">{t(s.doc)}</span>
@@ -535,36 +494,17 @@
 	<div class="container mx-auto max-w-6xl px-4 py-20">
 		<p class="text-center text-sm font-semibold tracking-wider text-tnb-amber uppercase">{t({ en: 'Made in Thailand, for Thailand', th: 'สร้างในไทย เพื่อธุรกิจไทย' })}</p>
 		<h2 class="mt-3 text-center text-3xl font-bold tracking-tight text-balance text-white sm:text-4xl">{t({ en: 'Built for how Thai businesses actually work', th: 'ออกแบบตามวิธีทำงานจริงของธุรกิจไทย' })}</h2>
-		<div class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+		<!-- Flex + fixed widths, not grid: an odd count centres its last row. -->
+		<div class="mt-12 flex flex-wrap justify-center gap-4">
 			{#each thaiPoints as p (p.icon)}
 				{@const Icon = ICONS[p.icon] ?? 'Layers'}
-				<div class="rounded-2xl bg-white/[0.06] p-6 ring-1 ring-white/10 transition hover:bg-white/[0.09]">
+				<div class="w-full rounded-2xl bg-white/[0.06] p-6 ring-1 ring-white/10 transition hover:bg-white/[0.09] sm:w-[calc(50%-0.5rem)] lg:w-[calc((100%-2rem)/3)]">
 					<span class="flex h-10 w-10 items-center justify-center rounded-xl bg-tnb-amber/15 text-tnb-amber"><LIcon name={Icon} class="h-5 w-5" aria-hidden="true" /></span>
 					<h3 class="mt-4 font-semibold text-white">{t(p.title)}</h3>
 					<p class="mt-1.5 text-[15px] leading-relaxed text-white/65">{t(p.body)}</p>
 				</div>
 			{/each}
 		</div>
-	</div>
-</section>
-
-<!-- ───────────────────── Standout features ───────────────────── -->
-<section class="bg-tnb-mist">
-	<div class="container mx-auto max-w-6xl px-4 py-20">
-		<h2 class="section-title">{t({ en: 'What other systems leave out', th: 'สิ่งที่ระบบทั่วไปไม่มี' })}</h2>
-		<p class="section-lede">{t({ en: 'Each one has its own page with the real status — live, in development or coming soon.', th: 'แต่ละเรื่องมีหน้าอธิบายพร้อมสถานะตามจริง — ใช้งานได้ กำลังพัฒนา หรือเร็ว ๆ นี้' })}</p>
-		<ul class="mt-12 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-			{#each featureTags as f (f.key)}
-				{@const th = SUITE_THEME[f.module]}
-				<li>
-					<a href={localePath(locale, `/features/${f.key}`)} class="group flex h-full flex-col rounded-xl border border-tnb-line/60 bg-white p-4 transition hover:-translate-y-0.5 hover:shadow-md sm:p-5">
-						<span class="flex items-center gap-2 text-[11px] font-semibold tracking-wider uppercase {th.text}"><span class="h-2 w-2 rounded-full {th.solid}"></span>{t(MODULE_LABEL[f.module])}</span>
-						<span class="mt-2 font-semibold text-tnb-ink group-hover:text-tnb-blue">{t(f.keyword)}{#if f.ai}<span class="ml-1.5 inline-flex items-center gap-0.5 rounded-full border border-violet-300 bg-violet-50 px-1.5 py-px align-middle text-[10.5px] font-semibold text-violet-700" title="AI">✦ AI</span>{/if}</span>
-					</a>
-				</li>
-			{/each}
-		</ul>
-		<p class="mt-8 text-center"><a href={localePath(locale, '/features')} class="btn-soft">{t({ en: 'All features', th: 'ดูฟีเจอร์ทั้งหมด' })}<LIcon name="ArrowRight" class="h-4 w-4" aria-hidden="true" /></a></p>
 	</div>
 </section>
 
@@ -640,28 +580,26 @@
 <section class="bg-tnb-paper">
 	<div class="container mx-auto max-w-6xl px-4 py-16">
 		<h2 class="text-2xl font-bold tracking-tight text-tnb-ink sm:text-3xl">{m.mkt_ind_index_title()}</h2>
-		<ul class="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+		<!-- Flex + fixed widths: one row of five on desktop, 2 + 2 + centred 1 on phones. -->
+		<ul class="mt-8 flex flex-wrap justify-center gap-3">
 			{#each industryList as ind (ind.slug)}
-				<li class="min-w-0"><a href={localePath(locale, `/industries/${ind.slug}`)} class="flex h-full flex-col overflow-hidden rounded-xl bg-white ring-1 ring-tnb-line transition hover:shadow-[0_10px_26px_-16px_rgba(23,22,28,0.3)]">
+				<li class="w-[calc(50%-0.375rem)] min-w-0 lg:w-[calc((100%-3rem)/5)]"><a href={localePath(locale, `/industries/${ind.slug}`)} class="flex h-full flex-col overflow-hidden rounded-xl bg-white ring-1 ring-tnb-line transition hover:shadow-[0_10px_26px_-16px_rgba(23,22,28,0.3)]">
 					<img src={ind.photo} alt="" width="1600" height="900" class="aspect-[16/10] w-full object-cover" loading="lazy" decoding="async" />
 					<span class="p-3.5"><span class="block font-semibold text-tnb-ink">{t(ind.name)}</span><span class="mt-0.5 block text-[13px] leading-snug text-tnb-ink-soft">{t(ind.line)}</span></span>
 				</a></li>
 			{/each}
 		</ul>
-		<p class="mt-6 text-center"><a href={localePath(locale, '/industries')} class="btn-soft">{m.mkt_nav_all_industries()}<LIcon name="ArrowRight" class="h-4 w-4" aria-hidden="true" /></a></p>
-	</div>
-</section>
+		<p class="mt-6 text-center"><a href={localePath(locale, '/industries')} class="font-medium text-tnb-blue hover:underline">{m.mkt_nav_all_industries()} →</a></p>
 
-<!-- ───────────────────── Final CTA ───────────────────── -->
-<section class="relative overflow-hidden bg-tnb-ink">
-	<div aria-hidden="true" class="blueprint-dark pointer-events-none absolute inset-0"></div>
-	<div class="relative container mx-auto max-w-6xl px-4 py-20 text-center">
-		<h2 class="text-3xl font-bold tracking-tight text-white sm:text-4xl">{m.mkt_cta_title()}</h2>
-		<p class="mx-auto mt-4 max-w-xl leading-relaxed text-white/70">{m.mkt_cta_subtitle()}</p>
-		<div class="mt-9 flex flex-wrap items-center justify-center gap-4">
-			<a href="https://app.tonbab.com/signup" class="btn-amber px-7 py-3.5 text-base">{m.mkt_start_free()}<LIcon name="ArrowRight" class="h-4 w-4" aria-hidden="true" /></a>
-			<a href={localePath(locale, '/docs')} class="inline-flex items-center rounded-lg px-6 py-3 text-base font-semibold text-white ring-1 ring-white/25 transition hover:bg-white/10">{m.mkt_cta_secondary()}</a>
-			<BrochureButton slug="main" {locale} tone="dark" />
+		<!-- Explore: the full app directory (/modules) and feature directory
+		     (/features) live on their own pages; the home page links to them. -->
+		<div class="mt-12 rounded-2xl bg-white p-6 text-center ring-1 ring-tnb-line sm:p-8">
+			<h2 class="text-xl font-bold tracking-tight text-tnb-ink sm:text-2xl">{m.mkt_explore_title()}</h2>
+			<p class="mt-2 text-tnb-ink-soft">{m.mkt_explore_body()}</p>
+			<div class="mt-5 flex flex-wrap items-center justify-center gap-3">
+				<a href={localePath(locale, '/features')} class="btn-soft">{m.mkt_explore_features()}<LIcon name="ArrowRight" class="h-4 w-4" aria-hidden="true" /></a>
+				<a href={localePath(locale, '/modules')} class="btn-soft">{m.mkt_explore_modules()}<LIcon name="ArrowRight" class="h-4 w-4" aria-hidden="true" /></a>
+			</div>
 		</div>
 	</div>
 </section>
