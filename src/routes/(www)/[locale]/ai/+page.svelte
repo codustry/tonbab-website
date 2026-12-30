@@ -15,7 +15,7 @@
 	import CtaBand from '$lib/components/www/CtaBand.svelte';
 	import AssistantMark from '$lib/components/www/AssistantMark.svelte';
 	import {
-		MCP_URL, MCP_TOOL_TOTAL, MCP_READ_TOTAL, MCP_WRITE_TOTAL, MCP_MIGRATION_TOTAL, aiFaq, aiSafety, assistants, builtInLive, builtInSoon, examplePrompts, mcpCoverage
+		MCP_URL, MCP_TOOL_TOTAL, MCP_READ_TOTAL, MCP_WRITE_TOTAL, MCP_MIGRATION_TOTAL, aiFaq, aiSafety, assistants, builtInLive, builtInMore, builtInSoon, examplePrompts, mcpCoverage
 	} from '$lib/marketing/ai-data';
 	import {
 		ArrowRight, Check, Cloud, EyeOff, Building2, UserCheck, FilePen, RotateCcw, Sparkles, MessageSquare, Wrench,
@@ -57,7 +57,7 @@
 				{#each [
 					{ en: 'Tonbab AI, built in', th: 'Tonbab AI อยู่ในระบบ' },
 					{ en: 'Included in every plan', th: 'รวมในทุกแพ็กเกจ' },
-					{ en: 'Always a draft you check', th: 'เป็นฉบับร่างให้คุณตรวจเสมอ' }
+					{ en: 'You check before it counts', th: 'คุณตรวจก่อนใช้งานจริง' }
 				] as c (c.en)}
 					<li class="inline-flex items-center gap-1.5"><Check class="h-4 w-4" aria-hidden="true" />{t(c)}</li>
 				{/each}
@@ -119,6 +119,16 @@
 				</article>
 			{/each}
 		</div>
+		<h3 class="mt-12 text-lg font-semibold text-tnb-ink">{t({ en: 'Also built in', th: 'AI ในตัวอื่น ๆ ที่ใช้ได้แล้ว' })}</h3>
+		<ul class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+			{#each builtInMore as f (f.key)}
+				<li class="flex min-w-0 flex-col rounded-2xl bg-tnb-mist p-5">
+					<h4 class="font-semibold leading-snug text-tnb-ink">{t(f.title)}</h4>
+					<p class="mt-1.5 flex-1 text-[15px] leading-relaxed text-tnb-ink-soft">{t(f.body)}</p>
+					<p class="mt-3 text-[13px] text-tnb-ink-soft">✦ AI · {t(f.credits)} · {t(f.where)}</p>
+				</li>
+			{/each}
+		</ul>
 	</div>
 </section>
 
@@ -211,8 +221,8 @@
 		<h2 class="mt-3 max-w-3xl text-3xl font-bold tracking-tight text-balance text-tnb-ink sm:text-4xl">{t({ en: 'Use Tonbab from the AI you already use', th: 'ใช้ Tonbab ผ่าน AI ที่คุณใช้อยู่' })}</h2>
 		<p class="mt-4 max-w-2xl leading-relaxed text-tnb-ink-soft">
 			{t({
-				en: 'Tonbab has an MCP server, the open standard AI assistants use to reach other apps. Connect it to your own assistant account and ask about sales, receivables, profit, stock, purchasing, CRM, leave, service jobs and docs in plain Thai or English — across every company you tick when you connect. It can tell you what’s waiting for your approval, log leads and work updates, and prepare leave requests and expense claims. It sees only what your role allows, and anything it creates is a draft or a request a person approves; nothing is posted or paid. It doesn’t use Tonbab AI credits; data calls count toward your plan’s API quota.',
-				th: 'Tonbab มี MCP server ซึ่งเป็นมาตรฐานเปิดที่ผู้ช่วย AI ใช้เชื่อมกับแอปอื่น เชื่อมกับบัญชีผู้ช่วย AI ของคุณเอง แล้วถามเรื่องยอดขาย ลูกหนี้ กำไรขาดทุน สต็อก จัดซื้อ CRM วันลา งานบริการ และเอกสารด้วยภาษาไทยหรืออังกฤษ ได้ทุกบริษัทที่คุณติ๊กตอนเชื่อมต่อ บอกได้ว่ามีอะไรรอคุณอนุมัติ บันทึกลีดและอัปเดตงาน และเตรียมใบลากับใบเบิกค่าใช้จ่ายให้ ผู้ช่วยเห็นเท่าที่บทบาทของคุณเห็น และสิ่งที่สร้างเป็นฉบับร่างหรือคำขอให้คนอนุมัติเสมอ ไม่มีการลงบัญชีหรือจ่ายเงินให้ ไม่ใช้เครดิต AI ของ Tonbab การดึงข้อมูลนับตามโควตา API ของแพ็กเกจ'
+				en: 'Tonbab has an MCP server, the open standard AI assistants use to reach other apps. Connect it to your own assistant account and ask about sales, receivables, profit, stock, purchasing, CRM, leave, service jobs and docs in plain Thai or English — across every company you tick when you connect. It can tell you what’s waiting for your approval, log leads and work updates, and prepare leave requests and expense claims. It sees only what your role allows, and what it creates is mostly drafts and requests a person approves. Some actions, such as sending a chat reply or saving a record, take effect at once; nothing is approved, posted to the books or paid. It doesn’t use Tonbab AI credits; data calls count toward your plan’s API quota.',
+				th: 'Tonbab มี MCP server ซึ่งเป็นมาตรฐานเปิดที่ผู้ช่วย AI ใช้เชื่อมกับแอปอื่น เชื่อมกับบัญชีผู้ช่วย AI ของคุณเอง แล้วถามเรื่องยอดขาย ลูกหนี้ กำไรขาดทุน สต็อก จัดซื้อ CRM วันลา งานบริการ และเอกสารด้วยภาษาไทยหรืออังกฤษ ได้ทุกบริษัทที่คุณติ๊กตอนเชื่อมต่อ บอกได้ว่ามีอะไรรอคุณอนุมัติ บันทึกลีดและอัปเดตงาน และเตรียมใบลากับใบเบิกค่าใช้จ่ายให้ ผู้ช่วยเห็นเท่าที่บทบาทของคุณเห็น สิ่งที่สร้างส่วนใหญ่เป็นฉบับร่างหรือคำขอให้คนอนุมัติ บางอย่าง เช่น ส่งข้อความตอบลูกค้าหรือบันทึกข้อมูล มีผลทันที ไม่มีการอนุมัติ ลงบัญชี หรือจ่ายเงินให้ ไม่ใช้เครดิต AI ของ Tonbab การดึงข้อมูลนับตามโควตา API ของแพ็กเกจ'
 			})}
 		</p>
 		<p class="mt-5 flex flex-wrap items-center gap-2 text-sm">
@@ -228,8 +238,8 @@
 			<summary class="cursor-pointer list-none text-sm font-medium text-tnb-blue marker:hidden">{t({ en: `${MCP_TOOL_TOTAL} tools — what they can and cannot do`, th: `${MCP_TOOL_TOTAL} เครื่องมือ — ทำอะไรได้ และอะไรที่ไม่ทำ` })} <span class="inline-block transition group-open:rotate-180" aria-hidden="true">⌄</span></summary>
 		<p class="mt-2 text-sm leading-relaxed text-tnb-ink-soft">
 			{t({
-				en: `${MCP_TOOL_TOTAL} tools: ${MCP_READ_TOTAL} that read, ${MCP_WRITE_TOTAL} that create drafts or requests (plus CRM updates, new or edited products and warehouses, job, asset and Docs records, deciding members' points claims, and replying to, assigning or closing customer chats when you confirm), and ${MCP_MIGRATION_TOTAL} for moving from your previous system. Nothing is posted or paid: a person posts, issues or approves. Each area appears only if the module is on and your role can open it. Every write is safe to retry: the same request sent twice is saved once.`,
-				th: `${MCP_TOOL_TOTAL} เครื่องมือ: อ่านข้อมูล ${MCP_READ_TOTAL} ตัว สร้างฉบับร่างหรือคำขอ ${MCP_WRITE_TOTAL} ตัว (รวมอัปเดต CRM เพิ่มหรือแก้ไขสินค้าและคลัง บันทึกงาน ทรัพย์สิน และ Docs ตัดสินคำขอแต้มสมาชิก และตอบ มอบหมาย หรือปิดแชทลูกค้าเมื่อคุณยืนยัน) และย้ายข้อมูลจากระบบเดิม ${MCP_MIGRATION_TOTAL} ตัว ไม่มีอะไรลงบัญชีหรือจ่ายเงินแทนคน คนเป็นผู้บันทึก ออกเอกสาร หรืออนุมัติเอง แต่ละหมวดจะใช้ได้เมื่อเปิดโมดูลนั้นและบทบาทของคุณเปิดดูได้ ทุกการเขียนส่งซ้ำได้อย่างปลอดภัย คำขอเดียวกันที่ส่งสองครั้งจะบันทึกเพียงครั้งเดียว`
+				en: `${MCP_TOOL_TOTAL} tools: ${MCP_READ_TOTAL} that read, ${MCP_WRITE_TOTAL} that write drafts, requests or records (plus CRM updates, new or edited products and warehouses, job, asset and Docs database records, inbound shipments, rejecting members' points claims, and replying to, assigning or closing customer chats), and ${MCP_MIGRATION_TOTAL} for moving from your previous system. Some writes take effect at once; the assistant asks first before sending a reply or rejecting a claim. Nothing is approved, posted to the books or paid, except inside a data-migration job a person opens. Each area appears only if the module is on and your role can open it. Every write is safe to retry: the same request sent twice is saved once.`,
+				th: `${MCP_TOOL_TOTAL} เครื่องมือ: อ่านข้อมูล ${MCP_READ_TOTAL} ตัว เขียนข้อมูล ${MCP_WRITE_TOTAL} ตัว (รวมอัปเดต CRM เพิ่มหรือแก้ไขสินค้าและคลัง บันทึกงาน ทรัพย์สิน ฐานข้อมูล Docs การขนส่งขาเข้า ปฏิเสธคำขอแต้มสมาชิก และตอบ มอบหมาย หรือปิดแชทลูกค้า) และย้ายข้อมูลจากระบบเดิม ${MCP_MIGRATION_TOTAL} ตัว บางอย่างมีผลทันที และผู้ช่วยถามก่อนส่งข้อความหรือปฏิเสธคำขอแต้ม ไม่มีการอนุมัติ ลงบัญชี หรือจ่ายเงินให้ ยกเว้นภายในงานย้ายข้อมูลที่คนเปิดไว้ แต่ละหมวดจะใช้ได้เมื่อเปิดโมดูลนั้นและบทบาทของคุณเปิดดูได้ ทุกการเขียนส่งซ้ำได้อย่างปลอดภัย คำขอเดียวกันที่ส่งสองครั้งจะบันทึกเพียงครั้งเดียว`
 			})}
 		</p>
 		</details>
@@ -262,7 +272,7 @@
 						{#each p.tools as tool (tool)}<code class="rounded bg-tnb-mist px-1.5 py-0.5 font-mono text-[11.5px] text-tnb-ink-soft">{tool}</code>{/each}
 					</div>
 					{#if p.multiCompany}<p class="mt-2 text-[13px] text-tnb-ink-soft">{t({ en: 'company: "all" — one answer per company you ticked, never added together', th: 'company: "all" — ตอบแยกทีละบริษัทที่คุณติ๊กไว้ ไม่รวมยอดข้ามบริษัท' })}</p>{/if}
-					{#if p.draft}<p class="mt-2 text-[13px] text-tnb-ink-soft">{t({ en: 'Creates a draft for you to submit · Starter and up', th: 'สร้างเป็นฉบับร่างให้คุณกดส่ง · ตั้งแต่ Starter' })}</p>{/if}
+					{#if p.draft}<p class="mt-2 text-[13px] text-tnb-ink-soft">{t({ en: 'Creates a draft for you to submit', th: 'สร้างเป็นฉบับร่างให้คุณกดส่ง' })}</p>{/if}
 				</li>
 			{/each}
 		</ul>

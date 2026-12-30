@@ -652,3 +652,27 @@ html[data-nav-open] .tbwc-bubble,
 html[data-nav-open] .tbwc-teaser {
   display: none !important;
 }
+
+/*
+ * FORK (tonbab.com): the chat widget's greeting card must not jump over the
+ * page on arrival. Footer.svelte sets data-chat-greet on <html> once the
+ * visitor has scrolled past the hero or spent 15 s on the site; until then,
+ * and whenever the cookie banner is open, the card stays hidden (the widget
+ * keeps its own once-per-visit logic and shows the card when allowed).
+ * Phones keep only the round button: no card, and the widget's "hide the
+ * bubble while the card shows" rule is undone so the button never vanishes.
+ */
+html:not([data-chat-greet]) .tbwc-teaser,
+html[data-consent-open] .tbwc-teaser {
+  display: none !important;
+}
+@media (max-width: 640px) {
+  .tbwc-teaser {
+    display: none !important;
+  }
+  .tbwc-show-teaser:not(.tbwc-open) .tbwc-bubble {
+    opacity: 1 !important;
+    transform: none !important;
+    pointer-events: auto !important;
+  }
+}

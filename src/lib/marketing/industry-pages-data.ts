@@ -517,8 +517,8 @@ export const industries: Industry[] = [
             en: "Time scanners, OT, payroll, social security",
           },
           {
-            th: "เงินเดือนแยกศูนย์ต้นทุน",
-            en: "Payroll by cost centre",
+            th: "เงินเดือนแยกศูนย์ต้นทุน (Business ขึ้นไป)",
+            en: "Payroll by cost centre (Business and up)",
           },
         ],
       },
@@ -862,20 +862,6 @@ export const industries: Industry[] = [
       uses: [
         {
           title: {
-            th: "อธิบายปัญหางานนำเข้า",
-            en: "Explain import problems",
-          },
-          body: {
-            th: "ชิปเมนต์ติดขั้นตอนไหน ขาดเอกสารอะไร AI อธิบายเป็นภาษาที่เข้าใจง่าย",
-            en: "When a shipment is stuck or a document is missing, the AI explains it in plain words.",
-          },
-          where: {
-            th: "นำเข้า",
-            en: "Imports",
-          },
-        },
-        {
-          title: {
             th: "อ่านคำตอบของผู้ขาย",
             en: "Read supplier replies",
           },
@@ -990,8 +976,8 @@ export const industries: Industry[] = [
         },
         items: [
           {
-            th: "ออเดอร์ Shopee Lazada Shopify และ LINE SHOPPING ในหน้าเดียว",
-            en: "Shopee, Lazada, Shopify and LINE SHOPPING orders in one list",
+            th: "ออเดอร์ Shopify และ LINE SHOPPING ในหน้าเดียว (Shopee และ Lazada ใกล้เปิดให้ใช้)",
+            en: "Shopify and LINE SHOPPING orders in one list (Shopee and Lazada coming soon)",
           },
           {
             th: "กระทบยอดเงินโอน",
@@ -1285,8 +1271,8 @@ export const industries: Industry[] = [
           en: "Counter POS",
         },
         body: {
-          th: "เงินสด PromptPay QR และบัตร แคชเชียร์เข้าด้วย PIN ปิดกะมีสรุปยอด ขายเชื่อออกใบส่งของ และเข้าลูกหนี้",
-          en: "Cash, PromptPay QR and card, cashiers sign in with a PIN, and each shift closes with a summary. Credit sales go to receivables.",
+          th: "เงินสด PromptPay QR และบัตร แคชเชียร์เข้าด้วย PIN ปิดกะมีสรุปยอด",
+          en: "Cash, PromptPay QR and card, cashiers sign in with a PIN, and each shift closes with a summary.",
         },
         result: {
           th: "ปิดวันได้ในไม่กี่นาที ตัดสต็อกชุดเดียวกับในลาน",
@@ -1303,8 +1289,8 @@ export const industries: Industry[] = [
           en: "One inbox for every chat",
         },
         body: {
-          th: "LINE OA Messenger Instagram WhatsApp Shopee Lazada และ TikTok ในกล่องเดียว เห็นออเดอร์และแต้มของลูกค้าข้างแชท",
-          en: "LINE OA , Messenger, Instagram, WhatsApp, Shopee, Lazada and TikTok in one inbox, with the customer’s orders and points beside each chat.",
+          th: "LINE OA Messenger Instagram และ WhatsApp ในกล่องเดียว เห็นออเดอร์และแต้มของลูกค้าข้างแชท",
+          en: "LINE OA, Messenger, Instagram and WhatsApp in one inbox, with the customer’s orders and points beside each chat.",
         },
         result: {
           th: "ไม่มีข้อความตกหล่น ทุกคนในร้านตอบจากที่เดียว",
@@ -1331,15 +1317,7 @@ export const industries: Industry[] = [
       },
     ],
     flow: [],
-    channels: [
-      "line",
-      "messenger",
-      "instagram",
-      "whatsapp",
-      "shopee",
-      "lazada",
-      "tiktok",
-    ],
+    channels: ["line", "messenger", "instagram", "whatsapp"],
     ai: {
       eyebrow: {
         th: "Tonbab AI ในร้านวัสดุก่อสร้าง",
@@ -1586,8 +1564,8 @@ export const industries: Industry[] = [
             en: "Time, OT, payroll, social security",
           },
           {
-            th: "แยกศูนย์ต้นทุน หน้าร้าน ลาน และรถ",
-            en: "Cost centres for counter, yard and trucks",
+            th: "แยกศูนย์ต้นทุน หน้าร้าน ลาน และรถ (Business ขึ้นไป)",
+            en: "Cost centres for counter, yard and trucks (Business and up)",
           },
         ],
       },
@@ -1602,8 +1580,8 @@ export const industries: Industry[] = [
             en: "Several shops and warehouses, one set of data",
           },
           {
-            th: "บทบาท สายอนุมัติ บันทึกการใช้งาน",
-            en: "Roles, approvals, audit log",
+            th: "บทบาท สายอนุมัติ (ตามยอดเงิน: Business ขึ้นไป) บันทึกการใช้งาน",
+            en: "Roles, approvals (by amount: Business and up), audit log",
           },
         ],
       },
@@ -1861,8 +1839,8 @@ export const industries: Industry[] = [
           en: "Field teams",
         },
         body: {
-          th: "ลงเวลาทำงานเข้างาน เบิกค่าใช้จ่ายจากมือถือ ระยะทาง กม. × อัตรา และเบี้ยเลี้ยงต่อทริป เงินเดือนแยกศูนย์ต้นทุน",
-          en: "Time logged to the job, expense claims from a phone, distance × rate and per-trip allowances, payroll by cost centre.",
+          th: "ลงเวลาทำงานเข้างาน เบิกค่าใช้จ่ายจากมือถือ ระยะทาง กม. × อัตรา และเบี้ยเลี้ยงต่อทริป เงินเดือนแยกศูนย์ต้นทุน (Business ขึ้นไป)",
+          en: "Time logged to the job, expense claims from a phone, distance × rate and per-trip allowances, payroll by cost centre (Business and up).",
         },
         result: {
           th: "ต้นทุนแรงงานเข้างาน ปิดเดือนเร็วขึ้น",
@@ -2126,8 +2104,8 @@ export const industries: Industry[] = [
         },
         items: [
           {
-            th: "สายอนุมัติ บทบาท สิทธิ์รายฟิลด์",
-            en: "Approval chains, roles, field-level permissions",
+            th: "สายอนุมัติ บทบาท สิทธิ์รายฟิลด์ (สายอนุมัติ: Business ขึ้นไป)",
+            en: "Approval chains, roles, field-level permissions (approval chains: Business and up)",
           },
           {
             th: "ลายเซ็นอิเล็กทรอนิกส์ และตราบริษัท",
@@ -2209,8 +2187,8 @@ export const industries: Industry[] = [
           en: "Invite the team",
         },
         body: {
-          th: "กำหนดบทบาทและสายอนุมัติ ให้เซลส์ หน้างาน และบัญชี",
-          en: "Give roles and approval chains to sales, site and accounts",
+          th: "กำหนดบทบาทและสายอนุมัติ ให้เซลส์ หน้างาน และบัญชี (สายอนุมัติตามยอดเงิน: Business ขึ้นไป)",
+          en: "Give roles and approval chains to sales, site and accounts (approval chains by amount: Business and up)",
         },
       },
     ],
@@ -2244,8 +2222,8 @@ export const industries: Industry[] = [
       },
     },
     lead: {
-      th: "ผลิตตามสูตร ติดตามล็อตและวันหมดอายุ ขายหน้าร้าน ออนไลน์ และมาร์เก็ตเพลส ตอบแชทลูกค้าจากกล่องเดียว และดูแลสมาชิกด้วยแต้มและคูปอง บนข้อมูลชุดเดียว",
-      en: "Make to your formula, track lots and expiry dates, sell in your shop, online and on marketplaces, answer every customer chat from one inbox, and keep members coming back with points and coupons, all on one set of data.",
+      th: "ผลิตตามสูตร ติดตามล็อตและวันหมดอายุ ขายหน้าร้านและออนไลน์ ตอบแชทลูกค้าจากกล่องเดียว และดูแลสมาชิกด้วยแต้มและคูปอง บนข้อมูลชุดเดียว",
+      en: "Make to your formula, track lots and expiry dates, sell in your shop and online, answer every customer chat from one inbox, and keep members coming back with points and coupons, all on one set of data.",
     },
     facts: [
       {
@@ -2254,18 +2232,18 @@ export const industries: Industry[] = [
           en: "1",
         },
         lbl: {
-          th: "สต็อกกองเดียว สำหรับหน้าร้าน ร้านออนไลน์ และมาร์เก็ตเพลส",
-          en: "stock for your shop, online store and marketplaces, cut from one warehouse",
+          th: "สต็อกกองเดียว สำหรับหน้าร้านและร้านออนไลน์",
+          en: "stock for your shop and online store, cut from one warehouse",
         },
       },
       {
         num: {
-          th: "7",
-          en: "7",
+          th: "4",
+          en: "4",
         },
         lbl: {
-          th: "ช่องทางแชทในกล่องเดียว: LINE OA Messenger Instagram WhatsApp Shopee Lazada TikTok",
-          en: "chat channels in one inbox: LINE OA, Messenger, Instagram, WhatsApp, Shopee, Lazada, TikTok",
+          th: "ช่องทางแชทในกล่องเดียว: LINE OA Messenger Instagram WhatsApp",
+          en: "chat channels in one inbox: LINE OA, Messenger, Instagram, WhatsApp",
         },
       },
       {
@@ -2317,8 +2295,8 @@ export const industries: Industry[] = [
           en: "All orders, one stock",
         },
         body: {
-          th: "ออเดอร์ Shopee Lazada Shopify และ LINE SHOPPING เข้าหน้าเดียวกับ POS ตัดสต็อกจากคลังเดียว แล้วส่งยอดคงเหลือกลับตามกฎที่ตั้งเอง",
-          en: "Shopee, Lazada, Shopify and LINE SHOPPING orders land on the same page as your POS, cut from one warehouse, with stock sent back by your rules.",
+          th: "ออเดอร์ Shopify และ LINE SHOPPING เข้าหน้าเดียวกับ POS ตัดสต็อกจากคลังเดียว ส่วน Shopee และ Lazada ใกล้เปิดให้ใช้",
+          en: "Shopify and LINE SHOPPING orders land on the same page as your POS, cut from one warehouse. Shopee and Lazada are coming soon.",
         },
         result: {
           th: "ไม่ขายเกิน ไม่ต้องอัปเดตสต็อกทีละแอป",
@@ -2371,8 +2349,8 @@ export const industries: Industry[] = [
           en: "One inbox for every chat",
         },
         body: {
-          th: "7 ช่องทางในกล่องเดียว มอบหมายแอดมิน เห็นออเดอร์และแต้มของลูกค้าข้างแชท และให้ Tonbab AI ร่างคำตอบ",
-          en: "Seven channels in one inbox. Assign an admin, see the customer’s orders and points beside the chat, and let Tonbab AI draft the reply.",
+          th: "4 ช่องทางในกล่องเดียว มอบหมายแอดมิน เห็นออเดอร์และแต้มของลูกค้าข้างแชท และให้ Tonbab AI ร่างคำตอบ",
+          en: "Four channels in one inbox. Assign an admin, see the customer’s orders and points beside the chat, and let Tonbab AI draft the reply.",
         },
         result: {
           th: "ตอบเร็วขึ้น ทุกแชทมีคนรับผิดชอบ",
@@ -2399,15 +2377,7 @@ export const industries: Industry[] = [
       },
     ],
     flow: [],
-    channels: [
-      "line",
-      "messenger",
-      "instagram",
-      "whatsapp",
-      "shopee",
-      "lazada",
-      "tiktok",
-    ],
+    channels: ["line", "messenger", "instagram", "whatsapp"],
     ai: {
       eyebrow: {
         th: "Tonbab AI สำหรับแบรนด์",
@@ -2555,7 +2525,7 @@ export const industries: Industry[] = [
         items: [
           {
             th: "หลายร้าน หลายแบรนด์ PromptPay QR ใบเสร็จ 80 มม.",
-            en: "Several shops and brands, PromptPay QR , 80 mm receipts",
+            en: "Several shops and brands, PromptPay QR, 80 mm receipts",
           },
           {
             th: "ปิดกะมีสรุปยอด",
@@ -2670,8 +2640,8 @@ export const industries: Industry[] = [
             en: "Roles, approvals, audit log",
           },
           {
-            th: "หลายบริษัทในบัญชีเดียว",
-            en: "Several companies in one account",
+            th: "หลายบริษัทในบัญชีเดียว (Enterprise)",
+            en: "Several companies in one account (Enterprise)",
           },
         ],
       },
