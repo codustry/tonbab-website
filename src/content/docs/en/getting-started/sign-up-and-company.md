@@ -3,7 +3,7 @@ title: "Sign Up for Tonbab and Set Up Your Company"
 description: "Sign up at app.tonbab.com/signup in about 3 minutes and get a free 90-day Business trial with no card. How to fill in your company details correctly."
 section: getting-started
 order: 1
-updated: 2026-11-18
+updated: 2026-12-30
 ---
 
 You can sign up for Tonbab at [app.tonbab.com/signup](https://app.tonbab.com/signup). It takes about 3 minutes. Every new company gets a **free 90-day Business trial · no card needed**. When the trial ends, the account becomes read-only until you choose a plan, and your data stays.
@@ -45,6 +45,17 @@ Tonbab emails you a confirmation link. Open it to create the company. The link w
 2. [Add users and give them roles](/en/docs/getting-started/users-roles-permissions).
 3. Import products, business partners and opening balances using [Move your data from your current software](/en/docs/migration/migrate-from-other-software).
 
+## Add more ways to sign in (LINE)
+
+After you have an account, you can add other ways to sign in. Go to **Settings › Profile › Connected sign-in methods**.
+
+- Click **Link LINE** and approve in LINE. From then on, you can click **Sign in with LINE** on the sign-in page.
+- You can't create a new account with LINE. Sign up with email, Google or Microsoft first, then link LINE.
+- If you click **Sign in with LINE** before linking, Tonbab shows *This LINE account isn't linked yet*. Sign in the usual way and link LINE in Settings.
+- You can unlink LINE at any time, as long as you keep at least one other way to sign in.
+- Signing in with LINE does not turn on LINE alerts. To get approvals and alerts in LINE, use the **LINE** card on the same page.
+- If your company requires Google or Microsoft sign-in, or turns off email and password, LINE sign-in is off too.
+
 ## Common questions
 
 **What happens after the 90-day trial?** The account becomes read-only until you choose a plan: you can still view your data, but you can't add or change anything. All your data stays. See [Plans and billing](/en/docs/getting-started/plans-and-billing).
@@ -52,3 +63,5 @@ Tonbab emails you a confirmation link. Open it to create the company. The link w
 **What if I enter the wrong registration date?** Use the date on your DBD certificate, because accounting creates your first fiscal year from it. To correct it, edit it in **Company Settings** before you start posting to the books.
 
 **Can I turn on more modules later?** Yes. Contact us at sales@codustry.com or 02-873-4448.
+
+**Can I sign up with LINE?** No. LINE is an extra way to sign in for an account you already have. Sign up with email, Google or Microsoft, then link LINE in **Settings › Profile**.
