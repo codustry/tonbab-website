@@ -3,7 +3,7 @@ title: "Purchase Orders (PO) for Goods and Services in Tonbab"
 description: "Create purchase orders from a PR or as a spot buy, add goods and service lines, issue and print them, and record actual import costs."
 section: operation
 order: 3
-updated: 2026-11-17
+updated: 2026-12-30
 ---
 
 A purchase order (PO) is the document you send to a vendor. Tonbab recommends creating POs from approved purchase requests, so the price, vendor and approval stay linked, but you can also create a spot-buy PO. One PO can hold both goods lines and service lines.
@@ -49,7 +49,9 @@ Click **Receive into stock** on the PO to open a goods receipt with the lines fi
 
 ## Import purchase orders
 
-A PO from an overseas vendor has an **Actual Import Costs** section for the freight, duty and clearance you actually pay.
+A PO set to **Import (you clear customs)**, or one on an inbound shipment, has a **Delivery** tab for the shipment, the customs declaration, import charges and the cost close. See [Importing in Tonbab](/en/docs/trade/import-overview) for the whole flow.
+
+Other POs from an overseas vendor have an **Actual Import Costs** section for the freight, duty and clearance you actually pay.
 
 1. Click **Add actual charge** for each invoice as it arrives.
 2. When all charges are in, click **Finalize cost card**.

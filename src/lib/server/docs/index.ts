@@ -52,6 +52,13 @@ export const DOC_SECTIONS: { key: string; label: Bi }[] = [
     },
   },
   {
+    key: "trade",
+    label: {
+      th: "Trade — นำเข้าสินค้า",
+      en: "Trade — importing",
+    },
+  },
+  {
     key: "commerce",
     label: {
       th: "Commerce — POS และช่องทางขาย",
