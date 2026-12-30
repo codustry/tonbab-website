@@ -586,7 +586,10 @@ export const modulesContent: ModuleContent[] = [
             },
           },
           {
-            title: { en: "Delivery trips and driver view", th: "รอบรถและหน้าจอคนขับ" },
+            title: {
+              en: "Delivery trips and driver view",
+              th: "รอบรถและหน้าจอคนขับ",
+            },
             body: {
               en: "Plan trips; the driver works one stop at a time on a phone: call, navigate, mark delivered with a photo, or record why it failed.",
               th: "จัดรอบรถ คนขับทำงานทีละจุดบนมือถือ: โทร นำทาง บันทึกว่าส่งแล้วพร้อมรูปถ่าย หรือระบุเหตุที่ส่งไม่ได้",
@@ -1088,7 +1091,10 @@ export const modulesContent: ModuleContent[] = [
         title: { en: "Performance & goals", th: "ประเมินผลงานและเป้าหมาย" },
         features: [
           {
-            title: { en: "Company and personal goals", th: "เป้าหมายบริษัทและรายคน" },
+            title: {
+              en: "Company and personal goals",
+              th: "เป้าหมายบริษัทและรายคน",
+            },
             body: {
               en: "Everyone sees the company KPIs for the year and their own goals; managers set goals for their direct reports.",
               th: "ทุกคนเห็น KPI ของบริษัทประจำปีและเป้าหมายของตัวเอง หัวหน้าตั้งเป้าหมายให้ลูกทีมโดยตรง",
@@ -1474,7 +1480,10 @@ export const modulesContent: ModuleContent[] = [
         },
         features: [
           {
-            title: { en: "Shopee & Lazada — coming soon", th: "Shopee และ Lazada — เร็ว ๆ นี้" },
+            title: {
+              en: "Shopee & Lazada — coming soon",
+              th: "Shopee และ Lazada — เร็ว ๆ นี้",
+            },
             body: {
               en: "Awaiting platform approval: orders in and stock pushed back by per-shop rules.",
               th: "ใกล้เปิดให้ใช้ รออนุมัติจากแพลตฟอร์ม: ดึงออเดอร์และส่งสต็อกกลับตามกฎรายร้าน",

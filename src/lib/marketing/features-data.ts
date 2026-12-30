@@ -1796,7 +1796,10 @@ export const features: FeatureContent[] = [
         },
       },
       {
-        title: { th: "แต้ม ของรางวัล และระดับสมาชิก", en: "Points, rewards and tiers" },
+        title: {
+          th: "แต้ม ของรางวัล และระดับสมาชิก",
+          en: "Points, rewards and tiers",
+        },
         body: {
           th: "ตั้งกติกาสะสมแต้ม แลกของรางวัลและคูปอง แบ่งระดับสมาชิก และให้สมาชิกชวนเพื่อนได้",
           en: "Set how points are earned, offer rewards and coupons, group members into tiers and let them refer friends.",
