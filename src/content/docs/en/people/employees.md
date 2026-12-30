@@ -42,7 +42,7 @@ Managers who approve leave or attendance but hold neither of the upper tiers onl
 
 ## Departments and org chart
 
-- **Departments**: click **Add**, **Rename** or **Deactivate**. A department that still has employees can't be removed.
+- **Departments**: set up divisions, departments and heads in **Settings** › **Organization structure**. See [Set up your organization structure](/en/docs/people/organization-structure).
 - **Org chart**: view by **Hierarchy** or **By department**. It's built from each employee's manager field.
 
 ## Change requests
