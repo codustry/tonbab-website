@@ -502,8 +502,8 @@ export const suiteApps: SuiteApp[] = [
     href: "/features/sales-channels",
     name: { en: "Marketplaces", th: "มาร์เก็ตเพลส" },
     body: {
-      en: "Shopee, Lazada, Shopify and LINE SHOPPING orders; BigSeller import.",
-      th: "ออเดอร์ Shopee, Lazada, Shopify และ LINE SHOPPING นำเข้าไฟล์ BigSeller",
+      en: "Shopee, Lazada, Shopify, LINE SHOPPING and Khao Pad orders.",
+      th: "ออเดอร์ Shopee, Lazada, Shopify, LINE SHOPPING และ Khao Pad",
     },
   },
   {

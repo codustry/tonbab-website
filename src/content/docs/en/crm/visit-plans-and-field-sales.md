@@ -3,7 +3,7 @@ title: "Sales Plan and Field Sales Visits"
 description: "Plan calls and visits, build a daily route, check in with GPS, record outcomes with photos and send a day report to your manager."
 section: crm
 order: 2
-updated: 2026-11-18
+updated: 2026-12-30
 ---
 
 The CRM **Sales Plan** helps reps plan who to call or visit and when, and shows managers how much field work actually happens. Field sales visits are in every plan.
@@ -50,4 +50,4 @@ Under **Settings** › **Visit outcomes**, click **Add outcome**, enter English 
 
 ## Sales team and reporting lines
 
-Set up the team under **Sales Org & Goals**: click **Add to sales team** and set **Reports to**. Managers see everyone in their branch. Anyone not placed in the tree sees only their own records. For targets, see [Reports and goals](/en/docs/crm/kpi-and-reports).
+Set up the team under **CRM** › **Settings** › **Sales team**: on the **Team** tab, click **Add to sales team** and set **Reports to**. Managers see everyone below them. Anyone not placed in the tree sees only their own records. For territories and hand-over, see [Sales team and territories](/en/docs/crm/sales-team-and-territories). For targets, see [Reports and goals](/en/docs/crm/kpi-and-reports).

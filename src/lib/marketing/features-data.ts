@@ -25,11 +25,12 @@
  * 2026-12-17 refresh (site PR feat/site-refresh-dec-2026), checked against
  * codustry/tonbab origin/main 77dc825: "sales-channels" now covers Shopee /
  * Lazada stock push rules (#2070) and buyer chat (#2047), Shopify + LINE
- * SHOPPING order import (#2131), the BigSeller file bridge (#2049), Flash +
+ * SHOPPING order import (#2131), the BigSeller file bridge (#2049, removed
+ * again in #2159 on 30 Dec catch-up), Flash +
  * DHL booking (#2050/#2051) and payout matching (#2066/#2073). TikTok Shop has
  * no connector on main — "soon". New pages: "omnichannel-chat" (#2114, #2130,
  * #2111, #2110, #2035; chat → existing CRM record is open PR #2133 → "soon"),
- * "members-loyalty" (#2099–#2124; points/tiers are placeholders → "soon") and
+ * "members-loyalty" (#2099–#2124; points/tiers were placeholders then, live since #2136–#2321, see 30 Dec) and
  * "crm-lead-campaigns" (#2125, #2045/#2046, territories #2018–#2029).
  *
  * 2026-12-27 refresh (site PR content/late-dec-updates), checked against
@@ -41,6 +42,10 @@
  * "sales-channels" gains the Khao Pad connector (#2315-#2320);
  * "omnichannel-chat" the inbox redesign (#2343), LINE pictures (#2335) and
  * LINE media (#2332); "members-loyalty" merge/invite from the list (#2350).
+ *
+ * 2026-12-30 catch-up (docs/dec-feature-catchup): "members-loyalty" points,
+ * rewards/coupons, tiers, referrals and points claims are live (#2136, #2139,
+ * #2142, #2147, #2148, #2155, #2160, #2194, #2311).
  * The website chat bubble (#2338/#2342) is Tonbab's own support chat, not a
  * tenant feature yet (no per-tenant widgets), so it is only in /whats-new.
  *
@@ -1118,6 +1123,16 @@ export const features: FeatureContent[] = [
         },
       },
       {
+        title: {
+          th: "Tonbab AI ช่วยแนะนำสถานะ",
+          en: "Status suggestions from Tonbab AI",
+        },
+        body: {
+          th: "Tonbab AI ดูข้อมูลที่มีอยู่ใน Tonbab แล้วแนะนำสถานะของแต่ละข้อใน SoA คุณกดรับ แก้ หรือข้ามทีละข้อ ระบบไม่บันทึกเองจนกว่าจะกดรับ ใช้เครดิต AI เฉพาะข้อที่มีข้อมูล",
+          en: "Tonbab AI looks at the data already in Tonbab and suggests a status for each SoA clause. Accept, edit or skip each one; nothing is saved until you accept. AI credits are used only for clauses that have data.",
+        },
+      },
+      {
         title: { th: "เอกสารควบคุม", en: "Controlled documents" },
         body: {
           th: "รันเลขเอกสารตามรูปแบบที่ตั้ง เช่น QM-01 หรือ QP-PU-01 ส่งทบทวนและอนุมัติก่อนประกาศใช้ เก็บทุกฉบับแก้ไข และมี Master List ที่ส่งออก Excel ได้",
@@ -1408,8 +1423,8 @@ export const features: FeatureContent[] = [
       en: "Shopee, Lazada, Shopify & LINE SHOPPING Order Sync | Tonbab",
     },
     metaDescription: {
-      th: "ดึงออเดอร์ Shopee Lazada Shopify และ LINE SHOPPING เข้าระบบเดียว ส่งสต็อกกลับ Shopee/Lazada ตามกฎที่ตั้งเอง นำเข้าไฟล์จาก BigSeller จองขนส่ง Flash และ DHL กระทบยอดเงินโอนจากมาร์เก็ตเพลส",
-      en: "Pull Shopee, Lazada, Shopify and LINE SHOPPING orders into one system, push stock to Shopee/Lazada by your own rules, import BigSeller exports, book Flash and DHL, and match marketplace payouts.",
+      th: "ดึงออเดอร์ Shopee Lazada Shopify และ LINE SHOPPING เข้าระบบเดียว ส่งสต็อกกลับ Shopee/Lazada ตามกฎที่ตั้งเอง จองขนส่ง Flash และ DHL กระทบยอดเงินโอนจากมาร์เก็ตเพลส",
+      en: "Pull Shopee, Lazada, Shopify and LINE SHOPPING orders into one system, push stock to Shopee/Lazada by your own rules, book Flash and DHL, and match marketplace payouts.",
     },
     eyebrow: {
       th: "Commerce · มาร์เก็ตเพลสและขนส่ง",
@@ -1424,8 +1439,8 @@ export const features: FeatureContent[] = [
       en: "Connect Shopee, Lazada, Shopify and LINE SHOPPING shops directly, then pack, book couriers and match payouts in the same system as your stock and books.",
     },
     answer: {
-      th: "Tonbab Commerce เชื่อม Shopee และ Lazada แบบ OAuth รายร้าน ดึงออเดอร์อัตโนมัติ ส่งยอดสต็อกกลับตามกฎที่ร้านตั้ง และตอบแชทผู้ซื้อได้จากกล่องแชทรวม Shopify, LINE SHOPPING และเว็บไซต์ร้านค้า Khao Pad ดึงออเดอร์เข้าท่อเดียวกัน ร้านที่ใช้ BigSeller อยู่นำเข้าไฟล์ออเดอร์และไฟล์การเงินพร้อมจับคู่ SKU ได้ ทุกออเดอร์ตัดสต็อกจากคลังเดียวกับ POS และโรงงาน TikTok Shop ยังไม่เปิด (เร็ว ๆ นี้)",
-      en: "Tonbab Commerce connects Shopee and Lazada with per-shop OAuth: orders arrive automatically, stock is pushed back by rules you set, and buyer chats are answered from the shared inbox. Shopify, LINE SHOPPING and Khao Pad web store orders flow into the same pipeline, and shops already on BigSeller can import its order and finance exports with SKU mapping. Every order uses the same stock ledger as the POS and factory. TikTok Shop is not connected yet (coming soon).",
+      th: "Tonbab Commerce เชื่อม Shopee และ Lazada แบบ OAuth รายร้าน ดึงออเดอร์อัตโนมัติ ส่งยอดสต็อกกลับตามกฎที่ร้านตั้ง และตอบแชทผู้ซื้อ Lazada ได้จากกล่องแชทรวม Shopify, LINE SHOPPING และเว็บไซต์ร้านค้า Khao Pad ดึงออเดอร์เข้าท่อเดียวกัน ทุกออเดอร์ตัดสต็อกจากคลังเดียวกับ POS และโรงงาน TikTok Shop เชื่อมได้เฉพาะแชท ส่วนออเดอร์ยังไม่เปิด (เร็ว ๆ นี้)",
+      en: "Tonbab Commerce connects Shopee and Lazada with per-shop OAuth: orders arrive automatically, stock is pushed back by rules you set, and Lazada buyer chats are answered from the shared inbox. Shopify, LINE SHOPPING and Khao Pad web store orders flow into the same pipeline. Every order uses the same stock ledger as the POS and factory. TikTok Shop connects for chat only; its order sync is not available yet (coming soon).",
     },
     visual: "channels",
     statusRows: [
@@ -1469,18 +1484,6 @@ export const features: FeatureContent[] = [
         note: {
           th: "ออเดอร์และการคืนเงิน · ส่งสต็อกและเลขพัสดุกลับ · ใบสำคัญรายวัน",
           en: "Orders and refunds · stock and tracking sent back · daily voucher",
-        },
-      },
-      {
-        name: {
-          th: "BigSeller (นำเข้าไฟล์)",
-          en: "BigSeller (file import)",
-        },
-        group: { th: "สะพานข้อมูล", en: "Bridge" },
-        state: "live",
-        note: {
-          th: "ไฟล์ออเดอร์และไฟล์การเงิน พร้อมจับคู่ SKU",
-          en: "Order and finance exports, with SKU mapping",
         },
       },
       {
@@ -1561,16 +1564,6 @@ export const features: FeatureContent[] = [
           en: "For stores on Khao Pad, orders and refunds flow into Tonbab, stock and tracking numbers go back to the site, and web sales post as one daily voucher with output VAT. Refund VAT books on the day of the refund.",
         },
       },
-      {
-        title: {
-          th: "ใช้ BigSeller อยู่ก็เริ่มได้",
-          en: "Already on BigSeller? Start anyway",
-        },
-        body: {
-          th: "นำเข้าไฟล์ออเดอร์และไฟล์การเงินที่ส่งออกจาก BigSeller จับคู่ SKU ครั้งเดียว แล้วสต็อกและบัญชีใน Tonbab ก็ตรงกัน",
-          en: "Import the order and finance files you export from BigSeller, map SKUs once, and Tonbab's stock and books line up.",
-        },
-      },
     ],
     plan: {
       th: "Shopee Lazada Shopify LINE SHOPPING และ Khao Pad รวมอยู่ในทุกแพ็กเกจ ทุกแบรนด์ได้ทุกช่องทางขายและมีร้านค้าได้ไม่จำกัด (แบรนด์เพิ่ม ฿5,000/ปี)",
@@ -1593,8 +1586,8 @@ export const features: FeatureContent[] = [
           en: "Do you support TikTok Shop?",
         },
         a: {
-          th: "ยังไม่รองรับ อยู่ในแผน เร็ว ๆ นี้ ถ้าขายบน TikTok ผ่าน BigSeller อยู่ ใช้การนำเข้าไฟล์จาก BigSeller ไปก่อนได้",
-          en: "Not yet — it is planned and coming soon. If you sell on TikTok through BigSeller, the BigSeller file import covers you in the meantime.",
+          th: "ตอนนี้เชื่อม TikTok Shop ได้เฉพาะแชท ตอบผู้ซื้อจากกล่องแชทรวมได้ ส่วนการดึงออเดอร์ยังไม่เปิด (เร็ว ๆ นี้)",
+          en: "For chat, yes: TikTok Shop buyer messages arrive in the shared inbox. Order sync is not available yet (coming soon).",
         },
       },
       {
@@ -1603,8 +1596,8 @@ export const features: FeatureContent[] = [
           en: "Can I answer Shopee/Lazada chats?",
         },
         a: {
-          th: "ได้ ข้อความผู้ซื้อจาก Shopee และ Lazada เข้ากล่องแชทรวมคู่กับ LINE OA, Messenger และ Instagram และตอบกลับจาก Tonbab ได้",
-          en: "Yes. Shopee and Lazada buyer messages arrive in the shared inbox beside LINE OA, Messenger and Instagram, and you reply from Tonbab.",
+          th: "Lazada ได้ ข้อความผู้ซื้อเข้ากล่องแชทรวมคู่กับ LINE OA, Messenger และ Instagram และตอบกลับจาก Tonbab ได้ ส่วน Shopee ไม่เปิดแชทให้แอปภายนอก จึงยังตอบจาก Tonbab ไม่ได้",
+          en: "Lazada, yes: buyer messages arrive in the shared inbox beside LINE OA, Messenger and Instagram, and you reply from Tonbab. Shopee doesn't open its chat to outside apps, so Shopee chats can't be answered from Tonbab.",
         },
       },
       {
@@ -1629,12 +1622,12 @@ export const features: FeatureContent[] = [
       en: "Shared inbox for LINE OA, Messenger and Instagram",
     },
     seoTitle: {
-      th: "รวมแชท LINE OA Facebook Instagram Shopee Lazada ในกล่องเดียว | Tonbab",
-      en: "One Inbox for LINE OA, Messenger, Instagram, Shopee & Lazada | Tonbab",
+      th: "รวมแชท LINE OA Facebook Instagram WhatsApp Lazada ในกล่องเดียว | Tonbab",
+      en: "One Inbox for LINE OA, Messenger, Instagram, WhatsApp & Lazada | Tonbab",
     },
     metaDescription: {
-      th: "ตอบแชทลูกค้าจาก LINE OA, Messenger, Instagram, Shopee และ Lazada ในกล่องเดียว มอบหมายคนดูแล โน้ตภายใน ข้อความตอบกลับสำเร็จรูป ตอบอัตโนมัติ LINE และจัดการ Rich menu เห็นออเดอร์ลูกค้าข้างแชท",
-      en: "Answer LINE OA, Messenger, Instagram, Shopee and Lazada chats in one inbox — assignment, internal notes, saved replies, LINE auto-reply and rich menus — with the customer's orders beside the chat.",
+      th: "ตอบแชทลูกค้าจาก LINE OA, Messenger, Instagram, WhatsApp, Lazada และ TikTok Shop ในกล่องเดียว มอบหมายคนดูแล โน้ตภายใน ข้อความตอบกลับสำเร็จรูป ตอบอัตโนมัติ LINE และจัดการ Rich menu เห็นออเดอร์ลูกค้าข้างแชท",
+      en: "Answer LINE OA, Messenger, Instagram, WhatsApp, Lazada and TikTok Shop chats in one inbox — assignment, internal notes, saved replies, LINE auto-reply and rich menus — with the customer's orders beside the chat.",
     },
     eyebrow: {
       th: "Commerce · กล่องแชทรวม",
@@ -1649,16 +1642,16 @@ export const features: FeatureContent[] = [
       en: "Sales and admins share one inbox, see who owns each chat, reply with saved answers and have the customer's orders right beside the conversation.",
     },
     answer: {
-      th: "กล่องแชทรวมของ Tonbab รับข้อความจาก LINE OA, Facebook Messenger, Instagram DM และแชทผู้ซื้อ Shopee/Lazada มาไว้ที่เดียว มอบหมายแชทให้พนักงาน เขียนโน้ตภายใน ติดตามเป็นเรื่องแบบง่าย ใช้ข้อความตอบกลับสำเร็จรูปพร้อมไฟล์แนบ ตั้งข้อความตอบอัตโนมัติและ Rich menu ของ LINE OA และสร้างลีด CRM จากแชทใหม่ให้อัตโนมัติ ใช้ได้ทั้งบนมือถือและคอมพิวเตอร์ เปิดได้จากปุ่มแชทลอยในทุกหน้า",
-      en: "Tonbab's shared inbox brings LINE OA, Facebook Messenger, Instagram DMs and Shopee/Lazada buyer chats into one place. Assign chats to staff, keep internal notes, track light tickets, answer with saved replies (files included), set LINE OA auto-replies and rich menus, and have new chats create CRM leads automatically. It works on phones and desktops and opens from a floating chat button on every page.",
+      th: "กล่องแชทรวมของ Tonbab รับข้อความจาก LINE OA (รวมกลุ่ม LINE), Facebook Messenger, Instagram DM, WhatsApp และแชทผู้ซื้อ Lazada และ TikTok Shop มาไว้ที่เดียว มอบหมายแชทให้พนักงาน เขียนโน้ตภายใน ติดตามเป็นเรื่องแบบง่าย ใช้ข้อความตอบกลับสำเร็จรูปพร้อมไฟล์แนบ ตั้งข้อความตอบอัตโนมัติและ Rich menu ของ LINE OA และสร้างลีด CRM จากแชทใหม่ให้อัตโนมัติ ใช้ได้ทั้งบนมือถือและคอมพิวเตอร์ เปิดได้จากปุ่มแชทลอยในทุกหน้า",
+      en: "Tonbab's shared inbox brings LINE OA (LINE groups too), Facebook Messenger, Instagram DMs, WhatsApp and Lazada and TikTok Shop buyer chats into one place. Assign chats to staff, keep internal notes, track light tickets, answer with saved replies (files included), set LINE OA auto-replies and rich menus, and have new chats create CRM leads automatically. It works on phones and desktops and opens from a floating chat button on every page.",
     },
     visual: "chat",
     highlights: [
       {
         title: { th: "ทุกช่องทางในกล่องเดียว", en: "Every channel, one inbox" },
         body: {
-          th: "LINE OA (หลายบัญชีได้) Messenger Instagram และแชทผู้ซื้อ Shopee/Lazada ตอบกลับได้จาก Tonbab พร้อมตัวจับเวลาหน้าต่าง 24 ชั่วโมงของแพลตฟอร์ม",
-          en: "LINE OA (several accounts), Messenger, Instagram and Shopee/Lazada buyer chat, answered from Tonbab, with a timer for the platforms' 24-hour reply window.",
+          th: "LINE OA (หลายบัญชีได้) Messenger Instagram WhatsApp และแชทผู้ซื้อ Lazada และ TikTok Shop ตอบกลับได้จาก Tonbab พร้อมตัวจับเวลาหน้าต่าง 24 ชั่วโมงของแพลตฟอร์ม",
+          en: "LINE OA (several accounts), Messenger, Instagram, WhatsApp and Lazada and TikTok Shop buyer chat, answered from Tonbab, with a timer for the platforms' 24-hour reply window.",
         },
       },
       {
@@ -1791,8 +1784,8 @@ export const features: FeatureContent[] = [
       en: "Customers join with LINE or email in seconds, and you know who bought what, which campaign brought them in, and can keep talking on LINE.",
     },
     answer: {
-      th: "ระบบสมาชิกของ Tonbab ให้ลูกค้าสมัครผ่านหน้าสมาชิกของร้าน (/m/ชื่อร้าน) ด้วย LINE หรือรหัสทางอีเมล พร้อมความยินยอมตาม PDPA ได้บัตรสมาชิกดิจิทัลพร้อมเลขสมาชิกที่มีเลขตรวจสอบ พนักงานสแกนหรือค้นด้วยเบอร์โทรที่ POS ร้านทำแคมเปญด้วยลิงก์และโปสเตอร์ QR ที่วัดผลถึงออเดอร์แรก สร้างแบบฟอร์มที่รับรูป วิดีโอ และไฟล์ ดูสถิติการตลาด และรวมข้อมูลลูกค้าซ้ำโดยมี AI ช่วยแนะนำ ระบบแต้มสะสมและระดับสมาชิกยังไม่เปิด (เร็ว ๆ นี้)",
-      en: "Tonbab Members gives your shop a member page (/m/your-shop) where customers join with LINE or an emailed code, with PDPA consent. They get a digital member card with a check-digit member number that staff scan, or look up by phone, at the POS. Run campaigns with tracked links and QR posters measured to the first order, build forms that accept photos, videos and files, read marketing analytics, and merge duplicate customers with AI suggestions. Points and tiers are not live yet (coming soon).",
+      th: "ระบบสมาชิกของ Tonbab ให้ลูกค้าสมัครผ่านหน้าสมาชิกของร้าน (/m/ชื่อร้าน) ด้วย LINE หรือรหัสทางอีเมล พร้อมความยินยอมตาม PDPA ได้บัตรสมาชิกดิจิทัลพร้อมเลขสมาชิกที่มีเลขตรวจสอบ พนักงานสแกนหรือค้นด้วยเบอร์โทรที่ POS ร้านทำแคมเปญด้วยลิงก์และโปสเตอร์ QR ที่วัดผลถึงออเดอร์แรก สร้างแบบฟอร์มที่รับรูป วิดีโอ และไฟล์ ดูสถิติการตลาด และรวมข้อมูลลูกค้าซ้ำโดยมี AI ช่วยแนะนำ มีแต้มสะสม คูปองและของรางวัล ระดับสมาชิก ชวนเพื่อน และให้ลูกค้าขอแต้มจากออเดอร์ออนไลน์หรือใบเสร็จได้",
+      en: "Tonbab Members gives your shop a member page (/m/your-shop) where customers join with LINE or an emailed code, with PDPA consent. They get a digital member card with a check-digit member number that staff scan, or look up by phone, at the POS. Run campaigns with tracked links and QR posters measured to the first order, build forms that accept photos, videos and files, read marketing analytics, and merge duplicate customers with AI suggestions. Points, coupons and rewards, tiers, referrals and points claims for online orders and receipts are live.",
     },
     visual: "members",
     highlights: [
@@ -1825,6 +1818,16 @@ export const features: FeatureContent[] = [
         body: {
           th: "สร้างลิงก์ติดตามและโปสเตอร์ QR ขนาด A4/A5 ต่อแคมเปญ เห็นตั้งแต่สแกน สมัคร จนถึงออเดอร์แรก",
           en: "Tracked links and A4/A5 QR posters per campaign, followed from scan to sign-up to first order.",
+        },
+      },
+      {
+        title: {
+          th: "แต้ม คูปอง และระดับสมาชิก",
+          en: "Points, coupons and tiers",
+        },
+        body: {
+          th: "สะสมแต้มจาก POS และร้าน Shopify / LINE SHOPPING ของคุณ แลกคูปองที่ POS มีระดับสมาชิกพร้อมสิทธิพิเศษ ชวนเพื่อน และให้ลูกค้าขอแต้มจากออเดอร์ Shopee, TikTok Shop, Lazada หรือใบเสร็จ",
+          en: "Earn points at the POS and on your own Shopify and LINE SHOPPING shops, redeem coupons at the POS, add tiers with perks and referrals, and let customers claim points for Shopee, TikTok Shop and Lazada orders or receipts.",
         },
       },
       {
@@ -1869,8 +1872,8 @@ export const features: FeatureContent[] = [
           en: "Are there points and rewards?",
         },
         a: {
-          th: "ยังไม่มี แต้มสะสมและระดับสมาชิกอยู่ในแผน เร็ว ๆ นี้ วันนี้ใช้ได้แล้วคือการสมัคร บัตรสมาชิก การสแกนที่ POS แคมเปญ QR แบบฟอร์ม และสถิติ",
-          en: "Not yet — points and tiers are planned and coming soon. Live today: sign-up, member card, POS scan, campaign QR, forms and analytics.",
+          th: "มี ตั้งอัตราแต้มต่อบาท วันหมดอายุ (ค่าเริ่มต้น 24 เดือน ใช้แต้มเก่าก่อน) แลกคูปองส่วนลดหรือของแถมที่ POS มีระดับสมาชิก ของขวัญวันเกิดและต้อนรับ และชวนเพื่อน ลูกค้าขอแต้มจากออเดอร์ Shopee, TikTok Shop, Lazada หรือใบเสร็จหน้าร้านได้ ทุกส่วนปิดไว้จนกว่าร้านจะเปิด",
+          en: "Yes. Set points per baht and expiry (24 months by default, oldest points used first), redeem discount or free-product coupons at the POS, and add tiers, birthday and welcome gifts and referrals. Customers can claim points for Shopee, TikTok Shop and Lazada orders or in-store receipts. Each part stays off until you switch it on.",
         },
       },
       {

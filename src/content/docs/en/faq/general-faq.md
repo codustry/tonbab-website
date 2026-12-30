@@ -3,7 +3,7 @@ title: "Tonbab Frequently Asked Questions"
 description: "Short answers about Tonbab pricing, the free trial, unlimited users, accounting, data migration, Shopee and Lazada, mobile and security."
 section: faq
 order: 1
-updated: 2026-12-29
+updated: 2026-12-30
 ---
 
 Common questions customers ask about Tonbab, with links to the related guides. If your question isn't here, contact sales@codustry.com or 02-873-4448.
@@ -34,7 +34,7 @@ Yes. Move from FlowAccount, PEAK, Express, Xero, QuickBooks and other accounting
 
 ### Does it connect to Shopee and Lazada?
 
-Yes. Order sync, ship notifications, rule-based stock push and buyer chat are live for Shopee and Lazada. Shopify and LINE SHOPPING orders come in too, and BigSeller exports can be imported. TikTok Shop is coming soon. See [Sales channels](/en/docs/commerce/sales-channels).
+Yes. Order sync, ship notifications and rule-based stock push are live for Shopee and Lazada, and Lazada buyer chat comes into the chat inbox (Shopee doesn't open its chat to outside apps). Shopify, LINE SHOPPING and Khao Pad web shop orders come in too. TikTok Shop connects for buyer chat only; its order sync is coming soon. See [Sales channels](/en/docs/commerce/sales-channels).
 
 ### Can I answer customer chats from Tonbab?
 

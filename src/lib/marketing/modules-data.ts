@@ -198,6 +198,17 @@ export const modulesContent: ModuleContent[] = [
             },
           },
           {
+            title: {
+              en: "To source board and supplier confirmation",
+              th: "กระดานรอจัดหาและการยืนยันจากผู้ขาย",
+            },
+            body: {
+              en: "Approved requests wait on a To source board split by buyer team. POs are emailed to the supplier, confirmations are recorded (Tonbab AI can read the reply), and supplier bank accounts warn when details change.",
+              th: "ใบขอซื้อที่อนุมัติแล้วรอบนกระดานรอจัดหา แยกตามทีมจัดซื้อ ส่งใบสั่งซื้อให้ผู้ขายทางอีเมล บันทึกการยืนยัน (Tonbab AI อ่านอีเมลตอบกลับได้) และเตือนเมื่อบัญชีธนาคารผู้ขายเปลี่ยน",
+            },
+            href: "/docs/operation/purchase-orders",
+          },
+          {
             title: { en: "Vendor-grouped POs", th: "PO จัดกลุ่มตามผู้ขาย" },
             body: {
               en: "Awards collapse into one PO per vendor; agreed prices and minimum quantities live on the vendor-product record.",
@@ -1205,8 +1216,8 @@ export const modulesContent: ModuleContent[] = [
           th: "รับออเดอร์จากทุกช่องทาง",
         },
         body: {
-          en: "Shopee, Lazada, Shopify, LINE SHOPPING and Khao Pad web store orders pull in automatically after a one-time per-shop connection; BigSeller users can import its exports instead. Staff can also key chat orders, send a PromptPay QR and check the transfer slip, or send a payment link — payment is confirmed and stock cut exactly once.",
-          th: "ออเดอร์จาก Shopee, Lazada, Shopify, LINE SHOPPING และเว็บไซต์ร้านค้า Khao Pad ดึงเข้ามาอัตโนมัติหลังเชื่อมต่อร้านครั้งเดียว ร้านที่ใช้ BigSeller นำเข้าไฟล์แทนได้ พนักงานยังเปิดออเดอร์จากแชท ส่ง PromptPay QR แล้วตรวจสลิป หรือส่งลิงก์ชำระเงินได้ — ยืนยันการจ่ายและตัดสต็อกเพียงครั้งเดียวแน่นอน",
+          en: "Shopee, Lazada, Shopify, LINE SHOPPING and Khao Pad web store orders pull in automatically after a one-time per-shop connection. Staff can also key chat orders, send a PromptPay QR and check the transfer slip, or send a payment link — payment is confirmed and stock cut exactly once.",
+          th: "ออเดอร์จาก Shopee, Lazada, Shopify, LINE SHOPPING และเว็บไซต์ร้านค้า Khao Pad ดึงเข้ามาอัตโนมัติหลังเชื่อมต่อร้านครั้งเดียว พนักงานยังเปิดออเดอร์จากแชท ส่ง PromptPay QR แล้วตรวจสลิป หรือส่งลิงก์ชำระเงินได้ — ยืนยันการจ่ายและตัดสต็อกเพียงครั้งเดียวแน่นอน",
         },
       },
       {
@@ -1232,8 +1243,8 @@ export const modulesContent: ModuleContent[] = [
           th: "ตอบแชทข้าง ๆ ออเดอร์",
         },
         body: {
-          en: "Messages from LINE OA, Facebook Messenger, Instagram DMs and Shopee/Lazada buyers arrive in one shared inbox next to that customer's orders. Chats are assigned, noted and answered with saved replies.",
-          th: "ข้อความจาก LINE OA, Facebook Messenger, Instagram DM และผู้ซื้อ Shopee/Lazada เข้ากล่องแชทรวม อยู่ข้างประวัติออเดอร์ของลูกค้าคนนั้น มอบหมายคนดูแล เขียนโน้ต และตอบด้วยข้อความสำเร็จรูปได้",
+          en: "Messages from LINE OA, Facebook Messenger, Instagram DMs, WhatsApp and Lazada and TikTok Shop buyers arrive in one shared inbox next to that customer's orders. Chats are assigned, noted and answered with saved replies.",
+          th: "ข้อความจาก LINE OA, Facebook Messenger, Instagram DM, WhatsApp และผู้ซื้อ Lazada และ TikTok Shop เข้ากล่องแชทรวม อยู่ข้างประวัติออเดอร์ของลูกค้าคนนั้น มอบหมายคนดูแล เขียนโน้ต และตอบด้วยข้อความสำเร็จรูปได้",
         },
       },
       {
@@ -1431,8 +1442,8 @@ export const modulesContent: ModuleContent[] = [
           {
             title: { en: "Shopee & Lazada", th: "Shopee และ Lazada" },
             body: {
-              en: "One OAuth connection per shop: orders in, stock pushed back by per-shop rules, Shopee shipping labels, and buyer chat in the shared inbox.",
-              th: "เชื่อม OAuth ครั้งเดียวต่อร้าน: ดึงออเดอร์ ส่งสต็อกกลับตามกฎรายร้าน พิมพ์ใบปะหน้า Shopee และตอบแชทผู้ซื้อในกล่องแชทรวม",
+              en: "One OAuth connection per shop: orders in, stock pushed back by per-shop rules, Shopee shipping labels, and Lazada buyer chat in the shared inbox.",
+              th: "เชื่อม OAuth ครั้งเดียวต่อร้าน: ดึงออเดอร์ ส่งสต็อกกลับตามกฎรายร้าน พิมพ์ใบปะหน้า Shopee และตอบแชทผู้ซื้อ Lazada ในกล่องแชทรวม",
             },
             href: "/features/sales-channels",
           },
@@ -1458,13 +1469,6 @@ export const modulesContent: ModuleContent[] = [
             href: "/features/sales-channels",
           },
           {
-            title: { en: "BigSeller bridge", th: "สะพานข้อมูล BigSeller" },
-            body: {
-              en: "Already run shops through BigSeller? Import its order and finance exports with SKU mapping so stock and books stay right.",
-              th: "ใช้ BigSeller ดูแลร้านอยู่แล้ว? นำเข้าไฟล์ออเดอร์และไฟล์การเงินพร้อมจับคู่ SKU สต็อกและบัญชีก็ยังถูกต้อง",
-            },
-          },
-          {
             title: {
               en: "Payouts and COD to the ledger",
               th: "เงินโอนและ COD ลงบัญชี",
@@ -1480,8 +1484,8 @@ export const modulesContent: ModuleContent[] = [
               th: "TikTok Shop — เร็ว ๆ นี้",
             },
             body: {
-              en: "Not connected yet. Until then, TikTok orders handled in BigSeller can come in through the BigSeller import.",
-              th: "ยังไม่เชื่อมต่อ ระหว่างนี้ออเดอร์ TikTok ที่จัดการใน BigSeller นำเข้าผ่านไฟล์ BigSeller ได้",
+              en: "Buyer chat is connected in the shared inbox. Order sync is not available yet.",
+              th: "เชื่อมแชทผู้ซื้อเข้ากล่องแชทรวมแล้ว ส่วนการดึงออเดอร์ยังไม่เปิด",
             },
           },
         ],
@@ -1606,13 +1610,14 @@ export const modulesContent: ModuleContent[] = [
           },
           {
             title: {
-              en: "Points & tiers — coming soon",
-              th: "แต้มสะสมและระดับสมาชิก — เร็ว ๆ นี้",
+              en: "Points, rewards and tiers",
+              th: "แต้มสะสม ของรางวัล และระดับสมาชิก",
             },
             body: {
-              en: "Loyalty points and tiers are planned and not live yet.",
-              th: "ระบบแต้มสะสมและระดับสมาชิกอยู่ในแผน ยังไม่เปิดใช้",
+              en: "Points with expiry, coupons redeemed at the POS, tiers with perks, birthday and welcome gifts, referrals, and points claims for marketplace orders and receipts.",
+              th: "แต้มพร้อมวันหมดอายุ แลกคูปองที่ POS ระดับสมาชิกพร้อมสิทธิพิเศษ ของขวัญวันเกิดและต้อนรับ ชวนเพื่อน และขอแต้มจากออเดอร์มาร์เก็ตเพลสหรือใบเสร็จ",
             },
+            href: "/docs/commerce/points-and-rewards",
           },
         ],
       },

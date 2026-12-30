@@ -227,7 +227,7 @@
 						<div><p class="text-[11px] text-white/70">{t({ en: 'Khun Ploy', th: 'คุณพลอย' })}</p><p class="font-mono text-sm tracking-wider">TH 0000 1234 5</p></div>
 						<div class="grid h-14 w-14 grid-cols-4 gap-0.5 rounded bg-white p-1.5">{#each Array.from({ length: 16 }, (_, i) => i) as i (i)}<span class="{[0, 2, 3, 5, 6, 9, 10, 12, 15].includes(i) ? 'bg-tnb-ink' : 'bg-white'}"></span>{/each}</div>
 					</div>
-					<p class="mt-3 text-[10.5px] text-white/60">{t({ en: 'Points & tiers — coming soon', th: 'แต้มและระดับสมาชิก — เร็ว ๆ นี้' })}</p>
+					<p class="mt-3 text-[10.5px] text-white/60">{t({ en: 'Gold member · 1,250 points', th: 'สมาชิก Gold · 1,250 แต้ม' })}</p>
 				</div>
 				<div class="rounded-xl border border-tnb-line bg-white p-4 text-[12.5px] shadow-[0_10px_30px_-12px_rgba(23,22,28,0.2)]">
 					<p class="font-semibold text-tnb-ink">{t({ en: 'Campaign · New Year poster', th: 'แคมเปญ · โปสเตอร์ปีใหม่' })}</p>

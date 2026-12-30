@@ -3,7 +3,7 @@ title: "Cash, Bank and Bank Reconciliation"
 description: "Add bank accounts, import statements from 12 Thai banks as Excel or CSV, match lines automatically and sign off your bank reconciliation."
 section: accounting
 order: 6
-updated: 2026-11-18
+updated: 2026-12-30
 ---
 
 **Cash and bank** manages your cash and bank accounts and reconciles them with bank statements. Import a statement file, Tonbab matches it against your books, and you confirm the matches or record what's missing.
@@ -12,9 +12,15 @@ updated: 2026-11-18
 
 ## Add a bank account
 
-1. Go to **Finance and tax** › **Cash and bank**.
+1. Go to **Cash & tax** › **Cash and bank**.
 2. Click **Add account** and enter the bank and account number.
 3. Choose the **Ledger account** it's linked to.
+
+Each money account has a kind: **Bank account**, **Cash**, **Petty cash**, **E-wallet / gateway** or **Online store receivable**.
+
+### Online store receivable
+
+Use **Online store receivable** for money Shopee, Lazada, TikTok or another online store owes you until it pays out. It takes receipts, transfers and reconciliation like any account, but it isn't counted as cash. The accounting home and the money accounts page show it as its own total, and a payout to your bank counts as money in.
 
 ## Transfer between accounts
 
@@ -36,6 +42,7 @@ Supported banks: KBank, SCB, Bangkok Bank, Krungthai, Krungsri, ttb, GSB, UOB, C
 
 - **Match** a statement line with an entry in your books, or **Match as a group** when several entries make up one amount.
 - **Approve {n} sure** confirms all the matches Tonbab is confident about at once.
+- Or tick the suggestions you want and click **Confirm selected ({n})**.
 - **Not this** rejects a wrong suggestion.
 - **Set aside** parks a line for later.
 
@@ -46,6 +53,29 @@ For lines not yet in your books, such as bank fees or interest received, click *
 ### 4. Sign off
 
 Click **Sign off to {date}** to lock matched lines up to that date. To change something later, click **Reopen** and give a reason. A wrongly imported file can be removed with **Withdraw**.
+
+## Marketplace payouts and COD
+
+Two pages help when money comes in from online stores and couriers.
+
+### Post marketplace payouts
+
+**Books & close** › **Automatic bookkeeping** › **Marketplace payouts** posts Shopee, Lazada and TikTok payouts to the ledger: fees, input VAT on fees, refunds and the amount the platform owes you.
+
+1. Click **Import report** and upload the platform's own income or transaction report (Excel or CSV). The same line from two files is stored once.
+2. Open a payout to see the **Voucher to post**, choose the **Voucher date**, and click **Post**.
+
+Tonbab posts one voucher per payout (platform, shop and payout date). Orders already in Tonbab had their sale booked by the daily sales voucher, so the payout only clears the receivable and books the fees. Orders not in Tonbab have their sale booked by the payout voucher, so revenue isn't counted twice. **Unpost** makes a reversing voucher. You can set the accounts per platform and whether **Fees include 7% VAT (platform issues a tax invoice)**.
+
+### Match payouts and COD to bank deposits
+
+**Cash & tax** › **Cash and bank** › **Payout & COD matching** has three tabs:
+
+- **Bank deposits**: money in from your imported statements (last 120 days) that isn't matched yet. Tonbab suggests which marketplace payouts or COD remittances make up each deposit, by amount, date and the channel named in the bank text, including payouts from the Khao Pad web shop's payment gateway. Tick one or more, lower an amount to leave the rest open for a later deposit, choose an account for any difference, and click **Confirm match**. The bank line is then ticked in the bank reconciliation.
+- **COD remittances**: click **Import a COD remittance report** and pick the courier's file (Flash Express, DHL eCommerce or any CSV / Excel). Lines are matched to your parcels by tracking number and flagged if short, over, not found or duplicated. **Confirm** records the COD payment on each matched order and posts the COD fee as an expense. Importing the same report again adds nothing.
+- **Clearing report**: what isn't in the bank yet, by stage (COD not remitted, remitted but not deposited, marketplace paid but not settled, settled but not deposited) and by age.
+
+If the books aren't ready (for example the settlement isn't posted yet), the match is saved as **Waiting to post** with the reason. Click **Post waiting matches ({n})** later. A posted match can be undone with **Undo**, except inside a signed reconciliation.
 
 ## Tips
 

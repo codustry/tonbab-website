@@ -3,7 +3,7 @@ title: "RFQ Price Comparison and Landed Import Cost"
 description: "Record quotes from several vendors on a PR, compare domestic and international offers by landed cost (freight, duty, FX) and award."
 section: operation
 order: 2
-updated: 2026-11-18
+updated: 2026-12-30
 ---
 
 RFQ price comparison lives on the **Price Comparison** tab of a purchase request. Procurement records quotes from several vendors, compares them side by side and awards the winner. The awarded price is written onto the PR automatically. This feature is in every plan.
@@ -18,12 +18,12 @@ RFQ price comparison lives on the **Price Comparison** tab of a purchase request
 
 ## Domestic or international
 
-Tonbab works this out from the quote's currency. There's no mode to choose.
+Tonbab works this out from the supplier's country. There's no mode to choose, and nobody asks the requester. Each quote shows a **Local**, **Overseas** or **Unclassified** badge (when the supplier has no country yet).
 
-- **Domestic vendor (THB):** compared on the normal net price, with no FX or duty.
-- **Overseas vendor:** the quote shows an **International** badge and is compared on **Landed total (THB)**.
+- **Local supplier:** compared on the normal net price, with no duty. A Thai supplier quoting in a foreign currency still counts as local.
+- **Overseas supplier:** compared on **Landed total (THB)**.
 
-One PR can mix both kinds. A vendor that quotes in THB is treated as plain THB.
+One PR can mix both kinds. A supplier needs a country before its quote can be awarded. If it's missing, a country picker appears on the quote list.
 
 ## Landed cost
 
@@ -36,7 +36,7 @@ An international quote has an **Import Cost Card** that adds up everything befor
 - **Customs clearance**
 - insurance, packing and other costs
 
-Click **Auto FX** to fetch the exchange rate, and **Recalculate** after changing numbers. The cost card and foreign-currency prices are visible only to Admin, Manager and International Procurement.
+Click **Auto FX** to fetch the exchange rate, and **Recalculate** after changing numbers. A buyer without cost access still sees an overseas quote (supplier, terms and lines), but its FX, freight, duty and landed cost are hidden.
 
 ## Reading the comparison
 
