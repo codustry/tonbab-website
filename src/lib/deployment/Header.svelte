@@ -242,7 +242,7 @@
 			<!-- Desktop: Product ▾ · Industries ▾ · Pricing · Customers · Resources ▾ ... search · language · Log in · Start. -->
 			<nav class="hidden min-w-0 flex-1 items-center gap-0.5 whitespace-nowrap text-[15px] lg:flex" aria-label={m.mkt_nav_main_menu()}>
 				<div class="relative">
-					<button type="button" class="inline-flex items-center gap-1 rounded-md px-3 py-1.5 text-tnb-ink hover:bg-tnb-mist" aria-expanded={openMenu === 'product'} aria-haspopup="true" onclick={(e) => { e.stopPropagation(); toggleMenu('product'); }}>
+					<button type="button" class="inline-flex items-center gap-1 rounded-md px-2 py-1.5 xl:px-3 text-tnb-ink hover:bg-tnb-mist" aria-expanded={openMenu === 'product'} aria-haspopup="true" onclick={(e) => { e.stopPropagation(); toggleMenu('product'); }}>
 						{m.mkt_nav_product()}<ChevronDown class="h-4 w-4 transition {openMenu === 'product' ? 'rotate-180' : ''}" aria-hidden="true" />
 					</button>
 					{#if openMenu === 'product'}
@@ -271,7 +271,7 @@
 					{/if}
 				</div>
 				<div class="relative">
-					<button type="button" class="inline-flex items-center gap-1 rounded-md px-3 py-1.5 text-tnb-ink hover:bg-tnb-mist" aria-expanded={openMenu === 'industries'} aria-haspopup="true" onclick={(e) => { e.stopPropagation(); toggleMenu('industries'); }}>
+					<button type="button" class="inline-flex items-center gap-1 rounded-md px-2 py-1.5 xl:px-3 text-tnb-ink hover:bg-tnb-mist" aria-expanded={openMenu === 'industries'} aria-haspopup="true" onclick={(e) => { e.stopPropagation(); toggleMenu('industries'); }}>
 						{m.mkt_nav_industries()}<ChevronDown class="h-4 w-4 transition {openMenu === 'industries' ? 'rotate-180' : ''}" aria-hidden="true" />
 					</button>
 					{#if openMenu === 'industries'}
@@ -290,10 +290,10 @@
 						</div>
 					{/if}
 				</div>
-				<a href={localePath(loc, '/pricing')} class="rounded-md px-3 py-1.5 text-tnb-ink hover:bg-tnb-mist">{m.mkt_nav_pricing()}</a>
-				<a href={localePath(loc, '/customers')} class="rounded-md px-3 py-1.5 text-tnb-ink hover:bg-tnb-mist">{m.mkt_nav_customers()}</a>
+				<a href={localePath(loc, '/pricing')} class="rounded-md px-2 py-1.5 xl:px-3 text-tnb-ink hover:bg-tnb-mist">{m.mkt_nav_pricing()}</a>
+				<a href={localePath(loc, '/customers')} class="rounded-md px-2 py-1.5 xl:px-3 text-tnb-ink hover:bg-tnb-mist">{m.mkt_nav_customers()}</a>
 				<div class="relative">
-					<button type="button" class="inline-flex items-center gap-1 rounded-md px-3 py-1.5 text-tnb-ink hover:bg-tnb-mist" aria-expanded={openMenu === 'resources'} aria-haspopup="true" onclick={(e) => { e.stopPropagation(); toggleMenu('resources'); }}>
+					<button type="button" class="inline-flex items-center gap-1 rounded-md px-2 py-1.5 xl:px-3 text-tnb-ink hover:bg-tnb-mist" aria-expanded={openMenu === 'resources'} aria-haspopup="true" onclick={(e) => { e.stopPropagation(); toggleMenu('resources'); }}>
 						{m.mkt_nav_resources()}<ChevronDown class="h-4 w-4 transition {openMenu === 'resources' ? 'rotate-180' : ''}" aria-hidden="true" />
 					</button>
 					{#if openMenu === 'resources'}
@@ -307,10 +307,13 @@
 					{/if}
 				</div>
 				{#each props.primaryNav as item (item.id)}
-					<a href={item.href} class="rounded-md px-3 py-1.5 text-tnb-ink hover:bg-tnb-mist">{item.label}</a>
+					<a href={item.href} class="rounded-md px-2 py-1.5 xl:px-3 text-tnb-ink hover:bg-tnb-mist">{item.label}</a>
 				{/each}
 				<div class="ml-auto flex shrink-0 items-center gap-1.5">
-					<HeaderSearch locale={loc} />
+					<!-- 1024–1279: a narrower search box so the row fits (it overflowed by ~108px). -->
+					<div class="max-xl:[&_input]:w-24 max-xl:[&_input:focus]:w-36">
+						<HeaderSearch locale={loc} />
+					</div>
 					{@render langToggle()}
 					<!-- Login is a plain link: app.tonbab.com routes signed-in/out itself. -->
 					<a href="https://app.tonbab.com" class="btn-ghost text-[15px]">{m.mkt_login()}</a>
