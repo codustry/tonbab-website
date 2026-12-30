@@ -26,8 +26,10 @@
  *     always a draft. My expenses (expense.self) and new vendor bill
  *     (accounting.post).
  *   - AI mark: AiBadge / AiCostNote on every AI feature (PR #1499).
- *   - Coming soon = docs/CLOUDFLARE-AI-PLAN.md (AI-5 slips, AI-6 Docs Q&A, AI-7
- *     chat assist, AI-9 nameplate OCR) and the schedule Gantt branch. No dates.
+ *   - builtInMore = the other live features in $lib/shared/ai/features.ts
+ *     (checked 2026-12-30, each has a UI in the app; credits from that table).
+ *   - Coming soon = docs/CLOUDFLARE-AI-PLAN.md (AI-5 slips, AI-6 Docs Q&A,
+ *     AI-9 nameplate OCR). No dates.
  *
  *  Your own assistant (secondary)
  *   - MCP: src/routes/mcp, $lib/server/api/mcp.ts (Streamable HTTP), OAuth 2.1
@@ -36,17 +38,22 @@
  *   - Tools = the operation registry (ops-read.ts / ops-read-more.ts /
  *     ops-write.ts / ops-phase1.ts / ops-phase2.ts / ops-sales.ts /
  *     ops-migration.ts and the ops-*.ts files listed in executor.ts OPS):
- *     275 tools = 171 reads + 71 writes + 33 migration writes (recounted
- *     2026-12-18 by running OPS on codustry/tonbab main @ 39bfa9385, after
- *     #2149 added members, loyalty, chat inbox, lead campaigns and
- *     marketplace payouts; was 219 = 136 + 50 + 33 on 2026-11-29 and 107 =
- *     70 + 21 + 16 on 2026-11-21). Writes
+ *     278 tools = 171 reads + 74 writes + 33 migration writes (recounted
+ *     2026-12-30 by running OPS on codustry/tonbab main @ ff1643e90, which
+ *     added the Docs database tools; was 275 = 171 + 71 + 33 on 2026-12-18,
+ *     219 = 136 + 50 + 33 on 2026-11-29 and 107 = 70 + 21 + 16 on
+ *     2026-11-21). Writes
  *     create drafts (PR, stock count, expense claim, quotation, stock
  *     adjustment, stock transfer, delivery note), requests a person approves
  *     (leave), CRM records / updates within the person's CRM scope (company,
  *     deal, activity, lead, work update, deal stage move, close won/lost), or
  *     master data (create/edit product + product photo, create/edit
- *     warehouse; plan limits enforced). Nothing is approved, posted or paid. Every write takes client_request_id (24 h retry key, same store as
+ *     warehouse; plan limits enforced). Some writes take effect at once (chat
+ *     reply, assign / close a chat, reject a points claim, move / close own
+ *     deals, saved records): see INSTRUCTIONS in $lib/server/api/mcp.ts.
+ *     Nothing is approved, posted to the books or paid, except inside a
+ *     data-migration job a person opens. Only send_chat_reply and
+ *     decide_points_claim tell the assistant to ask first. Every write takes client_request_id (24 h retry key, same store as
  *     REST Idempotency-Key). Scopes re-checked against the person's role
  *     every call. API keys act as their
  *     creator with live permissions (#1524); CRM rows follow the reporting tree;
@@ -58,7 +65,8 @@
  *     accept company "all" and answer per-company sections, never summed.
  *     API keys stay single-company. Payroll/salary/commission never exposed.
  *   - MCP never spends AI credits (mcp.ts has no credit call); it shares the
- *     plan's API quota (plans.ts API_LIMITS). Every plan can read and create drafts.
+ *     plan's API quota (plans.ts API_LIMITS). Every plan and the trial can read and write; after a
+ *     trial or plan ends the company is read-only. There is no Free plan.
  *   - Clients: Claude (support.claude.com custom connectors), Claude Code
  *     (code.claude.com/docs/en/mcp), ChatGPT developer mode / custom apps
  *     (OAuth only; Business/Enterprise/Edu), Gemini CLI (httpUrl + OAuth
@@ -120,20 +128,127 @@ export const builtInLive: BuiltInAi[] = [
   },
 ];
 
-/** In progress — shown as "coming soon" only, never with a date. */
-export const builtInSoon: { key: string; title: Bi; body: Bi; module: Bi }[] = [
+/** Also live today (listed compactly on /ai and in the Markdown twin). */
+export const builtInMore: BuiltInAi[] = [
   {
-    key: "gantt",
-    module: { th: "Operation", en: "Operation" },
+    key: "chat",
     title: {
-      th: "แผนการผลิตแบบ Gantt พร้อม “✦ AI อธิบายแผน”",
-      en: "Production schedule (Gantt) with “✦ AI explain the plan”",
+      th: "แนะนำคำตอบในกล่องแชท",
+      en: "Reply suggestions in the chat inbox",
     },
     body: {
-      th: "ดูใบสั่งผลิตบนไทม์ไลน์ แล้วให้ AI สรุปเป็นภาษาคนว่าแผนนี้ติดตรงไหน",
-      en: "See work orders on a timeline and let AI explain in plain words where the plan is stuck.",
+      th: "กด “แนะนำคำตอบ” แล้ว AI ร่างคำตอบจากข้อความในแชท คำตอบที่ร้านตั้งไว้ และสินค้าจริงพร้อมราคา พนักงานแก้และกดส่งเอง ไม่ส่งอัตโนมัติ",
+      en: "Tap “Suggest reply” and AI drafts an answer from the conversation, your saved answers and your real products and prices. Staff edit and send; nothing is sent automatically.",
+    },
+    credits: { th: "1 เครดิตต่อครั้ง", en: "1 credit per tap" },
+    where: { th: "กล่องแชท (Commerce)", en: "Chat inbox (Commerce)" },
+  },
+  {
+    key: "schedule",
+    title: {
+      th: "อธิบายแผนการผลิตและงานซ่อม",
+      en: "Explain the production and service schedule",
+    },
+    body: {
+      th: "บนกระดานแผนแบบ Gantt กด “AI อธิบายแผน” เพื่อสรุปว่างานไหนจะช้าและติดตรงไหน พร้อมข้อเสนอการย้ายงานให้คุณตัดสินใจ",
+      en: "On the Gantt-style schedule board, “AI explain the plan” says in plain words which jobs will be late and why, and suggests moves for you to decide.",
+    },
+    credits: { th: "1 เครดิตต่อครั้ง", en: "1 credit per run" },
+    where: {
+      th: "ตารางงาน (งานผลิตและงานบริการ)",
+      en: "Schedule board (manufacturing and service)",
     },
   },
+  {
+    key: "crm-chat",
+    title: { th: "ถาม Tonbab ในหน้า CRM", en: "Ask Tonbab on CRM pages" },
+    body: {
+      th: "ถามเรื่องลูกค้าและดีลด้วยภาษาของคุณ คำตอบมาจากข้อมูลที่คุณมีสิทธิ์เห็น ถ้าเสนอให้บันทึกอะไร คุณต้องกดยืนยันทุกครั้ง",
+      en: "Ask about customers and deals in your own words. Answers come from what you're allowed to see, and anything it proposes to save waits for your confirmation.",
+    },
+    credits: { th: "2 เครดิตต่อคำถาม", en: "2 credits per question" },
+    where: { th: "CRM", en: "CRM" },
+  },
+  {
+    key: "voice",
+    title: { th: "บันทึกเยี่ยมลูกค้าด้วยเสียง", en: "Voice visit notes" },
+    body: {
+      th: "พูดสรุปหลังเข้าพบ (ไม่เกิน 3 นาที) AI ถอดเสียงและกรอกช่องบันทึกให้ คุณตรวจแล้วกดบันทึก",
+      en: "Talk through the visit (up to 3 minutes). AI transcribes it and fills in the activity fields for you to check and save.",
+    },
+    credits: { th: "2 เครดิตต่อครั้ง", en: "2 credits per note" },
+    where: { th: "CRM", en: "CRM" },
+  },
+  {
+    key: "card",
+    title: { th: "สแกนนามบัตร", en: "Business-card scan" },
+    body: {
+      th: "ถ่ายรูปนามบัตร ได้ผู้ติดต่อและบริษัท พร้อมเช็กว่ามีอยู่ในระบบแล้วหรือยังก่อนสร้างใหม่",
+      en: "Photograph a card to get the contact and company, checked against your records before anything new is created.",
+    },
+    credits: { th: "1 เครดิตต่อใบ", en: "1 credit per card" },
+    where: { th: "CRM", en: "CRM" },
+  },
+  {
+    key: "customer-po",
+    title: { th: "อ่านใบสั่งซื้อของลูกค้า", en: "Customer PO reading" },
+    body: {
+      th: "อัปโหลดใบสั่งซื้อของลูกค้าที่รูปแบบไม่ตายตัว AI อ่านรายการสินค้าเพื่อเตรียมใบส่งของให้คุณตรวจ",
+      en: "Upload a customer's purchase order in a layout Tonbab doesn't already know; AI reads the lines so you can check them into delivery notes.",
+    },
+    credits: { th: "1 เครดิตต่อเอกสาร", en: "1 credit per document" },
+    where: { th: "นำเข้าใบส่งของ", en: "Delivery note import" },
+  },
+  {
+    key: "quote",
+    title: { th: "อ่านใบเสนอราคาของผู้ขาย", en: "Supplier quotation reading" },
+    body: {
+      th: "อัปโหลดใบเสนอราคา (PDF ตารางคำนวณ หรือรูป) แล้ว AI กรอกราคาลงตารางเปรียบเทียบให้ตรวจ",
+      en: "Upload a supplier's quote (PDF, spreadsheet or photo) and AI fills the price comparison for you to check.",
+    },
+    credits: { th: "1 เครดิตต่อไฟล์", en: "1 credit per file" },
+    where: {
+      th: "เทียบราคาในใบขอซื้อ",
+      en: "Price comparison on a purchase request",
+    },
+  },
+  {
+    key: "hs",
+    title: { th: "แนะนำพิกัดศุลกากร (HS code)", en: "HS code suggestions" },
+    body: {
+      th: "AI เสนอพิกัดที่น่าจะใช่ 3 อันดับจากชื่อและรายละเอียดสินค้า คุณเป็นคนเลือก ไม่บันทึกเอง",
+      en: "AI proposes three likely HS codes from the product's name and description. You pick; nothing is saved by itself.",
+    },
+    credits: { th: "1 เครดิตต่อสินค้า", en: "1 credit per product" },
+    where: { th: "สินค้า", en: "Products" },
+  },
+  {
+    key: "account",
+    title: { th: "แนะนำบัญชีค่าใช้จ่าย", en: "Expense account suggestions" },
+    body: {
+      th: "ประวัติเดิมและกฎคำค้นทำงานก่อนโดยไม่เสียเครดิต บรรทัดที่ยังว่างให้ AI แนะนำบัญชีได้ในครั้งเดียว",
+      en: "Past choices and keyword rules run first, free. AI can suggest accounts for the lines still blank in one go.",
+    },
+    credits: { th: "1 เครดิตต่อชุด", en: "1 credit per batch" },
+    where: { th: "เอกสารบัญชี", en: "Accounting documents" },
+  },
+  {
+    key: "wht",
+    title: {
+      th: "อ่านหนังสือรับรองหัก ณ ที่จ่าย (50 ทวิ)",
+      en: "Withholding certificate reading",
+    },
+    body: {
+      th: "อัปโหลด 50 ทวิ ที่ลูกค้าส่งมา แล้ว AI กรอกรายละเอียดภาษีหัก ณ ที่จ่ายให้ตรวจ",
+      en: "Upload a customer's withholding tax certificate (50 Tawi) and AI fills in the details for you to check.",
+    },
+    credits: { th: "1 เครดิตต่อเอกสาร", en: "1 credit per document" },
+    where: { th: "รับชำระเงิน (บัญชี)", en: "Customer receipts (Accounting)" },
+  },
+];
+
+/** In progress — shown as "coming soon" only, never with a date. */
+export const builtInSoon: { key: string; title: Bi; body: Bi; module: Bi }[] = [
   {
     key: "docs",
     module: { th: "Docs", en: "Docs" },
@@ -141,15 +256,6 @@ export const builtInSoon: { key: string; title: Bi; body: Bi; module: Bi }[] = [
     body: {
       th: "ถามเช่น “คืนของให้ซัพพลายเออร์ทำยังไง” แล้วได้คำตอบพร้อมลิงก์ไปหน้า SOP ของบริษัทเอง เฉพาะหน้าที่คุณเปิดได้",
       en: "Ask “how do we return goods to a supplier?” and get an answer linked to your own SOP pages — only pages you can open.",
-    },
-  },
-  {
-    key: "chat",
-    module: { th: "Commerce", en: "Commerce" },
-    title: { th: "ร่างคำตอบในกล่องแชท", en: "Reply drafts in the chat inbox" },
-    body: {
-      th: "แนะนำคำตอบภาษาไทยจากออเดอร์และสต็อกจริง พนักงานแก้และกดส่งเอง ไม่ส่งอัตโนมัติ",
-      en: "Suggested Thai replies based on the real order and stock. Staff edit and send — nothing is sent automatically.",
     },
   },
   {
@@ -230,11 +336,11 @@ export const aiSafety: { key: string; title: Bi; body: Bi }[] = [
   },
 ];
 
-/** Real counts from the registry (see header): 171 reads + 71 writes + 33 migration writes = 275. */
-export const MCP_TOOL_TOTAL = 275;
+/** Real counts from the registry (see header): 171 reads + 74 writes + 33 migration writes = 278. */
+export const MCP_TOOL_TOTAL = 278;
 export const MCP_READ_TOTAL = 171;
-/** Everyday writes: drafts, requests a person approves, records inside a person's own scope. */
-export const MCP_WRITE_TOTAL = 71;
+/** Everyday writes: drafts, requests a person approves, and records or actions that take effect at once inside a person's permissions. */
+export const MCP_WRITE_TOTAL = 74;
 /** Writes that move history from the previous system, inside a migration job a person opens. */
 export const MCP_MIGRATION_TOTAL = 33;
 
@@ -262,8 +368,8 @@ export const mcpCoverage: {
       en: "Sales summary, receivables and payables aging, profit and loss, trial balance, balance sheet, VAT report, general ledger, vouchers, invoices, bills, quotations, receipts and payments, chart of accounts, bank accounts (last 4 digits only), fixed assets and book value, VAT codes and withholding-tax rates, fiscal years and period locks, retention balances, the document trail from quotation to receipt, profit and loss by department and by profit center, with spend not yet assigned to a department, and marketplace payouts (sales, fees and what actually arrived)",
     },
     writes: {
-      th: "ฉบับร่างใบเสนอราคา ใบแจ้งหนี้ บิลซื้อ และใบสำคัญรายวัน (คนตรวจและลงบัญชีเอง) และบันทึกกฎจัดสรรค่าใช้จ่ายเข้าแผนก",
-      en: "Draft quotations, invoices, bills and journal vouchers (a person reviews and posts them); save a cost-center allocation rule",
+      th: "ฉบับร่างใบเสนอราคา ใบแจ้งหนี้ บิลซื้อ และใบสำคัญรายวัน (คนตรวจและลงบัญชีเอง) บันทึกกฎจัดสรรค่าใช้จ่ายเข้าแผนก และระบุศูนย์ต้นทุน ศูนย์กำไร หรืองานให้รายการกำไรขาดทุนที่ลงบัญชีแล้ว (แสดงผลก่อนทำ ยอดและบัญชีไม่เปลี่ยน)",
+      en: "Draft quotations, invoices, bills and journal vouchers (a person reviews and posts them); save a cost-center allocation rule; apply a cost center, profit center or job to posted P&L lines (previews first, amounts and accounts don't change)",
     },
     tools: 42,
   },
@@ -284,12 +390,12 @@ export const mcpCoverage: {
     key: "procurement",
     area: { th: "จัดซื้อและสัญญา", en: "Purchasing and contracts" },
     reads: {
-      th: "ใบขอซื้อ ใบสั่งซื้อ ใบรับสินค้า การนำเข้า (บัตรต้นทุนนำเข้า ค่าใช้จ่ายหน้างาน ใบขนสินค้า และต้นทุนต่อรายการ) ใบตรวจรับงานบริการ และใบเบิกงวดงาน",
-      en: "Purchase requests, purchase orders, goods receipts, imports (the import cost card with charges, customs declarations and landed cost per line), service acceptances and progress claims",
+      th: "ใบขอซื้อ ใบสั่งซื้อ ใบรับสินค้า การนำเข้า (บัตรต้นทุนนำเข้า ค่าใช้จ่ายหน้างาน ใบขนสินค้า และต้นทุนต่อรายการ) ใบตรวจรับงานบริการ ใบเบิกงวดงาน การขนส่งขาเข้า และกระดานจัดหาสินค้า",
+      en: "Purchase requests, purchase orders, goods receipts, imports (the import cost card with charges, customs declarations and landed cost per line), service acceptances, progress claims, inbound shipments and the sourcing board",
     },
     writes: {
-      th: "ฉบับร่างใบขอซื้อ ใบสั่งซื้อ ใบรับสินค้า ใบตรวจรับงานบริการ และใบเบิกงวดงาน แก้ใบขอซื้อ และแนบไฟล์เข้ากับเอกสารที่คุณแก้ไขได้ (คนอนุมัติและบันทึกเอง)",
-      en: "Draft purchase requests, purchase orders, goods receipts, service acceptances and progress claims; edit a purchase request; attach a file to a record you can edit (a person approves and posts)",
+      th: "ฉบับร่างใบขอซื้อ ใบสั่งซื้อ ใบรับสินค้า ใบตรวจรับงานบริการ และใบเบิกงวดงาน แก้ใบขอซื้อ และแนบไฟล์เข้ากับเอกสารที่คุณแก้ไขได้ (คนอนุมัติและบันทึกเอง) วางแผนการขนส่งขาเข้าและเพิ่มเลขติดตาม รับ มอบหมาย ปล่อย และส่งต่อรายการจัดหา",
+      en: "Draft purchase requests, purchase orders, goods receipts, service acceptances and progress claims; edit a purchase request; attach a file to a record you can edit (a person approves and posts); plan inbound shipments and add tracking numbers; claim, assign, release and hand over sourcing lines",
     },
     tools: 32,
   },
@@ -323,12 +429,12 @@ export const mcpCoverage: {
     key: "crm",
     area: { th: "ลูกค้า ผู้ขาย และ CRM", en: "Customers, vendors and CRM" },
     reads: {
-      th: "บริษัทคู่ค้าและสาขา ผู้ติดต่อ ลีด ดีล ไปป์ไลน์และขั้นตอนการขาย กิจกรรม แคมเปญหาลีด ประกาศประมูลภาครัฐ (e-GP) และรายงานไปป์ไลน์ ทั้งมูลค่าดีลที่เปิดอยู่ ยอดคาดการณ์ อัตราปิดการขาย และเหตุผลที่แพ้ดีล (ดีลและลีดเห็นตามสายงานเหมือนในแอป)",
-      en: "Companies and their branches, contacts, leads, deals, pipelines and stages, activities, lead campaigns, public-tender notices (e-GP), and the pipeline report: open value, forecast, win rate and lost reasons (deals and leads follow your reporting line, like the app)",
+      th: "บริษัทคู่ค้าและสาขา ผู้ติดต่อ ลีด ดีล ไปป์ไลน์และขั้นตอนการขาย กิจกรรม แคมเปญหาลีด รหัสสินค้าของลูกค้า ฟิลด์ CRM ที่กำหนดเอง ประกาศประมูลภาครัฐ (e-GP) และรายงานไปป์ไลน์ ทั้งมูลค่าดีลที่เปิดอยู่ ยอดคาดการณ์ อัตราปิดการขาย และเหตุผลที่แพ้ดีล (ดีลและลีดเห็นตามสายงานเหมือนในแอป)",
+      en: "Companies and their branches, contacts, leads, deals, pipelines and stages, activities, lead campaigns, customer part codes, CRM custom fields, public-tender notices (e-GP), and the pipeline report: open value, forecast, win rate and lost reasons (deals and leads follow your reporting line, like the app)",
     },
     writes: {
-      th: "ลูกค้า/ผู้ขาย ลีด ดีล กิจกรรม อัปเดตงาน ย้ายขั้นตอนหรือปิดดีลที่คุณดูแลเป็นได้หรือแพ้",
-      en: "Customer/vendor, lead, deal, activity, work update; move a deal you're responsible for to another stage, or close it won or lost",
+      th: "ลูกค้า/ผู้ขาย ลีด ดีล กิจกรรม อัปเดตงาน ย้ายขั้นตอนหรือปิดดีลที่คุณดูแลเป็นได้หรือแพ้ ค่าฟิลด์ที่กำหนดเอง รหัสสินค้าของลูกค้า และโอนข้อมูล CRM ของคนหนึ่งให้อีกคน (แสดงผลก่อนทำ)",
+      en: "Customer/vendor, lead, deal, activity, work update; move a deal you're responsible for to another stage, or close it won or lost; custom field values; customer part codes; transfer one person's CRM records to another (previews first)",
     },
     tools: 31,
   },
@@ -379,10 +485,10 @@ export const mcpCoverage: {
       en: "Search pages, read a page, database rows",
     },
     writes: {
-      th: "สร้างและแก้ไขหน้า และเพิ่มแถวในฐานข้อมูล",
-      en: "Create and edit pages; add a database row",
+      th: "สร้างและแก้ไขหน้า สร้างฐานข้อมูล เพิ่มคอลัมน์ มุมมอง และแถว",
+      en: "Create and edit pages; create databases and add columns, views and rows",
     },
-    tools: 6,
+    tools: 9,
   },
   {
     key: "account",
@@ -404,8 +510,8 @@ export const mcpCoverage: {
       en: "Find a member by phone, points balance and history, points claims waiting for review, rewards, coupons, marketing campaigns, and forms with their submissions",
     },
     writes: {
-      th: "อนุมัติหรือปฏิเสธคำขอแต้ม",
-      en: "Approve or reject a points claim",
+      th: "ปฏิเสธคำขอแต้ม (การอนุมัติทำใน Tonbab)",
+      en: "Reject a points claim (approving stays in Tonbab)",
     },
     tools: 10,
   },
@@ -417,8 +523,8 @@ export const mcpCoverage: {
       en: "Customer chats from LINE, Facebook, Instagram and online shops, the messages in each chat, and saved replies",
     },
     writes: {
-      th: "ตอบแชท มอบหมายแชทให้คนในทีม และปิดแชท เฉพาะเมื่อคุณยืนยัน และตอบได้เฉพาะแชทที่ลูกค้าทักมาก่อน",
-      en: "Reply, assign a chat to a teammate and close it — only when you confirm, and only in chats the customer started",
+      th: "ส่งข้อความตอบลูกค้า (ผู้ช่วยแสดงข้อความและถามก่อน เฉพาะแชทที่ลูกค้าทักมาก่อน) มอบหมายแชทและปิดแชท (มีผลทันที)",
+      en: "Send a reply to the customer (the assistant shows the text and asks first; only in chats the customer started), assign a chat and close it (effective at once)",
     },
     tools: 6,
   },
@@ -726,8 +832,8 @@ export const aiFaq: { q: Bi; a: Bi }[] = [
       en: "Does connecting Claude or ChatGPT use Tonbab AI credits?",
     },
     a: {
-      th: "ไม่ใช้ ผู้ช่วยคิดและตอบด้วยบัญชี AI ของคุณเอง ฝั่ง Tonbab นับแค่จำนวนครั้งที่เรียกข้อมูลตามโควตา API ของแพ็กเกจ (Starter 3,000 ครั้งต่อวัน) ทุกแพ็กเกจอ่านข้อมูลและสร้างฉบับร่างและคำขอได้",
-      en: "No. The assistant thinks and answers on your own AI account. Tonbab only counts the data calls against your plan's API quota (Starter 3,000 calls a day). Every plan can read data and create drafts and requests.",
+      th: "ไม่ใช้ ผู้ช่วยคิดและตอบด้วยบัญชี AI ของคุณเอง ฝั่ง Tonbab นับแค่จำนวนครั้งที่เรียกข้อมูลตามโควตา API ของแพ็กเกจ (Starter 3,000 ครั้งต่อวัน) ทุกแพ็กเกจและช่วงทดลองอ่านและเขียนข้อมูลได้ เมื่อหมดช่วงทดลองหรือแพ็กเกจ บริษัทจะเป็นแบบอ่านอย่างเดียว",
+      en: "No. The assistant thinks and answers on your own AI account. Tonbab only counts the data calls against your plan's API quota (Starter 3,000 calls a day). Every plan and the trial can read and write; after a trial or plan ends, the company is read-only.",
     },
   },
   {
@@ -736,8 +842,8 @@ export const aiFaq: { q: Bi; a: Bi }[] = [
       en: "Which companies can Claude see?",
     },
     a: {
-      th: "เฉพาะบริษัทที่คุณติ๊กตอนเชื่อมต่อ ทั้งบริษัทหลักและบริษัทอื่นที่เลือกเพิ่ม และในแต่ละบริษัทจะเห็นได้แค่ที่บทบาทของคุณในบริษัทนั้นเห็น เป็นแอดมินในบริษัทหนึ่งไม่ได้แปลว่าเป็นแอดมินในอีกบริษัท ทุกครั้งที่ถาม ระบบตรวจสิทธิ์ใหม่ในบริษัทนั้น ถ้าถามรวมทุกบริษัท คำตอบจะแยกเป็นทีละบริษัท ไม่รวมยอดข้ามบริษัท สิ่งที่สร้างยังเป็นฉบับร่างหรือคำขอให้คนอนุมัติเท่านั้น ใช้ได้เหมือนกันกับ ChatGPT และ Gemini CLI",
-      en: "Only the companies you tick when you connect: your default company plus any others you choose. In each one it sees only what your role in that company can see — being an admin in one company gives nothing in another — and every call is re-checked there. Ask across all your companies and the answer comes back one company at a time, never added together. Anything it creates is still a draft or a request a person approves. The same applies to ChatGPT and Gemini CLI.",
+      th: "เฉพาะบริษัทที่คุณติ๊กตอนเชื่อมต่อ ทั้งบริษัทหลักและบริษัทอื่นที่เลือกเพิ่ม และในแต่ละบริษัทจะเห็นได้แค่ที่บทบาทของคุณในบริษัทนั้นเห็น เป็นแอดมินในบริษัทหนึ่งไม่ได้แปลว่าเป็นแอดมินในอีกบริษัท ทุกครั้งที่ถาม ระบบตรวจสิทธิ์ใหม่ในบริษัทนั้น ถ้าถามรวมทุกบริษัท คำตอบจะแยกเป็นทีละบริษัท ไม่รวมยอดข้ามบริษัท ผู้ช่วยไม่มีสิทธิ์เกินกว่าที่คุณมี ใช้ได้เหมือนกันกับ ChatGPT และ Gemini CLI",
+      en: "Only the companies you tick when you connect: your default company plus any others you choose. In each one it sees only what your role in that company can see — being an admin in one company gives nothing in another — and every call is re-checked there. Ask across all your companies and the answer comes back one company at a time, never added together. It never gets more permission than you have. The same applies to ChatGPT and Gemini CLI.",
     },
   },
   {
@@ -753,8 +859,8 @@ export const aiFaq: { q: Bi; a: Bi }[] = [
       en: "Can AI approve, post or pay anything?",
     },
     a: {
-      th: "ไม่ได้ AI ในตัวเตรียมฉบับร่างเท่านั้น ผู้ช่วยที่เชื่อมผ่าน MCP สร้างได้แค่ฉบับร่าง (ใบขอซื้อ ใบสั่งซื้อ ใบรับสินค้า ใบตรวจนับ ใบปรับยอดและใบโอนย้ายสต็อก ใบเบิกค่าใช้จ่าย ใบเสนอราคา ใบแจ้งหนี้ บิลซื้อ ใบสำคัญรายวัน ใบส่งของ ใบรับคืน เที่ยววิ่ง ใบตรวจรับงานบริการ ใบเบิกงวดงาน) เพิ่มหรือแก้ไขสินค้าและคลัง ใบลาของตัวเองที่ผู้อนุมัติเป็นคนตัดสิน งาน CRM ของคุณเอง (ลีด ดีล กิจกรรม อัปเดตงาน ย้ายขั้นตอนหรือปิดดีลที่คุณดูแล) และบันทึกงาน ทรัพย์สิน และเอกสารภายในขอบเขตสิทธิ์ของคุณ ส่วนงานที่รอคุณอนุมัติ ผู้ช่วยแค่บอกว่ามีอะไรรออยู่ คนยังเป็นผู้ส่ง อนุมัติ ลงบัญชี และจ่ายเงินใน Tonbab ถ้าการเชื่อมต่อหลุดแล้วส่งซ้ำ ระบบบันทึกเพียงครั้งเดียว",
-      en: "No. Built-in AI only prepares drafts. An assistant connected over MCP can only create drafts (purchase requests and orders, goods receipts, stock counts, adjustments and transfers, expense claims, quotations, invoices, bills, journal vouchers, delivery notes, returns, trips, service acceptances, progress claims), add or edit products and warehouses, make leave requests for yourself that your approver decides, do your own CRM work (leads, deals, activities, work updates, moving or closing a deal you're responsible for), and log job hours, asset readings and Docs pages within your own permissions. For approvals it only tells you what's waiting. People still submit, approve, post and pay in Tonbab, and if a connection drops and a request is sent twice, it is saved once.",
+      th: "ไม่ได้ Tonbab AI ในตัวเตรียมข้อมูลและข้อเสนอให้คนตรวจ ส่วนผู้ช่วยที่เชื่อมผ่าน MCP การเขียนส่วนใหญ่เป็นฉบับร่างหรือคำขอให้คนตรวจและอนุมัติ แต่บางอย่างมีผลทันทีภายใต้สิทธิ์ของคุณ คือ ส่งข้อความตอบลูกค้า มอบหมายหรือปิดแชท ปฏิเสธคำขอแต้ม (อนุมัติไม่ได้) ย้ายหรือปิดดีลของคุณ และบันทึกข้อมูล เช่น บริษัท ลีด สินค้า คลัง หน้าเอกสาร กิจกรรม เวลาทำงาน ไม่มีการอนุมัติ ลงบัญชี หรือจ่ายเงินให้ ยกเว้นภายในงานย้ายข้อมูลที่คนเปิดไว้ ซึ่งนำเข้าประวัติเดิมและอาจสร้างใบสำคัญกลับรายการ (ต้องมีสิทธิ์บัญชี) ถ้าการเชื่อมต่อหลุดแล้วส่งซ้ำ ระบบบันทึกเพียงครั้งเดียว",
+      en: "Nothing is approved, posted to the books or paid. Built-in Tonbab AI prepares data and suggestions for a person to check. With an assistant connected over MCP, most writes are drafts or requests a person reviews and approves, but some take effect at once under your permissions: a chat reply is sent to the customer, chats are assigned or closed, points claims are rejected (never approved), your deals are moved or closed, and records such as companies, leads, products, warehouses, doc pages, activities and time are saved. The one exception to posting is a data-migration job a person opens: it imports history and may create reversal vouchers (needs accounting permission). If a connection drops and a request is sent twice, it is saved once.",
     },
   },
   {
