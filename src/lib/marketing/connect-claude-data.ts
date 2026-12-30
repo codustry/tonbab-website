@@ -9,10 +9,12 @@
  * with a default company and "Also allow these companies"), tools come from
  * the operation registry (ops-read.ts / ops-read-more.ts / ops-write.ts /
  * ops-phase1.ts / ops-phase2.ts / ops-sales.ts — the tool names below are
- * real registry names; 275 tools after codustry/tonbab#2149), writes create
+ * real registry names; 278 tools on 2026-12-30), writes create
  * drafts (incl. quotation, stock adjustment, stock transfer, delivery note),
  * requests a person approves (leave), the person's own CRM records, or
- * products / warehouses (create, edit, photo), never approve / post / pay, and
+ * products / warehouses (create, edit, photo); some take effect at once (chat
+ * reply, assign / close chat, reject a points claim, deals, saved records);
+ * never approve / post / pay outside a migration job a person opens; writes
  * take a client_request_id so retries save once. Every
  * call is re-checked against the person's role in that company, and MCP never
  * spends Tonbab AI credits (it counts toward the plan's API quota). Revoking
@@ -249,8 +251,8 @@ export const claudeExamples: ModuleExamples[] = [
       },
       {
         prompt: {
-          th: "มีคำขอแต้มอะไรรอตรวจบ้าง อนุมัติอันที่มีใบเสร็จครบให้หน่อย",
-          en: "Which points claims are waiting? Approve the ones with a full receipt",
+          th: "มีคำขอแต้มอะไรรอตรวจบ้าง อันไหนใบเสร็จไม่ครบ ถ้าฉันโอเคให้ปฏิเสธอันที่ส่งซ้ำ",
+          en: "Which points claims are waiting, and which lack a full receipt? Reject the duplicate once I say OK",
         },
         tools: ["list_points_claims", "decide_points_claim"],
         confirm: true,
@@ -322,8 +324,8 @@ export function claudeSteps(
         en: "Choose which companies to allow",
       },
       body: {
-        th: "เลือกบริษัทหลัก ติ๊กบริษัทอื่นที่ให้ Claude ใช้ได้ (ถ้ามี) เลือกว่าให้อ่านข้อมูลส่วนไหน และให้สร้างฉบับร่างได้หรือไม่ แล้วกดอนุญาต",
-        en: "Pick your default company, tick any other companies Claude may use, choose what it may read and whether it may create drafts, then allow.",
+        th: "เลือกบริษัทหลัก ติ๊กบริษัทอื่นที่ให้ Claude ใช้ได้ (ถ้ามี) เลือกว่าให้อ่านข้อมูลส่วนไหน และให้สร้างหรือบันทึกข้อมูลได้หรือไม่ แล้วกดอนุญาต",
+        en: "Pick your default company, tick any other companies Claude may use, choose what it may read and whether it may create and save records, then allow.",
       },
     },
     {
@@ -360,10 +362,13 @@ export const claudeSecurity: { key: string; title: Bi; body: Bi }[] = [
   },
   {
     key: "drafts",
-    title: { th: "ฉบับร่างและคำขอเท่านั้น", en: "Drafts and requests only" },
+    title: {
+      th: "ส่วนใหญ่เป็นฉบับร่างและคำขอ",
+      en: "Mostly drafts and requests",
+    },
     body: {
-      th: "เครื่องมือที่เขียนข้อมูลสร้างได้แค่ฉบับร่าง (ใบขอซื้อ ใบสั่งซื้อ ใบรับสินค้า ใบตรวจนับ ใบปรับยอดและใบโอนย้ายสต็อก ใบเบิกค่าใช้จ่าย ใบเสนอราคา ใบแจ้งหนี้ บิลซื้อ ใบสำคัญรายวัน ใบส่งของ ใบรับคืน เที่ยววิ่ง ใบตรวจรับงานบริการ ใบเบิกงวดงาน) คำขอที่รอคนอนุมัติ (ใบลา) งาน CRM ของคุณเอง (ลีด อัปเดตงาน ขั้นตอนของดีล) หรือเพิ่มและแก้ไขสินค้าและคลัง คนยังเป็นผู้ตรวจ ส่ง อนุมัติ ลงบัญชี และจ่ายเงินใน Tonbab เสมอ ถ้าการเชื่อมต่อหลุดแล้ว Claude ส่งซ้ำ ระบบบันทึกเพียงครั้งเดียว",
-      en: "Tools that write only create drafts (purchase requests and orders, goods receipts, stock counts, adjustments and transfers, expense claims, quotations, invoices, bills, journal vouchers, delivery notes, returns, trips, service acceptances, progress claims), requests a person approves (leave), your own CRM work (a lead, a work update, a deal's stage), or add and edit products and warehouses. A person still checks, submits, approves, posts and pays in Tonbab. If a connection drops and Claude sends the same request again, it is saved once.",
+      th: "การเขียนส่วนใหญ่เป็นฉบับร่าง (เช่น ใบขอซื้อ ใบสั่งซื้อ ใบเสนอราคา ใบแจ้งหนี้ ใบเบิกค่าใช้จ่าย) หรือคำขอที่รอคนอนุมัติ (ใบลา) แต่บางอย่างมีผลทันทีภายใต้สิทธิ์ของคุณ คือ ส่งข้อความตอบลูกค้า มอบหมายหรือปิดแชท ปฏิเสธคำขอแต้ม (อนุมัติไม่ได้) ย้ายหรือปิดดีลของคุณ และบันทึกข้อมูล เช่น บริษัท ลีด สินค้า คลัง หน้าเอกสาร กิจกรรม เวลาทำงาน ไม่มีการอนุมัติ ลงบัญชี หรือจ่ายเงินให้ ยกเว้นภายในงานย้ายข้อมูลที่คนเปิดไว้ ซึ่งนำเข้าประวัติเดิมและอาจสร้างใบสำคัญกลับรายการ (ต้องมีสิทธิ์บัญชี) ถ้าการเชื่อมต่อหลุดแล้ว Claude ส่งซ้ำ ระบบบันทึกเพียงครั้งเดียว",
+      en: "Most writes are drafts (such as purchase requests and orders, quotations, invoices and expense claims) or requests a person approves (leave). Some take effect at once under your permissions: a chat reply is sent to the customer, chats are assigned or closed, points claims are rejected (never approved), your deals are moved or closed, and records such as companies, leads, products, warehouses, doc pages, activities and time are saved. Nothing is approved, posted to the books or paid, except inside a data-migration job a person opens, which imports history and may create reversal vouchers (needs accounting permission). If a connection drops and Claude sends the same request again, it is saved once.",
     },
   },
   {
@@ -383,8 +388,8 @@ export const claudeFaq: { q: Bi; a: Bi }[] = [
       en: "Which Tonbab plans can use it?",
     },
     a: {
-      th: "ทุกแพ็กเกจ รวมถึงช่วงทดลองใช้ฟรี Claude อ่านข้อมูลและสร้างฉบับร่างและคำขอได้ทุกแพ็กเกจ ฝั่ง Claude ให้ดูเงื่อนไขของแพ็กเกจ Claude ที่คุณใช้",
-      en: "Every plan, and the free trial. Claude can read data and create drafts and requests on every plan. On the Claude side, check what your Claude plan allows.",
+      th: "ทุกแพ็กเกจ รวมถึงช่วงทดลองใช้ฟรี Claude อ่านและเขียนข้อมูลได้ทุกแพ็กเกจ เมื่อหมดช่วงทดลองหรือแพ็กเกจ บริษัทจะเป็นแบบอ่านอย่างเดียว ฝั่ง Claude ให้ดูเงื่อนไขของแพ็กเกจ Claude ที่คุณใช้",
+      en: "Every plan, and the free trial. Claude can read and write on all of them; after a trial or plan ends, the company is read-only. On the Claude side, check what your Claude plan allows.",
     },
   },
   {

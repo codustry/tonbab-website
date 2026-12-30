@@ -274,7 +274,7 @@
 <!-- ───────────────────── Module strip: what runs in one app ───────────────────── -->
 <section class="border-b border-tnb-hair bg-white" aria-labelledby="strip-title">
 	<div class="container mx-auto max-w-6xl px-4 pt-6 pb-10">
-		<h2 id="strip-title" class="text-center text-sm font-semibold text-tnb-ink-soft">{t({ en: 'Seven modules, one database — switch on what you need', th: '7 ระบบ ข้อมูลชุดเดียว เลือกเปิดเฉพาะที่ใช้' })}</h2>
+		<h2 id="strip-title" class="text-center text-sm font-semibold text-tnb-ink-soft">{t({ en: 'Eight modules, one database — seven core, plus Compliance on Business and up', th: '8 โมดูล ข้อมูลชุดเดียว — 7 ระบบหลัก และโมดูลมาตรฐานสำหรับ Business ขึ้นไป' })}</h2>
 		<ul class="no-scrollbar -mx-4 mt-6 flex snap-x gap-3 overflow-x-auto px-4 pb-2 lg:mx-0 lg:grid lg:grid-cols-7 lg:overflow-visible lg:px-0">
 			{#each suiteModules as sm (sm.key)}
 				{@const Icon = MODULE_ICON[sm.key]}
@@ -353,7 +353,7 @@
 				</div>
 			{/each}
 		</div>
-		<p class="mt-8 text-center text-xs text-tnb-ink-soft">{t({ en: 'Real counts from live customer workspaces, October 2026.', th: 'ตัวเลขจริงจากระบบลูกค้าที่ใช้งานอยู่ ตุลาคม 2569' })}</p>
+		<p class="mt-8 text-center text-xs text-tnb-ink-soft">{t({ en: 'Real counts from live customer workspaces, November 2026.', th: 'ตัวเลขจริงจากระบบลูกค้าที่ใช้งานอยู่ พฤศจิกายน 2569' })}</p>
 	</div>
 </section>
 
@@ -362,7 +362,7 @@
 	<div class="container mx-auto max-w-6xl px-4 py-20">
 		<p class="text-sm font-semibold tracking-wider text-tnb-blue uppercase">{t({ en: 'New in Tonbab · December 2026', th: 'ใหม่ใน Tonbab · ธันวาคม 2569' })}</p>
 		<h2 id="new-title" class="mt-3 max-w-3xl text-3xl font-bold tracking-tight text-balance text-tnb-ink sm:text-4xl">{t({ en: 'From the first chat to the repeat order', th: 'ตั้งแต่แชทแรก จนถึงออเดอร์ซ้ำ' })}</h2>
-		<p class="mt-4 max-w-2xl text-lg leading-relaxed text-tnb-ink-soft">{t({ en: 'Lead campaigns for your sales team, one inbox for every chat, a membership programme for your shop and direct connections to the marketplaces — all on the same customers and stock.', th: 'แคมเปญลีดสำหรับทีมขาย กล่องแชทรวมทุกช่องทาง ระบบสมาชิกสำหรับร้าน และการเชื่อมมาร์เก็ตเพลสโดยตรง — ใช้ลูกค้าและสต็อกชุดเดียวกันทั้งหมด' })}</p>
+		<p class="mt-4 max-w-2xl text-lg leading-relaxed text-tnb-ink-soft">{t({ en: 'Lead campaigns for your sales team, one inbox for every chat, a membership programme for your shop and direct connections to your online shops — all on the same customers and stock.', th: 'แคมเปญลีดสำหรับทีมขาย กล่องแชทรวมทุกช่องทาง ระบบสมาชิกสำหรับร้าน และการเชื่อมร้านออนไลน์โดยตรง — ใช้ลูกค้าและสต็อกชุดเดียวกันทั้งหมด' })}</p>
 		<div class="mt-10 grid gap-5 md:grid-cols-2">
 			{#each newFeatures as f (f.key)}
 				{@const th = SUITE_THEME[f.module]}

@@ -59,6 +59,7 @@
 		{ en: 'Members and loyalty — find a member by phone, points and their history, points claims, rewards, coupons', th: 'สมาชิกและแต้มสะสม — ค้นสมาชิกจากเบอร์โทร แต้มและประวัติแต้ม คำขอแต้ม ของรางวัล คูปอง' },
 		{ en: 'Shared chat inbox — customer chats from LINE, Facebook, Instagram and online shops, and saved replies', th: 'กล่องแชทรวมของทีม — แชทลูกค้าจาก LINE, Facebook, Instagram และร้านออนไลน์ และข้อความตอบกลับที่บันทึกไว้' },
 		{ en: 'Docs — search pages, read database rows', th: 'Docs — ค้นหน้าเอกสาร อ่านแถวในฐานข้อมูล' },
+		{ en: 'Inbound shipments, the sourcing board, customer part codes and CRM custom fields', th: 'การขนส่งขาเข้า กระดานจัดหาสินค้า รหัสสินค้าของลูกค้า และฟิลด์ CRM ที่กำหนดเอง' },
 		{ en: 'Lookups — company members, CRM pipelines and stages, units of measure, VAT and withholding-tax rates', th: 'ข้อมูลอ้างอิง — สมาชิกในบริษัท ไปป์ไลน์และขั้นตอนการขาย หน่วยนับ อัตรา VAT และภาษีหัก ณ ที่จ่าย' }
 	];
 	const canDraft: Bi[] = [
@@ -66,21 +67,28 @@
 		{ en: 'A quotation, a stock adjustment, a stock transfer or a delivery note (as drafts — a person posts or issues them)', th: 'ใบเสนอราคา ใบปรับยอดสต็อก ใบโอนย้ายสต็อก หรือใบส่งของ (เป็นฉบับร่าง — คนบันทึกหรือออกเอกสารเอง)' },
 		{ en: 'An invoice, a supplier bill, a journal voucher, a purchase order, a goods receipt, a service acceptance, a progress claim, a return or a trip (as drafts — a person reviews and posts them)', th: 'ใบแจ้งหนี้ บิลซื้อ ใบสำคัญรายวัน ใบสั่งซื้อ ใบรับสินค้า ใบตรวจรับงานบริการ ใบเบิกงวดงาน ใบรับคืน หรือเที่ยววิ่ง (เป็นฉบับร่าง — คนตรวจและลงบัญชีเอง)' },
 		{ en: 'Your own job hours (the job manager approves), asset meter readings and problem reports, shipment tracking events and Docs pages', th: 'ชั่วโมงทำงานของคุณเองในงาน (ผู้จัดการงานอนุมัติ) เลขไมล์และการแจ้งปัญหาทรัพย์สิน เหตุการณ์ติดตามพัสดุ และหน้า Docs' },
+		{ en: 'Docs databases — create one, then add columns, views and rows', th: 'ฐานข้อมูลใน Docs — สร้างใหม่ แล้วเพิ่มคอลัมน์ มุมมอง และแถว' },
+		{ en: 'Inbound shipments and their tracking numbers', th: 'การขนส่งขาเข้าและเลขติดตาม' },
+		{ en: 'Claim, assign, release or hand over sourcing lines', th: 'รับ มอบหมาย ปล่อย หรือส่งต่อรายการจัดหาสินค้า' },
+		{ en: 'Customer part codes and CRM custom field values', th: 'รหัสสินค้าของลูกค้า และค่าฟิลด์ CRM ที่กำหนดเอง' },
+		{ en: 'Transfer one person’s CRM records to another (previews first)', th: 'โอนข้อมูล CRM ของคนหนึ่งให้อีกคน (แสดงผลก่อนทำ)' },
+		{ en: 'Re-tag posted P&L lines with a cost centre, profit centre or job (previews first; amounts don’t change)', th: 'ระบุศูนย์ต้นทุน ศูนย์กำไร หรืองานให้รายการกำไรขาดทุนที่ลงบัญชีแล้ว (แสดงผลก่อนทำ ยอดเงินไม่เปลี่ยน)' },
 		{ en: 'New or edited products (with a product photo) and warehouses', th: 'เพิ่มหรือแก้ไขสินค้า (พร้อมรูปสินค้า) และคลัง' },
 		{ en: 'A leave request for yourself — your approver decides', th: 'ใบลาของตัวเอง — ผู้อนุมัติเป็นคนตัดสิน' },
 		{ en: 'A CRM lead, deal, activity or work update', th: 'ลีด ดีล กิจกรรม หรืออัปเดตงานใน CRM' },
 		{ en: 'Moving a deal you are responsible for to the next stage, or closing it won or lost', th: 'ย้ายขั้นตอนดีลที่คุณดูแล หรือปิดดีลเป็นได้หรือแพ้' },
 		{ en: 'A customer or vendor record', th: 'ข้อมูลลูกค้าหรือผู้ขาย' },
-		{ en: 'Approve or reject a members’ points claim — only when you confirm', th: 'อนุมัติหรือปฏิเสธคำขอแต้มของสมาชิก — เมื่อคุณยืนยันเท่านั้น' },
-		{ en: 'Reply to, assign or close a customer chat — only when you confirm, and only in chats the customer started', th: 'ตอบ มอบหมาย หรือปิดแชทลูกค้า — เมื่อคุณยืนยันเท่านั้น และเฉพาะแชทที่ลูกค้าทักมาก่อน' }
+		{ en: 'Reject a members’ points claim — the assistant asks first; approving stays in Tonbab', th: 'ปฏิเสธคำขอแต้มของสมาชิก — ผู้ช่วยถามก่อน ส่วนการอนุมัติทำใน Tonbab' },
+		{ en: 'Send a reply to a customer — the assistant shows the text and asks first; only in chats the customer started', th: 'ส่งข้อความตอบลูกค้า — ผู้ช่วยแสดงข้อความและถามก่อน เฉพาะแชทที่ลูกค้าทักมาก่อน' },
+		{ en: 'Assign or close a customer chat (takes effect at once)', th: 'มอบหมายหรือปิดแชทลูกค้า (มีผลทันที)' }
 	];
 	const guards: { icon: typeof Bot; title: Bi; body: Bi }[] = [
 		{
 			icon: FilePen,
-			title: { en: 'Drafts and requests, not decisions', th: 'ฉบับร่างและคำขอ ไม่ใช่การตัดสินใจ' },
+			title: { en: 'No approving, posting or paying', th: 'ไม่อนุมัติ ไม่ลงบัญชี ไม่จ่ายเงิน' },
 			body: {
-				en: 'The assistant can prepare drafts and requests. People still approve, post and pay — nothing is approved, posted or paid for you.',
-				th: 'ผู้ช่วยเตรียมฉบับร่างและคำขอให้ได้ แต่การอนุมัติ ลงบัญชี และจ่ายเงิน ยังเป็นหน้าที่ของคน — ไม่มีอะไรถูกอนุมัติ ลงบัญชี หรือจ่ายแทนคุณ'
+				en: 'Most writes are drafts and requests; some, such as a chat reply or a saved record, take effect at once. Nothing is approved, posted to the books or paid, except inside a data-migration job a person opens.',
+				th: 'การเขียนส่วนใหญ่เป็นฉบับร่างและคำขอ บางอย่าง เช่น ข้อความตอบลูกค้าหรือการบันทึกข้อมูล มีผลทันที ไม่มีการอนุมัติ ลงบัญชี หรือจ่ายเงินแทนคุณ ยกเว้นภายในงานย้ายข้อมูลที่คนเปิดไว้'
 			}
 		},
 		{
@@ -188,7 +196,7 @@
 		},
 		{
 			title: { en: '2 · Call the REST API', th: '2 · เรียก REST API' },
-			body: { en: 'Send the key as a Bearer token. Writes create drafts or requests for a person to review; add an Idempotency-Key so retries never duplicate.', th: 'ส่ง key เป็น Bearer token การเขียนข้อมูลสร้างเป็นฉบับร่างหรือคำขอให้คนตรวจ ใส่ Idempotency-Key เพื่อให้การส่งซ้ำไม่สร้างรายการซ้ำ' },
+			body: { en: 'Send the key as a Bearer token. Most writes create drafts or requests for a person to review; add an Idempotency-Key so retries never duplicate.', th: 'ส่ง key เป็น Bearer token การเขียนส่วนใหญ่เป็นฉบับร่างหรือคำขอให้คนตรวจ ใส่ Idempotency-Key เพื่อให้การส่งซ้ำไม่สร้างรายการซ้ำ' },
 			code: 'curl https://api.tonbab.com/v1/products \\\n  -H "Authorization: Bearer $TONBAB_API_KEY"'
 		},
 		{
@@ -262,13 +270,13 @@
 				</ul>
 			</div>
 			<div class="rounded-2xl bg-tnb-paper p-6">
-				<h3 class="flex items-center gap-2 font-semibold text-tnb-ink"><FilePen class="h-4 w-4 text-tnb-ink-soft" aria-hidden="true" />{t({ en: 'What it can create or do — drafts, requests, and actions you confirm', th: 'สร้างหรือทำอะไรได้บ้าง — ฉบับร่าง คำขอ และงานที่คุณยืนยัน' })}</h3>
+				<h3 class="flex items-center gap-2 font-semibold text-tnb-ink"><FilePen class="h-4 w-4 text-tnb-ink-soft" aria-hidden="true" />{t({ en: 'What it can create or do — drafts, requests and direct actions', th: 'สร้างหรือทำอะไรได้บ้าง — ฉบับร่าง คำขอ และงานที่มีผลทันที' })}</h3>
 				<ul class="mt-3 space-y-2">
 					{#each canDraft as r (r.en)}
 						<li class="flex gap-2.5 text-[15px] leading-snug text-tnb-ink"><Check class="mt-0.5 h-4 w-4 shrink-0 text-tnb-ink-soft" aria-hidden="true" />{t(r)}</li>
 					{/each}
 				</ul>
-				<p class="mt-4 text-sm text-tnb-ink-soft">{t({ en: 'Creating drafts works on every plan.', th: 'การสร้างฉบับร่างใช้ได้ทุกแพ็กเกจ' })}</p>
+				<p class="mt-4 text-sm text-tnb-ink-soft">{t({ en: 'Reading and writing work on every plan and the trial.', th: 'อ่านและเขียนข้อมูลได้ทุกแพ็กเกจและช่วงทดลอง' })}</p>
 			</div>
 		</div>
 

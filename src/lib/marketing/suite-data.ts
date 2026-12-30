@@ -175,8 +175,8 @@ export const suiteModules: SuiteModule[] = [
     name: { en: "Commerce", th: "Commerce" },
     short: { en: "POS & channels", th: "หน้าร้านและช่องทางขาย" },
     pitch: {
-      en: "A tablet POS, orders from every marketplace, one chat inbox and a membership programme customers join with LINE.",
-      th: "POS บนแท็บเล็ต ออเดอร์จากทุกมาร์เก็ตเพลส กล่องแชทรวม และระบบสมาชิกที่ลูกค้าสมัครด้วย LINE",
+      en: "A tablet POS, orders from your online shops, one chat inbox and a membership programme customers join with LINE.",
+      th: "POS บนแท็บเล็ต ออเดอร์จากร้านออนไลน์ กล่องแชทรวม และระบบสมาชิกที่ลูกค้าสมัครด้วย LINE",
     },
     points: [
       {
@@ -184,8 +184,8 @@ export const suiteModules: SuiteModule[] = [
         th: "รับ PromptPay QR และบัตรที่หน้าร้าน",
       },
       {
-        en: "One inbox for LINE OA, Messenger, IG, Shopee, Lazada",
-        th: "กล่องแชทเดียวสำหรับ LINE OA, Messenger, IG, Shopee, Lazada",
+        en: "One inbox for LINE OA, Messenger and IG",
+        th: "กล่องแชทเดียวสำหรับ LINE OA, Messenger และ IG",
       },
       {
         en: "Member card and campaign QR, scanned at the POS",
@@ -492,18 +492,18 @@ export const suiteApps: SuiteApp[] = [
     icon: "MessageCircle",
     name: { en: "Chat inbox", th: "กล่องแชท" },
     body: {
-      en: "LINE OA, Messenger, Instagram and Shopee/Lazada chat, assigned, with saved replies.",
-      th: "LINE OA, Messenger, Instagram และแชท Shopee/Lazada มอบหมายคนดูแล พร้อมข้อความสำเร็จรูป",
+      en: "LINE OA, Messenger and Instagram chat, assigned, with saved replies.",
+      th: "แชท LINE OA, Messenger และ Instagram มอบหมายคนดูแล พร้อมข้อความสำเร็จรูป",
     },
   },
   {
     module: "commerce",
     icon: "ShoppingCart",
     href: "/features/sales-channels",
-    name: { en: "Marketplaces", th: "มาร์เก็ตเพลส" },
+    name: { en: "Online shops", th: "ร้านออนไลน์" },
     body: {
-      en: "Shopee, Lazada, Shopify and LINE SHOPPING orders; BigSeller import.",
-      th: "ออเดอร์ Shopee, Lazada, Shopify และ LINE SHOPPING นำเข้าไฟล์ BigSeller",
+      en: "Shopify and LINE SHOPPING orders; Shopee, Lazada and TikTok Shop coming soon.",
+      th: "ออเดอร์ Shopify และ LINE SHOPPING ส่วน Shopee, Lazada และ TikTok Shop ใกล้เปิดให้ใช้",
     },
   },
   {
@@ -908,9 +908,9 @@ export const realStats: { value: string; label: Bi }[] = [
     label: { en: "delivery notes issued", th: "ใบส่งของที่ออกแล้ว" },
   },
   // Production counts refreshed 2026-11-15 (9,690 movements, 1,047 products, 539 issued DNs).
-  // 7 modules = Operation, People, Commerce, CRM, Service, Docs, Accounting.
+  // 8 modules = Operation, People, Commerce, CRM, Workshop, Docs, Accounting, Compliance.
   {
-    value: "7 + 3",
+    value: "8 + 3",
     label: { en: "modules + kiosk apps", th: "โมดูล + แอปคีออสก์" },
   },
 ];

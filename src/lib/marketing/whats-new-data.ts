@@ -42,6 +42,78 @@ export const MODULE_LABEL: Record<ReleaseItem["module"], Bi> = {
 
 export const releases: Release[] = [
   {
+    // codustry/tonbab PRs merged 28–30 Dec 2026: #2447/#2449 (import savings),
+    // #2458 (document lines), #2459 (onboarding), #2463/#2465/#2466 (Docs),
+    // #2475 (chat account label).
+    date: "2026-12-30",
+    title: {
+      th: "อัปเดตส่งท้ายปี 28–30 ธันวาคม 2569",
+      en: "Year-end update, 28–30 December 2026",
+    },
+    summary: {
+      th: "ฐานข้อมูลใน Docs เก่งขึ้น เริ่มตั้งค่าบริษัทง่ายขึ้น แชทบอกว่ามาจากบัญชีไหน รายการในเอกสารกดไปดูสินค้าได้ และติดตามการขอคืนอากรนำเข้า",
+      en: "Stronger Docs databases, easier company setup, an account label on every chat, document lines that link to products, and import duty refund tracking.",
+    },
+    items: [
+      {
+        module: "docs",
+        title: {
+          th: "ฐานข้อมูลใน Docs เก่งขึ้น",
+          en: "Docs database upgrades",
+        },
+        body: {
+          th: "เปิดแถวในแผงด้านข้าง มีคอลัมน์สถานะและเลขรหัสไม่ซ้ำ ยอดรวมท้ายคอลัมน์ การจัดกลุ่ม ตัวกรองแบบ และ/หรือ เทมเพลตแถว และเปลี่ยนชนิดคอลัมน์ได้ ผู้ช่วย AI ที่เชื่อมไว้สร้างฐานข้อมูลได้ด้วย",
+          en: "Open a row in a side panel, add status and unique ID columns, column totals, grouping, AND/OR filters and row templates, and change a column's type. A connected AI assistant can build databases too.",
+        },
+        href: "/modules/docs",
+      },
+      {
+        module: "platform",
+        title: { th: "เริ่มใช้งานง่ายขึ้น", en: "Easier company setup" },
+        body: {
+          th: "หน้าตั้งค่าหน้าเดียว กรอกเลขผู้เสียภาษีแล้วดึงข้อมูลบริษัทให้ เลือกสร้างเอกสารใบแรกตามประเภทธุรกิจ และพนักงานขอเข้าร่วมบริษัทได้",
+          en: "One setup home, company details filled from your tax ID, a first document picked to match your business, and staff can ask to join the company.",
+        },
+      },
+      {
+        module: "commerce",
+        title: {
+          th: "รู้ว่าแชทมาจากบัญชีไหน",
+          en: "See which account a chat came from",
+        },
+        body: {
+          th: "ทุกแชทในกล่องรวมแสดงชื่อบัญชีต้นทาง เหมาะกับร้านที่มีหลายบัญชีหรือหลายเพจ",
+          en: "Each chat in the shared inbox shows the account it came from, for shops with several accounts or pages.",
+        },
+        href: "/features/omnichannel-chat",
+      },
+      {
+        module: "accounting",
+        title: {
+          th: "รายการในเอกสารเชื่อมกับสินค้า",
+          en: "Document lines link to products",
+        },
+        body: {
+          th: "กดชื่อสินค้าบนรายการในเอกสารบัญชีเพื่อดูสินค้าและสต็อก พร้อมตารางรายการและยอดรวมที่อ่านง่ายขึ้น",
+          en: "Click a product name on an accounting document line to see the product and its stock, with a cleaner line table and totals.",
+        },
+        href: "/modules/accounting",
+      },
+      {
+        module: "operation",
+        title: {
+          th: "สิทธิประโยชน์นำเข้าและการขอคืนอากร",
+          en: "Import savings and duty refunds",
+        },
+        body: {
+          th: "บันทึกประเทศกำเนิดรายบรรทัด ทะเบียน C/O รายงานสิทธิ FTA ที่ไม่ได้ใช้ และติดตามการขอคืนอากรพร้อมกำหนดเวลา",
+          en: "Origin on every line, a certificate-of-origin register, a report of FTA savings missed, and duty refund claims with their deadlines.",
+        },
+        href: "/modules/operation",
+      },
+    ],
+  },
+  {
     // codustry/tonbab PRs merged 25–27 Dec 2026: #2315–#2320 (Khao Pad),
     // #2322/#2326/#2327/#2328 (POS, payments), #2332/#2335/#2343 (chat),
     // #2338/#2342/#2348 (support chat), #2350 (members), #2352/#2356

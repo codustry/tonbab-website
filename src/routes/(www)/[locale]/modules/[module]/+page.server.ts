@@ -29,8 +29,8 @@ const SEO: Record<string, { title: Bi; description: Bi; crumb: Bi }> = {
       en: "Retail & Online Sales: POS, Orders and LINE OA Chat in One Place | Tonbab",
     },
     description: {
-      th: "Commerce รวม POS หน้าร้าน ออเดอร์ Shopee/Lazada กล่องแชท LINE OA Messenger Instagram ข้อมูลลูกค้า และรายงานยอดขาย บนสต็อกชุดเดียวกับคลังสินค้า",
-      en: "Commerce brings the POS counter, Shopee/Lazada orders, a LINE OA/Messenger/Instagram inbox, customers and sales reports onto the same stock as the warehouse.",
+      th: "Commerce รวม POS หน้าร้าน ออเดอร์ Shopify/LINE SHOPPING กล่องแชท LINE OA Messenger Instagram ข้อมูลลูกค้า และรายงานยอดขาย บนสต็อกชุดเดียวกับคลังสินค้า",
+      en: "Commerce brings the POS counter, Shopify/LINE SHOPPING orders, a LINE OA/Messenger/Instagram inbox, customers and sales reports onto the same stock as the warehouse.",
     },
   },
   crm: {

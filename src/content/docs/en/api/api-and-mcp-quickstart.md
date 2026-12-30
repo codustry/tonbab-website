@@ -1,12 +1,12 @@
 ---
 title: "Tonbab API and MCP AI Connector Quickstart"
-description: "Connect Tonbab to Claude, ChatGPT or Gemini CLI via MCP (275 tools, several companies in one connection), or your systems via REST API: keys, permissions, webhooks and limits."
+description: "Connect Tonbab to Claude, ChatGPT or Gemini CLI via MCP (278 tools, several companies in one connection), or your systems via REST API: keys, permissions, webhooks and limits."
 section: api
 order: 1
-updated: 2026-12-18
+updated: 2026-12-30
 ---
 
-Tonbab connects in two ways. The **AI connector (MCP)** lets assistants like Claude or ChatGPT read your company's data and prepare drafts and requests for a person to approve. The **REST API** is for your own systems and scripts. Every plan can use them.
+Tonbab connects in two ways. The **AI connector (MCP)** lets assistants like Claude or ChatGPT read your company's data prepare drafts and requests for a person to approve, and do some everyday actions within your permissions. The **REST API** is for your own systems and scripts. Every plan can use them.
 
 The full API reference is at [api.tonbab.com/docs](https://api.tonbab.com/docs).
 
@@ -23,12 +23,12 @@ Tonbab is being listed in Claude's connector directory, so in Claude you can sea
 1. In Claude, go to **Settings** › **Connectors** and search for **Tonbab** (or choose **Add custom connector** with the URL `https://api.tonbab.com/mcp`).
 2. Click **Connect**.
 3. Sign in to Tonbab.
-4. Pick your default company, tick any other companies Claude may use, choose what it may read and whether it may create drafts, then allow.
+4. Pick your default company, tick any other companies Claude may use, choose what it may read and whether it may create and save records, then allow.
 5. Done: ask Claude a question, such as "Which customers are more than 30 days overdue?"
 
 On Claude Team or Enterprise, an organization owner adds Tonbab for the organization first; then each member clicks **Connect** and signs in with their own Tonbab account.
 
-Claude acts as you, with your Tonbab role and permissions, only in the companies you ticked. Anything it creates is a draft or a request that a person confirms or approves in Tonbab. Disconnect any time on the **Connected apps** tab. Setup steps and example questions per module: [Connect Tonbab to Claude](/en/connect/claude).
+Claude acts as you, with your Tonbab role and permissions, only in the companies you ticked. Most of what it creates is a draft or a request that a person confirms or approves in Tonbab; some actions take effect at once (see below). Disconnect any time on the **Connected apps** tab. Setup steps and example questions per module: [Connect Tonbab to Claude](/en/connect/claude).
 
 ## Connect Claude or ChatGPT via MCP
 
@@ -42,7 +42,7 @@ Each connection acts as the person who connected it, within their role's permiss
 
 ### What the assistant can reach
 
-275 tools: 171 that read, 71 that create drafts, requests or records, and 33 for moving from a previous system. Reads now also cover members and loyalty (find a member by phone, points, claims, rewards, coupons), the shared chat inbox (chats and saved replies) and marketplace payouts. The writes cover drafts of purchase requests and orders, goods receipts, stock counts, adjustments and transfers, expense claims, quotations, invoices, supplier bills, journal vouchers, delivery notes, returns, trips, service acceptances and progress claims; leave requests; CRM updates; products and warehouses (create, edit, product photo); and a few records inside your own permissions (job hours, asset meter readings and problem reports, shipment tracking events, Docs pages, department allocation rules). Two kinds of write act only when you confirm: approving or rejecting a members' points claim, and replying to, assigning or closing a customer chat (only in chats the customer started). A person still posts, issues or approves: nothing is posted or paid through the API. An area only shows up if the module is on and your role can open it.
+278 tools: 171 that read, 74 that write drafts, requests or records, and 33 for moving from a previous system. Reads now also cover members and loyalty (find a member by phone, points, claims, rewards, coupons), the shared chat inbox (chats and saved replies) and marketplace payouts. The writes cover drafts of purchase requests and orders, goods receipts, stock counts, adjustments and transfers, expense claims, quotations, invoices, supplier bills, journal vouchers, delivery notes, returns, trips, service acceptances and progress claims; leave requests; CRM updates; products and warehouses (create, edit, product photo); and a few records inside your own permissions (job hours, asset meter readings and problem reports, shipment tracking events, Docs pages, department allocation rules). They also cover Docs databases (create one, add columns, views and rows), inbound shipments (create, add tracking numbers), sourcing lines (claim, assign, release, hand over), customer part codes, CRM custom fields, transferring one person's CRM records to another, and applying a cost center, profit center or job to posted P&L lines. Two actions tell the assistant to ask you first: sending a chat reply (only in chats the customer started) and rejecting a members' points claim (approving stays in Tonbab). Assigning or closing a chat takes effect at once. An area only shows up if the module is on and your role can open it.
 
 - **Accounting and cost control**: sales summary, receivables and payables aging, profit and loss (also by department and by profit center, with spend not yet assigned to a department), balance sheet, trial balance, VAT report, general ledger, vouchers, invoices, bills, quotations, receipts and payments, chart of accounts, bank accounts (last 4 digits only), fixed assets and book value, VAT codes and withholding-tax rates, fiscal years and period locks, retention and advance balances, and the document trail from quotation to receipt
 - **Products and stock**: products, units of measure, stock levels, warehouses, movements, stock adjustments and their reason codes, transfers, lots, serials, stock valuation (only if you can see costs)
@@ -53,7 +53,7 @@ Each connection acts as the person who connected it, within their role's permiss
 - **People**: employee directory (contact details only), my leave balance, leave requests, expense claims, attendance for me and my team, my own registered cars (for mileage claims), people in probation, company items on loan to staff, and the offboarding checklist
 - **Manufacturing and service**: work orders, job controls with budget, cost, bill of quantities, progress, billing milestones and time logs (cost only if you can see costs), BOMs, service jobs, the service schedule and the workshop calendar
 - **Assets and fleet**: asset register and classes, documents about to expire, meter readings, maintenance that is due, cost per asset, vehicles, fuel and toll cards, fuel transactions
-- **Docs**: search pages, read a page, database rows; create and edit pages
+- **Docs**: search pages, read a page, database rows; create and edit pages; create databases and add columns, views and rows
 - **Approvals inbox**: what's waiting for your approval (purchase requests, expense claims, leave, overtime and more), how long the oldest has waited, and a link to decide it in Tonbab
 - **Lookups**: company members (so the assistant can name people), company announcements, CRM pipelines and stages, units of measure, VAT and withholding-tax rates
 - **Moving from your previous system**: contacts, products, opening balances, the ledger, documents, payments, withholding tax, fixed assets, purchase history and CRM data, inside a migration job a person opens, with dry runs and a reconciliation before anyone signs off
@@ -107,9 +107,19 @@ Call the API at `https://api.tonbab.com/v1`, sending the key as a Bearer token:
 Authorization: Bearer <your key>
 ```
 
-## Writes are drafts and requests
+## What writes do
 
-Anything created through the API or AI is a **draft**, a **request** waiting for its usual approval, or an update to your own CRM work (a lead, a work update, a deal's stage). A person still submits, approves, posts and pays in Tonbab, so an AI or outside system can never approve, post or pay on someone's behalf.
+Most writes are **drafts** or **requests** waiting for their usual approval: a person reviews, submits or approves them in Tonbab. Some take effect at once, under the same permissions and rules as the app:
+
+- a chat reply is sent to the customer
+- chats are assigned or closed
+- points claims are rejected (never approved)
+- your own deals are moved or closed
+- companies, leads, products, warehouses, doc pages, activities, time and similar records are saved
+
+Nothing is approved, posted to the books or paid. The exception is a data-migration job that a person opens: it imports your history and may create reversal vouchers, and needs accounting permission.
+
+Every plan and the trial can read and write. When a trial or plan ends, the company is read-only.
 
 Retries are safe: REST calls take an `Idempotency-Key` header and AI connector writes take a `client_request_id`, so the same request sent twice is saved once.
 
