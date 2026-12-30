@@ -67,8 +67,8 @@
 		off: 'bg-slate-50 text-slate-500 ring-slate-200'
 	} as const;
 	const channels: { name: string; s: keyof typeof stateStyle }[] = [
-		{ name: 'Shopee', s: 'live' }, { name: 'Lazada', s: 'live' }, { name: 'Shopify', s: 'live' },
-		{ name: 'LINE SHOPPING', s: 'live' }, { name: 'BigSeller', s: 'live' }, { name: 'TikTok Shop', s: 'soon' }
+		{ name: 'Shopify', s: 'live' }, { name: 'LINE SHOPPING', s: 'live' },
+		{ name: 'Shopee', s: 'soon' }, { name: 'Lazada', s: 'soon' }, { name: 'TikTok Shop', s: 'soon' }
 	];
 	const chats: { name: string; s: keyof typeof stateStyle }[] = [
 		{ name: 'POS', s: 'live' }, { name: 'Flash Express', s: 'live' }, { name: 'DHL eCommerce', s: 'live' }
@@ -78,7 +78,7 @@
 	const inbox: { ch: string; color: string; name: Bi; msg: Bi; who: Bi; open?: boolean }[] = [
 		{ ch: 'LINE', color: 'bg-[#06C755]', name: { en: 'Khun Ploy', th: 'คุณพลอย' }, msg: { en: 'Do you deliver to Chiang Mai?', th: 'ส่งเชียงใหม่ได้ไหมคะ' }, who: { en: 'Nok', th: 'นก' }, open: true },
 		{ ch: 'IG', color: 'bg-[#C13584]', name: { en: 'somchai.k', th: 'somchai.k' }, msg: { en: 'Price for 12 pcs?', th: 'ราคา 12 ชิ้นเท่าไหร่' }, who: { en: 'Unassigned', th: 'ยังไม่มีคนดูแล' } },
-		{ ch: 'Shopee', color: 'bg-[#EE4D2D]', name: { en: 'Buyer #8812', th: 'ผู้ซื้อ #8812' }, msg: { en: 'Order not arrived yet', th: 'ของยังไม่ถึงเลย' }, who: { en: 'Beam', th: 'บีม' } }
+		{ ch: 'FB', color: 'bg-[#0084FF]', name: { en: 'Khun Mali', th: 'คุณมะลิ' }, msg: { en: 'Order not arrived yet', th: 'ของยังไม่ถึงเลย' }, who: { en: 'Beam', th: 'บีม' } }
 	];
 	const funnel: { label: Bi; n: string; w: number }[] = [
 		{ label: { en: 'Scans', th: 'สแกน' }, n: '412', w: 100 },
@@ -227,7 +227,7 @@
 						<div><p class="text-[11px] text-white/70">{t({ en: 'Khun Ploy', th: 'คุณพลอย' })}</p><p class="font-mono text-sm tracking-wider">TH 0000 1234 5</p></div>
 						<div class="grid h-14 w-14 grid-cols-4 gap-0.5 rounded bg-white p-1.5">{#each Array.from({ length: 16 }, (_, i) => i) as i (i)}<span class="{[0, 2, 3, 5, 6, 9, 10, 12, 15].includes(i) ? 'bg-tnb-ink' : 'bg-white'}"></span>{/each}</div>
 					</div>
-					<p class="mt-3 text-[10.5px] text-white/60">{t({ en: 'Points & tiers — coming soon', th: 'แต้มและระดับสมาชิก — เร็ว ๆ นี้' })}</p>
+					<p class="mt-3 text-[10.5px] text-white/60">{t({ en: 'Points & member tier', th: 'แต้มสะสมและระดับสมาชิก' })}</p>
 				</div>
 				<div class="rounded-xl border border-tnb-line bg-white p-4 text-[12.5px] shadow-[0_10px_30px_-12px_rgba(23,22,28,0.2)]">
 					<p class="font-semibold text-tnb-ink">{t({ en: 'Campaign · New Year poster', th: 'แคมเปญ · โปสเตอร์ปีใหม่' })}</p>

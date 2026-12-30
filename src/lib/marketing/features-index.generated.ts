@@ -123,8 +123,8 @@ export const featureTags: FeatureTag[] = [
     key: "sales-channels",
     module: "commerce",
     keyword: {
-      th: "เชื่อมต่อ Shopee Lazada Shopify LINE SHOPPING",
-      en: "Shopee, Lazada, Shopify and LINE SHOPPING integration",
+      th: "เชื่อมต่อ Shopify LINE SHOPPING ออเดอร์ออนไลน์",
+      en: "Shopify and LINE SHOPPING order integration",
     },
     ai: false,
   },
@@ -249,8 +249,8 @@ export const featureHomeCards: FeatureHomeCard[] = [
       en: "Every online shop's orders, one stock ledger",
     },
     lede: {
-      th: "เชื่อมร้าน Shopee Lazada Shopify และ LINE SHOPPING ตรงกับ Tonbab แพ็ก จองขนส่ง และกระทบยอดเงินโอนได้ในระบบเดียวกับสต็อกและบัญชี",
-      en: "Connect Shopee, Lazada, Shopify and LINE SHOPPING shops directly, then pack, book couriers and match payouts in the same system as your stock and books.",
+      th: "เชื่อมร้าน Shopify และ LINE SHOPPING ตรงกับ Tonbab แพ็ก จองขนส่ง และกระทบยอดเงินโอนได้ในระบบเดียวกับสต็อกและบัญชี ส่วน Shopee, Lazada และ TikTok Shop ใกล้เปิดให้ใช้",
+      en: "Connect Shopify and LINE SHOPPING shops directly, then pack, book couriers and match payouts in the same system as your stock and books. Shopee, Lazada and TikTok Shop are coming soon.",
     },
   },
 ];

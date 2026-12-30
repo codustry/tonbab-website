@@ -20,7 +20,7 @@
 		[th ? 'ประเภท' : 'Category', th ? 'ระบบ ERP ออนไลน์ (SaaS) สำหรับ SME' : 'Cloud ERP (SaaS) for SMEs'],
 		[th ? 'ผู้พัฒนา' : 'Made by', th ? `${ENTITY.publisher.legalNameTh} (Codustry)` : ENTITY.publisher.legalName],
 		[th ? 'ภาษา' : 'Languages', th ? 'ไทย (หลัก) และอังกฤษ' : 'Thai (primary) and English'],
-		[th ? 'ใช้งานบน' : 'Runs on', th ? 'เว็บ, PWA, แอป iOS และ Android (มีโหมดคีออสก์)' : 'Web, PWA, iOS and Android apps (with kiosk mode)'],
+		[th ? 'ใช้งานบน' : 'Runs on', th ? 'เว็บ, ติดตั้งเป็นแอปบน iPhone และ Android (PWA), แอป Android สำหรับโหมดคีออสก์' : 'Web, installable web app on iPhone and Android (PWA), Android app for kiosk mode'],
 		[th ? 'โมดูล' : 'Modules', th ? 'Operation, Commerce, CRM, People, เวิร์กช็อป, Docs และบัญชี (ทุกโมดูลหลักมีในทุกแพ็กเกจ) ส่วนมาตรฐานและการตรวจประเมินอยู่ใน Business ขึ้นไป' : 'Operation, Commerce, CRM, People, Workshop, Docs and Accounting (every core module on every plan); Compliance & Audits on Business and up'],
 		[th ? 'ราคาเริ่มต้น' : 'Starting price', th ? `เริ่ม ${baht(PLAN_FACTS[0].yearly)}/ปี (ก่อน VAT) ชำระรายปี` : `From ${baht(PLAN_FACTS[0].yearly)}/yr (before VAT), billed yearly`],
 		[th ? 'ทดลองใช้' : 'Trial', th ? `แพ็กเกจ Business ฟรี ${TRIAL_DAYS} วัน หลังจากนั้นเป็นแบบอ่านอย่างเดียวจนกว่าจะเลือกแพ็กเกจ` : `${TRIAL_DAYS}-day free Business trial, then read-only until you choose a plan`],
@@ -53,7 +53,7 @@
 
 	<section class="bg-tnb-paper">
 		<div class="container mx-auto max-w-4xl px-4 py-14">
-			<h2 class="text-2xl font-bold tracking-tight text-tnb-ink">{th ? '7 โมดูลในระบบเดียว' : 'Seven modules, one system'}</h2>
+			<h2 class="text-2xl font-bold tracking-tight text-tnb-ink">{th ? '8 โมดูลในระบบเดียว' : 'Eight modules, one system'}</h2>
 			<ul class="mt-6 space-y-3">
 				{#each modulesContent as m (m.key)}
 					<li class="rounded-xl border border-tnb-line p-5">
