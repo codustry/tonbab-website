@@ -35,8 +35,8 @@ export const industries: Industry[] = [
       th: "อีคอมเมิร์ซ & แม่ค้ามาร์เก็ตเพลส",
     },
     fit: {
-      en: "Shopee/Lazada sync, LINE OA + Facebook/IG chat in one inbox, pick-pack-ship with AWB, stock that never oversells.",
-      th: "ซิงค์ Shopee/Lazada แชท LINE OA + Facebook/IG ในกล่องเดียว หยิบ-แพ็ก-ส่งพร้อม AWB และสต็อกที่ไม่ขายเกิน",
+      en: "Shopify and LINE SHOPPING orders (Shopee/Lazada coming soon), LINE OA + Facebook/IG chat in one inbox, pick-pack-ship with AWB, one stock ledger.",
+      th: "ออเดอร์ Shopify และ LINE SHOPPING (Shopee/Lazada ใกล้เปิดให้ใช้) แชท LINE OA + Facebook/IG ในกล่องเดียว หยิบ-แพ็ก-ส่งพร้อม AWB และสต็อกชุดเดียว",
     },
   },
   {

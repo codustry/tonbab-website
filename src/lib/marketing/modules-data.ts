@@ -576,6 +576,35 @@ export const modulesContent: ModuleContent[] = [
         ],
       },
       {
+        title: { en: "Logistics", th: "การขนส่ง" },
+        features: [
+          {
+            title: { en: "Shipment tracking", th: "ติดตามการจัดส่ง" },
+            body: {
+              en: "One screen to follow deliveries that are on their way.",
+              th: "หน้าเดียวติดตามงานส่งของที่กำลังเดินทาง",
+            },
+          },
+          {
+            title: {
+              en: "Delivery trips and driver view",
+              th: "รอบรถและหน้าจอคนขับ",
+            },
+            body: {
+              en: "Plan trips; the driver works one stop at a time on a phone: call, navigate, mark delivered with a photo, or record why it failed.",
+              th: "จัดรอบรถ คนขับทำงานทีละจุดบนมือถือ: โทร นำทาง บันทึกว่าส่งแล้วพร้อมรูปถ่าย หรือระบุเหตุที่ส่งไม่ได้",
+            },
+          },
+          {
+            title: { en: "Returns", th: "การคืนสินค้า" },
+            body: {
+              en: "Return notes for goods coming back from customers and going back to suppliers.",
+              th: "ใบคืนสินค้า ทั้งลูกค้าคืนเข้ามาและคืนให้ผู้ขาย",
+            },
+          },
+        ],
+      },
+      {
         title: { en: "Assets & fleet", th: "ทรัพย์สินและยานพาหนะ" },
         features: [
           {
@@ -1059,6 +1088,28 @@ export const modulesContent: ModuleContent[] = [
         ],
       },
       {
+        title: { en: "Performance & goals", th: "ประเมินผลงานและเป้าหมาย" },
+        features: [
+          {
+            title: {
+              en: "Company and personal goals",
+              th: "เป้าหมายบริษัทและรายคน",
+            },
+            body: {
+              en: "Everyone sees the company KPIs for the year and their own goals; managers set goals for their direct reports.",
+              th: "ทุกคนเห็น KPI ของบริษัทประจำปีและเป้าหมายของตัวเอง หัวหน้าตั้งเป้าหมายให้ลูกทีมโดยตรง",
+            },
+          },
+          {
+            title: { en: "Annual review cycle", th: "รอบประเมินประจำปี" },
+            body: {
+              en: "Set targets, check in mid-year and review at year end, with a KPI library and scorecards.",
+              th: "ตั้งเป้า ติดตามกลางปี และประเมินสิ้นปี พร้อมคลัง KPI และใบประเมินรายคน",
+            },
+          },
+        ],
+      },
+      {
         title: { en: "Calendar & attendance", th: "ปฏิทินและการลงเวลา" },
         features: [
           {
@@ -1162,13 +1213,13 @@ export const modulesContent: ModuleContent[] = [
       th: "ขายหน้าร้านและออนไลน์ ด้วยสต็อกที่ตรงกับความจริง",
     },
     intro: {
-      en: "A POS that installs on any tablet or phone; orders from Shopee, Lazada, Shopify and LINE SHOPPING; one shared inbox for LINE OA, Messenger, Instagram and marketplace buyer chat; and a membership programme customers join with LINE — all cutting the same inventory ledger as your factory floor.",
-      th: "POS ที่ติดตั้งบนแท็บเล็ตหรือมือถือเครื่องไหนก็ได้ ออเดอร์จาก Shopee, Lazada, Shopify และ LINE SHOPPING กล่องแชทรวมสำหรับ LINE OA, Messenger, Instagram และแชทผู้ซื้อในมาร์เก็ตเพลส และระบบสมาชิกที่ลูกค้าสมัครด้วย LINE — ทั้งหมดตัดสต็อกจากบัญชีเดียวกับโรงงานของคุณ",
+      en: "A POS that installs on any tablet or phone; orders from Shopify and LINE SHOPPING; one shared inbox for LINE OA, Messenger and Instagram; and a membership programme customers join with LINE — all cutting the same inventory ledger as your factory floor. Shopee, Lazada and TikTok Shop are coming soon.",
+      th: "POS ที่ติดตั้งบนแท็บเล็ตหรือมือถือเครื่องไหนก็ได้ ออเดอร์จาก Shopify และ LINE SHOPPING กล่องแชทรวมสำหรับ LINE OA, Messenger และ Instagram และระบบสมาชิกที่ลูกค้าสมัครด้วย LINE — ทั้งหมดตัดสต็อกจากบัญชีเดียวกับโรงงานของคุณ (Shopee, Lazada และ TikTok Shop ใกล้เปิดให้ใช้)",
     },
     heroArt: "/api/media/tnb-art-module-commerce",
     heroArtAlt: {
-      en: "Illustration of the Commerce module: POS, marketplaces and chat sharing one inventory ledger",
-      th: "ภาพประกอบโมดูล Commerce: POS มาร์เก็ตเพลส และแชท ใช้บัญชีสต็อกเดียวกัน",
+      en: "Illustration of the Commerce module: POS, online shops and chat sharing one inventory ledger",
+      th: "ภาพประกอบโมดูล Commerce: POS ร้านออนไลน์ และแชท ใช้บัญชีสต็อกเดียวกัน",
     },
     screenshotCaption: {
       en: "The POS — product grid, cart and PromptPay QR on a tablet",
@@ -1205,8 +1256,8 @@ export const modulesContent: ModuleContent[] = [
           th: "รับออเดอร์จากทุกช่องทาง",
         },
         body: {
-          en: "Shopee, Lazada, Shopify, LINE SHOPPING and Khao Pad web store orders pull in automatically after a one-time per-shop connection; BigSeller users can import its exports instead. Staff can also key chat orders, send a PromptPay QR and check the transfer slip, or send a payment link — payment is confirmed and stock cut exactly once.",
-          th: "ออเดอร์จาก Shopee, Lazada, Shopify, LINE SHOPPING และเว็บไซต์ร้านค้า Khao Pad ดึงเข้ามาอัตโนมัติหลังเชื่อมต่อร้านครั้งเดียว ร้านที่ใช้ BigSeller นำเข้าไฟล์แทนได้ พนักงานยังเปิดออเดอร์จากแชท ส่ง PromptPay QR แล้วตรวจสลิป หรือส่งลิงก์ชำระเงินได้ — ยืนยันการจ่ายและตัดสต็อกเพียงครั้งเดียวแน่นอน",
+          en: "Shopify, LINE SHOPPING and Khao Pad web store orders pull in automatically after a one-time per-shop connection (Shopee, Lazada and TikTok Shop are coming soon). Staff can also key chat orders, send a PromptPay QR and check the transfer slip, or send a payment link — payment is confirmed and stock cut exactly once.",
+          th: "ออเดอร์จาก Shopify, LINE SHOPPING และเว็บไซต์ร้านค้า Khao Pad ดึงเข้ามาอัตโนมัติหลังเชื่อมต่อร้านครั้งเดียว (Shopee, Lazada และ TikTok Shop ใกล้เปิดให้ใช้) พนักงานยังเปิดออเดอร์จากแชท ส่ง PromptPay QR แล้วตรวจสลิป หรือส่งลิงก์ชำระเงินได้ — ยืนยันการจ่ายและตัดสต็อกเพียงครั้งเดียวแน่นอน",
         },
       },
       {
@@ -1222,8 +1273,8 @@ export const modulesContent: ModuleContent[] = [
           th: "จัดส่ง — แยกส่งบางส่วนได้",
         },
         body: {
-          en: "Ship whole orders or per-line partials; stock issues at actual ship time. Book Flash Express or DHL eCommerce from the order, print the marketplace label, record a packing video, and the customer gets an order page and a LINE message when it ships.",
-          th: "ส่งทั้งออเดอร์หรือแยกส่งเป็นรายบรรทัด สต็อกถูกตัดเมื่อส่งจริง จอง Flash Express หรือ DHL eCommerce จากออเดอร์ พิมพ์ใบปะหน้ามาร์เก็ตเพลส อัดวิดีโอการแพ็ก และลูกค้าได้หน้าติดตามออเดอร์พร้อมข้อความ LINE เมื่อส่งของ",
+          en: "Ship whole orders or per-line partials; stock issues at actual ship time. Book Flash Express or DHL eCommerce from the order, record a packing video, and the customer gets an order page and a LINE message when it ships.",
+          th: "ส่งทั้งออเดอร์หรือแยกส่งเป็นรายบรรทัด สต็อกถูกตัดเมื่อส่งจริง จอง Flash Express หรือ DHL eCommerce จากออเดอร์ อัดวิดีโอการแพ็ก และลูกค้าได้หน้าติดตามออเดอร์พร้อมข้อความ LINE เมื่อส่งของ",
         },
       },
       {
@@ -1239,8 +1290,8 @@ export const modulesContent: ModuleContent[] = [
       {
         title: { en: "One ledger stays true", th: "บัญชีสต็อกเดียว ตรงเสมอ" },
         body: {
-          en: "POS sales, marketplace orders and factory movements all post to the same inventory ledger at weighted-average cost. Stock counts and margins mean the same thing everywhere.",
-          th: "ยอดขาย POS ออเดอร์มาร์เก็ตเพลส และการเคลื่อนไหวฝั่งโรงงาน ลงบัญชีสต็อกเดียวกันด้วยต้นทุนเฉลี่ยถ่วงน้ำหนัก ตัวเลขสต็อกและกำไรจึงหมายถึงสิ่งเดียวกันทุกที่",
+          en: "POS sales, online orders and factory movements all post to the same inventory ledger at weighted-average cost. Stock counts and margins mean the same thing everywhere.",
+          th: "ยอดขาย POS ออเดอร์ออนไลน์ และการเคลื่อนไหวฝั่งโรงงาน ลงบัญชีสต็อกเดียวกันด้วยต้นทุนเฉลี่ยถ่วงน้ำหนัก ตัวเลขสต็อกและกำไรจึงหมายถึงสิ่งเดียวกันทุกที่",
         },
       },
     ],
@@ -1256,8 +1307,8 @@ export const modulesContent: ModuleContent[] = [
       {
         label: { en: "Online orders", th: "ออเดอร์ออนไลน์" },
         sub: {
-          en: "marketplaces · chat · links",
-          th: "มาร์เก็ตเพลส · แชท · ลิงก์",
+          en: "online shops · chat · links",
+          th: "ร้านออนไลน์ · แชท · ลิงก์",
         },
       },
       {
@@ -1429,10 +1480,13 @@ export const modulesContent: ModuleContent[] = [
         },
         features: [
           {
-            title: { en: "Shopee & Lazada", th: "Shopee และ Lazada" },
+            title: {
+              en: "Shopee & Lazada — coming soon",
+              th: "Shopee และ Lazada — เร็ว ๆ นี้",
+            },
             body: {
-              en: "One OAuth connection per shop: orders in, stock pushed back by per-shop rules, Shopee shipping labels, and buyer chat in the shared inbox.",
-              th: "เชื่อม OAuth ครั้งเดียวต่อร้าน: ดึงออเดอร์ ส่งสต็อกกลับตามกฎรายร้าน พิมพ์ใบปะหน้า Shopee และตอบแชทผู้ซื้อในกล่องแชทรวม",
+              en: "Awaiting platform approval: orders in and stock pushed back by per-shop rules.",
+              th: "ใกล้เปิดให้ใช้ รออนุมัติจากแพลตฟอร์ม: ดึงออเดอร์และส่งสต็อกกลับตามกฎรายร้าน",
             },
             href: "/features/sales-channels",
           },
@@ -1458,13 +1512,6 @@ export const modulesContent: ModuleContent[] = [
             href: "/features/sales-channels",
           },
           {
-            title: { en: "BigSeller bridge", th: "สะพานข้อมูล BigSeller" },
-            body: {
-              en: "Already run shops through BigSeller? Import its order and finance exports with SKU mapping so stock and books stay right.",
-              th: "ใช้ BigSeller ดูแลร้านอยู่แล้ว? นำเข้าไฟล์ออเดอร์และไฟล์การเงินพร้อมจับคู่ SKU สต็อกและบัญชีก็ยังถูกต้อง",
-            },
-          },
-          {
             title: {
               en: "Payouts and COD to the ledger",
               th: "เงินโอนและ COD ลงบัญชี",
@@ -1480,8 +1527,8 @@ export const modulesContent: ModuleContent[] = [
               th: "TikTok Shop — เร็ว ๆ นี้",
             },
             body: {
-              en: "Not connected yet. Until then, TikTok orders handled in BigSeller can come in through the BigSeller import.",
-              th: "ยังไม่เชื่อมต่อ ระหว่างนี้ออเดอร์ TikTok ที่จัดการใน BigSeller นำเข้าผ่านไฟล์ BigSeller ได้",
+              en: "Not connected yet; awaiting platform approval.",
+              th: "ยังใช้ไม่ได้ รออนุมัติจากแพลตฟอร์ม",
             },
           },
         ],
@@ -1491,8 +1538,8 @@ export const modulesContent: ModuleContent[] = [
         features: [
           {
             title: {
-              en: "LINE OA, Messenger, Instagram, marketplaces",
-              th: "LINE OA, Messenger, Instagram และมาร์เก็ตเพลส",
+              en: "LINE OA, Messenger and Instagram",
+              th: "LINE OA, Messenger และ Instagram",
             },
             body: {
               en: "Every customer conversation in one inbox — several LINE OA accounts included — on phone or desktop, from a floating chat button on any page.",
@@ -1606,12 +1653,12 @@ export const modulesContent: ModuleContent[] = [
           },
           {
             title: {
-              en: "Points & tiers — coming soon",
-              th: "แต้มสะสมและระดับสมาชิก — เร็ว ๆ นี้",
+              en: "Points, rewards and tiers",
+              th: "แต้ม ของรางวัล และระดับสมาชิก",
             },
             body: {
-              en: "Loyalty points and tiers are planned and not live yet.",
-              th: "ระบบแต้มสะสมและระดับสมาชิกอยู่ในแผน ยังไม่เปิดใช้",
+              en: "Members earn points, redeem rewards and coupons, move up tiers and refer friends.",
+              th: "สมาชิกสะสมแต้ม แลกของรางวัลและคูปอง มีระดับสมาชิก และชวนเพื่อนได้",
             },
           },
         ],
@@ -1619,8 +1666,8 @@ export const modulesContent: ModuleContent[] = [
     ],
     whoFor: [
       {
-        en: "Retailers and brand owners selling in-store, on Shopee/Lazada and on their own Shopify or LINE SHOPPING store, tired of stock drifting apart per channel.",
-        th: "ร้านค้าปลีกและเจ้าของแบรนด์ที่ขายหน้าร้าน บน Shopee/Lazada และร้าน Shopify หรือ LINE SHOPPING ของตัวเอง แล้วเบื่อสต็อกแต่ละช่องทางไม่ตรงกัน",
+        en: "Retailers and brand owners selling in-store and on their own Shopify or LINE SHOPPING store, tired of stock drifting apart per channel.",
+        th: "ร้านค้าปลีกและเจ้าของแบรนด์ที่ขายหน้าร้าน และขายผ่านร้าน Shopify หรือ LINE SHOPPING ของตัวเอง แล้วเบื่อสต็อกแต่ละช่องทางไม่ตรงกัน",
       },
       {
         en: "Manufacturers opening a storefront — factory stock and shop stock are finally the same number.",
@@ -2594,10 +2641,10 @@ export const modulesContent: ModuleContent[] = [
         },
       },
       {
-        title: { en: "Let your AI read it", th: "ให้ AI ช่วยอ่าน" },
+        title: { en: "Let your AI work with it", th: "ให้ AI ช่วยอ่านและเขียน" },
         body: {
-          en: "A read-only API and the Tonbab AI connector let Claude or ChatGPT search and quote your docs — never beyond what that person is allowed to see.",
-          th: "API แบบอ่านอย่างเดียวและตัวเชื่อม AI ของ Tonbab ให้ Claude หรือ ChatGPT ค้นและอ้างอิงเอกสารของคุณได้ — ไม่เกินสิทธิ์ที่คนนั้นมองเห็น",
+          en: "The API and the Tonbab AI connector let Claude or ChatGPT search and quote your docs, create and edit pages and databases, and add rows — never beyond that person’s permissions.",
+          th: "API และตัวเชื่อม AI ของ Tonbab ให้ Claude หรือ ChatGPT ค้นและอ้างอิงเอกสาร สร้างและแก้ไขหน้ากับฐานข้อมูล และเพิ่มแถวได้ — ไม่เกินสิทธิ์ของคนนั้น",
         },
       },
     ],
@@ -2681,6 +2728,16 @@ export const modulesContent: ModuleContent[] = [
             },
           },
           {
+            title: {
+              en: "Status, IDs, totals and filters",
+              th: "สถานะ เลขรหัส ยอดรวม และตัวกรอง",
+            },
+            body: {
+              en: "Status columns, unique IDs with a prefix, column totals, grouping, AND/OR filters and row templates.",
+              th: "คอลัมน์สถานะ เลขรหัสไม่ซ้ำพร้อมคำนำหน้า ยอดรวมท้ายคอลัมน์ การจัดกลุ่ม ตัวกรองแบบ และ/หรือ และเทมเพลตแถว",
+            },
+          },
+          {
             title: { en: "Templates", th: "เทมเพลต" },
             body: {
               en: "Reusable page and database templates for the documents your team writes again and again.",
@@ -2723,8 +2780,8 @@ export const modulesContent: ModuleContent[] = [
           {
             title: { en: "API + AI connector", th: "API + ตัวเชื่อม AI" },
             body: {
-              en: "Read-only REST endpoints and MCP tools to search pages and read database rows.",
-              th: "REST API แบบอ่านอย่างเดียวและเครื่องมือ MCP สำหรับค้นหน้าและอ่านแถวในฐานข้อมูล",
+              en: "REST endpoints and MCP tools to search and read pages, create and edit pages and databases, and add rows.",
+              th: "REST API และเครื่องมือ MCP สำหรับค้นและอ่านหน้า สร้างและแก้ไขหน้ากับฐานข้อมูล และเพิ่มแถว",
             },
           },
         ],
@@ -3102,8 +3159,8 @@ export const modulesContent: ModuleContent[] = [
       },
       {
         q: {
-          en: "Do we have to leave PEAK, FlowAccount or Express?",
-          th: "ต้องเลิกใช้ PEAK, FlowAccount หรือ Express ไหม",
+          en: "Do we have to leave our accounting software?",
+          th: "ต้องเลิกใช้โปรแกรมบัญชีเดิมไหม",
         },
         a: {
           en: "No. Many teams keep their accountant's software, and Tonbab keeps handing it clean documents. Accounting is there for companies that want everything in one system.",
