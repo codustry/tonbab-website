@@ -305,14 +305,15 @@
 	cache, so it must not depend on any one visitor's decision.
 -->
 {#if consent}
+	<!-- FORK (tonbab.com): our privacy policy is the code route /[locale]/privacy, which always
+	     exists, so the banner links there. The engine's CMS lookup (hasPrivacyPage + /privacy-policy)
+	     pointed at a page that 404s on tonbab.com. -->
 	<CookieBanner
 		{consent}
 		policyVersion={data.siteSettings?.consentPolicyVersion}
 		bind:manageOpen={consentManageOpen}
 		manageSource={consentManageSource}
 		onchange={(next) => (consent = next)}
-		privacyHref={data.hasPrivacyPage
-			? localePath(toLocale(data.locale), '/privacy-policy')
-			: undefined}
+		privacyHref={localePath(toLocale(data.locale), '/privacy')}
 	/>
 {/if}
