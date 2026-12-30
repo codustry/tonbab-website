@@ -83,11 +83,7 @@ export function pricingMd(l: Locale): string {
   const of4 = (v: (number | null)[]) =>
     v
       .map((n) =>
-        n === null
-          ? th
-            ? "ไม่จำกัด"
-            : "unlimited"
-          : n.toLocaleString("en-US"),
+        n === null ? (th ? "ไม่จำกัด" : "unlimited") : n.toLocaleString("en-US"),
       )
       .join(" / ");
   return `${th ? "| แพ็กเกจ | รายปี | เฉลี่ยต่อเดือน (≈) | เครดิต AI ต่อเดือน | เหมาะกับ |" : "| Plan | Yearly | ≈ Per month | AI credits / month | For |"}
