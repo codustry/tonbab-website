@@ -39,7 +39,9 @@ describe("cookie banner privacy link", () => {
   it("links the banner to tonbab.com's own privacy route", () => {
     // FORK (tonbab.com): /[locale]/privacy is a code route that always exists,
     // so the banner links there instead of the engine's CMS /privacy-policy page.
-    expect(layout).toMatch(/localePath\(toLocale\(data\.locale\), '\/privacy'\)/);
+    expect(layout).toMatch(
+      /localePath\(toLocale\(data\.locale\), '\/privacy'\)/,
+    );
   });
 
   it("resolves the page from the database rather than assuming it", () => {
