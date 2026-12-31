@@ -285,6 +285,14 @@ export const BUSINESS_ADDS: Bi[] = [
   },
   { th: "งานคุณภาพ: ตรวจรับและใบ NCR", en: "Quality: inspection and NCR" },
   {
+    th: "งานส่งออก: Proforma และ Commercial Invoice, Packing List ฉลากหีบห่อ และชิปเมนต์ขาออก",
+    en: "Export: proforma and commercial invoices, packing lists, shipping marks and shipments",
+  },
+  {
+    th: "ลิงก์อ่านอย่างเดียวให้ผู้สอบบัญชีหรือผู้ตรวจ ISO",
+    en: "Read-only audit link for your CPA or ISO auditor",
+  },
+  {
     th: "มาตรฐานและการตรวจประเมิน (early access)",
     en: "Compliance & Audits (early access)",
   },

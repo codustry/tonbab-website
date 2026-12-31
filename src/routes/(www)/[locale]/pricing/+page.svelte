@@ -71,6 +71,11 @@
 				{ label: m.pr_r_sales_team, v: stdAddon(ADDON_FACTS.salesTeamPack) },
 				{ label: m.pr_r_cost_centres, v: stdAddon(ADDON_FACTS.costCentres) },
 				{ label: m.pr_r_quality, v: from(2) },
+				// Export (app plans.ts `export`, owner 2026-12-30): Business+, no Standard add-on. The tax side
+				// (0% VAT, ภ.พ.30 line 2, FX invoices, VAT refund tracking) stays on every plan.
+				{ label: m.pr_r_export, v: from(2) },
+				// Outside auditor link (app plans.ts `audit_extras`, #2485): Business+; the CPA side needs only Accounting.
+				{ label: m.pr_r_auditor_link, v: from(2) },
 				// Compliance & Audits (app plans.ts, owner 2026-12-26): Business buys standards as add-ons
 				// (prices not announced yet); Enterprise includes them; PDPA pack from Business. Invite-only early access.
 				{ label: m.pr_r_iso, v: [false, false, m.pr_iso_addon(), m.pr_included()] },

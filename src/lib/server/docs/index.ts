@@ -54,8 +54,8 @@ export const DOC_SECTIONS: { key: string; label: Bi }[] = [
   {
     key: "trade",
     label: {
-      th: "Trade — นำเข้าสินค้า",
-      en: "Trade — importing",
+      th: "Trade — นำเข้าและส่งออก",
+      en: "Trade — import and export",
     },
   },
   {
@@ -84,6 +84,10 @@ export const DOC_SECTIONS: { key: string; label: Bi }[] = [
   {
     key: "accounting",
     label: { th: "บัญชี", en: "Accounting" },
+  },
+  {
+    key: "compliance",
+    label: { th: "มาตรฐานและการตรวจประเมิน", en: "Compliance & Audits" },
   },
   {
     key: "thai-compliance",
