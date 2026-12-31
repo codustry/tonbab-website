@@ -145,10 +145,19 @@
 	// Each public +page.server.ts may return `seo: PageSeo`; the layout
 	// reads it via $app/state and renders all SEO tags via <Seo />.
 	const pageSeo = $derived((page.data.seo as PageSeo | undefined) ?? undefined);
+	// v5.1 SF-06/SF-14: defaults speak for the site, not the engine — the
+	// operator's description, else "Welcome to <site>"; the logo as the
+	// share image for pages that have none of their own.
+	const configuredSiteName = $derived(
+		typeof data.siteSettings?.siteName === 'string' && data.siteSettings.siteName.trim()
+			? data.siteSettings.siteName.trim()
+			: null,
+	);
 	const seoDefaults = $derived({
-		siteName: data.siteSettings?.siteName ?? m.site_name(),
+		siteName: configuredSiteName ?? m.site_name(),
+		// Tonbab: the brand description and OG card (1200×630, absolute URL —
+		// scrapers ignore relatives) stay the defaults, not the v5.1 settings ones.
 		description: m.site_description(),
-		// Brand OG card (1200×630) — absolute URL, scrapers ignore relatives.
 		image: 'https://www.tonbab.com/og.jpg',
 		twitter: undefined,
 	});
@@ -251,12 +260,15 @@
 		logoMediaId: themeLogoMediaId,
 		primaryNav: data.nav.primary,
 		hasCareers: data.hasCareers,
+		// Shop plugin switched off: no Shop / cart / account entry points.
+		hasShop: data.hasShop !== false,
 		cartItemCount,
 		alternateHref,
 	});
 	const footerProps = $derived<SiteFooterProps>({
 		locale: data.locale,
 		footerNav: data.nav.footer,
+		siteName: configuredSiteName ?? m.site_name(),
 	});
 </script>
 

@@ -11,6 +11,7 @@ import type { Locale } from "$lib/server/content/types";
 import { pageCount, parsePage } from "$lib/pagination";
 import { storefrontQueryExpansions } from "$lib/server/search/synonyms";
 import { drizzle } from "drizzle-orm/d1";
+import * as m from "$lib/paraglide/messages";
 import type { PageServerLoad } from "./$types";
 
 const PAGE_SIZE = 20;
@@ -136,8 +137,11 @@ export const load: PageServerLoad = async ({
       ? `${filterLabel} — ${settings?.siteName ?? "Tonbab"}`
       : `${settings?.siteName ?? "Tonbab"} — Blog`,
     description: filterLabel
-      ? `Articles tagged ${filterLabel}.`
-      : "Latest articles.",
+      ? m.seo_blog_filtered_description({ label: filterLabel }, { locale })
+      : m.seo_blog_description(
+          { site: settings?.siteName ?? "Khao Pad" },
+          { locale },
+        ),
     canonical,
     locale,
     alternates,

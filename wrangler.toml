@@ -157,24 +157,27 @@ BETTER_AUTH_URL = "https://www.tonbab.com"
 # and `pnpm db:migrate:remote` refuse to run and point at the per-env
 # scripts. CI deploys go through one of the named envs below.
 
+# Staging: its own D1 (a copy of production data, made 2026-12-31), KV and
+# R2 bucket. Deployed by .github/workflows/deploy-staging.yml on pushes to
+# khaopad/** branches; served on workers.dev only and noindexed
+# (WORKERS_ENV = "staging").
 [env.staging]
 name = "tonbab-website-staging"
-# routes = [
-#   { pattern = "staging.example.com/*", zone_name = "example.com" },
-# ]
+routes = []
+workers_dev = true
 
 [env.staging.vars]
 WORKERS_ENV = "staging"
 SUPPORTED_LOCALES = "en,th"
 DEFAULT_LOCALE = "th"
-PUBLIC_SITE_URL = "https://staging.example.com"
-CMS_SITE_URL = "https://staging.example.com"
-BETTER_AUTH_URL = "https://staging.example.com"
+PUBLIC_SITE_URL = "https://tonbab-website-staging.codustry.workers.dev"
+CMS_SITE_URL = "https://tonbab-website-staging.codustry.workers.dev"
+BETTER_AUTH_URL = "https://tonbab-website-staging.codustry.workers.dev"
 
 [[env.staging.d1_databases]]
 binding = "DB"
 database_name = "tonbab-website-db-staging"
-database_id = "STAGING_DB_ID"
+database_id = "90161a83-272a-4876-bb58-a7d20a9c131e"
 migrations_dir = "drizzle"
 
 [[env.staging.r2_buckets]]
@@ -183,7 +186,7 @@ bucket_name = "tonbab-website-media-staging"
 
 [[env.staging.kv_namespaces]]
 binding = "CONTENT_CACHE"
-id = "STAGING_KV_ID"
+id = "7bebbff019164a78945eb6d1d74e402e"
 
 # Not inherited from the top level — see the AUTH_RATE_LIMITER note above.
 # Not enabled (new Cloudflare rate-limit binding; owner to approve):
