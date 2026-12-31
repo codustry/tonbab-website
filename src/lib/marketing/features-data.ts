@@ -1184,6 +1184,16 @@ export const features: FeatureContent[] = [
           en: "Give a certification body auditor or your CPA a read-only, time-limited link. They confirm their email with a code, every page is watermarked and every view is logged, and no user seat is needed.",
         },
       },
+      {
+        title: {
+          th: "ข้อบกพร่องและใบ CAR",
+          en: "Findings and CARs",
+        },
+        body: {
+          th: "ข้อบกพร่องจากการตรวจภายใน หน่วยรับรอง ใบ NCR ข้อร้องเรียน และแหล่งอื่นอยู่ในทะเบียน CAR เดียว ตอบด้วยการแก้ไขเบื้องต้น หาสาเหตุแบบ Why-Why หรือผังก้างปลา วางแผนแก้ไข ติดตามผลแล้วปิด มีกำหนดตอบกลับ การเตือน ใบ CAR ภาษาไทย และรายงานตอบกลับหน่วยรับรอง",
+          en: "Findings from internal and CB audits, NCRs, complaints and other sources in one CAR log. Answer with a correction, a root cause (5 Whys or fishbone) and an action plan, then verify and close. Deadlines, reminders, a Thai CAR form and a response pack for your CB.",
+        },
+      },
     ],
     plan: {
       th: "Early access แบบเชิญเท่านั้น สำหรับแพ็กเกจ Business และ Enterprise เราเปิดให้ทีละบริษัทเพื่อดูแลใกล้ชิด ราคาต่อมาตรฐานจะแจ้งก่อนเปิดใช้งานทั่วไป ส่วนชุด PDPA รวมในแพ็กเกจ Business ขึ้นไป",

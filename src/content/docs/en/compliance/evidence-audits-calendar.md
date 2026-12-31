@@ -47,7 +47,7 @@ Each audit has the tabs **Overview**, **Audit plan** (or **CB plan / agenda**), 
 
 Tonbab warns you when the lead auditor works in one of the audited departments, because an internal auditor should not audit their own work. For an internal audit, **Link as evidence** puts the audit on the internal audit clause.
 
-Recording findings and corrective actions (CAR) on an audit isn't available yet. The **Findings** tab says so.
+On the **Findings** tab, click **Add a finding** to record a finding against the audit. See [Findings and corrective action requests (CAR)](/en/docs/compliance/findings-and-car).
 
 From a standard's page, **Plan this audit** opens a new audit for the next CB visit.
 

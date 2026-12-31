@@ -1,6 +1,6 @@
 ---
 title: "Exporting in Tonbab: set-up checklist and export settings"
-description: "Start exporting in Tonbab: the one-time set-up checklist (customs trader, broker, DFT SMART-I, RD exporter status, T/T bank details), export settings and defaults, and which steps of the export flow work today."
+description: "Start exporting in Tonbab: the one-time set-up checklist (customs trader, broker, DFT SMART-I, RD exporter status, T/T bank details), export settings and defaults, proforma and commercial invoices, and which steps of the export flow work today."
 section: trade
 order: 9
 updated: 2026-12-31
@@ -8,7 +8,7 @@ updated: 2026-12-31
 
 The **Export** pages help you sell abroad: set up once, then pack, ship and keep the papers for 0% VAT together. Export is being built in stages. This page shows what works today and how to set it up.
 
-> **Plans:** the Export pages (export settings, packing lists and shipping marks) are on the Business and Enterprise plans. The tax side of exporting is on **every plan**: 0% VAT lines, foreign-currency invoices, ภ.พ.30 line 2 for export sales and [VAT refund tracking](/en/docs/accounting/vat-refunds). See [Plans and billing](/en/docs/getting-started/plans-and-billing).
+> **Plans:** the Export pages (export settings, proforma and commercial invoices, packing lists and shipping marks) are on the Business and Enterprise plans. The tax side of exporting is on **every plan**: 0% VAT lines, foreign-currency invoices, ภ.พ.30 line 2 for export sales and [VAT refund tracking](/en/docs/accounting/vat-refunds). See [Plans and billing](/en/docs/getting-started/plans-and-billing).
 
 ## Open the Export pages
 
@@ -39,11 +39,11 @@ On a smaller plan the menu shows the plan name instead, and the page explains wh
 
 ## The export flow today
 
-**The export flow** on the overview shows each step and its status:
+Where each step of **The export flow** stands today:
 
 | Step | Status |
 |---|---|
-| Quote and proforma | Coming next |
+| Quote and proforma | Available now: the **Export** card on quotations and invoices. See [Proforma and commercial invoices](/en/docs/trade/export-invoices) |
 | Pack and label: packing list and shipping marks | Available now. See [Packing lists and shipping marks](/en/docs/trade/packing-lists) |
 | Book, declare and ship | Coming next |
 | Certificate of origin | Coming next |
@@ -54,5 +54,6 @@ Filing the export declaration and the certificate of origin stays with your brok
 
 ## Next steps
 
+- [Proforma and commercial invoices](/en/docs/trade/export-invoices)
 - [Packing lists and shipping marks](/en/docs/trade/packing-lists)
 - [VAT refunds](/en/docs/accounting/vat-refunds)

@@ -285,8 +285,8 @@ export const BUSINESS_ADDS: Bi[] = [
   },
   { th: "งานคุณภาพ: ตรวจรับและใบ NCR", en: "Quality: inspection and NCR" },
   {
-    th: "งานส่งออก: Packing List และฉลากหีบห่อ",
-    en: "Export: packing lists and shipping marks",
+    th: "งานส่งออก: Proforma และ Commercial Invoice, Packing List และฉลากหีบห่อ",
+    en: "Export: proforma and commercial invoices, packing lists and shipping marks",
   },
   {
     th: "ลิงก์อ่านอย่างเดียวให้ผู้สอบบัญชีหรือผู้ตรวจ ISO",

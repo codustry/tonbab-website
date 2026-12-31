@@ -43,7 +43,8 @@ export const MODULE_LABEL: Record<ReleaseItem["module"], Bi> = {
 export const releases: Release[] = [
   {
     // codustry/tonbab PRs merged 30–31 Dec 2026: #2477/#2482/#2483/#2485
-    // (Compliance C3/C4/C7/C6), #2478/#2474 (export E1/E3), #2489 (E7 VAT
+    // (Compliance C3/C4/C7/C6), #2511 (C5 findings/CAR), #2478/#2474/#2512
+    // (export E1/E3/E2), #2514 (POS PR5), #2443/#2479 (outside providers), #2489 (E7 VAT
     // refunds; E6 is rules only, no screen yet), #2507/#2508/#2510/#2513 (POS
     // sell-from), #2501/#2502 (org structure, org chart, photos), #2488
     // (QW1/QW3), #2490 (QW2/QW4). Left out on purpose: LINE sign-in #2500
@@ -55,8 +56,8 @@ export const releases: Release[] = [
       en: "New Year's Eve update, 31 December 2026",
     },
     summary: {
-      th: "มาตรฐานและการตรวจประเมินครบขึ้น (พิมพ์ PDF รับทราบ หลักฐาน การตรวจ ปฏิทิน ชุดเอกสารเริ่มต้น และลิงก์ให้ผู้ตรวจภายนอก) เริ่มงานส่งออกด้วย Packing List ติดตามเงินคืน VAT POS ขายจากหลายคลัง และผังองค์กรแบบมีรูป",
-      en: "A fuller Compliance & Audits (PDF, acknowledgements, evidence, audits, calendar, starter set and a link for outside auditors), export packing lists, VAT refund tracking, POS selling from several warehouses, and an org chart with photos.",
+      th: "มาตรฐานและการตรวจประเมินครบขึ้น (พิมพ์ PDF รับทราบ หลักฐาน การตรวจ ปฏิทิน ข้อบกพร่องและ CAR ชุดเอกสารเริ่มต้น และลิงก์ให้ผู้ตรวจภายนอก) เริ่มงานส่งออกด้วย Proforma, Commercial Invoice และ Packing List ติดตามเงินคืน VAT POS ขายจากหลายคลัง สำนักงานบัญชีและที่ปรึกษา ISO และผังองค์กรแบบมีรูป",
+      en: "A fuller Compliance & Audits (PDF, acknowledgements, evidence, audits, calendar, findings and CARs, starter set and a link for outside auditors), export proforma and commercial invoices and packing lists, VAT refund tracking, POS selling from several warehouses, accounting offices and ISO consultant firms, and an org chart with photos.",
     },
     items: [
       {
@@ -111,6 +112,19 @@ export const releases: Release[] = [
         href: "/docs/compliance/outside-auditor-portal",
       },
       {
+        module: "compliance",
+        earlyAccess: true,
+        title: {
+          th: "ข้อบกพร่องและใบ CAR",
+          en: "Findings and CARs",
+        },
+        body: {
+          th: "ทะเบียน CAR เดียวสำหรับข้อบกพร่องจากการตรวจภายใน หน่วยรับรอง ใบ NCR ข้อร้องเรียน KPI ผู้ขาย และการสอบเทียบ ตอบด้วยการแก้ไขเบื้องต้น หาสาเหตุ (Why-Why หรือผังก้างปลา) แผนการแก้ไข ติดตามผลและปิด กำหนดตอบกลับตามระดับ เตือนก่อนครบกำหนด พิมพ์ใบ CAR ภาษาไทย และรายงานตอบกลับหน่วยรับรอง",
+          en: "One CAR log for findings from internal and CB audits, NCRs, complaints, KPIs, suppliers and calibration. Answer with a correction, a root cause (5 Whys or fishbone) and an action plan, then verify and close. Deadlines by grade, reminders, a Thai CAR form and a response pack for your CB.",
+        },
+        href: "/docs/compliance/findings-and-car",
+      },
+      {
         module: "operation",
         title: {
           th: "เริ่มงานส่งออก: Packing List และฉลากหีบห่อ",
@@ -121,6 +135,18 @@ export const releases: Release[] = [
           en: "An export set-up checklist and settings, packing lists built from delivery notes with lots, weights and CBM, checks against the invoice, a label for every carton and a packing screen for phones. Business plan and up; export shipments and certificates of origin come next.",
         },
         href: "/docs/trade/export-overview",
+      },
+      {
+        module: "accounting",
+        title: {
+          th: "Proforma และ Commercial Invoice สำหรับส่งออก",
+          en: "Proforma and commercial invoices for export",
+        },
+        body: {
+          th: "การ์ดข้อมูลส่งออกบนใบเสนอราคาและใบแจ้งหนี้: Incoterm ท่าเรือ ผู้รับสินค้า ผู้รับแจ้ง เงื่อนไขการชำระเงิน บัญชีรับโอน T/T และพิกัด HS ถิ่นกำเนิด น้ำหนักรายบรรทัด พิมพ์เป็นใบแจ้งหนี้เบื้องต้นหรือใบกำกับสินค้า ภาษาไทยหรืออังกฤษ พร้อมโลโก้บริษัท ระบบแนะนำ VAT 0% แต่ไม่เปลี่ยนจนกว่าคุณจะกด แพ็กเกจ Business ขึ้นไป",
+          en: "An Export card on quotations and invoices: Incoterm, ports, consignee, notify party, payment terms, T/T bank details, and HS code, origin and weights per line. Print a proforma or a commercial invoice in English or Thai with your company logo. Tonbab suggests 0% VAT but changes nothing until you click. Business and up.",
+        },
+        href: "/docs/trade/export-invoices",
       },
       {
         module: "accounting",
@@ -141,8 +167,8 @@ export const releases: Release[] = [
           en: "POS sells from several warehouses",
         },
         body: {
-          th: "ค่าเริ่มต้นคือขายจากทุกคลังภายใน ตั้งได้ทั้งระดับบริษัท ร้าน เครื่อง POS และอุปกรณ์ ว่าจะใช้คลังเดียว หลายคลังตามลำดับ หรือทุกคลัง ถ้าคลังแรกของไม่พอระบบแบ่งตัดให้ หน้าขายแสดง “ตัดสต็อกจาก” และหน้าปิดยอดแสดงสต็อกที่ขายออกตามคลัง",
-          en: "Tills now sell from all internal warehouses by default. Set one warehouse, several in order, or all, for the company, a shop, a register or a device. Short items are split across warehouses, the sale shows “Issued from”, and Close day shows stock out by warehouse.",
+          th: "ค่าเริ่มต้นคือขายจากทุกคลังภายใน ตั้งได้ทั้งระดับบริษัท ร้าน เครื่อง POS และอุปกรณ์ ว่าจะใช้คลังเดียว หลายคลังตามลำดับ หรือทุกคลัง ถ้าคลังแรกของไม่พอระบบแบ่งตัดให้ หน้าขายบอกว่าต้องหยิบของจากคลังไหน แตะตัวเลขสต็อกเพื่อดูสต็อกแยกตามคลังและขอโอนสินค้า หน้ารายการขายแสดง “ตัดสต็อกจาก” และหน้าปิดยอดแสดงสต็อกที่ขายออกตามคลัง",
+          en: "Tills now sell from all internal warehouses by default. Set one warehouse, several in order, or all, for the company, a shop, a register or a device. Short items are split across warehouses. The Sell screen says where to pick each item, and tapping the stock number shows stock by warehouse with Request transfer. The sale shows “Issued from”, and Close day shows stock out by warehouse.",
         },
         href: "/docs/commerce/pos-sell-from-warehouses",
       },
@@ -157,6 +183,18 @@ export const releases: Release[] = [
           en: "Set up divisions, departments and heads yourself or from an example set, then see a card org chart with photos, search anyone, browse teams on a phone, and add or hide a profile photo.",
         },
         href: "/docs/people/org-chart-and-photos",
+      },
+      {
+        module: "platform",
+        title: {
+          th: "สำนักงานบัญชีและบริษัทที่ปรึกษา ISO",
+          en: "Accounting offices and ISO consultant firms",
+        },
+        body: {
+          th: "เชิญสำนักงานบัญชีหรือบริษัทที่ปรึกษา ISO เข้ามาทำงานในบริษัทของคุณ เลือกสิทธิ์ของทีมเขาเอง เห็นทุกการกระทำในประวัติการใช้งาน และยกเลิกสิทธิ์ได้ทันที ทีมของสำนักงานไม่นับเป็นผู้ใช้ของคุณ สำนักงานสร้างบัญชีสำนักงาน เพิ่มลูกค้า และมอบหมายทีมงานได้ฟรี ที่ปรึกษา ISO ต้องเปิดมาตรฐานและการตรวจประเมิน",
+          en: "Invite an accounting office or ISO consultant firm to work in your company. You choose what their people can do, see every action in the activity log and can end access at once. Firm staff don't count as your users. Firms create their office, add clients and assign staff for free. ISO consultants need Compliance & Audits.",
+        },
+        href: "/docs/getting-started/outside-service-providers",
       },
       {
         module: "accounting",
