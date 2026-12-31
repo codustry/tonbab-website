@@ -44,6 +44,12 @@
  * The website chat bubble (#2338/#2342) is Tonbab's own support chat, not a
  * tenant feature yet (no per-tenant widgets), so it is only in /whats-new.
  *
+ * 2026-12-31 refresh (site PR docs/dec-features), checked against
+ * codustry/tonbab origin/main f3833abf6: "compliance-audits" gains C3 print /
+ * acknowledge (#2477), C4 evidence / audits / calendar (#2482), C6 auditor
+ * link (#2485) and C7 starter set + ISO/IEC 29110 (#2483); "pos" gains the
+ * sell-from warehouses rules (#2507/#2508/#2510/#2513).
+ *
  * Each page leads with `answer` — a short, factual "what is it" paragraph
  * that search snippets and AI answer engines can quote verbatim.
  */
@@ -190,8 +196,8 @@ export const features: FeatureContent[] = [
       {
         title: { th: "ตัดสต็อกทันที", en: "Stock out on every sale" },
         body: {
-          th: "ทุกบิลตัดสต็อกจากคลังของร้านนั้น ฝ่ายจัดซื้อเห็นยอดคงเหลือจริงโดยไม่ต้องกระทบยอดสิ้นวัน",
-          en: "Each bill issues stock from that shop's warehouse, so purchasing sees the real balance without an end-of-day sync.",
+          th: "ทุกบิลตัดสต็อกทันที เลือกได้ว่าแต่ละร้าน เครื่อง หรืออุปกรณ์ขายจากคลังเดียว หลายคลังตามลำดับ หรือทุกคลังภายใน ถ้าคลังแรกของไม่พอระบบแบ่งตัดหลายคลังให้ ฝ่ายจัดซื้อเห็นยอดคงเหลือจริงโดยไม่ต้องกระทบยอดสิ้นวัน",
+          en: "Each bill issues stock straight away. Choose per shop, register or device whether it sells from one warehouse, several in order, or all internal warehouses; if the first is short, the sale is split across them. Purchasing sees the real balance without an end-of-day sync.",
         },
       },
       {
@@ -1138,6 +1144,46 @@ export const features: FeatureContent[] = [
           en: "Thailand's Personal Data Protection Act requirements with Thai guidance, evidence examples and what Tonbab already records for you; the content is awaiting expert review. Included from the Business plan up.",
         },
       },
+      {
+        title: {
+          th: "พิมพ์ PDF อ่านและรับทราบ",
+          en: "Thai PDF, read and acknowledge",
+        },
+        body: {
+          th: "พิมพ์เอกสารควบคุมเป็น PDF ภาษาไทยพร้อมหัวกระดาษควบคุม ใบอนุมัติ และ QR ตรวจฉบับล่าสุด แจกจ่ายให้แผนกหรือบุคคล ให้กดรับทราบหลังอ่านจบ เรียกเก็บฉบับเก่า และเตือนเจ้าของเอกสารก่อนครบกำหนดทบทวน",
+          en: "Print controlled documents as Thai PDFs with a control header, approval sheet and a QR that checks the current revision. Hand them out to departments or people, collect read-and-acknowledge records, call back old copies, and remind owners before reviews fall due.",
+        },
+      },
+      {
+        title: {
+          th: "หลักฐาน การตรวจ และปฏิทิน",
+          en: "Evidence, audits and calendar",
+        },
+        body: {
+          th: "ผูกบันทึกใน Tonbab ไฟล์ หรือลิงก์เป็นหลักฐานของแต่ละข้อ เห็นข้อที่ยังขาดบันทึกหรือหลักฐานหมดอายุ เก็บการตรวจภายในและการตรวจของหน่วยรับรองไว้ในทะเบียนเดียว และดูวันหมดอายุใบรับรอง วันตรวจ และวันทบทวนในปฏิทินเดียว",
+          en: "Link Tonbab records, files or links as evidence for each clause, see clauses with missing or out-of-date evidence, keep internal and certification body audits in one register, and see certificate dates, audits and reviews on one calendar.",
+        },
+      },
+      {
+        title: {
+          th: "ชุดเอกสารเริ่มต้น ISO 9001",
+          en: "ISO 9001 starter set",
+        },
+        body: {
+          th: "คู่มือคุณภาพ ขั้นตอนการปฏิบัติงาน 8 เรื่อง และแบบฟอร์มราว 40 แบบ ติดตั้งเป็นฉบับร่างพร้อมรหัสของบริษัท และแม่แบบ CAR การตรวจติดตาม และบันทึก PDPA สำหรับ Docs",
+          en: "A quality manual, 8 procedures and about 40 forms, installed as drafts with your own codes, plus templates for CARs, internal audits and PDPA records in Docs.",
+        },
+      },
+      {
+        title: {
+          th: "ลิงก์ให้ผู้ตรวจภายนอก",
+          en: "A link for outside auditors",
+        },
+        body: {
+          th: "ให้ผู้ตรวจจากหน่วยรับรองหรือผู้สอบบัญชีดูข้อมูลผ่านลิงก์อ่านอย่างเดียวที่มีวันหมดอายุ ยืนยันอีเมลด้วยรหัส มีลายน้ำและบันทึกทุกการเปิดดู ไม่ต้องเพิ่มผู้ใช้",
+          en: "Give a certification body auditor or your CPA a read-only, time-limited link. They confirm their email with a code, every page is watermarked and every view is logged, and no user seat is needed.",
+        },
+      },
     ],
     plan: {
       th: "Early access แบบเชิญเท่านั้น สำหรับแพ็กเกจ Business และ Enterprise เราเปิดให้ทีละบริษัทเพื่อดูแลใกล้ชิด ราคาต่อมาตรฐานจะแจ้งก่อนเปิดใช้งานทั่วไป ส่วนชุด PDPA รวมในแพ็กเกจ Business ขึ้นไป",
@@ -1168,8 +1214,8 @@ export const features: FeatureContent[] = [
           en: "Which other standards are supported?",
         },
         a: {
-          th: "ตอนนี้เริ่มจาก ISO 9001 และ PDPA มาตรฐานอื่นจะเพิ่มทีละตัว บอกเราได้ว่าบริษัทของคุณใช้มาตรฐานไหน",
-          en: "We start with ISO 9001 and PDPA and will add standards one at a time. Tell us which ones your company needs.",
+          th: "ตอนนี้มี ISO 9001 และ PDPA และชุด ISO/IEC 29110 สำหรับทีมพัฒนาซอฟต์แวร์ขนาดเล็ก (เนื้อหารอผู้เชี่ยวชาญตรวจทาน) มาตรฐานอื่นจะเพิ่มทีละตัว บอกเราได้ว่าบริษัทของคุณใช้มาตรฐานไหน",
+          en: "ISO 9001 and PDPA, plus an ISO/IEC 29110 pack for very small software teams (content awaiting expert review). We will add standards one at a time. Tell us which ones your company needs.",
         },
       },
       {
