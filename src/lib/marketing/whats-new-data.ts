@@ -44,7 +44,7 @@ export const releases: Release[] = [
   {
     // codustry/tonbab PRs merged 30–31 Dec 2026: #2477/#2482/#2483/#2485
     // (Compliance C3/C4/C7/C6), #2511 (C5 findings/CAR), #2478/#2474/#2512
-    // (export E1/E3/E2), #2514 (POS PR5), #2443/#2479 (outside providers), #2489 (E7 VAT
+    // (export E1/E3/E2), #2515 (E5 shipments), #2514 (POS PR5), #2443/#2479 (outside providers), #2489 (E7 VAT
     // refunds; E6 is rules only, no screen yet), #2507/#2508/#2510/#2513 (POS
     // sell-from), #2501/#2502 (org structure, org chart, photos), #2488
     // (QW1/QW3), #2490 (QW2/QW4). Left out on purpose: LINE sign-in #2500
@@ -56,8 +56,8 @@ export const releases: Release[] = [
       en: "New Year's Eve update, 31 December 2026",
     },
     summary: {
-      th: "มาตรฐานและการตรวจประเมินครบขึ้น (พิมพ์ PDF รับทราบ หลักฐาน การตรวจ ปฏิทิน ข้อบกพร่องและ CAR ชุดเอกสารเริ่มต้น และลิงก์ให้ผู้ตรวจภายนอก) เริ่มงานส่งออกด้วย Proforma, Commercial Invoice และ Packing List ติดตามเงินคืน VAT POS ขายจากหลายคลัง สำนักงานบัญชีและที่ปรึกษา ISO และผังองค์กรแบบมีรูป",
-      en: "A fuller Compliance & Audits (PDF, acknowledgements, evidence, audits, calendar, findings and CARs, starter set and a link for outside auditors), export proforma and commercial invoices and packing lists, VAT refund tracking, POS selling from several warehouses, accounting offices and ISO consultant firms, and an org chart with photos.",
+      th: "มาตรฐานและการตรวจประเมินครบขึ้น (พิมพ์ PDF รับทราบ หลักฐาน การตรวจ ปฏิทิน ข้อบกพร่องและ CAR ชุดเอกสารเริ่มต้น และลิงก์ให้ผู้ตรวจภายนอก) งานส่งออกครบตั้งแต่ Proforma, Commercial Invoice, Packing List จนถึงชิปเมนต์ขาออก ติดตามเงินคืน VAT POS ขายจากหลายคลัง สำนักงานบัญชีและที่ปรึกษา ISO และผังองค์กรแบบมีรูป",
+      en: "A fuller Compliance & Audits (PDF, acknowledgements, evidence, audits, calendar, findings and CARs, starter set and a link for outside auditors), export invoices, packing lists and shipments, VAT refund tracking, POS selling from several warehouses, accounting offices and ISO consultant firms, and an org chart with photos.",
     },
     items: [
       {
@@ -131,8 +131,8 @@ export const releases: Release[] = [
           en: "Export: packing lists and shipping marks",
         },
         body: {
-          th: "รายการตั้งค่าก่อนส่งออกและตั้งค่างานส่งออก Packing List สร้างจากใบส่งของพร้อมล็อต น้ำหนัก และ CBM ตรวจเทียบใบแจ้งหนี้ พิมพ์ฉลากทุกกล่อง และติ๊กแพ็กบนมือถือ แพ็กเกจ Business ขึ้นไป ชิปเมนต์ขาออกและ CO ตามมาในรอบถัดไป",
-          en: "An export set-up checklist and settings, packing lists built from delivery notes with lots, weights and CBM, checks against the invoice, a label for every carton and a packing screen for phones. Business plan and up; export shipments and certificates of origin come next.",
+          th: "รายการตั้งค่าก่อนส่งออกและตั้งค่างานส่งออก Packing List สร้างจากใบส่งของพร้อมล็อต น้ำหนัก และ CBM ตรวจเทียบใบแจ้งหนี้ พิมพ์ฉลากทุกกล่อง และติ๊กแพ็กบนมือถือ แพ็กเกจ Business ขึ้นไป หนังสือรับรองถิ่นกำเนิด (CO) ตามมาในรอบถัดไป",
+          en: "An export set-up checklist and settings, packing lists built from delivery notes with lots, weights and CBM, checks against the invoice, a label for every carton and a packing screen for phones. Business plan and up; certificates of origin come next.",
         },
         href: "/docs/trade/export-overview",
       },
@@ -147,6 +147,18 @@ export const releases: Release[] = [
           en: "An Export card on quotations and invoices: Incoterm, ports, consignee, notify party, payment terms, T/T bank details, and HS code, origin and weights per line. Print a proforma or a commercial invoice in English or Thai with your company logo. Tonbab suggests 0% VAT but changes nothing until you click. Business and up.",
         },
         href: "/docs/trade/export-invoices",
+      },
+      {
+        module: "operation",
+        title: {
+          th: "ชิปเมนต์ขาออกและใบสั่งการขนส่ง (SI)",
+          en: "Export shipments and shipping instructions",
+        },
+        body: {
+          th: "บอร์ดงานส่งออกตามขั้นตอนพร้อมนับถอยหลังคัตออฟ หน้าชิปเมนต์มีการจอง ตู้คอนเทนเนอร์ ใบขนสินค้าขาออก รายการเอกสารที่ติ๊กให้เองเมื่อข้อมูลครบ และพิมพ์ใบสั่งการขนส่ง (SI) ภาษาไทยหรืออังกฤษส่งให้ชิปปิ้ง แพ็กเกจ Business ขึ้นไป",
+          en: "A board of export shipments by stage with cut-off countdowns. Each shipment holds the booking, containers, the export declaration (ใบขน) and a document checklist that ticks itself when the data proves it. Print a shipping instruction (SI) in English or Thai for your forwarder. Business and up.",
+        },
+        href: "/docs/trade/export-shipments",
       },
       {
         module: "accounting",

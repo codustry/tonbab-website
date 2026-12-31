@@ -50,6 +50,10 @@ Export details also carry over when you copy a document or raise one from a quot
 
 When a VAT document goes to a foreign customer and still has 7% lines, Tonbab suggests 0%: **This looks like an export sale: VAT 0% may apply**. Nothing changes until you click **Set the lines to VAT 0%**. Please verify with your accountant or customs broker.
 
+## Export shipment
+
+In the **Export shipment** section, choose **Add to a shipment** to put the invoice on an open [export shipment](/en/docs/trade/export-shipments). The vessel, B/L number and export declaration then print on the commercial invoice.
+
 ## Who can edit
 
 Anyone who can edit the document can edit its export details, and so can staff with **Manage export shipments and documents** who can see the document. Export fields and HS codes can still be corrected after the document is issued. Amounts and VAT stay locked.
@@ -57,7 +61,6 @@ Anyone who can edit the document can edit its export details, and so can staff w
 ## Not yet
 
 - Proforma works on quotations only.
-- The **Export shipment** section, which prints the vessel, B/L and export declaration on the invoice, needs export shipments, which are coming next.
 - The standard 0% wording is waiting for a CPA review. You can change it on each document.
 
 ## Related guides
