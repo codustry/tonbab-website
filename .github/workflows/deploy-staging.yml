@@ -1,0 +1,123 @@
+name: Deploy staging
+
+# Staging only: builds the pushed branch and deploys it to the
+# `--env staging` Worker (tonbab-website-staging → https://tonbab-website-staging.codustry.workers.dev), with its own D1, KV and
+# R2 (see [env.staging] in wrangler.toml). It can never reach
+# production: every wrangler call below passes `--env staging` and names
+# the staging database. Staging is noindexed (WORKERS_ENV = "staging").
+#
+#   push to khaopad/**  → staging (engine upgrade branches)
+#   Run workflow        → staging, from the chosen branch
+#
+# The build runs on GitHub-hosted ubuntu-latest: this repository is public, so
+# it never uses the self-hosted Mac runners (same rule as ci.yml).
+# The deploy job is always GitHub-hosted, so the Cloudflare token
+# (org secrets CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID) never
+# reaches a self-hosted machine, and it ships the build job's output
+# instead of building again.
+
+on:
+  push:
+    branches: ["khaopad/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-staging
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Compile Paraglide messages
+        run: pnpm exec paraglide-js compile --project ./project.inlang --outdir ./src/lib/paraglide
+      - name: Build
+        env:
+          NODE_OPTIONS: --max-old-space-size=6144
+        run: pnpm run build
+      - name: Upload worker build
+        uses: actions/upload-artifact@v4
+        with:
+          name: staging-worker-${{ github.sha }}
+          # The whole dir: _worker.js imports ../cloudflare-tmp/ and ../output/server/.
+          path: .svelte-kit
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 3
+
+  deploy:
+    name: Deploy to staging
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment:
+      name: staging
+      url: https://tonbab-website-staging.codustry.workers.dev
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      # No install scripts next to the token; wrangler only needs node_modules to bundle.
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - uses: actions/download-artifact@v4
+        with:
+          name: staging-worker-${{ github.sha }}
+          path: .svelte-kit
+
+      - name: Apply D1 migrations (staging database)
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: CI=1 pnpm exec wrangler d1 migrations apply tonbab-website-db-staging --remote --env staging
+
+      - name: Deploy Worker (staging)
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: pnpm exec wrangler deploy --env staging
+
+      # Generate BETTER_AUTH_SECRET once if missing; never overwrite.
+      - name: Ensure staging secrets
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          if pnpm exec wrangler secret list --env staging 2>/dev/null | grep -q '"BETTER_AUTH_SECRET"'; then
+            echo "BETTER_AUTH_SECRET already set."
+          else
+            openssl rand -base64 48 | tr -d '\n' | pnpm exec wrangler secret put BETTER_AUTH_SECRET --env staging >/dev/null
+            echo "BETTER_AUTH_SECRET generated."
+          fi
+
+      - name: Smoke test
+        run: |
+          set -euo pipefail
+          for i in $(seq 1 16); do
+            code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 15 "https://tonbab-website-staging.codustry.workers.dev/th" || echo 000)
+            echo "attempt $i → $code"
+            [[ "$code" =~ ^(2|3) ]] && break
+            sleep 15
+          done
+          [[ "$code" =~ ^(2|3) ]] || { echo "::error::staging never answered"; exit 1; }
+          curl -s "https://tonbab-website-staging.codustry.workers.dev/api/health"; echo
+          curl -sI "https://tonbab-website-staging.codustry.workers.dev/th" | grep -i '^x-robots-tag' || { echo "::error::staging has no X-Robots-Tag noindex"; exit 1; }

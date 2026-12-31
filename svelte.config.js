@@ -53,8 +53,15 @@ const config = {
         // /website-services: Cloudflare Turnstile (only rendered when the app
         // reports a site key) and the quote form posts to the app's public
         // lead endpoint (codustry/tonbab#2340).
+        // Svelte 5 SSR writes `onerror="this.__e=event"` on <img> tags
+        // that have an error handler (Thumbnail, MediaField, avatar), so
+        // a failed image still reaches its handler after hydration. That
+        // one exact attribute is allowed by hash; no other inline handler
+        // is, and `unsafe-hashes` applies to listed hashes only.
         "script-src": [
           "self",
+          "unsafe-hashes",
+          "sha256-7dQwUgLau1NFCCGjfn9FsYptB6ZtWxJin6VohGIu20I=",
           "https://app.tonbab.com",
           "https://challenges.cloudflare.com",
         ],
