@@ -8,8 +8,8 @@ export const migrationFaq: { q: Bi; a: Bi }[] = [
       en: "Can I move from my current accounting software to Tonbab?",
     },
     a: {
-      th: "ได้ เราย้ายข้อมูลจาก FlowAccount, PEAK, Express, Xero, QuickBooks และโปรแกรมบัญชีอื่น ๆ ผ่านไฟล์ Excel ที่ส่งออกจากโปรแกรมเดิม ทั้งข้อมูลหลักและประวัติย้อนหลัง",
-      en: "Yes. We migrate from FlowAccount, PEAK, Express, Xero, QuickBooks and other accounting software through the Excel exports of your current system — master data and history.",
+      th: "ได้ นำเข้าจากไฟล์ Excel หรือ CSV ที่ส่งออกจากโปรแกรมเดิม หรือเชื่อมต่อโปรแกรมเดิมกับ Tonbab ผ่าน API และผู้ช่วย AI เพื่อย้ายข้อมูลหลักและประวัติย้อนหลัง",
+      en: "Yes. Import the Excel or CSV exports of your current software, or connect it to Tonbab through the API with an AI assistant to move master data and history.",
     },
   },
   {
@@ -17,6 +17,16 @@ export const migrationFaq: { q: Bi; a: Bi }[] = [
     a: {
       th: "รายชื่อลูกค้าและผู้ขาย สินค้าและยอดยกมาพร้อมต้นทุน ผังบัญชี สมุดรายวันย้อนหลัง เอกสารขายและใบเสร็จ ค่าใช้จ่าย การจ่ายเงิน และภาษีหัก ณ ที่จ่าย — เอกสารที่นำเข้าเชื่อมกับรายการบัญชีโดยไม่ลงบัญชีซ้ำ",
       en: "Customers and vendors, products and opening stock with cost, chart of accounts, past journals, sales documents and receipts, expenses, payments and withholding tax — imported documents link to their vouchers without being posted twice.",
+    },
+  },
+  {
+    q: {
+      th: "ใช้สองระบบคู่กันก่อนย้ายจริงได้ไหม?",
+      en: "Can I run both systems until the switch?",
+    },
+    a: {
+      th: "ได้ สำหรับบัญชี ผู้ช่วย AI ที่เชื่อมทั้งสองระบบซิงก์รายการใหม่และการแก้ไขเข้า Tonbab ได้ทุกวันจนถึงวันตัดยอด โดยตรวจด้วยการทดลองรันก่อนบันทึก",
+      en: "Yes. For accounting, an AI assistant connected to both systems can sync new records and changes into Tonbab daily until your cut-over date, with a dry run before anything is saved.",
     },
   },
   {

@@ -63,7 +63,7 @@
 				{ label: m.pr_r_sso, v: from(2) },
 				// Every company can require 2FA (app tenants.mfa_required): a security floor, not a plan feature.
 				{ label: m.pr_r_2fa, v: from(0) },
-				{ label: m.pr_r_ip, v: from(3) }
+				{ label: m.pr_r_ip, v: from(2) }
 			]
 		},
 		{

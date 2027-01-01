@@ -312,14 +312,15 @@ export const BUSINESS_ADDS: Bi[] = [
     en: "BOI certificate register and deadlines (coming soon)",
   },
   { th: "ประวัติการใช้งาน 1 ปี", en: "1-year activity history" },
+  { th: "จำกัด IP ของคีย์ API", en: "IP allow-list for API keys" },
 ];
 
 /** Enterprise only. */
 export const ENTERPRISE_ADDS: Bi[] = [
   { th: "หลายบริษัทในบัญชีเดียว", en: "Several companies in one account" },
   {
-    th: "SCIM (เร็วๆ นี้) และจำกัด IP ที่เข้าระบบได้",
-    en: "SCIM (coming soon) and IP allow-list",
+    th: "SCIM (เร็วๆ นี้)",
+    en: "SCIM (coming soon)",
   },
   {
     th: "ประวัติการใช้งาน 3 ปี ส่งออกได้",

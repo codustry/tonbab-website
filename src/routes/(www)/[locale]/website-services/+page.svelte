@@ -42,7 +42,7 @@
 			<h1 class="mt-4 text-5xl leading-[1.1] font-bold tracking-tight text-balance text-tnb-ink sm:text-6xl">{th ? 'เว็บไซต์สวย พร้อมขาย' : 'A beautiful site, ready to sell'}</h1>
 			<p class="mt-5 max-w-xl text-lg leading-relaxed text-tnb-ink-soft sm:text-xl">{th ? `เริ่มต้น ${baht(offer.packages.website.price)} ออกแบบด้วย AI ของเรา เสร็จไว ฟรีโดเมนและโฮสติ้งปีแรก` : `From ${baht(offer.packages.website.price)}, designed with our own AI, done fast. Free domain and hosting for the first year.`}</p>
 			<div class="mt-8 flex flex-wrap gap-3">
-				<a href="#quote" class="btn-primary px-7 py-3.5 text-base">{th ? 'ขอใบเสนอราคา' : 'Request a quote'}</a>
+				<a href="#quote" class="btn-primary px-7 py-3.5 text-base">{offer.enabled ? (th ? 'ขอใบเสนอราคา' : 'Request a quote') : th ? 'ขอใบเสนอราคาทางอีเมล' : 'Get a quote by email'}</a>
 				<a href="#packages" class="btn-soft px-7 py-3.5 text-base">{th ? 'ดูแพ็กเกจ' : 'See packages'}</a>
 			</div>
 			<p class="mt-6 max-w-xl text-sm text-tnb-ink-soft">{th ? 'ให้บริการโดย Codustry (บริษัท โคดัสทรี (ประเทศไทย) จำกัด) บริษัทผู้พัฒนา Tonbab ไม่ใช่ฟีเจอร์ในซอฟต์แวร์ Tonbab' : 'Provided by Codustry (Codustry (Thailand) Co., Ltd.), the company behind Tonbab. Not a feature of the Tonbab software.'}</p>
@@ -125,7 +125,7 @@
 <section id="quote" class="scroll-mt-20 bg-tnb-paper">
 	<div class="container mx-auto max-w-2xl px-4 py-16">
 		<h2 class="text-3xl font-bold tracking-tight text-tnb-ink sm:text-4xl">{th ? 'ขอใบเสนอราคา' : 'Request a quote'}</h2>
-		<p class="mt-2 text-tnb-ink-soft">{th ? 'กรอกไม่กี่ช่อง ทีมงาน Codustry จะติดต่อกลับภายใน 1 วันทำการ' : 'A few fields. The Codustry team will get back to you within 1 business day.'}</p>
+		<p class="mt-2 text-tnb-ink-soft">{offer.enabled ? (th ? 'กรอกไม่กี่ช่อง ทีมงาน Codustry จะติดต่อกลับภายใน 1 วันทำการ' : 'A few fields. The Codustry team will get back to you within 1 business day.') : th ? 'อีเมลบอกเราสั้น ๆ ว่าต้องการอะไร ทีมงาน Codustry จะติดต่อกลับ' : 'Email us a short note about what you need and the Codustry team will get back to you.'}</p>
 		<div class="mt-8 rounded-2xl p-5 ring-1 ring-tnb-line sm:p-7"><WebsiteQuoteForm {locale} {offer} bind:pkg /></div>
 	</div>
 </section>

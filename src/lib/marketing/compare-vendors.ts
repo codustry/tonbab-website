@@ -898,8 +898,8 @@ export const vendorCompares: VendorCompare[] = [
           "1,000–2,000 · +1,000 orders ฿3,500/yr",
         ),
         bi(
-          "Free 300 · Starter 1,000 · Standard 3,000 · Business ไม่จำกัด",
-          "Free 300 · Starter 1,000 · Standard 3,000 · Business unlimited",
+          "Starter 1,000 · Standard 3,000 · Business ไม่จำกัด",
+          "Starter 1,000 · Standard 3,000 · Business unlimited",
         ),
       ),
       row(
@@ -910,8 +910,8 @@ export const vendorCompares: VendorCompare[] = [
           "Core strength — 1–3 channels by plan, +฿5,200/channel/yr",
         ),
         bi(
-          `แชท LINE OA และ Meta รวมใน Commerce ทุกแพ็กเกจ · Shopee Lazada Shopify LINE SHOPPING รวมในทุกแพ็กเกจ (ทุกแบรนด์ได้ทุกช่องทาง ร้านค้าไม่จำกัด) · TikTok Shop เร็ว ๆ นี้`,
-          `LINE OA and Meta chat included in Commerce on every plan · Shopee, Lazada, Shopify, LINE SHOPPING included on every plan (every brand gets every channel, unlimited stores) · TikTok Shop coming soon`,
+          `แชท LINE OA และ Meta รวมใน Commerce ทุกแพ็กเกจ · Shopify ใช้งานได้แล้ว และ LINE SHOPPING รวมในทุกแพ็กเกจ · Shopee Lazada สร้างตัวเชื่อมต่อแล้ว รอแพลตฟอร์มอนุมัติ · TikTok Shop เร็ว ๆ นี้`,
+          `LINE OA and Meta chat included in Commerce on every plan · Shopify is live, and LINE SHOPPING is included on every plan · Shopee and Lazada connections are built and awaiting platform approval · TikTok Shop coming soon`,
         ),
       ),
       row(
@@ -975,13 +975,13 @@ export const vendorCompares: VendorCompare[] = [
         "≈ ฿22,800 per year (accounting not included)",
       ),
       tonbab: bi(
-        `Standard ${B.standard} รวมทุกช่องทางขาย (2 แบรนด์) — ผู้ใช้ไม่จำกัด ออเดอร์ 3,000 ต่อเดือน บัญชี POS`,
-        `Standard ${B.standard} with every sales channel included (2 brands) — unlimited users, 3,000 orders a month, accounting, POS`,
+        `Standard ${B.standard} ไม่คิดค่าช่องทางขายเพิ่ม (2 แบรนด์ · Shopee Lazada รอแพลตฟอร์มอนุมัติ) — ผู้ใช้ไม่จำกัด ออเดอร์ 3,000 ต่อเดือน บัญชี POS`,
+        `Standard ${B.standard} with no channel fees (2 brands; Shopee and Lazada awaiting platform approval) — unlimited users, 3,000 orders a month, accounting, POS`,
       ),
       tonbabTotal: bi(`${B.standard} ต่อปี`, `${B.standard} per year`),
       note: bi(
-        `ถ้าธุรกิจคุณคือขายบนมาร์เก็ตเพลสเป็นหลัก ZORT ถูกกว่าและเชี่ยวชาญด้านนี้มานาน Tonbab คุ้มเมื่อคุณมีหน้าร้าน ขายส่ง ผลิตเอง หรือต้องการบัญชีและเงินเดือนในระบบเดียว Standard ${B.standard} รวมทุกช่องทางขายแล้ว รองรับ 3,000 ออเดอร์ต่อเดือน และไม่จำกัดผู้ใช้`,
-        `If you mostly sell on marketplaces, ZORT is cheaper and has long, focused experience there. Tonbab pays off when you also run a shop counter, wholesale or your own production, or want accounting and payroll in one system. Standard at ${B.standard} already includes every sales channel, covers 3,000 orders a month and has unlimited users.`,
+        `ถ้าธุรกิจคุณคือขายบนมาร์เก็ตเพลสเป็นหลัก ZORT ถูกกว่าและเชี่ยวชาญด้านนี้มานาน Tonbab คุ้มเมื่อคุณมีหน้าร้าน ขายส่ง ผลิตเอง หรือต้องการบัญชีและเงินเดือนในระบบเดียว Standard ${B.standard} ไม่คิดค่าช่องทางขายเพิ่ม (Shopee และ Lazada ยังรอแพลตฟอร์มอนุมัติ) รองรับ 3,000 ออเดอร์ต่อเดือน และไม่จำกัดผู้ใช้`,
+        `If you mostly sell on marketplaces, ZORT is cheaper and has long, focused experience there. Tonbab pays off when you also run a shop counter, wholesale or your own production, or want accounting and payroll in one system. Standard at ${B.standard} charges no channel fee (Shopee and Lazada are still awaiting platform approval), covers 3,000 orders a month and has unlimited users.`,
       ),
     },
     sections: [
@@ -993,8 +993,8 @@ export const vendorCompares: VendorCompare[] = [
             "ZORT does one thing well: gathering orders from many channels and keeping stock in sync. Tonbab covers the whole company — buying from suppliers, producing, storing, selling in store and online, through to accounting and payroll.",
           ),
           bi(
-            "ZORT คิดราคาตามผู้ใช้ คลัง และช่องทาง ซึ่งเพิ่มขึ้นเร็วเมื่อทีมโต Tonbab คิดต่อบริษัท ทุกแพ็กเกจไม่จำกัดผู้ใช้ และ Business ได้คลัง 10 แห่งในราคาเดียว",
-            "ZORT prices by user, warehouse and channel, which climbs quickly as the team grows. Tonbab prices per company — every plan has unlimited users, and Business includes 10 warehouses at one price.",
+            "ZORT คิดราคาตามผู้ใช้ คลัง และช่องทาง ซึ่งเพิ่มขึ้นเร็วเมื่อทีมโต Tonbab คิดต่อบริษัท ทุกแพ็กเกจไม่จำกัดผู้ใช้ และ Business ได้คลัง 100 แห่งในราคาเดียว",
+            "ZORT prices by user, warehouse and channel, which climbs quickly as the team grows. Tonbab prices per company — every plan has unlimited users, and Business includes 100 warehouses at one price.",
           ),
         ],
       },
@@ -1913,8 +1913,8 @@ export const vendorCompares: VendorCompare[] = [
           "LINE MAN orders flow in — a core strength",
         ),
         bi(
-          "ช่องทาง LINE และมาร์เก็ตเพลสรวมในทุกแพ็กเกจ (ตามจำนวนแบรนด์) · ยังไม่เชื่อม LINE MAN",
-          "LINE and marketplace channels included on every plan (within its brands) · no LINE MAN link yet",
+          "ช่องทาง LINE รวมในทุกแพ็กเกจ (ตามจำนวนแบรนด์) · Shopee Lazada รอแพลตฟอร์มอนุมัติ · ยังไม่เชื่อม LINE MAN",
+          "LINE channels included on every plan (within its brands) · Shopee and Lazada awaiting platform approval · no LINE MAN link yet",
         ),
       ),
       row(
@@ -3049,8 +3049,8 @@ export const vendorCompares: VendorCompare[] = [
           "From the Mid plan · extra outlets and registers are add-ons (prices not shown)",
         ),
         bi(
-          "Free/Starter 1 ร้าน · Standard 2 · Business 5 · เครื่อง POS 1/2/5/10",
-          "1 shop on Free/Starter · 2 on Standard · 5 on Business · POS devices 1/2/5/10",
+          "ร้าน POS: Starter 2 · Standard 5 · Business 15 · Enterprise ไม่จำกัด · เครื่อง POS ไม่จำกัดทุกแพ็กเกจ",
+          "POS shops: 2 Starter · 5 Standard · 15 Business · unlimited Enterprise · unlimited POS devices on every plan",
         ),
       ),
       row(
@@ -3191,8 +3191,8 @@ export const vendorCompares: VendorCompare[] = [
       { label: "page365.net", url: "https://www.page365.net/" },
     ],
     summary: bi(
-      "Page365 เป็นระบบหลังบ้านสำหรับร้านขายออนไลน์ทางแชท รวมแชท Facebook LINE OA Instagram เปิดบิลออนไลน์ รับชำระ ส่งของ ไลฟ์ขายของ และสต็อกที่ซิงก์กับ Shopee Lazada TikTok Shop ราคาเข้าถึงง่าย Tonbab เป็น ERP ที่มีกล่องแชท LINE OA Messenger Instagram และดึงออเดอร์ Shopee Lazada อยู่ในระบบเดียวกับสต็อก การผลิต บัญชี และ HR",
-      "Page365 is a back office for chat-commerce sellers — Facebook, LINE OA and Instagram chats, online bills, payments, shipping, live selling, and stock synced with Shopee, Lazada and TikTok Shop — at an accessible price. Tonbab is an ERP whose LINE OA, Messenger and Instagram inbox and Shopee/Lazada order pull sit in the same system as stock, production, accounting and HR.",
+      "Page365 เป็นระบบหลังบ้านสำหรับร้านขายออนไลน์ทางแชท รวมแชท Facebook LINE OA Instagram เปิดบิลออนไลน์ รับชำระ ส่งของ ไลฟ์ขายของ และสต็อกที่ซิงก์กับ Shopee Lazada TikTok Shop ราคาเข้าถึงง่าย Tonbab เป็น ERP ที่มีกล่องแชท LINE OA Messenger Instagram อยู่ในระบบเดียวกับสต็อก การผลิต บัญชี และ HR ส่วนการเชื่อมต่อ Shopee Lazada รอแพลตฟอร์มอนุมัติ",
+      "Page365 is a back office for chat-commerce sellers — Facebook, LINE OA and Instagram chats, online bills, payments, shipping, live selling, and stock synced with Shopee, Lazada and TikTok Shop — at an accessible price. Tonbab is an ERP whose LINE OA, Messenger and Instagram inbox sits in the same system as stock, production, accounting and HR; its Shopee and Lazada connections are awaiting platform approval.",
     ),
     rows: [
       row(
@@ -3220,8 +3220,8 @@ export const vendorCompares: VendorCompare[] = [
           "2–25 admins · 800–50,000 bills by plan",
         ),
         bi(
-          "ผู้ใช้ Starter 5 · Standard 10 · Business 25 · ออเดอร์ 1,000 / 3,000 / ไม่จำกัด",
-          "Users 5 / 10 / 25 · orders 1,000 / 3,000 / unlimited (Starter / Standard / Business)",
+          "ผู้ใช้ไม่จำกัดทุกแพ็กเกจ · ออเดอร์ 1,000 / 3,000 / ไม่จำกัด (Starter / Standard / Business)",
+          "Unlimited users on every plan · orders 1,000 / 3,000 / unlimited (Starter / Standard / Business)",
         ),
       ),
       row(
@@ -3244,8 +3244,8 @@ export const vendorCompares: VendorCompare[] = [
           "Stock sync with Shopee, Lazada, TikTok Shop",
         ),
         bi(
-          "ดึงออเดอร์ Shopee Lazada อัตโนมัติ · ส่งสต็อกกลับกำลังพัฒนา · TikTok Shop เร็ว ๆ นี้",
-          "Automatic Shopee/Lazada order pull · stock push-back in development · TikTok Shop coming soon",
+          "Shopee Lazada: ดึงออเดอร์และส่งสต็อกกลับพัฒนาแล้ว รอแพลตฟอร์มอนุมัติ · Shopify ใช้งานได้แล้ว · TikTok Shop เร็ว ๆ นี้",
+          "Shopee/Lazada: order pull and stock push are built, awaiting platform approval · Shopify is live · TikTok Shop coming soon",
         ),
       ),
       row(
@@ -3597,8 +3597,8 @@ export const vendorCompares: VendorCompare[] = [
           "1 / 3 / 5 / 15 pipelines · 500 to 1,000,000 records",
         ),
         bi(
-          "ลูกค้า 200 / 1,000 / 5,000 / ไม่จำกัด · ดีลเปิด 50 / 200 / 1,000 / ไม่จำกัด (Free ถึง Business)",
-          "Customers 200 / 1,000 / 5,000 / unlimited · open deals 50 / 200 / 1,000 / unlimited (Free to Business)",
+          "ลูกค้า 1,000 / 5,000 / ไม่จำกัด · ดีลเปิด 200 / 1,000 / ไม่จำกัด (Starter / Standard / Business)",
+          "Customers 1,000 / 5,000 / unlimited · open deals 200 / 1,000 / unlimited (Starter / Standard / Business)",
         ),
       ),
       row(
@@ -3778,8 +3778,8 @@ export const vendorCompares: VendorCompare[] = [
           "500,000 contacts · unlimited leads and accounts · 10 pipelines",
         ),
         bi(
-          "ลูกค้า 200 / 1,000 / 5,000 / ไม่จำกัด · ดีลเปิด 50 / 200 / 1,000 / ไม่จำกัด (Free ถึง Business)",
-          "Customers 200 / 1,000 / 5,000 / unlimited · open deals 50 / 200 / 1,000 / unlimited (Free to Business)",
+          "ลูกค้า 1,000 / 5,000 / ไม่จำกัด · ดีลเปิด 200 / 1,000 / ไม่จำกัด (Starter / Standard / Business)",
+          "Customers 1,000 / 5,000 / unlimited · open deals 200 / 1,000 / unlimited (Starter / Standard / Business)",
         ),
       ),
       row(

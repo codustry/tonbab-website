@@ -126,7 +126,7 @@ describe("?discount= link hook", () => {
       url: new URL("https://shop.test/discount/SALE10?redirect=//evil.test"),
       params: { code: "SALE10" },
     } as never)) as Response;
-    expect(evil.headers.get("location")).toBe("/th/");
+    expect(evil.headers.get("location")).toBe("/th");
   });
 });
 

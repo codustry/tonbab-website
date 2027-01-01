@@ -159,8 +159,8 @@ export const websiteServicesFaq: { q: Bi; a: Bi }[] = [
       en: "Are the prices final?",
     },
     a: {
-      th: "เป็นราคาเริ่มต้น ทีมงานจะติดต่อกลับเพื่อสอบถามความต้องการ แล้วส่งใบเสนอราคาที่ระบุขอบเขตงานและภาษีมูลค่าเพิ่มให้ชัดเจนก่อนเริ่มงาน การส่งแบบฟอร์มไม่มีการเรียกเก็บเงิน",
-      en: "They are starting prices. Our team contacts you to understand what you need, then sends a quotation with the scope and VAT stated before any work starts. Sending the form charges nothing.",
+      th: "เป็นราคาเริ่มต้น ทีมงานจะติดต่อกลับเพื่อสอบถามความต้องการ แล้วส่งใบเสนอราคาที่ระบุขอบเขตงานและภาษีมูลค่าเพิ่มให้ชัดเจนก่อนเริ่มงาน การขอใบเสนอราคาไม่มีค่าใช้จ่าย",
+      en: "They are starting prices. Our team contacts you to understand what you need, then sends a quotation with the scope and VAT stated before any work starts. Asking for a quote costs nothing.",
     },
   },
   {
@@ -199,8 +199,8 @@ export const websiteServicesFaq: { q: Bi; a: Bi }[] = [
       en: "Are there bundles with Tonbab plans?",
     },
     a: {
-      th: "กำลังเตรียมแพ็กเกจรวมกับแพลน Tonbab สอบถามทีมงานได้เลยผ่านแบบฟอร์มด้านล่าง",
-      en: "Bundles with Tonbab plans are being prepared. Ask us through the form below.",
+      th: "กำลังเตรียมแพ็กเกจรวมกับแพลน Tonbab สอบถามทีมงานได้เลย",
+      en: "Bundles with Tonbab plans are being prepared. Ask us.",
     },
   },
 ];

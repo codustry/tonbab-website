@@ -210,7 +210,10 @@ export async function buildLocaleSitemap(
     });
   }
 
+  // Tonbab: /docs is code-owned (src/content/docs). Leftover CMS pages under
+  // "docs/…" are shadowed by that route and 404, so never list them.
   const pageEntries: SitemapEntry[] = pages
+    .filter((p) => p.slug !== "docs" && !p.slug.startsWith("docs/"))
     .filter((p) => p.localizations[locale])
     .map((p) => ({
       path: `/${locale}/${p.slug}`,

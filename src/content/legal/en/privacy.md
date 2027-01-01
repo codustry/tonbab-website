@@ -1,14 +1,14 @@
 ---
 title: Privacy Policy
 description: How Codustry (Thailand) Co., Ltd. collects, uses and protects personal data on www.tonbab.com and in the Tonbab service, under Thailand's Personal Data Protection Act.
-updated: 2026-12-19
-effective: 19 December 2026
-version: "2.0"
+updated: 2026-12-30
+effective: 30 December 2026
+version: "2.1"
 ---
 
-**Effective date:** 19 December 2026 · **Version:** 2.0 (replaces the August 2026 notice)
+**Effective date:** 30 December 2026 · **Version:** 2.1 (replaces version 2.0 of 19 December 2026)
 
-This Privacy Policy explains how **Codustry (Thailand) Co., Ltd.** ("**Codustry**", "**we**", "**us**") collects, uses, discloses and protects personal data when you visit **www.tonbab.com**, sign up for or use **Tonbab (ต้นแบบ)** at **app.tonbab.com** or in our mobile apps, contact us, or buy our services. It follows Thailand's Personal Data Protection Act B.E. 2562 (2019) (the "**PDPA**").
+This Privacy Policy explains how **Codustry (Thailand) Co., Ltd.** ("**Codustry**", "**we**", "**us**") collects, uses, discloses and protects personal data when you visit **[www.tonbab.com](https://www.tonbab.com)**, sign up for or use **Tonbab (ต้นแบบ)** at **app.tonbab.com** or in our mobile apps, contact us, or buy our services. It follows Thailand's Personal Data Protection Act B.E. 2562 (2019) (the "**PDPA**").
 
 In short:
 
@@ -60,7 +60,7 @@ We do not intentionally collect sensitive personal data (such as health, religio
 | Invoice, take payment, issue tax invoices, keep accounting records | Contract (s.24(3)); legal obligation under tax and accounting law (s.24(6)) |
 | Keep the service secure, prevent fraud and abuse, keep access and audit logs | Legitimate interest (s.24(5)); legal obligation to keep computer traffic data (s.24(6)) |
 | Send service messages (security alerts, billing notices, changes to terms, plan-limit warnings, summaries you switch on) | Contract (s.24(3)); legitimate interest (s.24(5)) |
-| Count page views on www.tonbab.com | **Consent** (s.19), given in the cookie banner |
+| Count page views on [www.tonbab.com](https://www.tonbab.com) | **Consent** (s.19), given in the cookie banner |
 | Send product news and offers | **Consent** (s.19); you can unsubscribe at any time |
 | Comply with the law, court orders and authorities; establish or defend legal claims | Legal obligation (s.24(6)); legitimate interest (s.24(5)) |
 | Produce de-identified, aggregated statistics about use of the service | Legitimate interest (s.24(5)); the result does not identify anyone |
@@ -100,10 +100,10 @@ When personal data leaves Thailand we follow sections 28 and 29 of the PDPA and 
 ## 9. How we protect it
 
 - **Company isolation:** each customer's data is separated at database level, and a user can only reach the companies they belong to.
-- **Access control:** roles and permissions, with extra restrictions on sensitive fields such as salary, national ID numbers and bank accounts; least-privilege access for our staff; single sign-on and enforced two-factor sign-in on the plans that include them.
+- **Access control:** roles and permissions, with extra restrictions on sensitive fields such as salary, national ID numbers and bank accounts; least-privilege access for our staff; two-factor sign-in, which a company can require for everyone, on every plan; single sign-on on the Business plan and above.
 - **Encryption** in transit (HTTPS/TLS) and at rest by our hosting providers. Integration keys are kept as server-side secrets.
 - **Audit history** of important changes, and logs of API and connector calls.
-- **Draft-only AI and API connectors:** they act only within the signed-in person's own permissions and cannot approve, post or pay.
+- **Limited AI and API connectors:** they act only within the signed-in person's own permissions and cannot approve, post or pay (section 10.11).
 - **Supplier controls:** written data-protection terms with our sub-processors.
 - **Incident response** (section 16) and confidentiality duties for our staff.
 
@@ -157,7 +157,7 @@ See section 14.
 
 ### 10.11 API and AI assistants (MCP)
 
-A customer's users can connect their own tools or AI assistants to Tonbab through our public API or MCP connector. The connection can only read, or create drafts, within that person's own permissions. Data the assistant receives is then handled under that assistant provider's terms, which the customer chooses.
+A customer's users can connect their own tools or AI assistants to Tonbab through our public API or MCP connector. Within that person's own permissions, the connection can read and create drafts. If write access is allowed for the connection, some actions also take effect at once: sending a chat reply to a customer, assigning or closing chats, rejecting points claims, and updating records such as CRM deals and activities. Nothing is approved, posted to the books or paid through it. Data the assistant receives is then handled under that assistant provider's terms, which the customer chooses.
 
 ### 10.12 Mobile apps and kiosks
 
@@ -199,7 +199,7 @@ We use the following categories of service provider. Each is bound by written te
 
 ## 13. Cookies
 
-On **www.tonbab.com** we ask for your choice in a cookie banner. Only strictly necessary cookies are set before you choose.
+On **[www.tonbab.com](https://www.tonbab.com)** we ask for your choice in a cookie banner. Only strictly necessary cookies are set before you choose.
 
 - **Strictly necessary (always on):** your language (`PARAGLIDE_LOCALE`) and your cookie choice (`khaopad_consent`), each kept up to 1 year.
 - **Analytics (only with your consent):** our own page-view counter, which stores only the page and the date (no IP address and no cookie ID), and a privacy-focused web-analytics service from our hosting provider.
