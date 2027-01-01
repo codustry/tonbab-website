@@ -412,11 +412,13 @@
 				{#if p.best}<span class="rounded-full bg-tnb-blue/10 px-2 py-0.5 text-xs font-medium text-tnb-blue">{m.pr_recommended()}</span>{/if}
 			</h2>
 		</div>
+		<!-- Price slot: one fixed height on every card so the buttons line up; the promo's small print sits under the buttons. -->
+		<div data-price-slot class="md:min-h-[6.5rem]">
 		{#if isPromo(p)}
 			<p class="mt-3 flex flex-wrap items-baseline gap-x-2">
 				<span class="sr-only">{m.pr_promo_sr({ price: thb(p.yearly) })}</span>
-				<span aria-hidden="true" class="text-xl font-semibold tabular-nums text-tnb-ink-soft line-through decoration-2">{thb(p.yearly)}</span>
-				<span aria-hidden="true" class="text-3xl font-bold tracking-tight text-tnb-ink">{m.pr_promo_free()}</span>
+				<span aria-hidden="true" class="text-lg font-semibold tabular-nums text-tnb-ink-soft line-through decoration-2">{thb(p.yearly)}</span>
+				<span aria-hidden="true" class="whitespace-nowrap text-[1.7rem] font-bold leading-9 tracking-tight text-tnb-ink">{m.pr_promo_free()}</span>
 			</p>
 			<p class="mt-2 inline-flex w-fit rounded-full bg-tnb-amber/15 px-2.5 py-1 text-xs font-semibold leading-snug text-tnb-ink">{m.pr_promo_badge()}</p>
 		{:else}
@@ -426,9 +428,12 @@
 				<span class="text-sm text-tnb-ink-soft">{m.pr_per_year()}</span>
 			</p>
 		{/if}
-		<p class="text-xs leading-snug text-tnb-ink-soft md:min-h-12">
-			{#if isPromo(p)}{m.pr_promo_small()}{:else}{m.pr_monthly_hint({ price: thb(p.monthly) })}{/if}{#if p.quoted}<br />{m.pr_enterprise_price_note()}{/if}
-		</p>
+		{#if !isPromo(p)}
+			<p class="text-xs leading-snug text-tnb-ink-soft">
+				{m.pr_monthly_hint({ price: thb(p.monthly) })}{#if p.quoted}<br />{m.pr_enterprise_price_note()}{/if}
+			</p>
+		{/if}
+		</div>
 		<p class="mt-2 text-[15px] leading-snug text-tnb-ink-soft md:min-h-24">{fact(p.key).summary[locale]}</p>
 		<div class="mt-5 flex flex-col gap-2">
 			{#if p.key === 'enterprise'}
@@ -449,6 +454,7 @@
 				<p class="text-tnb-ink-soft">{m.pr_prepay_2y({ price: thb(BUSINESS_PREPAY_2Y) })}</p>
 			{:else if p.key !== 'enterprise'}
 				<p class="font-medium text-tnb-ink">{isPromo(p) ? m.pr_year1_promo() : m.pr_year1_self({ price: thb(p.yearly) })}</p>
+				{#if isPromo(p)}<p class="text-xs text-tnb-ink-soft">{m.pr_promo_small()}</p>{/if}
 			{/if}
 			<a href="#roi" class="inline-flex items-center gap-1 font-medium text-tnb-blue hover:underline"
 				><LIcon name="TrendingUp" class="h-4 w-4 shrink-0" aria-hidden="true" />{p.key === 'enterprise' ? m.pr_roi_ent() : m.pr_roi_line({ months: String(planPaybackMonths(p.key as 'starter' | 'standard' | 'business')) })}</a

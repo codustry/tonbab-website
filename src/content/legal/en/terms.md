@@ -1,12 +1,12 @@
 ---
 title: Terms of Use
 description: The terms for using www.tonbab.com and the Tonbab service from Codustry (Thailand) Co., Ltd. — accounts, plans and billing, AI credits, acceptable use, data and liability.
-updated: 2026-12-29
-effective: 29 December 2026
-version: "2.1"
+updated: 2027-01-01
+effective: "[launch date: owner/legal to confirm]"
+version: "2.2"
 ---
 
-**Effective date:** 29 December 2026 · **Version:** 2.1 (replaces version 2.0 of 19 December 2026)
+**Effective date:** [launch date: owner/legal to confirm] · **Version:** 2.2 (replaces version 2.1 of 29 December 2026)
 
 These Terms of Use (the "**Terms**") are an agreement between **Codustry (Thailand) Co., Ltd.** ("**Codustry**", "**we**", "**us**") and the organisation or person that uses Tonbab ("**Customer**", "**you**"). They cover the website **www.tonbab.com**, the cloud service **Tonbab (ต้นแบบ)** at **app.tonbab.com**, its iOS, Android, POS and kiosk apps, the member pages a Customer offers to its own customers, the public API and MCP connector, and related support (together the "**Service**").
 
@@ -38,11 +38,11 @@ These Terms of Use (the "**Terms**") are an agreement between **Codustry (Thaila
 
 ## 4. Fees, billing and VAT
 
-4.1 **Prices** are in Thai baht and **exclude 7% VAT**, which is added to each invoice. We issue a tax invoice for every payment. At the effective date the yearly list prices are: Starter ฿9,900; Standard ฿19,900; Business ฿49,900; Enterprise from ฿120,000 (quoted). Plans are billed yearly; there is no monthly billing. The pricing page shows current prices.
+4.1 **Prices** are in Thai baht and **exclude 7% VAT**, which is added to each invoice. We issue a tax invoice for every payment. At the effective date the yearly list prices are: Starter ฿9,900; Standard ฿24,900; Business ฿49,900; Enterprise from ฿120,000, with its scope (including branches, companies, storage, AI credits, API limits and service levels) agreed in a signed order. Plans are billed yearly; there is no monthly billing. The pricing page shows current prices.
 
-4.2 **Trial.** A new company receives the Business plan free for 90 days, without a card. There is no free plan. When the trial ends the company becomes read-only until you buy a plan: you can still view and export your data, but cannot add or change it. Nothing is deleted when a trial ends. **2027 offer:** a company that signs up between 1 January and 31 December 2027 (Thailand time) may use the Starter plan free for 12 months from its sign-up date, with the normal Starter limits. After 12 months you can renew at the normal price or upgrade at any time; if you do not renew, the company becomes read-only as described in this clause, and nothing is deleted. We may end the offer for new sign-ups early, but not for companies that have already taken it.
+4.2 **Trial.** A new company receives the Business plan free for 30 days, without a card. Where one of our sales representatives looks after the company, we may extend the trial to up to 90 days in total; we confirm any extension in writing. There is no free plan. When the trial ends the company becomes read-only until you buy a plan: you can still view and export your data, but cannot add or change it. Nothing is deleted when a trial ends. **2027 offer:** a company that signs up between 1 January and 31 December 2027 (Thailand time) may use the Starter plan free for 12 months from its sign-up date, with the normal Starter limits. After 12 months you can renew at the normal price or upgrade at any time; if you do not renew, the company becomes read-only as described in this clause, and nothing is deleted. We may end the offer for new sign-ups early, but not for companies that have already taken it.
 
-4.3 **Add-ons and services.** Add-ons (for example extra brands, extra POS shops, extra storage or the time-attendance connector) and the optional Priority support add-on (section 12.2) are priced on the pricing page. The setup service below is separate from Priority support. An optional setup service (company setup, data import and training) is quoted in writing by scope before work starts.
+4.3 **Add-ons and services.** Add-ons (for example extra brands, extra POS shops, extra storage or the time-attendance connector) and the optional Priority support add-on (section 12.2) are priced on the pricing page. Onboarding packages (Business; included in Enterprise as set out in the signed order) and customization items are optional, priced on the pricing page, and separate from Priority support. Larger custom work is quoted in writing by scope before work starts.
 
 4.4 **Payment.** You pay by PromptPay QR, card or another method we offer, through our payment provider; Enterprise customers may pay by bank transfer. Where the law requires, you may deduct withholding tax and must send us the certificate.
 
@@ -54,7 +54,7 @@ These Terms of Use (the "**Terms**") are an agreement between **Codustry (Thaila
 
 ## 5. Tonbab AI and AI credits
 
-5.1 Features marked with the AI mark are **Tonbab AI**. Each company has a **monthly allowance of AI credits** set by its plan (currently Starter 300, Standard 1,000, Business 3,000, Enterprise 10,000). The cost of each use is shown before you tap; most uses take 1 credit, heavier ones more, and a failed use returns its credits.
+5.1 Features marked with the AI mark are **Tonbab AI**. Each company has a **monthly allowance of AI credits** set by its plan (currently Starter 100, Standard 500, Business 2,000; Enterprise as agreed in the signed order). The cost of each use is shown before you tap; most uses take 1 credit, heavier ones more, and a failed use returns its credits.
 
 5.2 Credits **reset at the start of each calendar month, Bangkok time**. Unused credits do not carry over and have no cash value. When credits run out, AI features pause until the next month; everything else keeps working. The API and MCP connector have their own usage limits and do not use AI credits.
 

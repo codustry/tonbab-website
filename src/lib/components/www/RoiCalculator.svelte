@@ -47,6 +47,24 @@
 		sent = false;
 	}
 
+	/** Digits with thousands separators for the money fields ("15,000,000"). */
+	const group = (n: number | null | undefined) => (n ? Math.round(n).toLocaleString('en-US') : '');
+	/**
+	 * Reads a money field as the visitor types: keeps digits only, writes the value back with
+	 * separators, and puts the caret after the same number of digits so typing mid-number works.
+	 */
+	function typeMoney(el: HTMLInputElement): number {
+		const caret = el.selectionStart ?? el.value.length;
+		const digitsBefore = el.value.slice(0, caret).replace(/\D/g, '').length;
+		const digits = el.value.replace(/\D/g, '').slice(0, 13);
+		const n = digits ? Number(digits) : 0;
+		const text = group(n);
+		el.value = text;
+		let pos = 0;
+		for (let seen = 0; pos < text.length && seen < digitsBefore; pos++) if (/\d/.test(text[pos])) seen++;
+		el.setSelectionRange(pos, pos);
+		return n;
+	}
 	/** Percent label without float noise (0.07 * 100 = 7.000000000000001). */
 	const P = (x: number) => `${Math.round(x * 10000) / 100}%`;
 	const b = (n: number) => '฿' + Math.round(n).toLocaleString('en-US');
@@ -156,13 +174,11 @@
 		<div class="grid gap-4 sm:grid-cols-2">
 			<div>
 				<label for="roi-stock" class={label}>{t({ th: 'มูลค่าสต็อกเฉลี่ย (ถ้ามี)', en: 'Average stock value (optional)' })}</label>
-				<input id="roi-stock" type="number" min="0" step="100000" inputmode="numeric" bind:value={input.stockValue} class={field} />
-				<p class="mt-1 text-xs tabular-nums text-tnb-ink-soft">{b(input.stockValue ?? 0)}</p>
+				<input id="roi-stock" type="text" inputmode="numeric" autocomplete="off" value={group(input.stockValue)} oninput={(e) => (input.stockValue = typeMoney(e.currentTarget))} class={field} />
 			</div>
 			<div>
 				<label for="roi-rev" class={label}>{t({ th: 'ยอดขายต่อปี (ถ้ามี)', en: 'Yearly revenue (optional)' })}</label>
-				<input id="roi-rev" type="number" min="0" step="1000000" inputmode="numeric" bind:value={input.revenue} class={field} />
-				<p class="mt-1 text-xs tabular-nums text-tnb-ink-soft">{b(input.revenue ?? 0)}</p>
+				<input id="roi-rev" type="text" inputmode="numeric" autocomplete="off" value={group(input.revenue)} oninput={(e) => (input.revenue = typeMoney(e.currentTarget))} class={field} />
 			</div>
 		</div>
 
