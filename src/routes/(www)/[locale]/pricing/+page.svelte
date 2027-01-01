@@ -25,6 +25,7 @@
 	import { ADDON_FACTS, BRANCH_FACTS, EVERY_PLAN_INCLUDES, PLAN_FACTS, starterPromoActive } from '$lib/seo/site';
 	import LIcon from '$lib/components/www/LIcon.svelte';
 	import { PRICING_SPRITE } from '$lib/components/www/home-sprite.generated';
+	import { MODULE_ICON_NAME, PLAN_ICON_NAME } from '$lib/marketing/module-icons';
 
 	let { data } = $props();
 	const locale = $derived.by(() => toLocale(data.locale));
@@ -90,7 +91,7 @@
 			]
 		},
 		{
-			key: 'group', title: m.pr_g_group, tone: 'violet', icon: 'Building2',
+			key: 'group', title: m.pr_g_group, tone: 'violet', icon: 'Network',
 			rows: [
 				{ label: m.pr_r_multi_company, v: from(3) },
 				{ label: m.pr_r_scim, v: from(3) },
@@ -98,7 +99,7 @@
 			]
 		},
 		{
-			key: 'size', title: m.pr_g_size, tone: 'slate', icon: 'LayoutGrid',
+			key: 'size', title: m.pr_g_size, tone: 'slate', icon: 'Gauge',
 			rows: [
 				{ label: m.pr_r_members, v: [U(), U(), U(), U()] },
 				{ label: m.pr_r_storage, v: ['15 GB', '50 GB', '100 GB', '500 GB'] },
@@ -143,6 +144,18 @@
 		{ title: m.pr_g_api, items: [m.pr_r_api_access, m.pr_r_api_drafts] }
 	];
 
+	/** Module icon for each "Included in every plan" column (same icon as the header and /modules). */
+	const detailIcon = new Map<() => string, string>([
+		[m.pr_g_operation, MODULE_ICON_NAME.operation],
+		[m.pr_g_commerce, MODULE_ICON_NAME.commerce],
+		[m.pr_g_crm, MODULE_ICON_NAME.crm],
+		[m.pr_g_people, MODULE_ICON_NAME.people],
+		[m.pr_g_service, MODULE_ICON_NAME.service],
+		[m.pr_g_docs, MODULE_ICON_NAME.docs],
+		[m.pr_g_accounting, MODULE_ICON_NAME.accounting],
+		[m.pr_g_api, MODULE_ICON_NAME.api]
+	]);
+
 	type AddOn = { name: () => string; detail?: () => string; price: number; priceText?: () => string; unitText?: () => string; once?: boolean; tags: (() => string)[]; included?: (() => string)[]; soon?: boolean };
 	const addOns: AddOn[] = [
 		{ name: m.pr_ao_approvals, detail: m.pr_ao_approvals_d, price: ADDON_FACTS.approvalRules, tags: [m.pr_addon_standard], included: [m.pr_addon_in_business] },
@@ -159,6 +172,32 @@
 		{ name: m.pr_ao_onboarding, detail: m.pr_ao_onboarding_d, price: 30000, priceText: m.pr_ao_onboarding_price, unitText: m.pr_ao_onboarding_unit, once: true, tags: [m.pr_addon_every] },
 		{ name: m.pr_ao_support, detail: m.pr_ao_support_d, price: 60000, tags: [m.pr_addon_support] }
 	];
+
+	/** Add-on card icons; an add-on not listed here shows the generic Puzzle. */
+	const addOnIcon = new Map<() => string, string>([
+		[m.pr_ao_approvals, 'Stamp'],
+		[m.pr_ao_sales, MODULE_ICON_NAME.crm],
+		[m.pr_ao_cost, 'PieChart'],
+		[m.pr_ao_branch, 'MapPin'],
+		[m.pr_ao_ai, 'Sparkles'],
+		[m.pr_ao_boi, 'PackageCheck'],
+		[m.pr_ao_storage, 'HardDrive'],
+		[m.pr_ao_storage_tb, 'HardDrive'],
+		[m.pr_ao_shop, 'Store'],
+		[m.pr_ao_brand, 'Tags'],
+		[m.pr_ao_hik, 'Fingerprint'],
+		[m.pr_ao_onboarding, 'Rocket'],
+		[m.pr_ao_support, 'LifeBuoy']
+	]);
+
+	/** Comparison cells that are add-ons (shown as an amber "add-on" mark, not plain text). */
+	const addonTexts = new Set<string>([
+		m.pr_addon(),
+		m.pr_iso_addon(),
+		...Object.values(ADDON_FACTS)
+			.filter((v): v is number => typeof v === 'number')
+			.map((price) => m.pr_addon_cell({ price: thb(price) }))
+	]);
 
 	/** Included support vs the Priority support add-on: [label, included, priority]. */
 	const supportRows: { label: () => string; v: [Cell, Cell] }[] = [
@@ -199,7 +238,50 @@
 	];
 
 	/** Plan-card bullet for the monthly AI credits (plans.ts `ai_credits`). */
-	const ai = (n: string) => () => m.pr_b_ai({ n });
+	// Built once at init and never read reactively, so a plain Set is fine.
+	// eslint-disable-next-line svelte/prefer-svelte-reactivity
+	const aiBullets = new Set<() => string>();
+	const ai = (n: string) => {
+		const b = () => m.pr_b_ai({ n });
+		aiBullets.add(b);
+		return b;
+	};
+	/** Leading icon per plan-card bullet: what the line is about; a bullet not listed here gets a check. */
+	const bulletIcon = new Map<() => string, string>([
+		[m.pr_b_base_all, 'LayoutGrid'],
+		[m.pr_b_tax, 'ReceiptText'],
+		[m.pr_b_accountant, 'UserCheck'],
+		[m.pr_b_brands_1, 'Tags'],
+		[m.pr_b_brands_2, 'Tags'],
+		[m.pr_b_brands_5, 'Tags'],
+		[m.pr_b_base_pay, 'QrCode'],
+		[m.pr_b_sta_5, MODULE_ICON_NAME.api],
+		[m.pr_b_base_support, 'LifeBuoy'],
+		[m.pr_b_std_roles, 'UserCog'],
+		[m.pr_b_std_addons, 'Puzzle'],
+		[m.pr_b_std_3, 'Store'],
+		[m.pr_b_bus_approvals, 'Stamp'],
+		[m.pr_b_bus_branches, 'MapPin'],
+		[m.pr_b_bus_sales, MODULE_ICON_NAME.crm],
+		[m.pr_b_bus_cost, 'PieChart'],
+		[m.pr_b_bus_sso, 'KeyRound'],
+		[m.pr_b_bus_quality, MODULE_ICON_NAME.compliance],
+		[m.pr_b_bus_7, 'History'],
+		[m.pr_b_ent_multi, 'Network'],
+		[m.pr_b_ent_it, 'ShieldCheck'],
+		[m.pr_b_ent_history, 'History'],
+		[m.pr_b_ent_7, MODULE_ICON_NAME.compliance],
+		[m.pr_b_ent_branches, 'MapPin'],
+		[m.pr_b_sta_size, 'Gauge'],
+		[m.pr_b_std_size, 'Gauge'],
+		[m.pr_b_bus_size, 'Gauge'],
+		[m.pr_b_ent_size, 'Gauge']
+	]);
+	const iconFor = (b: () => string) => bulletIcon.get(b) ?? (aiBullets.has(b) ? 'Sparkles' : 'Check');
+	/** Plan icon tile: amber for the recommended plan, white on the tinted "grow" panel, wash on the plain one. */
+	const planTile = (p: Plan) =>
+		p.best ? 'bg-tnb-amber/20 text-tnb-amber-deep ring-1 ring-tnb-amber/40' : plans.indexOf(p) >= 2 ? 'bg-white text-tnb-blue' : 'bg-tnb-wash text-tnb-blue';
+	const planIcon = (p: Plan) => PLAN_ICON_NAME[p.key as keyof typeof PLAN_ICON_NAME];
 	/** One-liner and "who it's for" come from site.ts PLAN_FACTS (also used by JSON-LD and llms.txt). */
 	/** Starter launch promotion (sign up in 2027, 12 months free); switched off by STARTER_PROMO in site.ts. */
 	const promo = starterPromoActive();
@@ -221,9 +303,14 @@
 
 {#snippet cell(v: Cell, tick: string)}
 	{#if v === true}
-		<LIcon name="Check" class="h-4 w-4 {tick}" aria-label="✓" />
+		<!-- relative: an absolutely positioned sr-only span must stay inside the table's scroller, or it widens the page on phones. -->
+		<span class="relative inline-flex"><LIcon name="Check" class="h-4 w-4 {tick}" stroke-width="2.5" aria-hidden="true" /><span class="sr-only">{m.pr_included()}</span></span>
 	{:else if v === false}
-		<LIcon name="Minus" class="h-4 w-4 text-tnb-line" aria-label="—" />
+		<span class="relative inline-flex"><LIcon name="Minus" class="h-4 w-4 text-slate-300" aria-hidden="true" /><span class="sr-only">{m.pr_not_included()}</span></span>
+	{:else if addonTexts.has(v)}
+		<span class="inline-flex items-start gap-1 rounded-md bg-tnb-amber/15 px-1.5 py-0.5 text-xs font-medium leading-snug text-tnb-ink"><LIcon name="Puzzle" class="mt-px h-3.5 w-3.5 shrink-0 text-tnb-amber-deep" aria-hidden="true" />{v}</span>
+	{:else if v === m.pr_included()}
+		<span class="inline-flex items-center gap-1 text-sm text-tnb-ink"><LIcon name="Check" class="h-4 w-4 shrink-0 {tick}" stroke-width="2.5" aria-hidden="true" />{v}</span>
 	{:else}
 		<span class="text-sm text-tnb-ink">{v}</span>
 	{/if}
@@ -231,20 +318,22 @@
 
 {#snippet planCol(p: Plan)}
 	<div class="flex flex-col">
-		<h2 class="flex flex-wrap items-center gap-2 text-lg font-semibold text-tnb-ink">
-			{#if p.key === 'enterprise'}<LIcon name="Building2" class="h-4 w-4" aria-hidden="true" />{/if}
-			{p.name()}
-			{#if p.best}<span class="rounded-full bg-tnb-blue/10 px-2 py-0.5 text-xs font-medium text-tnb-blue">{m.pr_recommended()}</span>{/if}
-		</h2>
+		<div class="flex items-center gap-3">
+			<span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl {planTile(p)}"><LIcon name={planIcon(p)} class="h-5 w-5" aria-hidden="true" /></span>
+			<h2 class="flex flex-wrap items-center gap-2 text-lg font-semibold text-tnb-ink">
+				{p.name()}
+				{#if p.best}<span class="rounded-full bg-tnb-blue/10 px-2 py-0.5 text-xs font-medium text-tnb-blue">{m.pr_recommended()}</span>{/if}
+			</h2>
+		</div>
 		{#if isPromo(p)}
-			<p class="mt-1 flex flex-wrap items-baseline gap-x-2">
+			<p class="mt-3 flex flex-wrap items-baseline gap-x-2">
 				<span class="sr-only">{m.pr_promo_sr({ price: thb(p.yearly) })}</span>
 				<span aria-hidden="true" class="text-xl font-semibold tabular-nums text-tnb-ink-soft line-through decoration-2">{thb(p.yearly)}</span>
 				<span aria-hidden="true" class="text-3xl font-bold tracking-tight text-tnb-ink">{m.pr_promo_free()}</span>
 			</p>
 			<p class="mt-2 inline-flex w-fit rounded-full bg-tnb-amber/15 px-2.5 py-1 text-xs font-semibold leading-snug text-tnb-ink">{m.pr_promo_badge()}</p>
 		{:else}
-			<p class="mt-1 flex flex-wrap items-baseline gap-x-1.5">
+			<p class="mt-3 flex flex-wrap items-baseline gap-x-1.5">
 				{#if p.quoted}<span class="text-sm text-tnb-ink-soft">{m.pr_from()}</span>{/if}
 				<span class="text-3xl font-bold tracking-tight tabular-nums text-tnb-ink">{thb(p.yearly)}</span>
 				<span class="text-sm text-tnb-ink-soft">{m.pr_per_year()}</span>
@@ -262,7 +351,7 @@
 		<p class="mt-7 text-sm font-semibold text-tnb-ink">{p.lead()}</p>
 		<ul class="mt-3 space-y-2.5">
 			{#each p.bullets as b (b())}
-				<li class="flex gap-2.5 text-[15px] leading-snug text-tnb-ink"><LIcon name="Check" class="mt-0.5 h-4 w-4 shrink-0 text-tnb-ink-soft" aria-hidden="true" />{b()}</li>
+				<li class="flex gap-2.5 text-[15px] leading-snug text-tnb-ink"><LIcon name={iconFor(b)} class="mt-0.5 h-4 w-4 shrink-0 text-tnb-blue" aria-hidden="true" />{b()}</li>
 			{/each}
 		</ul>
 	</div>
@@ -301,7 +390,7 @@
 	<div class="mt-8 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
 		{#each plans as p (p.key)}
 			<div class="rounded-2xl p-5 sm:p-6 {p.best ? 'bg-tnb-wash' : 'bg-tnb-mist'}">
-				<p class="font-semibold {p.best ? 'text-tnb-blue' : 'text-tnb-ink'}">{p.name()}</p>
+				<p class="flex items-center gap-2 font-semibold {p.best ? 'text-tnb-blue' : 'text-tnb-ink'}"><LIcon name={planIcon(p)} class="h-4 w-4 shrink-0 {p.best ? 'text-tnb-amber-deep' : 'text-tnb-blue'}" aria-hidden="true" />{p.name()}</p>
 				<p class="mt-2 text-[15px] leading-relaxed text-tnb-ink">{fact(p.key).forWho[locale]}</p>
 			</div>
 		{/each}
@@ -325,7 +414,7 @@
 			<div class="mt-6 grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
 				{#each everyPlanDetail as d (d.title())}
 					<div>
-						<p class="text-sm font-semibold text-tnb-ink">{d.title()}</p>
+						<p class="flex items-center gap-2 text-sm font-semibold text-tnb-ink">{#if detailIcon.get(d.title)}<LIcon name={detailIcon.get(d.title) ?? ''} class="h-4 w-4 shrink-0 text-tnb-blue" aria-hidden="true" />{/if}{d.title()}</p>
 						<ul class="mt-2 space-y-1.5">
 							{#each d.items as it (it())}
 								<li class="flex gap-2 text-sm leading-snug text-tnb-ink-soft"><LIcon name="Check" class="mt-0.5 h-3.5 w-3.5 shrink-0 text-tnb-ink-soft" aria-hidden="true" />{it()}</li>
@@ -356,7 +445,7 @@
 					<th class="sticky left-0 z-10 border-b border-tnb-hair bg-tnb-paper py-3 lg:top-16"><span class="sr-only">{m.pr_compare_title()}</span></th>
 					{#each plans as p (p.key)}
 						<th class="z-10 border-b border-tnb-hair bg-tnb-paper px-2 py-3 align-bottom lg:sticky lg:top-16">
-							<div class="text-sm font-semibold {p.best ? 'text-tnb-blue' : 'text-tnb-ink'}">{p.name()}</div>
+							<div class="flex items-center gap-1.5 text-sm font-semibold {p.best ? 'text-tnb-blue' : 'text-tnb-ink'}"><LIcon name={planIcon(p)} class="h-4 w-4 shrink-0 {p.best ? 'text-tnb-amber-deep' : 'text-tnb-blue'}" aria-hidden="true" />{p.name()}</div>
 							<div class="text-xs font-normal tabular-nums text-tnb-ink-soft">{#if isPromo(p)}<span class="sr-only">{m.pr_promo_sr({ price: thb(p.yearly) })}</span><span aria-hidden="true"><s>{thb(p.yearly)}</s> {m.pr_promo_free()}</span>{:else}{#if p.quoted}{m.pr_from()} {/if}{thb(p.yearly)} {m.pr_per_year()}{/if}</div>
 						</th>
 					{/each}
@@ -402,14 +491,15 @@
 	<ul class="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
 		{#each addOns as a (a.name())}
 			<li class="flex flex-col rounded-2xl bg-tnb-mist p-5">
-				<div class="flex items-start justify-between gap-3">
-					<p class="font-semibold text-tnb-ink">{a.name()}{#if a.soon}<span class="ml-2 whitespace-nowrap rounded-full bg-tnb-blue/10 px-2 py-0.5 align-middle text-xs font-medium text-tnb-blue">{m.pr_br_soon()}</span>{/if}</p>
+				<div class="flex items-start gap-3">
+					<span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-tnb-paper text-tnb-blue"><LIcon name={addOnIcon.get(a.name) ?? 'Puzzle'} class="h-[18px] w-[18px]" aria-hidden="true" /></span>
+					<p class="min-w-0 flex-1 pt-1.5 font-semibold text-tnb-ink">{a.name()}{#if a.soon}<span class="ml-2 whitespace-nowrap rounded-full bg-tnb-blue/10 px-2 py-0.5 align-middle text-xs font-medium text-tnb-blue">{m.pr_br_soon()}</span>{/if}</p>
 					<p class="shrink-0 text-right">
 						<span class="font-semibold tabular-nums text-tnb-ink">{a.priceText ? a.priceText() : thb(a.price)}</span>
 						<span class="block text-xs text-tnb-ink-soft">{a.unitText ? a.unitText() : a.once ? m.pr_one_time() : m.pr_per_year()}</span>
 					</p>
 				</div>
-				{#if a.detail}<p class="mt-1 text-sm text-tnb-ink-soft">{a.detail()}</p>{/if}
+				{#if a.detail}<p class="mt-2 text-sm text-tnb-ink-soft">{a.detail()}</p>{/if}
 				<div class="mt-auto flex flex-wrap gap-1.5 pt-4">
 					{#each a.tags as t (t())}<span class="rounded-full bg-tnb-paper px-2 py-0.5 text-xs text-tnb-ink-soft">{t()}</span>{/each}
 					{#each a.included ?? [] as t (t())}<span class="rounded-full bg-tnb-wash px-2 py-0.5 text-xs text-tnb-blue-deep">{t()}</span>{/each}

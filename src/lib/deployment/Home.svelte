@@ -10,6 +10,7 @@
 	import LIcon from '$lib/components/www/LIcon.svelte';
 	import { HOME_SPRITE } from '$lib/components/www/home-sprite.generated';
 	import { countUp } from '$lib/marketing/animate';
+	import { MODULE_ICON_NAME } from '$lib/marketing/module-icons';
 	import LaptopFrame from '$lib/components/www/LaptopFrame.svelte';
 	import BrowserFrame from '$lib/components/www/BrowserFrame.svelte';
 	import PhoneFrame from '$lib/components/www/PhoneFrame.svelte';
@@ -34,10 +35,8 @@
 	const ICONS: Record<string, string> = {
 		Briefcase: 'Briefcase', ShoppingCart: 'ShoppingCart', PackageCheck: 'PackageCheck', Boxes: 'Boxes', Factory: 'Factory', Truck: 'Truck', ReceiptText: 'ReceiptText', Users: 'Users', CalendarDays: 'CalendarDays', Clock: 'Clock', CalendarRange: 'CalendarRange', UserPlus: 'UserPlus', UserCircle: 'UserCircle', Store: 'Store', ShoppingBag: 'ShoppingBag', MessageCircle: 'MessageCircle', CreditCard: 'CreditCard', Kanban: 'Kanban', Building2: 'Building2', CalendarClock: 'CalendarClock', Landmark: 'Landmark', RefreshCw: 'RefreshCw', BarChart3: 'BarChart3', Wrench: 'Wrench', UserCheck: 'UserCheck', ShieldCheck: 'ShieldCheck', LayoutDashboard: 'LayoutDashboard', Inbox: 'Inbox', MonitorSmartphone: 'MonitorSmartphone', KeyRound: 'KeyRound', FileSpreadsheet: 'FileSpreadsheet', Languages: 'Languages', QrCode: 'QrCode', Scale: 'Scale', Smartphone: 'Smartphone', Package: 'Package', BookOpen: 'BookOpen', Table2: 'Table2', BadgeCheck: 'BadgeCheck', FileText: 'FileText', Percent: 'Percent', BookOpenCheck: 'BookOpenCheck', Bot: 'Bot', MapPin: 'MapPin'
 	};
-	const MODULE_ICON: Record<SuiteKey, string> = {
-		operation: 'Factory', people: 'Users', commerce: 'Store', crm: 'Handshake', service: 'Wrench', docs: 'BookOpen',
-		accounting: 'Calculator', platform: 'Layers'
-	};
+	// Same icon per module on every page (module-icons.ts, checked against the header's nav-modules.ts).
+	const MODULE_ICON: Record<SuiteKey, string> = MODULE_ICON_NAME;
 	const MODULE_LABEL: Record<SuiteKey, Bi> = {
 		operation: { en: 'Operation', th: 'Operation' },
 		people: { en: 'People', th: 'People' },
