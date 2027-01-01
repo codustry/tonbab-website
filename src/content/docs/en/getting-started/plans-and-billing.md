@@ -163,9 +163,9 @@ On Enterprise, every branch has its own VAT branch code and social-security bran
 
 | Package | Price | What you get |
 |---|---|---|
-| Quick Start (video, 2 weeks) | ฿15,000 | Three 2-hour video sessions: set-up review, import check and first-week training. We load your filled import templates. A named contact for 30 days. |
-| **Go-Live** (video, 4 weeks), recommended | ฿39,000 | Six 2-hour video sessions. Flow per department, migration of master data, opening stock and opening balances, approvals, roles and 2 print forms, one week in parallel, go-live day support, 60 days of follow-up. |
-| Go-Live On-site | ฿69,000 | Go-Live plus 2 on-site days (Bangkok and vicinity), multi-department set-up including manufacturing or warehouses, key-user training on site, 90 days of follow-up. |
+| Quick Start (2-week plan) | ฿15,000 | WK 1: set-up review and master-data import from your filled templates. WK 2: 3 training sessions and first-week support. Good for teams with data ready in Excel. |
+| **Go-Live** (4-week plan), recommended | ฿39,000 | WK 1: map each department's workflow. WK 2: migrate master data and opening balances; roles, approvals and 2 print forms. WK 3: key-user training and a one-week parallel run. WK 4: go live with us, then 60 days of follow-up. |
+| Go-Live On-site (5-week plan) | ฿69,000 | WK 1: one on-site day and workflow design. WK 2: data, roles, approvals, BOM/routing or warehouses. WK 3: key-user training by video. WK 4: one on-site training day and a parallel run. WK 5: go live, then 90 days of follow-up (Bangkok and vicinity). |
 | Extra on-site day | ฿12,000 per man-day | Bangkok and vicinity. Upcountry travel is added: ฿3,000 a trip up to 150 km, ฿6,000 for 150–400 km with one night, further at cost. |
 | Extra video session (2 hours) | ฿4,000 | Any topic: a new module, new staff or year-end. |
 

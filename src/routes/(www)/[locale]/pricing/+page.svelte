@@ -251,11 +251,15 @@
 	];
 
 	/** Onboarding (owner 2027-01-01, #2550 comment 8282507903 / #2556): videos and guides on every plan; optional fixed-price packages on Business; Enterprise included. */
-	type ObPackage = { name: () => string; when?: () => string; detail: () => string; price: number; unit: () => string; best?: boolean };
-	const obPackages: ObPackage[] = [
-		{ name: m.pr_ob_qs, when: m.pr_ob_qs_when, detail: m.pr_ob_qs_d, price: ONBOARDING.packages.quickStart, unit: m.pr_ob_per_package },
-		{ name: m.pr_ob_gl, when: m.pr_ob_gl_when, detail: m.pr_ob_gl_d, price: ONBOARDING.packages.goLive, unit: m.pr_ob_per_package, best: true },
-		{ name: m.pr_ob_glo, when: m.pr_ob_glo_when, detail: m.pr_ob_glo_d, price: ONBOARDING.packages.goLiveOnSite, unit: m.pr_ob_per_package },
+	/** Week-by-week package plans (owner 2027-01-01): WK rows and a "good for" line per package. */
+	type ObPlan = { name: () => string; price: number; weeks: (() => string)[]; fit: () => string; best?: boolean };
+	const obPlans: ObPlan[] = [
+		{ name: m.pr_ob_qs, price: ONBOARDING.packages.quickStart, weeks: [m.pr_ob_qs_w1, m.pr_ob_qs_w2], fit: m.pr_ob_qs_fit },
+		{ name: m.pr_ob_gl, price: ONBOARDING.packages.goLive, weeks: [m.pr_ob_gl_w1, m.pr_ob_gl_w2, m.pr_ob_gl_w3, m.pr_ob_gl_w4], fit: m.pr_ob_gl_fit, best: true },
+		{ name: m.pr_ob_glo, price: ONBOARDING.packages.goLiveOnSite, weeks: [m.pr_ob_glo_w1, m.pr_ob_glo_w2, m.pr_ob_glo_w3, m.pr_ob_glo_w4, m.pr_ob_glo_w5], fit: m.pr_ob_glo_fit }
+	];
+	/** Extras for Business, bought when needed. */
+	const obExtras: { name: () => string; detail: () => string; price: number; unit: () => string }[] = [
 		{ name: m.pr_ob_extra_day, detail: m.pr_ob_extra_day_d, price: ONBOARDING.onSiteDay, unit: m.pr_ob_manday },
 		{ name: m.pr_ob_extra_call, detail: m.pr_ob_extra_call_d, price: ONBOARDING.videoSession, unit: m.pr_cu_per_item }
 	];
@@ -725,39 +729,48 @@
 			</li>
 		{/each}
 	</ol>
-	<div class="mt-6 grid gap-4 lg:grid-cols-[1fr_2.2fr]">
-		<div class="flex flex-col gap-4">
-			<div class="rounded-2xl border border-tnb-hair bg-tnb-paper p-5">
-				<p class="text-sm font-semibold text-tnb-ink-soft">{m.pr_ob_every_title()}</p>
-				<p class="mt-2 flex items-start justify-between gap-3">
-					<span class="flex items-center gap-2 font-semibold text-tnb-ink"><LIcon name="BookOpen" class="h-5 w-5 shrink-0 text-tnb-blue" aria-hidden="true" />{m.pr_ob_self()}</span>
-					<span class="shrink-0 font-semibold text-tnb-ink">{m.pr_ob_free()}</span>
-				</p>
-				<p class="mt-2 text-sm text-tnb-ink-soft">{m.pr_ob_self_d()}</p>
-			</div>
-			<div class="rounded-2xl bg-tnb-wash p-5">
-				<p class="text-sm font-semibold text-tnb-blue-deep">{m.pr_ob_ent_title()}</p>
-				<p class="mt-2 font-semibold text-tnb-ink">{m.pr_ob_ent_cell()}</p>
-				<p class="mt-2 text-sm text-tnb-ink-soft">{m.pr_ob_ent_d()}</p>
-			</div>
+	<p class="mt-10 text-sm font-semibold text-tnb-ink-soft">{m.pr_ob_bus_title()}</p>
+	<ul class="mt-3 grid gap-4 lg:grid-cols-3">
+		{#each obPlans as o (o.name())}
+			<li class="flex flex-col rounded-2xl p-5 sm:p-6 {o.best ? 'bg-tnb-wash ring-2 ring-tnb-blue' : 'border border-tnb-hair bg-tnb-paper'}">
+				<div class="flex flex-wrap items-center gap-2">
+					<p class="text-lg font-semibold text-tnb-ink">{o.name()}</p>
+					{#if o.best}<span class="rounded-full bg-tnb-amber/20 px-2 py-0.5 text-xs font-semibold text-tnb-ink">{m.pr_ob_recommended()}</span>{/if}
+				</div>
+				<p class="mt-1 text-sm font-medium text-tnb-blue-deep">{m.pr_ob_weeks({ n: String(o.weeks.length) })}</p>
+				<p class="mt-3"><span class="text-3xl font-bold tracking-tight tabular-nums text-tnb-ink">{thb(o.price)}</span> <span class="text-sm text-tnb-ink-soft">{m.pr_ob_per_package()}</span></p>
+				<ol class="mt-4 flex-1">
+					{#each o.weeks as w, i (w())}
+						<li class="flex gap-3 py-3 {i > 0 ? 'border-t border-dashed border-tnb-blue/30' : ''}">
+							<span class="h-fit shrink-0 rounded-md bg-tnb-blue/10 px-2 py-1 text-xs font-bold tabular-nums text-tnb-blue-deep">{m.pr_ob_wk({ n: String(i + 1) })}</span>
+							<span class="min-w-0 text-sm leading-snug text-tnb-ink">{w()}</span>
+						</li>
+					{/each}
+				</ol>
+				<p class="mt-2 rounded-xl bg-white/70 px-3 py-2 text-sm leading-snug text-tnb-ink-soft ring-1 ring-tnb-hair"><span class="font-semibold text-tnb-ink">{m.pr_ob_fit()}:</span> {o.fit()}</p>
+				<a href="#contact-sales" onclick={talkToSales('business')} class="mt-4 inline-flex min-h-11 items-center justify-center rounded-lg px-4 font-semibold transition {o.best ? 'bg-tnb-blue text-white hover:bg-tnb-blue-deep' : 'bg-tnb-wash text-tnb-blue-deep hover:bg-tnb-blue/15'}">{m.pr_cta_sales()}</a>
+			</li>
+		{/each}
+	</ul>
+	<div class="mt-4 grid gap-4 lg:grid-cols-3">
+		<div class="rounded-2xl border border-tnb-hair bg-tnb-paper p-5">
+			<p class="text-sm font-semibold text-tnb-ink-soft">{m.pr_ob_every_title()}</p>
+			<p class="mt-2 inline-flex rounded-full bg-tnb-amber/20 px-2.5 py-1 text-xs font-semibold text-tnb-ink">{m.pr_ob_free_badge()}</p>
+			<p class="mt-3 flex items-center gap-2 font-semibold text-tnb-ink"><LIcon name="BookOpen" class="h-5 w-5 shrink-0 text-tnb-blue" aria-hidden="true" />{m.pr_ob_self_now()}</p>
+			<p class="mt-2 text-sm text-tnb-ink-soft">{m.pr_ob_self_d()}</p>
 		</div>
-		<div class="rounded-2xl border border-tnb-hair bg-tnb-paper p-5 sm:p-6">
-			<p class="text-sm font-semibold text-tnb-ink-soft">{m.pr_ob_bus_title()}</p>
-			<ul class="mt-3 divide-y divide-tnb-hair">
-				{#each obPackages as o (o.name())}
-					<li class="grid gap-2 py-4 sm:grid-cols-[1fr_auto] sm:gap-6">
-						<div class="min-w-0">
-							<p class="flex flex-wrap items-center gap-2 font-semibold text-tnb-ink">
-								{o.name()}
-								{#if o.best}<span class="rounded-full bg-tnb-amber/20 px-2 py-0.5 text-xs font-semibold text-tnb-ink">{m.pr_ob_recommended()}</span>{/if}
-								{#if o.when}<span class="text-xs font-normal text-tnb-ink-soft">{o.when()}</span>{/if}
-							</p>
-							<p class="mt-1 text-sm leading-snug text-tnb-ink-soft">{o.detail()}</p>
-						</div>
-						<p class="sm:text-right">
-							<span class="text-lg font-bold tabular-nums text-tnb-ink">{thb(o.price)}</span>
-							<span class="ml-1 text-xs text-tnb-ink-soft sm:ml-0 sm:block">{o.unit()}</span>
-						</p>
+		<div class="rounded-2xl bg-tnb-wash p-5">
+			<p class="text-sm font-semibold text-tnb-blue-deep">{m.pr_ob_ent_title()}</p>
+			<p class="mt-2 font-semibold text-tnb-ink">{m.pr_ob_ent_plan()}</p>
+			<p class="mt-2 text-sm text-tnb-ink-soft">{m.pr_ob_ent_d()}</p>
+		</div>
+		<div class="rounded-2xl border border-tnb-hair bg-tnb-paper p-5">
+			<p class="text-sm font-semibold text-tnb-ink-soft">{m.pr_ob_extras_title()}</p>
+			<ul class="mt-1 divide-y divide-tnb-hair">
+				{#each obExtras as x (x.name())}
+					<li class="py-3">
+						<p class="flex flex-wrap items-baseline justify-between gap-x-3 font-semibold text-tnb-ink">{x.name()}<span class="tabular-nums">{thb(x.price)} <span class="text-xs font-normal text-tnb-ink-soft">{x.unit()}</span></span></p>
+						<p class="mt-1 text-sm leading-snug text-tnb-ink-soft">{x.detail()}</p>
 					</li>
 				{/each}
 			</ul>
