@@ -3,7 +3,7 @@ title: "Add Users, Roles and Permissions in Tonbab"
 description: "How to add and invite users, assign roles, grant extra permissions to one person, protect sensitive and salary data, and how many users each plan includes."
 section: getting-started
 order: 2
-updated: 2026-12-29
+updated: 2027-01-01
 ---
 
 Admins add users in **User Settings** and give each person one or more **Roles**. A role is a baseline set of permissions. If someone needs more than their role allows, you can grant extra permissions to that one person under **Custom Access**.
@@ -43,6 +43,16 @@ Every plan has the built-in roles. Standard can create up to 3 custom roles; Bus
 ## Custom Access for one person
 
 Open a user from the list and scroll to **Custom Access**. Permissions that come from a role are locked. Any other permission can be granted to this user only. Tonbab shows the **Effective permissions if saved** so you can check before saving.
+
+## Purchasing and work order pages
+
+Since 1 January 2027, purchase requests, purchase orders, goods receipts and work orders each need their own view permission: **View PRs**, **View POs**, **View GRs** and **View WOs**. The import pages need **View POs** too.
+
+- Someone without the permission can't open those pages, prints or PDFs. Tonbab tells them which permission is missing and to ask their company admin.
+- Lists on other pages, such as a job's purchase orders or the approvals inbox, show only what the person may see.
+- Admins and owners have all four. A role or person that already had another permission for PRs, POs, GRs or WOs was given the matching view permission automatically.
+
+To give someone access, add the view permission to their role or under **Custom Access**.
 
 ## Sensitive and salary data
 

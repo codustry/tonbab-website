@@ -3,7 +3,7 @@ title: "Work with an accounting office or ISO consultant firm"
 description: "Connect your company to an outside accounting office or ISO consultant firm. You choose what their people can do, see every action in the activity log, and end access at any time. For firms: create your office, add clients and assign staff."
 section: getting-started
 order: 2.5
-updated: 2026-12-31
+updated: 2027-01-01
 ---
 
 Many companies have an outside accounting office keep the books, or an ISO consultant firm help with certification. In Tonbab the firm connects to your company as an **outside service provider**. Their people work inside your company with a fixed role, and you stay in control.
@@ -56,6 +56,8 @@ An ended link can't be reopened. To work together again, send a new invitation.
 4. **Assign** up to 3 people per client, each as **Lead**, **Bookkeeper** (or **Consultant** for ISO firms) or **Reviewer**. Assigned people click **Open this company** to work in it. **Assigned to me** filters the list to your own clients.
 
 To switch between clients, use **All companies (accounting office)** or **All companies (ISO consultant)** in the company switcher.
+
+For ISO consultant firms, the **Consulting clients** dashboard lists every client with its standards, next audit, documents waiting and SoA progress. A **CARs** column (a chip on a phone) shows each client's open CARs and how many are past their response date, and the to-do line counts them too. A client with an overdue CAR is marked overdue. See [Findings and CARs](/en/docs/compliance/findings-and-car).
 
 ## Related guides
 

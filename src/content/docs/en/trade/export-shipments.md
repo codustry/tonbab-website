@@ -3,7 +3,7 @@ title: "Export shipments: board, booking, ใบขน, documents and the SI"
 description: "Track every export from booking to documents sent: a board by stage with cut-off countdowns, the shipment page with booking, containers, the export declaration (ใบขน) and a document checklist, and a shipping instruction (SI) to send your forwarder."
 section: trade
 order: 10.5
-updated: 2026-12-31
+updated: 2027-01-01
 ---
 
 **Export shipments** shows every export from booking to documents sent: where each shipment is, when its cut-offs are, its ใบขน number and which documents are still missing.
@@ -54,11 +54,16 @@ Once an invoice is on a shipment, the vessel, B/L number and export declaration 
 
 Viewing needs **View exports**. Creating and editing need **Manage export shipments and documents**.
 
+## Costs and certificates of origin
+
+- The **Costs** tab holds the export charges by Incoterm and the shipment's margin.
+- The **Documents** tab has a **Certificates of origin** card with each CO's form, number, stage and expiry, and **Add CO**. An issued CO ticks the checklist by itself.
+
+See [Exporting in Tonbab](/en/docs/trade/export-overview#certificates-of-origin). You still apply for the CO on the DFT website.
+
 ## Not yet
 
-- Export costs and margin come in a later release.
 - ใบขน lines are recorded as a header only, not line by line.
-- Certificates of origin stay with the DFT website for now.
 
 ## Related guides
 

@@ -3,7 +3,7 @@ title: "Work Orders and Bills of Materials (BOM) in Tonbab"
 description: "Create bills of materials, run work orders, issue materials, record output and scrap, hold for QC and use the shop-floor tablet app."
 section: operation
 order: 6
-updated: 2026-11-18
+updated: 2027-01-01
 ---
 
 Manufacturing in Tonbab uses bills of materials (BOMs), which say what materials one unit needs, and work orders (WOs), which issue those materials and receive finished goods into stock. Manufacturing is in every plan.
@@ -34,7 +34,9 @@ The BOM page shows material cost per unit (from average cost, or vendor price as
 4. **Complete**, and record the output.
 5. **Close** when the job is done.
 
-You can cancel from draft through in progress, and **Revert to draft** if no stock has moved yet.
+You can cancel from draft through in progress, and **Revert to draft** if no stock has moved yet. When you cancel a released or in-progress work order, materials issued to it and not used yet go back to the warehouse and lot they came from, at the same cost. Finished goods already received stay in stock. Subcontract work orders are not returned this way.
+
+Opening work orders needs the **View WOs** permission.
 
 ## Record output and QC
 
