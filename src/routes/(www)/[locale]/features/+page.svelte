@@ -5,12 +5,17 @@
 	import type { Bi } from '$lib/marketing/compare-data';
 	import Breadcrumbs from '$lib/components/www/Breadcrumbs.svelte';
 	import CtaBand from '$lib/components/www/CtaBand.svelte';
-	import { ArrowRight } from 'lucide-svelte';
+	import { ArrowRight, BadgeCheck, BookOpen, Calculator, Factory, Handshake, Store, Users, Wrench } from 'lucide-svelte';
+	import { MODULE_ICON_NAME } from '$lib/marketing/module-icons';
 
 	let { data } = $props();
 	const locale = $derived(toLocale(data.locale));
 	const th = $derived(locale === 'th');
 	const t = (b: Bi) => (locale === 'th' ? b.th : b.en);
+	// Module icon on each card, the same one the header and /modules show.
+	// Compliance & Audits is filed under Operation in features-data but is its own module with its own icon.
+	const ICON: Record<string, typeof Factory> = { Factory, Users, Store, Handshake, Wrench, BookOpen, Calculator, BadgeCheck };
+	const iconOf = (f: { key: string; module: keyof typeof MODULE_ICON_NAME }) => ICON[MODULE_ICON_NAME[f.key === 'compliance-audits' ? 'compliance' : f.module]];
 
 	// Differentiators that live on their own canonical pages.
 	const more: { href: string; title: Bi; body: Bi; badge?: Bi }[] = [
@@ -30,9 +35,10 @@
 		<ul class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
 			{#each features as f (f.key)}
 				{@const theme = SUITE_THEME[f.module]}
+				{@const Icon = iconOf(f)}
 				<li>
 					<a href={localePath(locale, `/features/${f.key}`)} class="group flex h-full flex-col rounded-xl border border-tnb-line bg-white p-6 transition hover:-translate-y-0.5 hover:border-tnb-blue hover:shadow-md">
-						<p class="flex items-center gap-2 text-xs font-semibold tracking-wider uppercase {theme.text}"><span class="h-2 w-2 rounded-full {theme.solid}" aria-hidden="true"></span>{t(f.eyebrow)}</p>
+						<p class="flex items-center gap-2 text-xs font-semibold tracking-wider uppercase {theme.text}"><span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-md {theme.chip}" aria-hidden="true"><Icon class="h-3.5 w-3.5" /></span>{t(f.eyebrow)}</p>
 						<h2 class="mt-2 text-lg font-bold text-tnb-ink group-hover:text-tnb-blue">{t(f.keyword)}{#if f.earlyAccess}<span class="ml-1.5 inline-block rounded-full bg-amber-100 px-2 py-px align-middle text-[11px] font-semibold text-amber-900">Early access</span>{/if}{#if f.ai}<span class="ml-1.5 inline-flex items-center gap-0.5 rounded-full border border-violet-300 bg-violet-50 px-1.5 py-px align-middle text-[10.5px] font-semibold text-violet-700" title="AI">✦ AI</span>{/if}</h2>
 						<p class="mt-2 flex-1 text-[15px] leading-relaxed text-tnb-ink-soft">{t(f.lede)}</p>
 						<span class="mt-4 inline-flex items-center gap-1 text-sm font-medium text-tnb-blue">{th ? 'ดูรายละเอียด' : 'Details'}<ArrowRight class="h-4 w-4" aria-hidden="true" /></span>

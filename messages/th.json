@@ -2586,6 +2586,7 @@
 	"pr_unlimited": "ไม่จำกัด",
 	"pr_addon": "บริการเสริม",
 	"pr_included": "รวมแล้ว",
+	"pr_not_included": "ไม่มีในแพ็กเกจนี้",
 	"pr_g_operation": "ปฏิบัติการ",
 	"pr_g_commerce": "การขายและ POS",
 	"pr_g_crm": "CRM",

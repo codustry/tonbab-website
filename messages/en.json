@@ -2586,6 +2586,7 @@
 	"pr_unlimited": "Unlimited",
 	"pr_addon": "Add-on",
 	"pr_included": "Included",
+	"pr_not_included": "Not included",
 	"pr_g_operation": "Operations",
 	"pr_g_commerce": "Sales & POS",
 	"pr_g_crm": "CRM",
