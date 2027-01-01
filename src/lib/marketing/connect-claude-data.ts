@@ -314,8 +314,8 @@ export function claudeSteps(
     {
       title: { th: "เข้าสู่ระบบ Tonbab", en: "Sign in to Tonbab" },
       body: {
-        th: "ใช้บัญชี Tonbab เดิมของคุณ ยังไม่มีบัญชีก็ทดลองใช้ฟรีได้ 90 วัน",
-        en: "Use your usual Tonbab account. No account yet? Try it free for 90 days.",
+        th: "ใช้บัญชี Tonbab เดิมของคุณ ยังไม่มีบัญชีก็ทดลองใช้ฟรีได้ 30 วัน",
+        en: "Use your usual Tonbab account. No account yet? Try it free for 30 days.",
       },
     },
     {

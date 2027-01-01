@@ -822,8 +822,8 @@ export const aiFaq: { q: Bi; a: Bi }[] = [
       en: "What are AI credits, and what if they run out?",
     },
     a: {
-      th: "ทุกแพ็กเกจได้เครดิต AI ทุกเดือน: Starter 300, Standard 1,000, Business 3,000 และ Enterprise 10,000 งาน AI ส่วนใหญ่ใช้ 1 เครดิต งานที่หนักกว่าใช้มากกว่านั้น สแกนใบเสร็จใช้ 1 เครดิต AI Count ใช้ 1–2 เครดิตต่อรูป ปุ่ม AI บอกจำนวนเครดิตก่อนกด เครดิตหมดแล้วยังกรอกเองได้ตามปกติ และเริ่มนับใหม่ทุกเดือนตามเวลาประเทศไทย",
-      en: "Every plan gets monthly AI credits: Starter 300, Standard 1,000, Business 3,000 and Enterprise 10,000. Most AI actions use 1 credit and heavier ones more: a receipt scan is 1, AI Count is 1–2 per photo. The AI button shows the cost before you tap. If credits run out you can still fill things in by hand, and they reset every month on Bangkok time.",
+      th: "ทุกแพ็กเกจได้เครดิต AI ทุกเดือน: Starter 100, Standard 500, Business 2,000 และ Enterprise ตามตกลง งาน AI ส่วนใหญ่ใช้ 1 เครดิต งานที่หนักกว่าใช้มากกว่านั้น สแกนใบเสร็จใช้ 1 เครดิต AI Count ใช้ 1–2 เครดิตต่อรูป ปุ่ม AI บอกจำนวนเครดิตก่อนกด เครดิตหมดแล้วยังกรอกเองได้ตามปกติ และเริ่มนับใหม่ทุกเดือนตามเวลาประเทศไทย",
+      en: "Every plan gets monthly AI credits: Starter 100, Standard 500, Business 2,000, and Enterprise as agreed. Most AI actions use 1 credit and heavier ones more: a receipt scan is 1, AI Count is 1–2 per photo. The AI button shows the cost before you tap. If credits run out you can still fill things in by hand, and they reset every month on Bangkok time.",
     },
   },
   {

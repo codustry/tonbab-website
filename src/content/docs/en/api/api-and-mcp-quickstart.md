@@ -136,10 +136,10 @@ Each delivery is signed with the `Tonbab-Signature` header (HMAC-SHA256); verify
 
 | Plan | Keys | Webhooks | Per minute (per key/app) | Per day (whole company) | Create drafts |
 |---|---|---|---|---|---|
-| Starter | 2 | 1 | 30 | 3,000 | Yes |
+| Starter | 1 | 1 | 30 | 1,000 | No (read only) |
 | Standard | 3 | 2 | 60 | 10,000 | Yes |
 | Business | 5 | 3 | 60 | 20,000 | Yes |
-| Enterprise | Unlimited | 20 | 600 | 500,000 | Yes |
+| Enterprise | As agreed | As agreed | As agreed | As agreed | Yes |
 
 API keys and AI connectors share the daily allowance. It resets at 07:00 Bangkok time (00:00 UTC).
 

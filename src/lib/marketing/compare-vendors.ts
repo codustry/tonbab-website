@@ -14,7 +14,7 @@
  *    centres, SSO, Quality, Compliance & Audits). Never position plans by
  *    headcount; e-Tax Invoice is not supported yet.
  *
- * Tonbab repriced 2026-12-19 (Starter ฿9,900 · Standard ฿19,900 · Business ฿49,900; annual only; no Free plan; 90-day Business trial).
+ * Tonbab re-shaped 2027-01-01 (Starter ฿9,900 · Standard ฿24,900 · Business ฿49,900; annual only; no Free plan; 30-day Business trial, up to 90 with a sales rep).
  *
  * Re-verified 2026-11-18 (competitor pricing pages + docs); prices re-checked and
  * 11 vendors added 2026-11-19. Prices before VAT.
@@ -77,14 +77,13 @@ export const CATEGORY_LABEL: Record<VendorCategory, Bi> = {
   crm: bi("CRM และงานขาย", "CRM & sales"),
 };
 
-// ── Tonbab facts (mirror the product's plans.ts; per company per year, before VAT; annual billing only, no Free plan — repriced 2026-12-19) ──
+// ── Tonbab facts (mirror the product's plans.ts; per company per year, before VAT; annual billing only, no Free plan — re-shaped 2027-01-01, codustry/tonbab #2550) ──
+// Onboarding: every plan gets video tutorials and guides; optional Business packages Quick Start ฿15,000 / Go-Live ฿39,000 / Go-Live On-site ฿69,000 (owner 2027-01-01, #2556); Enterprise included.
 export const TONBAB_YEARLY = {
   starter: 9900,
   standard: 19900,
   business: 49900,
   enterprise: 120000,
-  setup: 30000, // setup service, low end of the ฿30,000–100,000 range (quoted by scope)
-  setupMax: 100000,
   // Marketplace channels are included in every plan (every brand, unlimited stores); there is no channels add-on.
   hikcentral: 2000, // attendance connector, per connected time-clock system, every plan
 };
@@ -94,13 +93,12 @@ const B = {
   standard: baht(TONBAB_YEARLY.standard),
   business: baht(TONBAB_YEARLY.business),
   enterprise: baht(TONBAB_YEARLY.enterprise),
-  setup: `${baht(TONBAB_YEARLY.setup)}–${baht(TONBAB_YEARLY.setupMax)}`,
   hikcentral: baht(TONBAB_YEARLY.hikcentral),
 };
 
 const TONBAB_PRICE = bi(
-  `Starter ${B.starter} · Standard ${B.standard} · Business ${B.business} · Enterprise เริ่ม ${B.enterprise} ต่อปี ชำระรายปี ทดลอง Business ฟรี 90 วัน (ราคาต่อบริษัท ไม่ใช่ต่อคน)`,
-  `Starter ${B.starter} · Standard ${B.standard} · Business ${B.business} · Enterprise from ${B.enterprise} per year, billed yearly, with a 90-day free Business trial (per company, not per user)`,
+  `Starter ${B.starter} · Standard ${B.standard} · Business ${B.business} · Enterprise เริ่ม ${B.enterprise} ต่อปี ชำระรายปี ทดลอง Business ฟรี 30 วัน (ราคาต่อบริษัท ไม่ใช่ต่อคน)`,
+  `Starter ${B.starter} · Standard ${B.standard} · Business ${B.business} · Enterprise from ${B.enterprise} per year, billed yearly, with a 30-day free Business trial (per company, not per user)`,
 );
 const TONBAB_TYPE = bi(
   "ERP บนคลาวด์ครบทุกฝ่าย: บัญชี จัดซื้อ สต็อก ผลิต POS CRM HR งานบริการ เอกสาร",
@@ -161,15 +159,15 @@ const faqMigrate = (name: string) => ({
     `Can I move my data from ${name} to Tonbab?`,
   ),
   a: bi(
-    `ได้ ส่งออกรายชื่อลูกค้า ผู้ขาย สินค้า และยอดยกมาจาก ${name} เป็น Excel แล้วนำเข้า Tonbab ด้วยเครื่องมือนำเข้าในระบบ หรือให้ทีมเราตั้งค่าและย้ายข้อมูลให้ (บริการตั้งค่า ${B.setup} ครั้งเดียว ประเมินตามขอบเขตงาน) ประวัติเอกสารเดิมเก็บไว้อ้างอิงที่ระบบเดิมได้`,
-    `Yes. Export customers, suppliers, products and opening balances from ${name} to Excel and bring them in with Tonbab's import tools — or have our team set up and migrate for you (setup service ${B.setup} one-time, quoted by scope). Keep old document history in the old system for reference.`,
+    `ได้ ส่งออกรายชื่อลูกค้า ผู้ขาย สินค้า และยอดยกมาจาก ${name} เป็น Excel แล้วนำเข้า Tonbab ด้วยเครื่องมือนำเข้าในระบบ ทุกแพ็กเกจมีวิดีโอสอนใช้งานและคู่มือ ส่วน Business ให้ทีมเราช่วยตั้งค่าและย้ายข้อมูลได้ (แพ็กเกจเริ่มต้น ฿15,000 Go-Live ฿39,000) ประวัติเอกสารเดิมเก็บไว้อ้างอิงที่ระบบเดิมได้`,
+    `Yes. Export customers, suppliers, products and opening balances from ${name} to Excel and bring them in with Tonbab's import tools — every plan has video tutorials and guides, and on Business our team can set up and migrate with you (packages from ฿15,000; Go-Live ฿39,000). Keep old document history in the old system for reference.`,
   ),
 });
 const faqTry = {
   q: bi("ทดลองใช้ Tonbab ได้อย่างไร?", "How do I try Tonbab?"),
   a: bi(
-    "สมัครที่ app.tonbab.com/signup บริษัทใหม่ได้ใช้แพ็กเกจ Business ฟรี 90 วัน ไม่ต้องใช้บัตร หมดช่วงทดลองแล้วบัญชีจะเป็นแบบอ่านอย่างเดียวจนกว่าจะเลือกแพ็กเกจ ข้อมูลยังอยู่ครบ",
-    "Sign up at app.tonbab.com/signup. Every new company gets the Business plan free for 90 days, no card needed. Afterwards the account is read-only until you pick a plan — your data stays.",
+    "สมัครที่ app.tonbab.com/signup บริษัทใหม่ได้ใช้แพ็กเกจ Business ฟรี 30 วัน ไม่ต้องใช้บัตร หมดช่วงทดลองแล้วบัญชีจะเป็นแบบอ่านอย่างเดียวจนกว่าจะเลือกแพ็กเกจ ข้อมูลยังอยู่ครบ",
+    "Sign up at app.tonbab.com/signup. Every new company gets the Business plan free for 30 days, no card needed. Afterwards the account is read-only until you pick a plan — your data stays.",
   ),
 };
 const youtUse = (name: string) => ({
@@ -335,8 +333,8 @@ export const vendorCompares: VendorCompare[] = [
         "≈ ฿8,480 per year + a separate CRM",
       ),
       tonbab: bi(
-        `Standard ${B.standard} — บัญชี สต็อก 25 คลัง ล็อต เงินเดือน ผู้ใช้ไม่จำกัด พร้อม CRM และ POS`,
-        `Standard ${B.standard} — accounting, stock in 25 warehouses, lots, payroll, unlimited users, with CRM and POS`,
+        `Standard ${B.standard} — บัญชี สต็อก 5 คลัง ล็อต เงินเดือน ผู้ใช้ไม่จำกัด พร้อม CRM และ POS`,
+        `Standard ${B.standard} — accounting, stock in 5 warehouses, lots, payroll, unlimited users, with CRM and POS`,
       ),
       tonbabTotal: bi(`${B.standard} ต่อปี`, `${B.standard} per year`),
       note: bi(
@@ -649,15 +647,25 @@ export const vendorCompares: VendorCompare[] = [
     category: "erp",
     keyword: bi("ทางเลือก MineERP", "MineERP alternative"),
     verified: bi(
-      "ข้อมูล MineERP ตรวจจาก mineerp.com/pricing และเว็บไซต์ MineERP เมื่อ 19 พ.ย. 2569",
-      "MineERP facts checked on mineerp.com/pricing and the MineERP website, 19 Nov 2026",
+      "ข้อมูล MineERP ตรวจจาก mineerp.com/pricing, /production, /ai และหน้าแรก เมื่อ 1 ม.ค. 2570",
+      "MineERP facts checked on mineerp.com/pricing, /production, /ai and the home page, 1 Jan 2027",
     ),
     sources: [
       { label: "mineerp.com/pricing", url: "https://mineerp.com/pricing" },
+      {
+        label: "mineerp.com/production",
+        url: "https://mineerp.com/production",
+      },
+      { label: "mineerp.com/ai", url: "https://mineerp.com/ai" },
+      { label: "mineerp.com", url: "https://mineerp.com/" },
+      {
+        label: "help.mineerp.com (print-form scope)",
+        url: "https://help.mineerp.com/settings/custom-print-template-scope",
+      },
     ],
     summary: bi(
-      "MineERP เป็น ERP บนคลาวด์ของไทยสำหรับโรงงานและธุรกิจซื้อมาขายไป มีงานผลิต BOM วางแผนการผลิต และสต็อกครบ ขายเป็นแพ็กเกจตามจำนวนผู้ใช้พร้อมค่าวางระบบ Tonbab เป็น ERP สำหรับ SME เช่นกัน แต่มีบัญชี POS CRM และ HR ในตัว ราคาต่อบริษัท และสมัครใช้ได้เองทันที",
-      "MineERP is a Thai cloud ERP for factories and trading companies, with manufacturing, BOMs, production scheduling and stock, sold in user tiers plus an onboarding fee. Tonbab is also an SME ERP, but with accounting, POS, CRM and HR built in, per-company pricing, and self-serve signup.",
+      "MineERP เป็น ERP บนคลาวด์ของไทยสำหรับโรงงานและธุรกิจซื้อมาขายไป คิดราคาตามจำนวนผู้ใช้ (5–30 คน) และต้องซื้อแพ็กเกจวางระบบครั้งแรก ฿50,000–140,000 ไม่มีบัญชีในตัว Tonbab คิดราคาต่อบริษัท ผู้ใช้ไม่จำกัด มีบัญชี ภาษี เงินเดือน POS และ CRM ในระบบเดียว เริ่มเองได้ หรือเลือกแพ็กเกจวางระบบกับทีมเราในแพ็กเกจ Business",
+      "MineERP is a Thai cloud ERP for factories and trading companies, priced by user tier (5–30 users) with a required first-year onboarding package of ฿50,000–140,000 and no built-in accounting. Tonbab is priced per company with unlimited users, and has accounting, Thai tax, payroll, POS and CRM in one system. Start yourself, or add a hands-on onboarding package on Business.",
     ),
     rows: [
       row(
@@ -682,20 +690,20 @@ export const vendorCompares: VendorCompare[] = [
         "ค่าวางระบบ",
         "Onboarding fee",
         bi(
-          "฿50,000–140,000 ครั้งเดียว ตามจำนวนผู้ใช้",
-          "฿50,000–140,000 one-time, by user count",
+          "฿50,000–140,000 ครั้งเดียว ตามแพ็กเกจและจำนวนผู้ใช้ ลูกค้าใหม่ต้องซื้อ",
+          "฿50,000–140,000 one-time, by package and user count; required for new customers",
         ),
         bi(
-          `สมัครใช้เองได้ฟรี หรือบริการตั้งค่า ${B.setup} ครั้งเดียว (ประเมินตามขอบเขตงาน)`,
-          `Self-serve at no cost, or a ${B.setup} one-time setup service (quoted by scope)`,
+          "ไม่บังคับ: ทุกแพ็กเกจมีวิดีโอสอนใช้งานและคู่มือฟรี Business เลือกแพ็กเกจได้ตั้งแต่ ฿15,000 (Go-Live ฿39,000) Enterprise รวมแล้ว",
+          "Optional: every plan has free video tutorials and guides; Business packages from ฿15,000 (Go-Live ฿39,000); Enterprise included",
         ),
       ),
       row(
         "การผลิต",
         "Manufacturing",
         bi(
-          "มี — BOM หลายระดับ Routing คำนวณวัตถุดิบ วางแผนผลิตด้วย AI (Gantt) ต้นทุนงาน",
-          "Yes — multi-level BOM, routing, material calculation, AI scheduling (Gantt), job costing",
+          "มี: BOM หลายระดับ Routing (ผู้ผลิตชิ้นส่วน) วางแผนการผลิตตามกำลังการผลิตพร้อมมุมมองไทม์ไลน์ ต้นทุนงาน บันทึกของเสีย ติดตามล็อต สแกน QR",
+          "Yes: multi-level BOM, routing (parts makers), scheduling by capacity with a timeline view, job costing, waste recording, lot tracking, QR scanning",
         ),
         TONBAB_MFG,
       ),
@@ -712,14 +720,59 @@ export const vendorCompares: VendorCompare[] = [
         "บัญชีและภาษีไทย",
         "Accounting & Thai tax",
         bi(
-          "ไม่มีบัญชีในตัว — ส่งออก Excel หรือเชื่อม FlowAccount ผ่าน API",
-          "No built-in accounting — exports to Excel or connects to FlowAccount by API",
+          "ไม่มีบัญชีในตัว เว็บไซต์ระบุว่าเชื่อม Express, FlowAccount หรือ PEAK ผ่านไฟล์ Excel หรือ API",
+          "No built-in accounting; its site says it connects to Express, FlowAccount or PEAK by Excel export or API",
         ),
         TONBAB_ACC,
       ),
-      row("POS", "POS", bi("มี (อยู่ในงานขาย)", "Yes (under sales)"), TONBAB_POS),
+      row("POS", "POS", bi("ไม่พบ", "Not found"), TONBAB_POS),
       row("HR / เงินเดือน", "HR / payroll", bi("ไม่พบ", "Not found"), TONBAB_HR),
       row("CRM", "CRM", bi("ไม่พบ", "Not found"), TONBAB_CRM),
+      row(
+        "การชำระเงิน",
+        "Billing",
+        bi(
+          "รายเดือนหรือรายปี (รายปีประหยัดสูงสุด 37%)",
+          "Monthly or yearly (yearly saves up to 37%)",
+        ),
+        bi("รายปี", "Yearly"),
+      ),
+      row(
+        "ทดลองใช้",
+        "Trial",
+        bi("14 วัน", "14 days"),
+        bi(
+          "Business ฟรี 30 วันเมื่อสมัครเอง หรือสูงสุด 90 วันเมื่อมีทีมขายดูแล",
+          "Business free for 30 days on your own, or up to 90 days with a sales rep",
+        ),
+      ),
+      row(
+        "API",
+        "API",
+        bi(
+          "฿80,000 ปีแรก รวมการตั้งค่า แล้ว ฿30,000/ปี",
+          "฿80,000 year 1 incl. set-up, then ฿30,000/yr",
+        ),
+        bi("รวมในแพ็กเกจ (Starter อ่านอย่างเดียว)", "Included (Starter read-only)"),
+      ),
+      row(
+        "AI",
+        "AI",
+        bi(
+          "ตัวเชื่อม MCP ฟรีทุกแพ็กเกจ และเครดิตงานอัตโนมัติ 500 เครดิต",
+          "MCP connector free on every plan, and 500 automation credits",
+        ),
+        bi(
+          "ตัวเชื่อม MCP ทุกแพ็กเกจ และเครดิต AI 100 / 500 / 2,000 ต่อเดือน Enterprise ตามตกลง",
+          "MCP connector on every plan, and 100 / 500 / 2,000 AI credits a month; Enterprise as agreed",
+        ),
+      ),
+      row(
+        "แบบฟอร์มพิมพ์ตามแบบ",
+        "Custom print form",
+        bi("เริ่มต้น ฿3,000 ต่อแบบ", "From ฿3,000 each"),
+        bi("฿2,900 ต่อแบบ ทุกแพ็กเกจ", "฿2,900 each, every plan"),
+      ),
     ],
     plans: [
       {
@@ -742,14 +795,14 @@ export const vendorCompares: VendorCompare[] = [
         name: bi("ค่าวางระบบ", "Onboarding"),
         price: same("฿50,000 / ฿90,000 / ฿140,000"),
         note: bi(
-          "≤5 / 6–20 / 21–30 ผู้ใช้ ครั้งเดียว",
-          "≤5 / 6–20 / 21–30 users, one-time",
+          "Starter ฿50,000 (Trader ไม่เกิน 5 ผู้ใช้) · Standard ฿90,000 (Manufacturer 1–15, Trader 6–15) · Premium ฿140,000 (Manufacturer 16–30) · Enterprise ตามใบเสนอราคา ลูกค้าใหม่ต้องซื้อ",
+          "Starter ฿50,000 (Trader ≤5 users) · Standard ฿90,000 (Manufacturer 1–15, Trader 6–15) · Premium ฿140,000 (Manufacturer 16–30) · Enterprise by quote; required for new customers",
         ),
       },
     ],
     plansNote: bi(
-      "MineERP แจ้งสิทธิ์อุดหนุน depa 50% สูงสุด ฿200,000 หน้าแรกของเว็บไซต์แสดงราคาบางแพ็กเกจต่างจากหน้าราคา เราอ้างอิงหน้า /pricing",
-      "MineERP advertises a depa subsidy of 50% up to ฿200,000. Its home page shows some prices that differ from /pricing; we cite /pricing.",
+      "MineERP โฆษณาการสนับสนุน depa OTOD AI Transformation 50% สูงสุด ฿200,000 โครงการ d-transform ของ depa เป็นทุนสมทบ สูงสุด ฿200,000 ต่อ SME (ข่าว ต.ค. 2568) หน้าแรกของเว็บไซต์แสดงราคารายเดือน ส่วนหน้าราคาแสดงราคารายปี เราอ้างอิงหน้า /pricing",
+      "MineERP advertises depa OTOD AI Transformation support of 50% up to ฿200,000. depa's d-transform round is a matching fund capped at ฿200,000 per SME (news, Oct 2025). Its home page shows monthly prices and /pricing shows yearly ones; we cite /pricing.",
     ),
     scenario: {
       title: bi(
@@ -765,16 +818,16 @@ export const vendorCompares: VendorCompare[] = [
         "≈ ฿177,000 first year (accounting not included)",
       ),
       tonbab: bi(
-        `Standard ${B.standard} (ผู้ใช้ไม่จำกัด การผลิต บัญชี เงินเดือน) + บริการตั้งค่า ${B.setup} (ประเมินตามขอบเขต) ถ้าต้องการ`,
-        `Standard ${B.standard} (unlimited users, manufacturing, accounting, payroll) + optional setup service ${B.setup} (quoted by scope)`,
+        `Standard ${B.standard} ตั้งค่าเอง (ผู้ใช้ไม่จำกัด ใบสั่งผลิต บัญชี เงินเดือน) หรือ Business ${B.business} + Go-Live ฿39,000 พร้อมทีมช่วยวางระบบ`,
+        `Standard ${B.standard} self-serve (unlimited users, work orders, accounting, payroll), or Business ${B.business} + Go-Live ฿39,000 with hands-on onboarding`,
       ),
       tonbabTotal: bi(
-        `${baht(TONBAB_YEARLY.standard)} (ตั้งค่าเอง) หรือเริ่มที่ ${baht(TONBAB_YEARLY.standard + TONBAB_YEARLY.setup)} ปีแรก เมื่อใช้บริการตั้งค่า`,
-        `${baht(TONBAB_YEARLY.standard)} self-serve, or from ${baht(TONBAB_YEARLY.standard + TONBAB_YEARLY.setup)} first year with the setup service`,
+        `${baht(TONBAB_YEARLY.standard)} ต่อปี หรือ ${baht(TONBAB_YEARLY.business + 39000)} ปีแรกพร้อม onboarding`,
+        `${baht(TONBAB_YEARLY.standard)} a year, or ${baht(TONBAB_YEARLY.business + 39000)} in year 1 with onboarding`,
       ),
       note: bi(
-        "MineERP มีการวางแผนการผลิตด้วย AI และทีมวางระบบให้ ทั้งสองระบบคิดค่าตั้งค่าแยกครั้งเดียวถ้าต้องการให้ทีมช่วย โดยค่าวางระบบของ MineERP รวมบริการที่ปรึกษาวางระบบทั้งโรงงาน ส่วนบริการตั้งค่าของ Tonbab ประเมินตามขอบเขตงาน",
-        "MineERP includes AI production scheduling and a hands-on implementation team; both charge a separate one-time fee if you want a team to do the setup — MineERP's covers factory-wide implementation consulting, while Tonbab's setup service is quoted by scope.",
+        "MineERP วางแผนการผลิตตามกำลังการผลิตและมีทีมวางระบบทั้งโรงงานในแพ็กเกจวางระบบที่ต้องซื้อ ส่วน Tonbab ให้เลือกเองว่าจะตั้งค่าเอง หรือซื้อแพ็กเกจ onboarding ใน Business และมีบัญชีในระบบเดียวกัน",
+        "MineERP schedules production by capacity and includes a factory-wide implementation team in its required onboarding package. With Tonbab you choose to set up yourself or buy an onboarding package on Business, and accounting is in the same system.",
       ),
     },
     sections: [
@@ -786,8 +839,8 @@ export const vendorCompares: VendorCompare[] = [
             "Both are Thai cloud ERPs that understand factories. MineERP goes deep on production planning and scheduling, with an implementation team. Tonbab puts every department in one system — purchasing and production through to accounting, retail, CRM and payroll.",
           ),
           bi(
-            "MineERP ไม่มีบัญชีในตัวและเชื่อมกับ FlowAccount แทน ใน Tonbab การรับสินค้า เบิกวัตถุดิบ และส่งของลงบัญชีด้วยต้นทุนจริงในระบบเดียว",
-            "MineERP has no built-in accounting and links to FlowAccount instead. In Tonbab, goods receipts, material issues and deliveries post to the ledger at real cost in the same system.",
+            "MineERP ไม่มีบัญชีในตัวและเชื่อมกับ Express, FlowAccount หรือ PEAK แทน ใน Tonbab การรับสินค้า เบิกวัตถุดิบ และส่งของลงบัญชีด้วยต้นทุนจริงในระบบเดียว",
+            "MineERP has no built-in accounting and links to Express, FlowAccount or PEAK instead. In Tonbab, goods receipts, material issues and deliveries post to the ledger at real cost in the same system.",
           ),
         ],
       },
@@ -795,17 +848,18 @@ export const vendorCompares: VendorCompare[] = [
         h: bi("ราคาและวิธีเริ่มต้น", "Price and how you start"),
         p: [
           bi(
-            `MineERP คิดตามจำนวนผู้ใช้ เริ่ม ฿46,800/ปี บวกค่าวางระบบ ฿50,000 ขึ้นไป Tonbab คิดต่อบริษัท ทุกแพ็กเกจได้ครบทุกโมดูลหลัก เช่น Standard ${B.standard}/ปี หรือ Business ${B.business}/ปี โดยทุกแพ็กเกจไม่จำกัดผู้ใช้ สมัครแล้วใช้ได้ทันทีพร้อมทดลอง 90 วัน`,
-            `MineERP prices by user tier from ฿46,800/yr plus onboarding from ฿50,000. Tonbab prices per company with every core module on every plan — e.g. Standard at ${B.standard}/yr or Business at ${B.business}/yr, with unlimited users on every plan — and you can start today with a 90-day trial.`,
+            `MineERP คิดตามจำนวนผู้ใช้ เริ่ม ฿46,800/ปี บวกค่าวางระบบ ฿50,000 ขึ้นไป Tonbab คิดต่อบริษัท ทุกแพ็กเกจได้ครบทุกโมดูลหลัก เช่น Standard ${B.standard}/ปี หรือ Business ${B.business}/ปี โดยทุกแพ็กเกจไม่จำกัดผู้ใช้ สมัครแล้วใช้ได้ทันทีพร้อมทดลอง 30 วัน`,
+            `MineERP prices by user tier from ฿46,800/yr plus onboarding from ฿50,000. Tonbab prices per company with every core module on every plan — e.g. Standard at ${B.standard}/yr or Business at ${B.business}/yr, with unlimited users on every plan — and you can start today with a 30-day trial.`,
           ),
         ],
       },
     ],
     chooseThem: [
       bi(
-        "ต้องการวางแผนและจัดลำดับการผลิตด้วย AI แบบ Gantt",
-        "You want AI production scheduling on a Gantt chart.",
+        "ต้องการ ERP ที่เน้นโรงงาน พร้อมแพ็กเกจวางระบบแบบบังคับ และวางแผนการผลิตตามกำลังการผลิต",
+        "You want a factory-focused ERP with a required, packaged implementation and capacity scheduling.",
       ),
+      bi("ต้องการชำระรายเดือน", "You want monthly billing."),
       bi(
         "ต้องการทีมที่ปรึกษาเข้ามาวางระบบให้ทั้งโรงงาน และใช้สิทธิ์อุดหนุน depa",
         "You want a consulting team to implement the whole factory, using a depa subsidy.",
@@ -829,15 +883,15 @@ export const vendorCompares: VendorCompare[] = [
       {
         q: bi("MineERP ราคาเท่าไร?", "How much does MineERP cost?"),
         a: bi(
-          "ตามหน้า mineerp.com/pricing (19 พ.ย. 2569) แพ็กเกจ Trader เริ่ม ฿46,800/ปี (5 ผู้ใช้) และ Manufacturer เริ่ม ฿70,800/ปี (5 ผู้ใช้) บวกค่าวางระบบ ฿50,000–140,000 ครั้งเดียว ราคาก่อน VAT",
-          "Per mineerp.com/pricing (19 Nov 2026): Trader from ฿46,800/yr (5 users) and Manufacturer from ฿70,800/yr (5 users), plus a one-time onboarding fee of ฿50,000–140,000, before VAT.",
+          "ตามหน้า mineerp.com/pricing (1 ม.ค. 2570) แพ็กเกจ Trader เริ่ม ฿46,800/ปี (5 ผู้ใช้) และ Manufacturer เริ่ม ฿70,800/ปี (5 ผู้ใช้) บวกแพ็กเกจวางระบบ ฿50,000–140,000 ครั้งเดียวที่ลูกค้าใหม่ต้องซื้อ ราคาก่อน VAT",
+          "Per mineerp.com/pricing (1 Jan 2027): Trader from ฿46,800/yr (5 users) and Manufacturer from ฿70,800/yr (5 users), plus a one-time onboarding package of ฿50,000–140,000 that new customers must buy, before VAT.",
         ),
       },
       {
         q: bi("MineERP มีระบบบัญชีไหม?", "Does MineERP include accounting?"),
         a: bi(
-          "ไม่มีในตัว เว็บไซต์ระบุว่าส่งออกเป็น Excel หรือเชื่อม FlowAccount ผ่าน API ส่วน Tonbab มีบัญชีรวมในทุกแพ็กเกจ",
-          "Not built in — its site says it exports to Excel or connects to FlowAccount by API. Tonbab includes accounting in every plan.",
+          "ไม่มีในตัว เว็บไซต์ระบุว่าเชื่อม Express, FlowAccount หรือ PEAK ผ่านไฟล์ Excel หรือ API ส่วน Tonbab มีบัญชีรวมในทุกแพ็กเกจ",
+          "Not built in: its site says it connects to Express, FlowAccount or PEAK by Excel export or API. Tonbab includes accounting in every plan.",
         ),
       },
       faqMigrate("MineERP"),
@@ -994,7 +1048,7 @@ export const vendorCompares: VendorCompare[] = [
           ),
           bi(
             "ZORT คิดราคาตามผู้ใช้ คลัง และช่องทาง ซึ่งเพิ่มขึ้นเร็วเมื่อทีมโต Tonbab คิดต่อบริษัท ทุกแพ็กเกจไม่จำกัดผู้ใช้ และ Business ได้คลัง 10 แห่งในราคาเดียว",
-            "ZORT prices by user, warehouse and channel, which climbs quickly as the team grows. Tonbab prices per company — every plan has unlimited users, and Business includes 10 warehouses at one price.",
+            "ZORT prices by user, warehouse and channel, which climbs quickly as the team grows. Tonbab prices per company — every plan has unlimited users, and Business includes 25 warehouses and 10 POS shops at one price.",
           ),
         ],
       },
@@ -1199,8 +1253,8 @@ export const vendorCompares: VendorCompare[] = [
           "Through sales and implementation · myAccount 60-day trial",
         ),
         bi(
-          "สมัครเองได้ทันที ทดลอง Business 90 วัน",
-          "Sign up yourself today, 90-day Business trial",
+          "สมัครเองได้ทันที ทดลอง Business 30 วัน",
+          "Sign up yourself today, 30-day Business trial",
         ),
       ),
     ],
@@ -1352,8 +1406,8 @@ export const vendorCompares: VendorCompare[] = [
           "Usually through a partner, billed separately",
         ),
         bi(
-          `สมัครเองได้ทันที หรือบริการตั้งค่า ${B.setup} (ประเมินตามขอบเขตงาน)`,
-          `Self-serve today, or a ${B.setup} setup service (quoted by scope)`,
+          `สมัครเองได้ทันที พร้อมวิดีโอและคู่มือ ส่วน Business เลือกซื้อ onboarding กับทีมงานได้`,
+          `Self-serve today with videos and guides; Business can add onboarding with our team`,
         ),
       ),
     ],
@@ -1413,8 +1467,8 @@ export const vendorCompares: VendorCompare[] = [
         `Business ${B.business} — unlimited users, every core module, plus approval rules and SSO`,
       ),
       tonbabTotal: bi(
-        `${B.business} ต่อปี ตั้งค่าเอง (บริการตั้งค่าเริ่มที่ ${baht(TONBAB_YEARLY.setup)} ถ้าต้องการ)`,
-        `${B.business} per year self-serve (optional setup service from ${baht(TONBAB_YEARLY.setup)})`,
+        `${B.business} ต่อปี ตั้งค่าเอง (onboarding กับทีมงานเลือกซื้อได้ เริ่มต้น ฿15,000)`,
+        `${B.business} per year self-serve (optional onboarding with our team from ฿15,000)`,
       ),
       note: bi(
         "อัตราแลกเปลี่ยนเป็นตัวเลขประมาณของเรา ไม่ใช่ของ Odoo ปีแรกลูกค้าใหม่จ่าย US$13.50 (≈ US$3,240 ต่อปีสำหรับ 20 ผู้ใช้) ถ้าต้องการปรับแต่งระบบมาก หรือใช้แอปที่ Tonbab ไม่มี Odoo ยืดหยุ่นกว่า",
@@ -1712,8 +1766,8 @@ export const vendorCompares: VendorCompare[] = [
       ),
       tonbabTotal: bi(`${B.standard} ต่อปี`, `${B.standard} per year`),
       note: bi(
-        "สำหรับ HR อย่างเดียว empeo ถูกกว่าราว ฿7,000 ต่อปี Tonbab คุ้มเมื่อคุณใช้บัญชี สต็อก POS หรือ CRM ในระบบเดียวกันด้วย ถ้างาน HR คือหัวใจ ต้องการประเมินผล KPI/OKR และ engagement แบบลึก empeo ครบกว่า",
-        "For HR alone, empeo is about ฿7,000 a year cheaper. Tonbab pays off when you also run accounting, stock, POS or CRM in the same system. If HR is the centre of your needs — performance reviews, KPI/OKR, engagement — empeo goes deeper.",
+        "สำหรับ HR อย่างเดียว empeo ถูกกว่าราว ฿12,000 ต่อปี Tonbab คุ้มเมื่อคุณใช้บัญชี สต็อก POS หรือ CRM ในระบบเดียวกันด้วย ถ้างาน HR คือหัวใจ ต้องการประเมินผล KPI/OKR และ engagement แบบลึก empeo ครบกว่า",
+        "For HR alone, empeo is about ฿12,000 a year cheaper. Tonbab pays off when you also run accounting, stock, POS or CRM in the same system. If HR is the centre of your needs — performance reviews, KPI/OKR, engagement — empeo goes deeper.",
       ),
     },
     sections: [
@@ -2127,8 +2181,8 @@ export const vendorCompares: VendorCompare[] = [
       {
         q: bi("Bplus ERP ราคาเท่าไร?", "How much does Bplus ERP cost?"),
         a: bi(
-          "Bplus ไม่เปิดเผยราคาบนเว็บไซต์ (ตรวจ 19 พ.ย. 2569) ต้องติดต่อฝ่ายขายเพื่อขอใบเสนอราคา ส่วน Tonbab เปิดเผยราคาต่อบริษัท เริ่ม Starter ฿9,900/ปี ก่อน VAT และทดลอง Business ฟรี 90 วัน",
-          "Bplus doesn't publish prices on its website (checked 19 Nov 2026) — ask its sales team for a quote. Tonbab publishes per-company prices, from Starter at ฿9,900/yr before VAT, with a free 90-day Business trial.",
+          "Bplus ไม่เปิดเผยราคาบนเว็บไซต์ (ตรวจ 19 พ.ย. 2569) ต้องติดต่อฝ่ายขายเพื่อขอใบเสนอราคา ส่วน Tonbab เปิดเผยราคาต่อบริษัท เริ่ม Starter ฿9,900/ปี ก่อน VAT และทดลอง Business ฟรี 30 วัน",
+          "Bplus doesn't publish prices on its website (checked 19 Nov 2026) — ask its sales team for a quote. Tonbab publishes per-company prices, from Starter at ฿9,900/yr before VAT, with a free 30-day Business trial.",
         ),
       },
       {
@@ -2215,8 +2269,8 @@ export const vendorCompares: VendorCompare[] = [
           "Microsoft directs purchases and implementation to partners",
         ),
         bi(
-          `สมัครเองได้ทันที หรือบริการตั้งค่า ${B.setup} (ประเมินตามขอบเขตงาน)`,
-          `Self-serve today, or a ${B.setup} setup service (quoted by scope)`,
+          `สมัครเองได้ทันที พร้อมวิดีโอและคู่มือ ส่วน Business เลือกซื้อ onboarding กับทีมงานได้`,
+          `Self-serve today with videos and guides; Business can add onboarding with our team`,
         ),
       ),
       row(
@@ -2277,8 +2331,8 @@ export const vendorCompares: VendorCompare[] = [
         `Standard ${B.standard} — unlimited users, manufacturing, accounting, Thai tax, payroll, POS, CRM`,
       ),
       tonbabTotal: bi(
-        `${B.standard} ต่อปี ตั้งค่าเอง (บริการตั้งค่าเริ่มที่ ${baht(TONBAB_YEARLY.setup)} ถ้าต้องการ)`,
-        `${B.standard} per year self-serve (optional setup service from ${baht(TONBAB_YEARLY.setup)})`,
+        `${B.standard} ต่อปี ตั้งค่าเอง (onboarding กับทีมงานเลือกซื้อได้ เริ่มต้น ฿15,000)`,
+        `${B.standard} per year self-serve (optional onboarding with our team from ฿15,000)`,
       ),
       note: bi(
         "อัตราแลกเปลี่ยนเป็นตัวเลขประมาณของเรา Business Central ลึกกว่ามากด้านการเงินหลายบริษัท ซัพพลายเชน และการปรับแต่ง และเข้ากับ Microsoft 365 ถ้าบริษัทแม่ใช้ Microsoft หรือคุณต้องการระบบระดับนั้น ค่าใช้จ่ายที่สูงกว่าอาจคุ้ม",
@@ -2417,8 +2471,8 @@ export const vendorCompares: VendorCompare[] = [
           "Self-hosting means running servers, upgrades and backups yourself · implementation via partners",
         ),
         bi(
-          `ไม่ต้องดูแลเซิร์ฟเวอร์ สมัครแล้วใช้ได้ทันที หรือบริการตั้งค่า ${B.setup} (ประเมินตามขอบเขตงาน)`,
-          `No servers to run — sign up and go, or a ${B.setup} setup service (quoted by scope)`,
+          `ไม่ต้องดูแลเซิร์ฟเวอร์ สมัครแล้วใช้ได้ทันที พร้อมวิดีโอและคู่มือ ส่วน Business เลือกซื้อ onboarding กับทีมงานได้`,
+          `No servers to run: sign up and go with videos and guides; Business can add onboarding with our team`,
         ),
       ),
     ],
@@ -2470,8 +2524,8 @@ export const vendorCompares: VendorCompare[] = [
         `Business ${B.business} — unlimited users, Thai tax, payroll, approval rules, no servers to run`,
       ),
       tonbabTotal: bi(
-        `${B.business} ต่อปี ตั้งค่าเอง (บริการตั้งค่าเริ่มที่ ${baht(TONBAB_YEARLY.setup)} ถ้าต้องการ)`,
-        `${B.business} per year self-serve (optional setup service from ${baht(TONBAB_YEARLY.setup)})`,
+        `${B.business} ต่อปี ตั้งค่าเอง (onboarding กับทีมงานเลือกซื้อได้ เริ่มต้น ฿15,000)`,
+        `${B.business} per year self-serve (optional onboarding with our team from ฿15,000)`,
       ),
       note: bi(
         "ค่าซอฟต์แวร์ของ ERPNext ถูกกว่าชัดเจน ถ้าคุณมีทีมไอทีหรือพาร์ทเนอร์ที่ทำภาษีไทยให้ได้ ERPNext ยืดหยุ่นกว่าและเป็นเจ้าของโค้ดเอง Tonbab คุ้มเมื่อคุณอยากได้ภาษีไทยพร้อมใช้และไม่อยากดูแลระบบเอง",
@@ -2651,8 +2705,8 @@ export const vendorCompares: VendorCompare[] = [
       ),
       tonbabTotal: bi(`${B.standard} ต่อปี`, `${B.standard} per year`),
       note: bi(
-        "สำหรับ HR อย่างเดียวราคาเท่ากันที่ ฿19,900 ต่อปี แต่ราคาของ Tonbab รวมบัญชี สต็อก POS และ CRM ด้วย ถ้าต้องการแค่คำนวณเงินเดือนโดยไม่ใช้แอปมือถือ HumanSoft BASIC (11–25 คน) ราว ฿7,900 ต่อปีถูกกว่า HumanSoft มีวิธีลงเวลาหลากหลายกว่า รองรับเครื่องสแกนนิ้วและหน้า และรวมทีมตั้งค่าและย้ายข้อมูลให้ ถ้า HR คืองานหลักที่ต้องการ HumanSoft ครบกว่า",
-        "For HR alone the two cost the same, ฿19,900 a year, but Tonbab's price also covers accounting, stock, POS and CRM. If you only need payroll without the mobile app, HumanSoft BASIC (11–25 staff) at about ฿7,900 a year is cheaper. HumanSoft has more clock-in methods, supports fingerprint and face devices, and includes setup and data migration. If HR is your main need, HumanSoft goes further.",
+        "สำหรับ HR อย่างเดียว HumanSoft ถูกกว่า ฿5,000 ต่อปี (฿19,900 เทียบกับ ฿24,900) แต่ราคาของ Tonbab รวมบัญชี สต็อก POS และ CRM ด้วย ถ้าต้องการแค่คำนวณเงินเดือนโดยไม่ใช้แอปมือถือ HumanSoft BASIC (11–25 คน) ราว ฿7,900 ต่อปีถูกกว่า HumanSoft มีวิธีลงเวลาหลากหลายกว่า รองรับเครื่องสแกนนิ้วและหน้า และรวมทีมตั้งค่าและย้ายข้อมูลให้ ถ้า HR คืองานหลักที่ต้องการ HumanSoft ครบกว่า",
+        "For HR alone HumanSoft is ฿5,000 a year cheaper (฿19,900 vs ฿24,900), but Tonbab's price also covers accounting, stock, POS and CRM. If you only need payroll without the mobile app, HumanSoft BASIC (11–25 staff) at about ฿7,900 a year is cheaper. HumanSoft has more clock-in methods, supports fingerprint and face devices, and includes setup and data migration. If HR is your main need, HumanSoft goes further.",
       ),
     },
     sections: [
@@ -2822,8 +2876,8 @@ export const vendorCompares: VendorCompare[] = [
       {
         q: bi("Tigersoft ราคาเท่าไร?", "How much does Tigersoft cost?"),
         a: bi(
-          "หน้าโปรแกรม HR ของ Humanica (ตรวจ 19 พ.ย. 2569) ไม่แสดงราคา Tigersoft ต้องติดต่อฝ่ายขาย ส่วน Tonbab รวมเงินเดือนในทุกแพ็กเกจ เช่น Standard ฿19,900/ปี สำหรับพนักงาน 50 คน ก่อน VAT",
-          "Humanica's HR software page (checked 19 Nov 2026) shows no Tigersoft prices — contact sales. Tonbab includes payroll on every plan, e.g. Standard at ฿19,900/yr for 50 staff, before VAT.",
+          "หน้าโปรแกรม HR ของ Humanica (ตรวจ 19 พ.ย. 2569) ไม่แสดงราคา Tigersoft ต้องติดต่อฝ่ายขาย ส่วน Tonbab รวมเงินเดือนในทุกแพ็กเกจ เช่น Standard ฿24,900/ปี สำหรับพนักงานไม่เกิน 30 คน ก่อน VAT",
+          "Humanica's HR software page (checked 19 Nov 2026) shows no Tigersoft prices — contact sales. Tonbab includes payroll on every plan, e.g. Standard at ฿24,900/yr for up to 30 staff, before VAT.",
         ),
       },
       faqMigrate("Tigersoft"),
@@ -3123,8 +3177,8 @@ export const vendorCompares: VendorCompare[] = [
         "≈ ฿23,988 per year + the 2nd outlet",
       ),
       tonbab: bi(
-        `Standard ${B.standard} — 5 ร้าน POS เครื่องไม่จำกัด 25 คลัง จัดซื้อ บัญชี เงินเดือน`,
-        `Standard ${B.standard} — 5 POS shops with unlimited devices, 25 warehouses, purchasing, accounting, payroll`,
+        `Standard ${B.standard} — 3 ร้าน POS ที่สำนักงานใหญ่ เครื่องไม่จำกัด 5 คลัง จัดซื้อ บัญชี เงินเดือน (ถ้าร้านที่ 2 เป็นสาขาที่จดทะเบียนแยก ใช้ Enterprise)`,
+        `Standard ${B.standard} — 3 POS shops at head office with unlimited devices, 5 warehouses, purchasing, accounting, payroll (if the 2nd outlet is a separately registered branch, that is Enterprise)`,
       ),
       tonbabTotal: bi(`${B.standard} ต่อปี`, `${B.standard} per year`),
       note: bi(
@@ -3422,8 +3476,8 @@ export const vendorCompares: VendorCompare[] = [
           "Professional US$1,500 · Enterprise US$3,500 one-time",
         ),
         bi(
-          `ไม่มีค่าบังคับ · บริการตั้งค่า ${B.setup} (ประเมินตามขอบเขตงาน) ถ้าต้องการ`,
-          `None required · optional ${B.setup} setup service (quoted by scope)`,
+          `ไม่มีค่าบังคับ · วิดีโอและคู่มือฟรี · Business เลือกซื้อ onboarding กับทีมงานได้`,
+          `None required · free videos and guides · Business can add onboarding with our team`,
         ),
       ),
       row(
@@ -3504,8 +3558,8 @@ export const vendorCompares: VendorCompare[] = [
         `Standard ${B.standard} — unlimited users, 5,000 customers, 1,000 open deals, with quotations, stock and accounting`,
       ),
       tonbabTotal: bi(
-        `${B.standard} ต่อปี ตั้งค่าเอง (บริการตั้งค่าเริ่มที่ ${baht(TONBAB_YEARLY.setup)} ถ้าต้องการ)`,
-        `${B.standard} per year self-serve (optional setup service from ${baht(TONBAB_YEARLY.setup)})`,
+        `${B.standard} ต่อปี ตั้งค่าเอง (onboarding กับทีมงานเลือกซื้อได้ เริ่มต้น ฿15,000)`,
+        `${B.standard} per year self-serve (optional onboarding with our team from ฿15,000)`,
       ),
       note: bi(
         "อัตราแลกเปลี่ยนเป็นตัวเลขประมาณของเรา ถ้าต้องการแค่จดลูกค้าและดีล HubSpot Free (2 ผู้ใช้) ไม่มีค่าใช้จ่าย หรือ Starter ราคาถูกกว่ามาก ถ้าการตลาดอัตโนมัติ อีเมล และลำดับการติดตามคือหัวใจ HubSpot ครบกว่า Tonbab มาก",

@@ -135,8 +135,8 @@ export const features: FeatureContent[] = [
       en: "POS System for Thai Shops — Live Stock, PromptPay | Tonbab",
     },
     metaDescription: {
-      th: "ระบบ POS ขายหน้าร้านบนแท็บเล็ต iPad และ Sunmi รับเงินสด PromptPay และบัตร ตัดสต็อกทันที สรุปยอดปิดวัน พิมพ์ใบเสร็จ 80 มม. ทดลองใช้ฟรี 90 วัน",
-      en: "Tablet POS for Thai shops: cash, PromptPay and card, stock deducted on every sale, a close-of-day report and 80 mm receipts. Runs on iPad, Android and Sunmi. 90-day free trial.",
+      th: "ระบบ POS ขายหน้าร้านบนแท็บเล็ต iPad และ Sunmi รับเงินสด PromptPay และบัตร ตัดสต็อกทันที สรุปยอดปิดวัน พิมพ์ใบเสร็จ 80 มม. ทดลองใช้ฟรี 30 วัน",
+      en: "Tablet POS for Thai shops: cash, PromptPay and card, stock deducted on every sale, a close-of-day report and 80 mm receipts. Runs on iPad, Android and Sunmi. 30-day free trial.",
     },
     eyebrow: { th: "Commerce · POS หน้าร้าน", en: "Commerce · Point of sale" },
     h1: {
@@ -237,8 +237,8 @@ export const features: FeatureContent[] = [
       },
     ],
     plan: {
-      th: "ทุกแพ็กเกจใช้ POS ได้ เครื่อง POS ไม่จำกัด ร้าน POS Starter 2 ร้าน, Standard 5, Business 15, Enterprise ไม่จำกัด",
-      en: "POS is in every plan with unlimited devices. POS shops: Starter 2, Standard 5, Business 15, Enterprise unlimited.",
+      th: "ทุกแพ็กเกจใช้ POS ได้ เครื่อง POS ไม่จำกัด ร้าน POS ที่สำนักงานใหญ่ Starter 1 ร้าน, Standard 3, Business 10, Enterprise ไม่จำกัด (สาขาที่จดทะเบียนแยกมีใน Enterprise)",
+      en: "POS is in every plan with unlimited devices. POS shops at head office: Starter 1, Standard 3, Business 10, Enterprise unlimited (separately registered branches are Enterprise).",
     },
     faq: [
       {
@@ -475,8 +475,8 @@ export const features: FeatureContent[] = [
       },
     ],
     plan: {
-      th: "ทุกแพ็กเกจใช้เครดิต AI รายเดือน: Starter 300, Standard 1,000, Business 3,000 และ Enterprise 10,000 เครดิต",
-      en: "Every plan uses the monthly AI credits: Starter 300, Standard 1,000, Business 3,000 and Enterprise 10,000.",
+      th: "ทุกแพ็กเกจใช้เครดิต AI รายเดือน: Starter 100, Standard 500, Business 2,000 และ Enterprise ตามตกลง",
+      en: "Every plan uses the monthly AI credits: Starter 100, Standard 500, Business 2,000, and Enterprise as agreed.",
     },
     faq: [
       {
@@ -591,8 +591,8 @@ export const features: FeatureContent[] = [
       },
     ],
     plan: {
-      th: "ทุกแพ็กเกจใช้เครดิต AI รายเดือน (Starter 300, Standard 1,000, Business 3,000, Enterprise 10,000) ใช้ได้ในหน้าเบิกค่าใช้จ่ายของฉัน (คนที่มีสิทธิ์เบิก) และหน้าบันทึกบิลซื้อ (คนที่มีสิทธิ์ลงบัญชี)",
-      en: "Every plan uses the monthly AI credits (Starter 300, Standard 1,000, Business 3,000, Enterprise 10,000). Available in My expenses for anyone allowed to claim, and on the new vendor bill for people allowed to post.",
+      th: "ทุกแพ็กเกจใช้เครดิต AI รายเดือน (Starter 100, Standard 500, Business 2,000, Enterprise ตามตกลง) ใช้ได้ในหน้าเบิกค่าใช้จ่ายของฉัน (คนที่มีสิทธิ์เบิก) และหน้าบันทึกบิลซื้อ (คนที่มีสิทธิ์ลงบัญชี)",
+      en: "Every plan uses the monthly AI credits (Starter 100, Standard 500, Business 2,000, Enterprise as agreed). Available in My expenses for anyone allowed to claim, and on the new vendor bill for people allowed to post.",
     },
     faq: [
       {
@@ -697,8 +697,8 @@ export const features: FeatureContent[] = [
       },
     ],
     plan: {
-      th: "ทุกแพ็กเกจ รวมถึงล็อตและซีเรียล จำนวนคลังและสินค้าเพิ่มตามแพ็กเกจ (Starter 10 คลัง 1,000 สินค้า)",
-      en: "Every plan, lots and serials included; warehouses and products grow with the plan (Starter: 10 warehouses, 1,000 products).",
+      th: "ทุกแพ็กเกจ รวมถึงล็อตและซีเรียล จำนวนคลังและสินค้าเพิ่มตามแพ็กเกจ (Starter 2 คลัง 500 สินค้า)",
+      en: "Every plan, lots and serials included; warehouses and products grow with the plan (Starter: 2 warehouses, 500 products).",
     },
     faq: [
       {
@@ -828,8 +828,8 @@ export const features: FeatureContent[] = [
       },
     ],
     plan: {
-      th: "ใบขอซื้อ ใบสั่งซื้อ และการเปรียบเทียบราคา RFQ ใช้ได้ทุกแพ็กเกจ จำนวนใบสั่งซื้อต่อเดือนเพิ่มตามแพ็กเกจ (Starter 100) งานนำเข้าก็ใช้ได้ทุกแพ็กเกจ ทั้งใบสั่งซื้อและชิปเมนต์นำเข้า ต้นทุนถึงคลัง ใบเสร็จศุลกากรและภาษี ทะเบียน CO ขาเข้า การขอคืนอากร และรายงานสิทธิ FTA ที่ไม่ได้ใช้ ส่วนการอนุมัติตามวงเงินและหลายขั้นอยู่ใน Business ขึ้นไป (Standard ซื้อเป็นส่วนเสริมได้) หน้าส่งออกอยู่ใน Business และ Enterprise ส่วน VAT 0% ของการส่งออกและการติดตามเงินคืนภาษีใช้ได้ทุกแพ็กเกจ",
-      en: "Requests, POs and RFQ price comparison are in every plan, with POs per month growing by plan (Starter: 100). Importing is on every plan too: import POs and shipments, landed cost, the customs receipt and taxes, the import CO register, duty refunds and the missed FTA report. Approval rules by amount, in several steps, are on Business and up (an add-on for Standard). Export pages are on Business and Enterprise; 0% export VAT and VAT refund tracking stay on every plan.",
+      th: "ใบขอซื้อ ใบสั่งซื้อ และการเปรียบเทียบราคา RFQ ใช้ได้ทุกแพ็กเกจ จำนวนใบสั่งซื้อต่อเดือนเพิ่มตามแพ็กเกจ (Starter 50) งานนำเข้าก็ใช้ได้ทุกแพ็กเกจ ทั้งใบสั่งซื้อและชิปเมนต์นำเข้า ต้นทุนถึงคลัง ใบเสร็จศุลกากรและภาษี ทะเบียน CO ขาเข้า การขอคืนอากร และรายงานสิทธิ FTA ที่ไม่ได้ใช้ ส่วนการอนุมัติตามวงเงินและหลายขั้นอยู่ใน Business ขึ้นไป (Standard ซื้อเป็นส่วนเสริมได้) หน้าส่งออกอยู่ใน Business และ Enterprise ส่วน VAT 0% ของการส่งออกและการติดตามเงินคืนภาษีใช้ได้ทุกแพ็กเกจ",
+      en: "Requests, POs and RFQ price comparison are in every plan, with POs per month growing by plan (Starter: 50). Importing is on every plan too: import POs and shipments, landed cost, the customs receipt and taxes, the import CO register, duty refunds and the missed FTA report. Approval rules by amount, in several steps, are on Business and up (an add-on for Standard). Export pages are on Business and Enterprise; 0% export VAT and VAT refund tracking stay on every plan.",
     },
     faq: [
       {
@@ -933,8 +933,8 @@ export const features: FeatureContent[] = [
       },
     ],
     plan: {
-      th: "การผลิต (BOM ใบสั่งผลิต และขั้นตอนการผลิต) ใช้ได้ทุกแพ็กเกจ",
-      en: "Manufacturing (BOMs, work orders and routing) is in every plan.",
+      th: "ทุกแพ็กเกจใช้ BOM และใบประกอบสินค้าได้ ตั้งแต่ Standard มีใบสั่งผลิต ขั้นตอนการผลิต และจุดตรวจคุณภาพ ส่วน Business เพิ่มการวางแผนวัตถุดิบ (MRP) และตารางการผลิต",
+      en: "BOMs and assembly orders are in every plan. Standard adds work orders, routing and QC steps; Business adds MRP and production scheduling.",
     },
     faq: [
       {
@@ -1233,8 +1233,8 @@ export const features: FeatureContent[] = [
       },
     ],
     plan: {
-      th: "Early access แบบเชิญเท่านั้น สำหรับแพ็กเกจ Business และ Enterprise เราเปิดให้ทีละบริษัทเพื่อดูแลใกล้ชิด ราคาต่อมาตรฐานจะแจ้งก่อนเปิดใช้งานทั่วไป ส่วนชุด PDPA รวมในแพ็กเกจ Business ขึ้นไป",
-      en: "Invite-only early access for the Business and Enterprise plans. We switch it on one company at a time so we can support you closely. Pricing per standard will be announced before general release; the PDPA pack is included from Business up.",
+      th: "Early access แบบเชิญเท่านั้น สำหรับแพ็กเกจ Business และ Enterprise เราเปิดให้ทีละบริษัทเพื่อดูแลใกล้ชิด Business ซื้อมาตรฐานเป็นส่วนเสริม เริ่มต้น 24,000 บาทต่อปี ส่วน Enterprise ตามตกลง ทุกแพ็กเกจมี PDPA พื้นฐาน และชุด PDPA เต็มอยู่ใน Business ขึ้นไป",
+      en: "Invite-only early access for the Business and Enterprise plans. We switch it on one company at a time so we can support you closely. Business adds standards from ฿24,000 a year; Enterprise as agreed. Basic PDPA is on every plan, and the full PDPA pack is included from Business up.",
     },
     earlyAccess: true,
     faq: [
@@ -1944,8 +1944,8 @@ export const features: FeatureContent[] = [
       },
     ],
     plan: {
-      th: "ระบบสมาชิกอยู่ในโมดูล Commerce ทุกแพ็กเกจ ฟีเจอร์ AI ใช้เครดิต AI รายเดือน",
-      en: "Members is part of Commerce on every plan. AI suggestions use the monthly AI credits.",
+      th: "สะสมแต้มและบัตรสมาชิกมีในทุกแพ็กเกจ ตามจำนวนสมาชิกของแพ็กเกจ (500 / 5,000 / 50,000 / ตามตกลง) Standard เพิ่มระดับสมาชิก คูปอง และแนะนำเพื่อน ส่วน Business เพิ่มเส้นทางลูกค้าอัตโนมัติ กลุ่มลูกค้า และบรอดแคสต์ ฟีเจอร์ AI ใช้เครดิต AI รายเดือน",
+      en: "Points and member cards are on every plan, within the plan's member count (500 / 5,000 / 50,000 / as agreed). Standard adds tiers, coupons and referrals; Business adds journeys, segments and broadcasts. AI suggestions use the monthly AI credits.",
     },
     faq: [
       {

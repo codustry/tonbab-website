@@ -116,7 +116,7 @@
 			<div class="rounded-xl border-2 border-tnb-blue/40 bg-tnb-wash/40 p-6">
 				<h2 class="text-lg font-bold text-tnb-ink">{th ? 'เลือก Tonbab ถ้า…' : 'Choose Tonbab if…'}</h2>
 				<ul class="mt-3 space-y-2 text-tnb-ink">{#each v.chooseTonbab as c (c.en)}<li class="flex gap-2"><Check class="mt-1 h-4 w-4 shrink-0 text-tnb-blue" aria-hidden="true" /><span>{t(c)}</span></li>{/each}</ul>
-				<a href="https://app.tonbab.com/signup" class="btn-amber mt-5 inline-flex px-5 py-2.5">{th ? 'ทดลอง Business ฟรี 90 วัน' : 'Try Business free for 90 days'}</a>
+				<a href="https://app.tonbab.com/signup" class="btn-amber mt-5 inline-flex px-5 py-2.5">{th ? 'ทดลอง Business ฟรี 30 วัน' : 'Try Business free for 30 days'}</a>
 			</div>
 		</div>
 	</section>

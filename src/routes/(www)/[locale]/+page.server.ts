@@ -58,11 +58,11 @@ export const load: PageServerLoad = async ({
     path: "",
     og: "home",
     title: th
-      ? "Tonbab (ต้นแบบ) — โปรแกรม ERP ออนไลน์ภาษาไทยสำหรับ SME ทดลองใช้ฟรี 90 วัน"
-      : "Tonbab (ต้นแบบ) — Thai-First Cloud ERP for SMEs, 90-Day Free Trial",
+      ? "Tonbab (ต้นแบบ) — โปรแกรม ERP ออนไลน์ภาษาไทยสำหรับ SME ทดลองใช้ฟรี 30 วัน"
+      : "Tonbab (ต้นแบบ) — Thai-First Cloud ERP for SMEs, 30-Day Free Trial",
     description: th
-      ? "ระบบ ERP ภาษาไทยครบทุกฝ่าย: จัดซื้อ สต็อก การผลิต POS CRM งานบริการ HR เงินเดือน และบัญชีไทย ในฐานข้อมูลเดียว ใช้ได้บนเว็บ มือถือ แท็บเล็ต ทดลองใช้ฟรี 90 วัน แพ็กเกจเริ่ม ฿9,900/ปี"
-      : "Thai-first ERP for SMEs: purchasing, inventory, manufacturing, POS, CRM, service, HR, payroll and Thai accounting in one database. 90-day free trial; plans from ฿9,900/yr.",
+      ? "ระบบ ERP ภาษาไทยครบทุกฝ่าย: จัดซื้อ สต็อก การผลิต POS CRM งานบริการ HR เงินเดือน และบัญชีไทย ในฐานข้อมูลเดียว ใช้ได้บนเว็บ มือถือ แท็บเล็ต ทดลองใช้ฟรี 30 วัน แพ็กเกจเริ่ม ฿9,900/ปี"
+      : "Thai-first ERP for SMEs: purchasing, inventory, manufacturing, POS, CRM, service, HR, payroll and Thai accounting in one database. 30-day free trial; plans from ฿9,900/yr.",
     jsonLd: [
       organizationJsonLd(),
       websiteJsonLd({

@@ -54,7 +54,7 @@ If you also want history such as quotations, sales documents, receipts and journ
 
 ## Let our team do it
 
-The setup service costs ฿30,000–100,000 (one-time, before VAT), quoted by scope: number of companies, data volume and training. Contact us for a quote. Self-serve import with the tools above stays free. Our team sets up your company, prepares and imports your data from your previous software, and trains your team. Onboarding is a separate one-time service and is not part of Priority support.
+Onboarding with our team is for Business and Enterprise. On Business you can buy a package: Quick Start ฿15,000, Go-Live ฿39,000 (recommended, includes migration of master data, opening stock and opening balances) or Go-Live On-site ฿69,000. Migration from another system on its own is ฿15,000 per source, and larger work is quoted by scope from ฿12,000 per man-day. On Enterprise it is included, as agreed in your contract. On every plan, self-serve import with the tools above, the video tutorials and the guides stay free, with support by phone, chat and LINE. Our team sets up your company, prepares and imports your data from your previous software, and trains your team. Onboarding is a separate one-time service and is not part of Priority support.
 
 Contact sales@codustry.com or 02-873-4448.
 
