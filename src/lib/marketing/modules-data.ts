@@ -245,7 +245,10 @@ export const modulesContent: ModuleContent[] = [
         ],
       },
       {
-        title: { en: "Imports & landed cost", th: "งานนำเข้าและต้นทุนถึงคลัง" },
+        title: {
+          en: "Imports & landed cost (every plan)",
+          th: "งานนำเข้าและต้นทุนถึงคลัง (ทุกแพ็กเกจ)",
+        },
         features: [
           {
             title: { en: "Import Cost Card", th: "Import Cost Card" },
@@ -363,6 +366,48 @@ export const modulesContent: ModuleContent[] = [
               en: "Refund claims with their legal deadline clocks, so a refund right isn't lost by waiting too long.",
               th: "บันทึกคำขอคืนอากรพร้อมนับถอยหลังถึงกำหนดตามกฎหมาย ไม่เสียสิทธิเพราะยื่นช้า",
             },
+          },
+        ],
+      },
+      {
+        // App plans.ts F('export', 'business'); the export tax side has no plan gate.
+        title: {
+          en: "Export (Business and Enterprise)",
+          th: "งานส่งออก (Business และ Enterprise)",
+        },
+        features: [
+          {
+            title: {
+              en: "Proforma, commercial invoice and packing list",
+              th: "Proforma, Commercial Invoice และ Packing List",
+            },
+            body: {
+              en: "Export details on quotations and invoices, HS codes and weights per line, packing lists with shipping marks, and a phone screen for packing.",
+              th: "ข้อมูลส่งออกบนใบเสนอราคาและใบแจ้งหนี้ พิกัด HS และน้ำหนักรายบรรทัด Packing List พร้อมฉลากหีบห่อ และหน้าจอแพ็กของบนมือถือ",
+            },
+            href: "/docs/trade/export-invoices",
+          },
+          {
+            title: {
+              en: "Export shipments and certificates of origin",
+              th: "ชิปเมนต์ขาออกและหนังสือรับรองถิ่นกำเนิด",
+            },
+            body: {
+              en: "A board of shipments with cut-offs, the ใบขน and a document checklist, the shipping instruction, and a CO register with origin approvals and an RVC estimate.",
+              th: "บอร์ดชิปเมนต์พร้อมวันคัตออฟ ใบขน และรายการเอกสาร ใบสั่งการขนส่ง และทะเบียน CO พร้อมผลตรวจถิ่นกำเนิดและการประมาณ RVC",
+            },
+            href: "/docs/trade/export-shipments",
+          },
+          {
+            title: {
+              en: "Export costs, margin and the evidence pack",
+              th: "ค่าใช้จ่ายส่งออก กำไร และชุดหลักฐาน",
+            },
+            body: {
+              en: "Charges by Incoterm with the margin per shipment, and a PDF or ZIP evidence pack for 0% VAT. The 0% VAT lines, PP30 line 2 and VAT refund tracking stay on every plan.",
+              th: "ค่าใช้จ่ายตาม Incoterm พร้อมกำไรขั้นต้นต่อชิปเมนต์ และชุดหลักฐาน VAT 0% เป็น PDF หรือ ZIP ส่วนรายการ VAT 0% ช่องที่ 2 ของ ภ.พ.30 และการติดตามเงินคืนภาษีใช้ได้ทุกแพ็กเกจ",
+            },
+            href: "/docs/trade/export-overview",
           },
         ],
       },
@@ -723,8 +768,8 @@ export const modulesContent: ModuleContent[] = [
           th: "งานนำเข้าเอาอยู่จริงไหม",
         },
         a: {
-          en: "Yes — the Import Cost Card carries FX, Incoterms, HS codes, duty and freight, estimates landed cost at order time, and reconciles against actual charges after the shipment arrives. It also tracks origin and certificates of origin, shows FTA savings you missed, and counts down duty refund deadlines.",
-          th: "ได้จริง — Import Cost Card เก็บ FX, Incoterms, HS code, อากร และค่าขนส่ง ประมาณต้นทุนถึงคลังตั้งแต่ตอนสั่ง และกระทบยอดกับค่าใช้จ่ายจริงหลังของถึง นอกจากนี้ยังเก็บประเทศกำเนิดและ C/O แสดงสิทธิ FTA ที่ไม่ได้ใช้ และนับถอยหลังกำหนดขอคืนอากรให้ด้วย",
+          en: "Yes — the Import Cost Card carries FX, Incoterms, HS codes, duty and freight, estimates landed cost at order time, and reconciles against actual charges after the shipment arrives. It also tracks origin and certificates of origin, shows FTA savings you missed, and counts down duty refund deadlines. All of this is on every plan. Export pages are on Business and Enterprise.",
+          th: "ได้จริง — Import Cost Card เก็บ FX, Incoterms, HS code, อากร และค่าขนส่ง ประมาณต้นทุนถึงคลังตั้งแต่ตอนสั่ง และกระทบยอดกับค่าใช้จ่ายจริงหลังของถึง นอกจากนี้ยังเก็บประเทศกำเนิดและ C/O แสดงสิทธิ FTA ที่ไม่ได้ใช้ และนับถอยหลังกำหนดขอคืนอากรให้ด้วย ทั้งหมดนี้ใช้ได้ทุกแพ็กเกจ ส่วนหน้าส่งออกอยู่ใน Business และ Enterprise",
         },
       },
       {
@@ -3265,6 +3310,16 @@ export const modulesContent: ModuleContent[] = [
         title: { en: "Standards", th: "มาตรฐาน" },
         features: [
           {
+            title: {
+              en: "Context and one integrated system",
+              th: "บริบทองค์กรและระบบบริหารงานแบบบูรณาการ",
+            },
+            body: {
+              en: "SWOT, issues and interested parties (4.1 and 4.2) shared by every standard, your own system name, and evidence that counts for every standard with the same clause. ISO 45001, 14001 and 27001 are coming soon.",
+              th: "SWOT ประเด็น และผู้มีส่วนได้ส่วนเสีย (4.1 และ 4.2) ใช้ร่วมกันทุกมาตรฐาน ตั้งชื่อระบบของบริษัทเอง และหลักฐานที่นับได้ทุกมาตรฐานที่มีข้อเดียวกัน ISO 45001 14001 และ 27001 จะมาเร็ว ๆ นี้",
+            },
+          },
+          {
             title: { en: "ISO 9001 in Thai", th: "ISO 9001 ภาษาไทย" },
             body: {
               en: "Every ISO 9001:2015 requirement with a Thai explanation and evidence examples.",
@@ -3303,10 +3358,17 @@ export const modulesContent: ModuleContent[] = [
             },
           },
           {
-            title: { en: "Certificate register", th: "ทะเบียนใบรับรอง" },
+            title: { en: "Certificates & licences", th: "ใบรับรองและใบอนุญาต" },
             body: {
-              en: "Each certificate's body, scope and expiry with a countdown.",
-              th: "หน่วยรับรอง ขอบเขต และวันหมดอายุของใบรับรองแต่ละใบ พร้อมนับถอยหลัง",
+              en: "Each ISO certificate's body, scope and expiry with a countdown, plus TIS, Thai FDA, Halal, Green Industry and Thailand Trust Mark licences with a person responsible and expiry reminders.",
+              th: "หน่วยรับรอง ขอบเขต และวันหมดอายุของใบรับรอง ISO พร้อมนับถอยหลัง และใบอนุญาต มอก. อย. ฮาลาล อุตสาหกรรมสีเขียว และ Thailand Trust Mark พร้อมผู้รับผิดชอบและการเตือนก่อนหมดอายุ",
+            },
+          },
+          {
+            title: { en: "Outside PDFs", th: "เอกสารภายนอกเป็น PDF" },
+            body: {
+              en: "Upload a customer spec, a law or a procedure from your old system as a controlled document. Prints carry the controlled header and an EXTERNAL watermark.",
+              th: "อัปโหลดสเปกลูกค้า กฎหมาย หรือขั้นตอนจากระบบเดิมเป็นเอกสารควบคุม พิมพ์พร้อมหัวกระดาษควบคุมและลายน้ำ EXTERNAL",
             },
           },
         ],
@@ -3324,13 +3386,14 @@ export const modulesContent: ModuleContent[] = [
           },
           {
             title: {
-              en: "Your ISO consultant inside (coming soon)",
-              th: "ที่ปรึกษา ISO เข้ามาช่วยในระบบ (เร็วๆ นี้)",
+              en: "Your ISO consultant inside",
+              th: "ที่ปรึกษา ISO เข้ามาช่วยในระบบ",
             },
             body: {
-              en: "Invite your ISO consultant with their own role. They see the standards and documents you share, and a dashboard of all their client companies.",
-              th: "เชิญที่ปรึกษา ISO ของคุณเข้ามาด้วยบทบาทเฉพาะ เห็นเฉพาะมาตรฐานและเอกสารที่คุณให้สิทธิ์ และมีแดชบอร์ดรวมบริษัทลูกค้าทั้งหมดของที่ปรึกษา",
+              en: "Connect your ISO consultant firm with its own role. They never see money, HR or payroll, and get a dashboard of all their client companies with open and overdue CARs.",
+              th: "เชื่อมบริษัทที่ปรึกษา ISO ด้วยบทบาทเฉพาะ ไม่เห็นตัวเลขเงิน งานบุคคล หรือเงินเดือน และมีหน้ารวมบริษัทลูกค้าทั้งหมดพร้อมจำนวน CAR ที่เปิดอยู่และเลยกำหนด",
             },
+            href: "/docs/getting-started/outside-service-providers",
           },
         ],
       },

@@ -3,7 +3,7 @@ title: "Outside auditor portal: give your CB auditor or CPA a read-only link"
 description: "Invite a certification body auditor or your CPA to a read-only, time-limited link. They confirm their email with a code, every view is logged and watermarked, and they can ask for documents or propose adjusting entries without a seat."
 section: compliance
 order: 5
-updated: 2026-12-31
+updated: 2027-01-01
 ---
 
 Outside auditors often need to look at your records before or during an audit. Instead of emailing files, give them a read-only link to exactly what they need. They don't need a Tonbab user account or a seat.
@@ -63,6 +63,12 @@ On **Settings** › **Outside auditors** each link shows its state (**Active**, 
 - **View log** shows what the auditor opened, downloaded or exported.
 - Answer a request or PBC item with text and **Attach files** (up to 20 MB each), then **Send answer**. Or **Decline** it.
 - For a proposed adjustment, choose **Accept** or **Don't accept**, with a note. Accepting doesn't post anything: post the voucher yourself in Accounting.
+
+## Comments from the auditor
+
+On a CB auditor link, the auditor can leave comments on a document, a CAR or a request under **Your comments**: they write the comment and click **Send comment**. Only the auditor and your company see it, and the auditor sees only the comments made on their own link. A link can send up to 30 comments in 10 minutes.
+
+When a comment arrives, the person who created the link gets a notification in Tonbab (no LINE, email or SMS). Reply in **Auditor comments** on the document page or the finding page, or on the **Comments** tab of **Settings** › **Outside auditors**, which also shows how many are waiting for a reply. Each comment has one reply, shown to the auditor under your company name; **Edit reply** replaces it. Every comment is logged with the auditor's views.
 
 **New link** makes a fresh link and signs everyone out of the old one. **Revoke** stops the link at once and can't be undone. Invite them again if needed.
 

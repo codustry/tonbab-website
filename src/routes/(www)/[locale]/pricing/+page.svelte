@@ -71,8 +71,9 @@
 				{ label: m.pr_r_sales_team, v: stdAddon(ADDON_FACTS.salesTeamPack) },
 				{ label: m.pr_r_cost_centres, v: stdAddon(ADDON_FACTS.costCentres) },
 				{ label: m.pr_r_quality, v: from(2) },
-				// Export (app plans.ts `export`, owner 2026-12-30): Business+, no Standard add-on. The tax side
-				// (0% VAT, ภ.พ.30 line 2, FX invoices, VAT refund tracking) stays on every plan.
+				// Export E1–E8, E11 (app plans.ts `export`, owner 2026-12-30, confirmed 2027-01-01): Business+, no
+				// Standard add-on. Import has no plan gate (every plan) and the export tax side (0% VAT, ภ.พ.30 line 2,
+				// FX invoices, VAT refund tracking) stays on every plan: both are listed under "Included in every plan".
 				{ label: m.pr_r_export, v: from(2) },
 				// Outside auditor link (app plans.ts `audit_extras`, #2485): Business+; the CPA side needs only Accounting.
 				{ label: m.pr_r_auditor_link, v: from(2) },
@@ -83,7 +84,10 @@
 				{ label: m.pr_r_boi, v: from(2) },
 				{ label: m.pr_r_boi_stock, v: [false, false, m.pr_addon_cell({ price: thb(ADDON_FACTS.boiStock) }), m.pr_included()] }
 			],
-			notes: [{ text: m.pr_growth_note, link: { href: '/modules/compliance', label: m.pr_growth_link } }]
+			notes: [
+				{ text: m.pr_export_note, link: { href: '/docs/trade/import-overview', label: m.pr_export_link } },
+				{ text: m.pr_growth_note, link: { href: '/modules/compliance', label: m.pr_growth_link } }
+			]
 		},
 		{
 			key: 'group', title: m.pr_g_group, tone: 'violet', icon: 'Building2',
@@ -129,13 +133,13 @@
 
 	/** The "Included in every plan" detail, by module: every row here is on every plan (app plans.ts). */
 	const everyPlanDetail: { title: () => string; items: (() => string)[] }[] = [
-		{ title: m.pr_g_operation, items: [m.pr_r_lots, m.pr_r_rfq, m.pr_r_manufacturing, m.pr_r_accounting] },
+		{ title: m.pr_g_operation, items: [m.pr_r_lots, m.pr_r_rfq, m.pr_r_manufacturing, m.pr_r_import, m.pr_r_accounting] },
 		{ title: m.pr_g_commerce, items: [m.pr_r_beam, m.pr_r_promptpay, m.pr_r_kitchen, m.pr_r_channels, m.pr_r_domain] },
 		{ title: m.pr_g_crm, items: [m.pr_r_egp, m.pr_r_visits] },
 		{ title: m.pr_g_people, items: [m.pr_r_payroll, m.pr_r_recruit] },
 		{ title: m.pr_g_service, items: [m.pr_r_quotes] },
 		{ title: m.pr_g_docs, items: [m.pr_r_share, m.pr_r_dbs] },
-		{ title: m.pr_g_accounting, items: [m.pr_r_acc_sales, m.pr_r_acc_bills, m.pr_r_acc_tax, m.pr_r_acc_bank, m.pr_r_acc_efiling, m.pr_r_acc_books, m.pr_r_acc_seats] },
+		{ title: m.pr_g_accounting, items: [m.pr_r_acc_sales, m.pr_r_acc_bills, m.pr_r_acc_tax, m.pr_r_export_tax, m.pr_r_acc_bank, m.pr_r_acc_efiling, m.pr_r_acc_books, m.pr_r_acc_seats] },
 		{ title: m.pr_g_api, items: [m.pr_r_api_access, m.pr_r_api_drafts] }
 	];
 

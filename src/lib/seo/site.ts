@@ -28,7 +28,7 @@ export const SITE_ORIGIN = "https://www.tonbab.com";
  * sitemap uses it as <lastmod> (Google ignores lastmod values that change
  * on every crawl, so this must be a real date, bumped with real edits).
  */
-export const SITE_UPDATED = "2026-12-29";
+export const SITE_UPDATED = "2027-01-01";
 
 export const ENTITY = {
   name: "Tonbab",
@@ -239,8 +239,18 @@ export const EVERY_PLAN_INCLUDES: Bi[] = [
     en: "Payroll, leave, time and social security",
   },
   {
-    th: "การผลิต งานซ่อม ล็อตและซีเรียล และการนำเข้าพร้อมต้นทุนถึงคลัง",
-    en: "Manufacturing, repair jobs, lots and serials, and imports with landed cost",
+    th: "การผลิต งานซ่อม ล็อตและซีเรียล",
+    en: "Manufacturing, repair jobs, lots and serials",
+  },
+  {
+    // Import has no plan gate in the app (owner 2027-01-01: import on every plan).
+    th: "งานนำเข้า: ใบสั่งซื้อและชิปเมนต์ ต้นทุนถึงคลัง ใบเสร็จศุลกากรและภาษี ทะเบียน CO ขาเข้า คืนอากร และสิทธิ FTA ที่ไม่ได้ใช้",
+    en: "Import: POs and shipments, landed cost, customs receipt and taxes, import CO register, duty refunds and missed FTA savings",
+  },
+  {
+    // No tax paywall (owner 2026-12-27): these are not behind the app's `export` gate.
+    th: "ภาษีส่งออก: VAT 0% ช่องที่ 2 ของ ภ.พ.30 ใบแจ้งหนี้สกุลเงินต่างประเทศ และติดตามเงินคืนภาษี",
+    en: "Export tax: 0% VAT, PP30 line 2, foreign-currency invoices and VAT refund tracking",
   },
   {
     th: "การอนุมัติพื้นฐาน: ลา OT เบิกค่าใช้จ่าย และใบขอซื้อ/ใบสั่งซื้อแบบผู้อนุมัติคนเดียว",
@@ -285,8 +295,9 @@ export const BUSINESS_ADDS: Bi[] = [
   },
   { th: "งานคุณภาพ: ตรวจรับและใบ NCR", en: "Quality: inspection and NCR" },
   {
-    th: "งานส่งออก: Proforma และ Commercial Invoice, Packing List ฉลากหีบห่อ และชิปเมนต์ขาออก",
-    en: "Export: proforma and commercial invoices, packing lists, shipping marks and shipments",
+    // App plans.ts F('export', 'business'): export E1–E8 and E11.
+    th: "งานส่งออก: Proforma และ Commercial Invoice, Packing List ชิปเมนต์ขาออก หนังสือรับรองถิ่นกำเนิด ค่าใช้จ่ายและกำไร และชุดหลักฐาน VAT 0%",
+    en: "Export: proforma and commercial invoices, packing lists, shipments, certificates of origin, costs and margin, and the 0% VAT evidence pack",
   },
   {
     th: "ลิงก์อ่านอย่างเดียวให้ผู้สอบบัญชีหรือผู้ตรวจ ISO",

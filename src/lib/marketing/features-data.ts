@@ -50,6 +50,13 @@
  * link (#2485) and C7 starter set + ISO/IEC 29110 (#2483); "pos" gains the
  * sell-from warehouses rules (#2507/#2508/#2510/#2513).
  *
+ * 2027-01-01 refresh (site PR docs/jan-features), checked against
+ * codustry/tonbab origin/main c88aab819: "compliance-audits" gains the
+ * context register / IMS / shared evidence and certificates & licences
+ * (#2521), outside PDFs, auditor comments and consultant CAR counts (#2526);
+ * "international-procurement" states import on every plan and export on
+ * Business+ (plans.ts `export`, owner 2027-01-01).
+ *
  * Each page leads with `answer` — a short, factual "what is it" paragraph
  * that search snippets and AI answer engines can quote verbatim.
  */
@@ -821,8 +828,8 @@ export const features: FeatureContent[] = [
       },
     ],
     plan: {
-      th: "ใบขอซื้อ ใบสั่งซื้อ และการเปรียบเทียบราคา RFQ ใช้ได้ทุกแพ็กเกจ จำนวนใบสั่งซื้อต่อเดือนเพิ่มตามแพ็กเกจ (Starter 100) ส่วนการอนุมัติตามวงเงินและหลายขั้นอยู่ใน Business ขึ้นไป (Standard ซื้อเป็นส่วนเสริมได้)",
-      en: "Requests, POs and RFQ price comparison are in every plan, with POs per month growing by plan (Starter: 100). Approval rules by amount, in several steps, are on Business and up (an add-on for Standard).",
+      th: "ใบขอซื้อ ใบสั่งซื้อ และการเปรียบเทียบราคา RFQ ใช้ได้ทุกแพ็กเกจ จำนวนใบสั่งซื้อต่อเดือนเพิ่มตามแพ็กเกจ (Starter 100) งานนำเข้าก็ใช้ได้ทุกแพ็กเกจ ทั้งใบสั่งซื้อและชิปเมนต์นำเข้า ต้นทุนถึงคลัง ใบเสร็จศุลกากรและภาษี ทะเบียน CO ขาเข้า การขอคืนอากร และรายงานสิทธิ FTA ที่ไม่ได้ใช้ ส่วนการอนุมัติตามวงเงินและหลายขั้นอยู่ใน Business ขึ้นไป (Standard ซื้อเป็นส่วนเสริมได้) หน้าส่งออกอยู่ใน Business และ Enterprise ส่วน VAT 0% ของการส่งออกและการติดตามเงินคืนภาษีใช้ได้ทุกแพ็กเกจ",
+      en: "Requests, POs and RFQ price comparison are in every plan, with POs per month growing by plan (Starter: 100). Importing is on every plan too: import POs and shipments, landed cost, the customs receipt and taxes, the import CO register, duty refunds and the missed FTA report. Approval rules by amount, in several steps, are on Business and up (an add-on for Standard). Export pages are on Business and Enterprise; 0% export VAT and VAT refund tracking stay on every plan.",
     },
     faq: [
       {
@@ -1194,6 +1201,36 @@ export const features: FeatureContent[] = [
           en: "Findings from internal and CB audits, NCRs, complaints and other sources in one CAR log. Answer with a correction, a root cause (5 Whys or fishbone) and an action plan, then verify and close. Deadlines, reminders, a Thai CAR form and a response pack for your CB.",
         },
       },
+      {
+        title: {
+          th: "บริบทองค์กรและระบบบริหารงานแบบบูรณาการ",
+          en: "Context register and one integrated system",
+        },
+        body: {
+          th: "SWOT ประเด็นภายในและภายนอก และผู้มีส่วนได้ส่วนเสีย (ข้อ 4.1 และ 4.2) ในทะเบียนเดียวที่ทุกมาตรฐานใช้ร่วมกัน ตั้งชื่อระบบบริหารงานของบริษัท หลักฐานแนบครั้งเดียวนับได้ทุกมาตรฐานที่มีข้อเดียวกัน และการตรวจครั้งเดียวครอบคลุมหลายมาตรฐานได้",
+          en: "SWOT, other internal and external issues and interested parties (clauses 4.1 and 4.2) in one register that every standard shares. Name your management system, attach evidence once and let it count for every standard with the same clause, and run one audit across several standards.",
+        },
+      },
+      {
+        title: {
+          th: "ใบรับรองและใบอนุญาต",
+          en: "Certificates and licences",
+        },
+        body: {
+          th: "เก็บใบอนุญาต มอก. อย. ฮาลาล อุตสาหกรรมสีเขียว และ Thailand Trust Mark คู่กับใบรับรอง ISO กำหนดผู้รับผิดชอบ และเตือนก่อนหมดอายุ ไม่นับเป็นมาตรฐานของแพ็กเกจ",
+          en: "Keep TIS (มอก.), Thai FDA (อย.), Halal, Green Industry and Thailand Trust Mark licences next to your ISO certificates, with a person responsible and a reminder before each expires. They never count as a standard on your plan.",
+        },
+      },
+      {
+        title: {
+          th: "เอกสารภายนอกเป็น PDF และความคิดเห็นจากผู้ตรวจ",
+          en: "Outside PDFs and auditor comments",
+        },
+        body: {
+          th: "อัปโหลด PDF ของเอกสารภายนอกหรือจากระบบเดิมเป็นเอกสารควบคุม พิมพ์พร้อมหัวกระดาษควบคุมและลายน้ำ EXTERNAL ผู้ตรวจจากหน่วยรับรองเขียนความคิดเห็นในลิงก์ผู้ตรวจ และบริษัทตอบได้ในแอป ที่ปรึกษา ISO เห็นจำนวน CAR ที่เปิดอยู่และเลยกำหนดของลูกค้าทุกราย",
+          en: "Upload an outside or older PDF as a controlled document; it prints under the controlled header with an EXTERNAL watermark. Certification body auditors comment in their portal link and you reply in the app. ISO consultants see each client's open and overdue CARs on one dashboard.",
+        },
+      },
     ],
     plan: {
       th: "Early access แบบเชิญเท่านั้น สำหรับแพ็กเกจ Business และ Enterprise เราเปิดให้ทีละบริษัทเพื่อดูแลใกล้ชิด ราคาต่อมาตรฐานจะแจ้งก่อนเปิดใช้งานทั่วไป ส่วนชุด PDPA รวมในแพ็กเกจ Business ขึ้นไป",
@@ -1224,8 +1261,8 @@ export const features: FeatureContent[] = [
           en: "Which other standards are supported?",
         },
         a: {
-          th: "ตอนนี้มี ISO 9001 และ PDPA และชุด ISO/IEC 29110 สำหรับทีมพัฒนาซอฟต์แวร์ขนาดเล็ก (เนื้อหารอผู้เชี่ยวชาญตรวจทาน) มาตรฐานอื่นจะเพิ่มทีละตัว บอกเราได้ว่าบริษัทของคุณใช้มาตรฐานไหน",
-          en: "ISO 9001 and PDPA, plus an ISO/IEC 29110 pack for very small software teams (content awaiting expert review). We will add standards one at a time. Tell us which ones your company needs.",
+          th: "ตอนนี้มี ISO 9001 และ PDPA และชุด ISO/IEC 29110 สำหรับทีมพัฒนาซอฟต์แวร์ขนาดเล็ก (เนื้อหารอผู้เชี่ยวชาญตรวจทาน) ISO 45001 ISO 14001 และ ISO/IEC 27001 ขึ้นว่าเร็ว ๆ นี้ และยังเริ่มใช้ไม่ได้ ส่วน มอก. อย. และฮาลาลเก็บเป็นใบอนุญาตได้แล้ว บอกเราได้ว่าบริษัทของคุณใช้มาตรฐานไหน",
+          en: "ISO 9001 and PDPA, plus an ISO/IEC 29110 pack for very small software teams (content awaiting expert review). ISO 45001, ISO 14001 and ISO/IEC 27001 show as coming soon and can't be started yet. TIS, Thai FDA and Halal licences can already be kept as certificates and licences. Tell us which standards your company needs.",
         },
       },
       {

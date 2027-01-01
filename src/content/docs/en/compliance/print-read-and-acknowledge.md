@@ -3,7 +3,7 @@ title: "Controlled documents: print to PDF, read and acknowledge, review reminde
 description: "Print controlled documents as Thai PDFs with a control header and copy stamp, hand them out to departments or people, collect read-and-acknowledge records, call back old copies and get review-due reminders."
 section: compliance
 order: 2
-updated: 2026-12-31
+updated: 2027-01-01
 ---
 
 Once a controlled document is approved and in force, Tonbab helps you get it to the people who use it and prove they read it. This page covers printing, the distribution list, read and acknowledge, and review reminders. Creating documents and sending them for approval happen on the **Master List** first.
@@ -32,6 +32,18 @@ What the PDF looks like:
 A document that is no longer in force prints stamped OBSOLETE. You can turn the QR off in **Document settings** under **QR on printed documents**.
 
 You can also print the register: **Print Master List (PDF)** from the Master List menu, and **Print (PDF)** on the standard's SoA page. Both print on landscape A4.
+
+## Upload an outside or older PDF
+
+Some documents already exist as a PDF: a customer's specification, a law, a standard you bought, or a procedure from your old system. You can keep them as controlled documents without retyping them.
+
+1. On **Master List**, create the document and choose **Upload the PDF** (the other choices are **Write it in Docs** and **Only register the code**). An **External document** starts with this choice.
+2. Choose or drop the PDF: PDF only, up to 20 MB. Click **Create and upload**.
+3. Send it for approval as usual. The PDF becomes the text in force once approved.
+
+The **PDF file** card on the document page opens the PDF in force or the one waiting for approval. To change it, start a revision first, then **Upload PDF** or **Replace PDF** on the draft.
+
+When you print, the uploaded pages (up to 60) appear under the same controlled header as every other document. An external document carries a diagonal **EXTERNAL** watermark on every page; an older internal file carries the copy stamp instead.
 
 ## Hand out a document
 

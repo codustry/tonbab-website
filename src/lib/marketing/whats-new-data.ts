@@ -42,6 +42,111 @@ export const MODULE_LABEL: Record<ReleaseItem["module"], Bi> = {
 
 export const releases: Release[] = [
   {
+    // codustry/tonbab PRs merged 31 Dec 2026 – 1 Jan 2027: #1925 (document
+    // numbering; prod switch date set to 2027-01-01 by the owner), #2521
+    // (Compliance P2-1), #2526 (Compliance P2-0), #2523 (Docs speed), #2518
+    // (export E11) and #2519 (export E6b + E8). Plan split (owner 1 Jan 2027):
+    // import on every plan, export Business+ (plans.ts `export`). #2299 (PR/PO/
+    // GR/WO view permissions) is in the roles guide only, by design.
+    date: "2027-01-01",
+    title: {
+      th: "อัปเดตวันขึ้นปีใหม่ 1 มกราคม 2570",
+      en: "New Year's Day update, 1 January 2027",
+    },
+    summary: {
+      th: "เลขที่เอกสารแบบใหม่ รหัสนำหน้า + ปี + เดือน + เลขรัน บริบทองค์กร ใบรับรองและใบอนุญาต และเอกสาร PDF จากภายนอกในมาตรฐานและการตรวจประเมิน หนังสือรับรองถิ่นกำเนิดและค่าใช้จ่ายส่งออก งานนำเข้าใช้ได้ทุกแพ็กเกจ และ Docs เปิดเร็วขึ้น",
+      en: "The new document numbers (prefix + year + month + running number), the context register, certificates and licences and outside PDFs in Compliance & Audits, export certificates of origin and costs, importing on every plan, and a faster Docs module.",
+    },
+    items: [
+      {
+        module: "platform",
+        title: {
+          th: "เลขที่เอกสารแบบใหม่ตั้งแต่ 1 มกราคม 2570",
+          en: "New document numbers from 1 January 2027",
+        },
+        body: {
+          th: "เลขที่เอกสารแบบรันทุกประเภทเป็น รหัสนำหน้า + ปี + เดือน + เลขรัน เช่น PO2027010001 เริ่มนับใหม่ทุกเดือนตามวันที่ของเอกสาร เอกสารเก่าใช้เลขเดิม บริษัทเปลี่ยนรหัสนำหน้าและจำนวนหลักได้ที่ ตั้งค่า › เลขที่เอกสาร สำหรับนักบัญชี: ไม่มีเลขที่เดิมเปลี่ยน ใบกำกับภาษีอย่างย่อจาก POS ใช้เลขของแต่ละเครื่องเหมือนเดิม และควรบันทึกสั้น ๆ ในแฟ้ม VAT ว่าเปลี่ยนรูปแบบเมื่อ 1 มกราคม 2570",
+          en: "Every running document number is now prefix + year + month + running number, such as PO2027010001, starting again each month from the document's own date. Older documents keep their numbers. Companies can change prefixes and digits in Settings › Document numbers. For accountants: no existing number changes, POS short tax invoices keep their per-register numbers, and a one-line note in your VAT file about the 1 January 2027 change is enough.",
+        },
+        href: "/docs/getting-started/document-numbers",
+      },
+      {
+        module: "compliance",
+        earlyAccess: true,
+        title: {
+          th: "บริบทองค์กรและระบบบริหารงานแบบบูรณาการ",
+          en: "Context register and one integrated system",
+        },
+        body: {
+          th: "SWOT ประเด็นภายในและภายนอก และผู้มีส่วนได้ส่วนเสีย (4.1 และ 4.2) ในทะเบียนเดียวที่ทุกมาตรฐานใช้ร่วมกัน ตั้งชื่อระบบบริหารงานของบริษัท หลักฐานแนบครั้งเดียวนับได้หลายมาตรฐาน การตรวจครั้งเดียวครอบคลุมหลายมาตรฐาน และ ISO 45001 14001 27001 ขึ้นว่าเร็ว ๆ นี้",
+          en: "SWOT, internal and external issues and interested parties (4.1 and 4.2) in one register every standard shares, your own management system name, evidence that counts for several standards, one audit across several standards, and ISO 45001, 14001 and 27001 shown as coming soon.",
+        },
+        href: "/docs/compliance/context-and-ims",
+      },
+      {
+        module: "compliance",
+        earlyAccess: true,
+        title: {
+          th: "ใบรับรองและใบอนุญาต มอก. อย. ฮาลาล",
+          en: "Certificates and licences: TIS, Thai FDA, Halal",
+        },
+        body: {
+          th: "เก็บใบอนุญาต มอก. อย. ฮาลาล อุตสาหกรรมสีเขียว และ Thailand Trust Mark พร้อมผู้รับผิดชอบและเตือนก่อนหมดอายุ ไม่นับเป็นมาตรฐานของแพ็กเกจ การเตือนของมาตรฐานเป็นไปตามแพ็กเกจของบริษัท",
+          en: "Keep TIS, Thai FDA, Halal, Green Industry and Thailand Trust Mark licences with a person responsible and a reminder before each expires. They never count as a standard on your plan. Compliance reminders now follow your plan.",
+        },
+        href: "/docs/compliance/certificates-and-licences",
+      },
+      {
+        module: "compliance",
+        earlyAccess: true,
+        title: {
+          th: "PDF จากภายนอก ความคิดเห็นจากผู้ตรวจ และ CAR ในหน้าที่ปรึกษา",
+          en: "Outside PDFs, auditor comments and CARs for consultants",
+        },
+        body: {
+          th: "อัปโหลด PDF ของเอกสารภายนอกหรือจากระบบเดิมเป็นเอกสารควบคุม พิมพ์พร้อมลายน้ำ EXTERNAL ผู้ตรวจจากหน่วยรับรองเขียนความคิดเห็นในลิงก์ผู้ตรวจและบริษัทตอบในแอป หน้าลูกค้าที่ปรึกษาแสดง CAR ที่เปิดอยู่และเลยกำหนด และวันที่ในฟอร์มการตรวจเป็นปี พ.ศ.",
+          en: "Upload an outside or older PDF as a controlled document; prints carry an EXTERNAL watermark. Certification body auditors comment in their portal link and you reply in the app. The consulting clients dashboard shows open and overdue CARs, and audit forms use Thai Buddhist-year dates.",
+        },
+        href: "/docs/compliance/print-read-and-acknowledge",
+      },
+      {
+        module: "operation",
+        title: {
+          th: "หนังสือรับรองถิ่นกำเนิดขาออก ค่าใช้จ่ายส่งออก และชุดหลักฐาน VAT 0%",
+          en: "Export certificates of origin, export costs and the 0% VAT evidence pack",
+        },
+        body: {
+          th: "ทะเบียน CO ขาออกพร้อมแบบฟอร์มที่แนะนำตามประเทศ ข้อมูลสำหรับกรอก DFT SMART C/O ผลตรวจถิ่นกำเนิดและการประมาณ RVC ค่าใช้จ่ายตาม Incoterm และกำไรขั้นต้นต่อชิปเมนต์ และชุดหลักฐานการส่งออกเป็น PDF หรือ ZIP (Business ขึ้นไป) หน้ายอดขายส่งออก 0% พร้อมเลขที่ใบขนใช้ได้ทุกแพ็กเกจ",
+          en: "An export CO register with suggested forms per country, the data for DFT SMART C/O, origin approvals and an RVC estimate, charges by Incoterm with the margin per shipment, and an evidence pack as PDF or ZIP (Business and up). The Export sales at 0% page with ใบขน numbers is on every plan.",
+        },
+        href: "/docs/trade/export-overview",
+      },
+      {
+        module: "operation",
+        title: {
+          th: "งานนำเข้าใช้ได้ทุกแพ็กเกจ งานส่งออกใน Business ขึ้นไป",
+          en: "Importing on every plan, exporting on Business and up",
+        },
+        body: {
+          th: "ใบสั่งซื้อและชิปเมนต์นำเข้า ต้นทุนถึงคลัง ใบเสร็จศุลกากรและภาษี ทะเบียน CO ขาเข้า การขอคืนอากร และรายงานสิทธิ FTA ที่ไม่ได้ใช้ ใช้ได้ทุกแพ็กเกจ หน้าส่งออกอยู่ใน Business และ Enterprise ส่วน VAT 0% ช่องที่ 2 ของ ภ.พ.30 ใบแจ้งหนี้สกุลเงินต่างประเทศ และการติดตามเงินคืนภาษียังใช้ได้ทุกแพ็กเกจ",
+          en: "Import POs and shipments, landed cost, the customs receipt and taxes, the import CO register, duty refunds and the missed FTA report are on every plan. Export pages are on Business and Enterprise, while 0% VAT, PP30 line 2, foreign-currency invoices and VAT refund tracking stay on every plan.",
+        },
+        href: "/pricing",
+      },
+      {
+        module: "docs",
+        title: {
+          th: "Docs เปิดเร็วขึ้น",
+          en: "A faster Docs module",
+        },
+        body: {
+          th: "หน้า Docs และหน้าเอกสารโหลดข้อมูลด้วยการเรียกฐานข้อมูลน้อยลงมาก จึงเปิดเร็วขึ้น โดยสิทธิ์การเข้าถึงเหมือนเดิม",
+          en: "Docs and its pages now load with far fewer database round trips, so they open faster. Who can see what is unchanged.",
+        },
+      },
+    ],
+  },
+  {
     // codustry/tonbab PRs merged 30–31 Dec 2026: #2477/#2482/#2483/#2485
     // (Compliance C3/C4/C7/C6), #2511 (C5 findings/CAR), #2478/#2474/#2512
     // (export E1/E3/E2), #2515 (E5 shipments), #2514 (POS PR5), #2443/#2479 (outside providers), #2489 (E7 VAT

@@ -3,7 +3,7 @@ title: "Importing in Tonbab: overview and flow"
 description: "The import flow in Tonbab, from a purchase order to an overseas supplier through inbound shipments, customs declarations and landed cost, to certificates of origin (CO), FTA preferences and duty refunds."
 section: trade
 order: 1
-updated: 2026-12-30
+updated: 2027-01-01
 ---
 
 This page sums up importing in Tonbab and where each step happens. If you buy from overseas suppliers, read this page first, then open the page for each step.
@@ -62,7 +62,11 @@ See [Users, roles and permissions](/en/docs/getting-started/users-roles-permissi
 
 ## Plans
 
-Everything on this page works on every plan. Not available yet: the BOI certificate register (it will be on Business and up) and BOI raw-material stock tracking (it will be an add-on). See [Plans and billing](/en/docs/getting-started/plans-and-billing).
+Importing is on **every plan**, Starter included: import POs and inbound shipments, landed cost, the customs receipt with duty and taxes, the import certificate of origin register, duty refund claims and the missed FTA savings report.
+
+Exporting is different: the Export pages are on Business and Enterprise, while the export tax side (0% VAT, ภ.พ.30 line 2, foreign-currency invoices and VAT refund tracking) stays on every plan. See [Exporting in Tonbab](/en/docs/trade/export-overview).
+
+Not available yet: the BOI certificate register (it will be on Business and up) and BOI raw-material stock tracking (it will be an add-on). See [Plans and billing](/en/docs/getting-started/plans-and-billing).
 
 ## What Tonbab does not do
 
