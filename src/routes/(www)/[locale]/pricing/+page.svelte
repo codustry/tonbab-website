@@ -238,6 +238,8 @@
 	];
 
 	/** Plan-card bullet for the monthly AI credits (plans.ts `ai_credits`). */
+	// Built once at init and never read reactively, so a plain Set is fine.
+	// eslint-disable-next-line svelte/prefer-svelte-reactivity
 	const aiBullets = new Set<() => string>();
 	const ai = (n: string) => {
 		const b = () => m.pr_b_ai({ n });
