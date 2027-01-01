@@ -2160,8 +2160,8 @@ export const features: FeatureContent[] = [
       },
     ],
     plan: {
-      th: "งานประมูล e-GP ใช้ได้ทุกแพ็กเกจ",
-      en: "e-GP tender leads are in every plan.",
+      th: "งานประมูล e-GP มีในแพ็กเกจ Business และ Enterprise ส่วน Standard ซื้อเป็นบริการเสริมได้",
+      en: "e-GP tender leads come with Business and Enterprise, and are an add-on for Standard.",
     },
     faq: [
       {

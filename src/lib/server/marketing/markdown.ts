@@ -110,11 +110,11 @@ ${list(ENTERPRISE_ADDS)}
 ## ${th ? "ส่วนเสริมสำหรับฟีเจอร์ Business" : "Business-feature add-ons"}
 ${
   th
-    ? `- Standard ซื้อเพิ่มได้ รายการละ ${baht(A.approvalRules)}/ปี: อนุมัติตามวงเงินและหลายขั้น, ชุดทีมขาย (เขตการขาย คาดการณ์ยอด ค่าคอมมิชชัน), ศูนย์ต้นทุนและงบประมาณ (รวมใน Business แล้ว)
+    ? `- Standard ซื้อเพิ่มได้ รายการละ ${baht(A.approvalRules)}/ปี: อนุมัติตามวงเงินและหลายขั้น, ชุดทีมขาย (เขตการขาย คาดการณ์ยอด ค่าคอมมิชชัน), ศูนย์ต้นทุนและงบประมาณ, งานประมูลภาครัฐ e-GP (รวมใน Business แล้ว; Starter ซื้อไม่ได้)
 - เครดิต AI เพิ่ม 1,000 เครดิตต่อเดือน ${baht(A.aiCreditPack)}/ปี ทุกแพ็กเกจ
 - ติดตามสต็อก BOI ${baht(A.boiStock)}/ปี สำหรับ Business รวมใน Enterprise (เร็วๆ นี้)
 - SSO งานคุณภาพ มาตรฐานและการตรวจประเมิน BOI และประวัติการใช้งานเกิน 90 วัน ไม่ขายเป็นส่วนเสริม มีใน Business ขึ้นไป`
-    : `- Standard can buy, ${baht(A.approvalRules)}/yr each: approval rules, the sales team pack (territories, forecast, commission), cost centres and budgets (all included in Business)
+    : `- Standard can buy, ${baht(A.approvalRules)}/yr each: approval rules, the sales team pack (territories, forecast, commission), cost centres and budgets, e-GP government tenders (all included in Business; not sold to Starter)
 - AI credit pack: +1,000 credits a month, ${baht(A.aiCreditPack)}/yr, any plan
 - BOI stock tracking: ${baht(A.boiStock)}/yr for Business, included in Enterprise (coming soon)
 - SSO, Quality, Compliance & Audits, BOI and activity history beyond 90 days are not sold as add-ons: Business and up`
@@ -372,7 +372,7 @@ Facts are current as of ${SITE_UPDATED}. Full content in one file: ${SITE_ORIGIN
 ## Overview
 ${link("en", "/what-is-tonbab", "What is Tonbab?", "definition, key facts, pricing table, FAQ")}
 ${link("th", "/what-is-tonbab", "Tonbab คืออะไร (ภาษาไทย)")}
-${link("en", "/pricing", "Pricing", `Starter ฿9,900, Standard ฿19,900, Business ฿49,900, Enterprise from ฿120,000 per year; unlimited users, every core module and full Thai tax on every plan; Business and up add control (approval rules, sales team tools, cost centres, SSO, Quality, Compliance & Audits), billed yearly; branches coming soon (+1 on Standard at ${baht(B.perBranch)}/yr, head office + ${B.businessIncluded} included on Business, 5 included on Enterprise); 90-day free Business trial; monthly AI credits ${PLAN_FACTS.map((p) => p.aiCredits.toLocaleString("en-US")).join(" / ")}`)}
+${link("en", "/pricing", "Pricing", `Starter ฿9,900, Standard ฿19,900, Business ฿49,900, Enterprise from ฿120,000 per year; unlimited users, every core module and full Thai tax on every plan; Business and up add control (approval rules, sales team tools, cost centres, e-GP government tenders, SSO, Quality, Compliance & Audits), billed yearly; branches coming soon (+1 on Standard at ${baht(B.perBranch)}/yr, head office + ${B.businessIncluded} included on Business, 5 included on Enterprise); 90-day free Business trial; monthly AI credits ${PLAN_FACTS.map((p) => p.aiCredits.toLocaleString("en-US")).join(" / ")}`)}
 ${link("en", "/customers", "Customers")}
 ${link("en", "/whats-new", "What's new", `product changelog; latest ${releases[0].date}: ${releases[0].summary.en}`)}
 

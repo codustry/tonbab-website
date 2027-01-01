@@ -70,6 +70,8 @@
 			key: 'growth', title: m.pr_g_growth, tone: 'emerald', icon: 'TrendingUp',
 			rows: [
 				{ label: m.pr_r_sales_team, v: stdAddon(ADDON_FACTS.salesTeamPack) },
+				// e-GP government tenders (owner 2026-12-30): Business+, add-on for Standard, not Starter.
+				{ label: m.pr_r_egp, v: stdAddon(ADDON_FACTS.egpTenders) },
 				{ label: m.pr_r_cost_centres, v: stdAddon(ADDON_FACTS.costCentres) },
 				{ label: m.pr_r_quality, v: from(2) },
 				// Export E1–E8, E11 (app plans.ts `export`, owner 2026-12-30, confirmed 2027-01-01): Business+, no
@@ -136,7 +138,7 @@
 	const everyPlanDetail: { title: () => string; items: (() => string)[] }[] = [
 		{ title: m.pr_g_operation, items: [m.pr_r_lots, m.pr_r_rfq, m.pr_r_manufacturing, m.pr_r_import, m.pr_r_accounting] },
 		{ title: m.pr_g_commerce, items: [m.pr_r_beam, m.pr_r_promptpay, m.pr_r_kitchen, m.pr_r_channels, m.pr_r_domain] },
-		{ title: m.pr_g_crm, items: [m.pr_r_egp, m.pr_r_visits] },
+		{ title: m.pr_g_crm, items: [m.pr_r_visits] },
 		{ title: m.pr_g_people, items: [m.pr_r_payroll, m.pr_r_recruit] },
 		{ title: m.pr_g_service, items: [m.pr_r_quotes] },
 		{ title: m.pr_g_docs, items: [m.pr_r_share, m.pr_r_dbs] },
@@ -161,6 +163,7 @@
 		{ name: m.pr_ao_approvals, detail: m.pr_ao_approvals_d, price: ADDON_FACTS.approvalRules, tags: [m.pr_addon_standard], included: [m.pr_addon_in_business] },
 		{ name: m.pr_ao_sales, detail: m.pr_ao_sales_d, price: ADDON_FACTS.salesTeamPack, tags: [m.pr_addon_standard], included: [m.pr_addon_in_business] },
 		{ name: m.pr_ao_cost, detail: m.pr_ao_cost_d, price: ADDON_FACTS.costCentres, tags: [m.pr_addon_standard], included: [m.pr_addon_in_business] },
+		{ name: m.pr_ao_egp, detail: m.pr_ao_egp_d, price: ADDON_FACTS.egpTenders, tags: [m.pr_addon_standard], included: [m.pr_addon_in_business] },
 		{ name: m.pr_ao_branch, detail: m.pr_ao_branch_d, price: BRANCH_FACTS.perBranch, tags: [m.pr_addon_std_bus], soon: true },
 		{ name: m.pr_ao_ai, detail: m.pr_ao_ai_d, price: ADDON_FACTS.aiCreditPack, tags: [m.pr_addon_every] },
 		{ name: m.pr_ao_boi, detail: m.pr_ao_boi_d, price: ADDON_FACTS.boiStock, tags: [m.pr_addon_business], included: [m.pr_addon_in_enterprise], soon: true },
