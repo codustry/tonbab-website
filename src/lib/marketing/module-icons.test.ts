@@ -25,9 +25,7 @@ describe("module icons", () => {
   it("match the header and /modules icons", () => {
     expect(Object.keys(navIcons).length).toBeGreaterThanOrEqual(8);
     for (const [key, icon] of Object.entries(navIcons)) {
-      expect(MODULE_ICON_NAME[key as keyof typeof MODULE_ICON_NAME]).toBe(
-        icon,
-      );
+      expect(MODULE_ICON_NAME[key as keyof typeof MODULE_ICON_NAME]).toBe(icon);
     }
   });
 
