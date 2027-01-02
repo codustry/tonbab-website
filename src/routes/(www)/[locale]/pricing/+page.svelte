@@ -155,7 +155,7 @@
 				// Mirrors plans.ts API_LIMITS. Starter reads only (#2550); drafts from Standard.
 				{ label: m.pr_r_api_drafts, v: from(1) },
 				{ label: m.pr_r_api_keys, v: ['1', '3', '5', A()] },
-				{ label: m.pr_r_api_webhooks, v: ['1', '2', '3', A()] },
+				{ label: m.pr_r_api_webhooks, v: ['0', '2', '3', A()] },
 				{ label: m.pr_r_api_rpm, v: ['30', '60', '60', A()] },
 				{ label: m.pr_r_api_daily, v: ['1,000', '10,000', '20,000', A()] }
 			],

@@ -274,8 +274,8 @@ export const features: FeatureContent[] = [
           en: "Do I pay extra for the POS?",
         },
         a: {
-          th: "ไม่ต้อง POS รวมอยู่ในทุกแพ็กเกจ แพ็กเกจ Starter ใช้ได้ 2 ร้าน POS และไม่จำกัดจำนวนเครื่อง ต้องการร้านเพิ่มค่อยขยับไปแพ็กเกจที่ใหญ่ขึ้น",
-          en: "No. POS is included in every plan; Starter covers 2 POS shops with unlimited devices. Move to a bigger plan when you need more shops.",
+          th: "ไม่ต้อง POS รวมอยู่ในทุกแพ็กเกจ แพ็กเกจ Starter ใช้ได้ 1 ร้าน POS และไม่จำกัดจำนวนเครื่อง ต้องการร้านเพิ่มค่อยขยับไปแพ็กเกจที่ใหญ่ขึ้น",
+          en: "No. POS is included in every plan; Starter covers 1 POS shop with unlimited devices. Move to a bigger plan when you need more shops.",
         },
       },
     ],

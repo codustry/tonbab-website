@@ -81,7 +81,7 @@ export const CATEGORY_LABEL: Record<VendorCategory, Bi> = {
 // Onboarding: every plan gets video tutorials and guides; optional Business packages Quick Start ฿15,000 / Go-Live ฿39,000 / Go-Live On-site ฿69,000 (owner 2027-01-01, #2556); Enterprise included.
 export const TONBAB_YEARLY = {
   starter: 9900,
-  standard: 19900,
+  standard: 24900,
   business: 49900,
   enterprise: 120000,
   // Marketplace channels are included in every plan (every brand, unlimited stores); there is no channels add-on.
@@ -338,8 +338,8 @@ export const vendorCompares: VendorCompare[] = [
       ),
       tonbabTotal: bi(`${B.standard} ต่อปี`, `${B.standard} per year`),
       note: bi(
-        "สำหรับบัญชี สต็อก และเงินเดือนอย่างเดียว FlowAccount ถูกกว่าราว ฿11,400 ต่อปี Tonbab คุ้มเมื่อคุณใช้ CRM POS RFQ หรือการผลิตในระบบเดียวกันด้วย ถ้าต้องการ e-Tax Invoice หรือมีคนทำบัญชีอย่างเดียวมากกว่า 10 คน FlowAccount Pro ที่ผู้ใช้ไม่จำกัดคุ้มกว่า",
-        "For accounting, stock and payroll alone, FlowAccount is about ฿11,400 a year cheaper. Tonbab pays off when you also run CRM, POS, RFQs or production in the same system. If you need e-Tax Invoice, or more than 10 people working only in the books, FlowAccount Pro with unlimited users is the better deal.",
+        "สำหรับบัญชี สต็อก และเงินเดือนอย่างเดียว FlowAccount ถูกกว่าราว ฿16,400 ต่อปี Tonbab คุ้มเมื่อคุณใช้ CRM POS RFQ หรือการผลิตในระบบเดียวกันด้วย ถ้าต้องการ e-Tax Invoice หรือมีคนทำบัญชีอย่างเดียวมากกว่า 10 คน FlowAccount Pro ที่ผู้ใช้ไม่จำกัดคุ้มกว่า",
+        "For accounting, stock and payroll alone, FlowAccount is about ฿16,400 a year cheaper. Tonbab pays off when you also run CRM, POS, RFQs or production in the same system. If you need e-Tax Invoice, or more than 10 people working only in the books, FlowAccount Pro with unlimited users is the better deal.",
       ),
     },
     sections: [
@@ -576,8 +576,8 @@ export const vendorCompares: VendorCompare[] = [
       ),
       tonbabTotal: bi(`${B.standard} ต่อปี`, `${B.standard} per year`),
       note: bi(
-        "PEAK ถูกกว่าราว ฿10,900 ต่อปีก่อนบวกเงินเดือนของ PEAK (ราคาเงินเดือนแยก เราไม่ได้นำมาเทียบ) Tonbab คุ้มเมื่อคุณใช้ CRM POS ล็อตและซีเรียล หรือการผลิตในระบบเดียวกันด้วย ถ้าต้องการบัญชีอย่างเดียว ต้องการ e-Tax Invoice หรือทำงานกับสำนักงานบัญชีที่ใช้ PEAK อยู่แล้ว PEAK ยังเป็นตัวเลือกที่ดี",
-        "PEAK is about ฿10,900 a year cheaper before PEAK Payroll (priced separately; not compared here). Tonbab pays off when you also run CRM, POS, lots and serials or production in the same system. If you only need accounting, need e-Tax Invoice, or work with an accounting firm already on PEAK, PEAK remains a good choice.",
+        "PEAK ถูกกว่าราว ฿15,900 ต่อปีก่อนบวกเงินเดือนของ PEAK (ราคาเงินเดือนแยก เราไม่ได้นำมาเทียบ) Tonbab คุ้มเมื่อคุณใช้ CRM POS ล็อตและซีเรียล หรือการผลิตในระบบเดียวกันด้วย ถ้าต้องการบัญชีอย่างเดียว ต้องการ e-Tax Invoice หรือทำงานกับสำนักงานบัญชีที่ใช้ PEAK อยู่แล้ว PEAK ยังเป็นตัวเลือกที่ดี",
+        "PEAK is about ฿15,900 a year cheaper before PEAK Payroll (priced separately; not compared here). Tonbab pays off when you also run CRM, POS, lots and serials or production in the same system. If you only need accounting, need e-Tax Invoice, or work with an accounting firm already on PEAK, PEAK remains a good choice.",
       ),
     },
     sections: [
@@ -952,8 +952,8 @@ export const vendorCompares: VendorCompare[] = [
           "1,000–2,000 · +1,000 orders ฿3,500/yr",
         ),
         bi(
-          "Free 300 · Starter 1,000 · Standard 3,000 · Business ไม่จำกัด",
-          "Free 300 · Starter 1,000 · Standard 3,000 · Business unlimited",
+          "Starter 1,000 · Standard 3,000 · Business ไม่จำกัด",
+          "Starter 1,000 · Standard 3,000 · Business unlimited",
         ),
       ),
       row(
@@ -3003,8 +3003,8 @@ export const vendorCompares: VendorCompare[] = [
       ),
       themTotal: bi("฿9,588 ต่อปี (POS อย่างเดียว)", "฿9,588 per year (POS only)"),
       tonbab: bi(
-        `Starter ${B.starter} — 2 ร้าน POS เครื่องไม่จำกัด ใบสั่งครัว สต็อก จัดซื้อ บัญชี เงินเดือน`,
-        `Starter ${B.starter} — 2 POS shops with unlimited devices, kitchen tickets, stock, purchasing, accounting, payroll`,
+        `Starter ${B.starter} — 1 ร้าน POS เครื่องไม่จำกัด ใบสั่งครัว สต็อก จัดซื้อ บัญชี เงินเดือน`,
+        `Starter ${B.starter} — 1 POS shop with unlimited devices, kitchen tickets, stock, purchasing, accounting, payroll`,
       ),
       tonbabTotal: bi(`${B.starter} ต่อปี`, `${B.starter} per year`),
       note: bi(
@@ -3103,8 +3103,8 @@ export const vendorCompares: VendorCompare[] = [
           "From the Mid plan · extra outlets and registers are add-ons (prices not shown)",
         ),
         bi(
-          "Free/Starter 1 ร้าน · Standard 2 · Business 5 · เครื่อง POS 1/2/5/10",
-          "1 shop on Free/Starter · 2 on Standard · 5 on Business · POS devices 1/2/5/10",
+          "ร้าน POS ที่สำนักงานใหญ่ Starter 1 · Standard 3 · Business 10 · เครื่อง POS ไม่จำกัด",
+          "POS shops at head office: 1 on Starter · 3 on Standard · 10 on Business · unlimited POS devices",
         ),
       ),
       row(
@@ -3274,8 +3274,8 @@ export const vendorCompares: VendorCompare[] = [
           "2–25 admins · 800–50,000 bills by plan",
         ),
         bi(
-          "ผู้ใช้ Starter 5 · Standard 10 · Business 25 · ออเดอร์ 1,000 / 3,000 / ไม่จำกัด",
-          "Users 5 / 10 / 25 · orders 1,000 / 3,000 / unlimited (Starter / Standard / Business)",
+          "ผู้ใช้ไม่จำกัดทุกแพ็กเกจ · ออเดอร์ 1,000 / 3,000 / ไม่จำกัด (Starter / Standard / Business)",
+          "Unlimited users on every plan · orders 1,000 / 3,000 / unlimited (Starter / Standard / Business)",
         ),
       ),
       row(
@@ -3651,8 +3651,8 @@ export const vendorCompares: VendorCompare[] = [
           "1 / 3 / 5 / 15 pipelines · 500 to 1,000,000 records",
         ),
         bi(
-          "ลูกค้า 200 / 1,000 / 5,000 / ไม่จำกัด · ดีลเปิด 50 / 200 / 1,000 / ไม่จำกัด (Free ถึง Business)",
-          "Customers 200 / 1,000 / 5,000 / unlimited · open deals 50 / 200 / 1,000 / unlimited (Free to Business)",
+          "ลูกค้า 1,000 / 5,000 / ไม่จำกัด · ดีลเปิด 200 / 1,000 / ไม่จำกัด (Starter, Standard, Business)",
+          "Customers 1,000 / 5,000 / unlimited · open deals 200 / 1,000 / unlimited (Starter, Standard, Business)",
         ),
       ),
       row(
@@ -3832,8 +3832,8 @@ export const vendorCompares: VendorCompare[] = [
           "500,000 contacts · unlimited leads and accounts · 10 pipelines",
         ),
         bi(
-          "ลูกค้า 200 / 1,000 / 5,000 / ไม่จำกัด · ดีลเปิด 50 / 200 / 1,000 / ไม่จำกัด (Free ถึง Business)",
-          "Customers 200 / 1,000 / 5,000 / unlimited · open deals 50 / 200 / 1,000 / unlimited (Free to Business)",
+          "ลูกค้า 1,000 / 5,000 / ไม่จำกัด · ดีลเปิด 200 / 1,000 / ไม่จำกัด (Starter, Standard, Business)",
+          "Customers 1,000 / 5,000 / unlimited · open deals 200 / 1,000 / unlimited (Starter, Standard, Business)",
         ),
       ),
       row(

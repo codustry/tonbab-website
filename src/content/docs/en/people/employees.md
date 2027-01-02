@@ -3,14 +3,14 @@ title: "Employees, Departments and Org Chart in Tonbab"
 description: "Add employees with Thai and English names, set departments and managers, view the org chart, and protect sensitive and salary data."
 section: people
 order: 1
-updated: 2026-11-17
+updated: 2027-01-02
 ---
 
 The People module keeps every employee's details in one place, from name, position and department to statutory data and pay. Sensitive data has its own permissions, so only the people who need it can see it.
 
 ## Employees don't have to be users
 
-Employees in People and users of the system are separate. An employee who never signs in to Tonbab can still have a record, take leave and be paid. Employees you can record: Starter 10, Standard 50, Business 200, Enterprise unlimited.
+Employees in People and users of the system are separate. An employee who never signs in to Tonbab can still have a record, take leave and be paid. Employees you can record: Starter 10, Standard 30, Business 200, Enterprise unlimited.
 
 ## Add an employee
 

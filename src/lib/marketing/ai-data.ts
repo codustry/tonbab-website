@@ -65,7 +65,7 @@
  *     accept company "all" and answer per-company sections, never summed.
  *     API keys stay single-company. Payroll/salary/commission never exposed.
  *   - MCP never spends AI credits (mcp.ts has no credit call); it shares the
- *     plan's API quota (plans.ts API_LIMITS). Every plan and the trial can read and write; after a
+ *     plan's API quota (plans.ts API_LIMITS). Every plan and the trial can read; writes from Standard (Starter read-only); after a
  *     trial or plan ends the company is read-only. There is no Free plan.
  *   - Clients: Claude (support.claude.com custom connectors), Claude Code
  *     (code.claude.com/docs/en/mcp), ChatGPT developer mode / custom apps
@@ -832,8 +832,8 @@ export const aiFaq: { q: Bi; a: Bi }[] = [
       en: "Does connecting Claude or ChatGPT use Tonbab AI credits?",
     },
     a: {
-      th: "ไม่ใช้ ผู้ช่วยคิดและตอบด้วยบัญชี AI ของคุณเอง ฝั่ง Tonbab นับแค่จำนวนครั้งที่เรียกข้อมูลตามโควตา API ของแพ็กเกจ (Starter 3,000 ครั้งต่อวัน) ทุกแพ็กเกจและช่วงทดลองอ่านและเขียนข้อมูลได้ เมื่อหมดช่วงทดลองหรือแพ็กเกจ บริษัทจะเป็นแบบอ่านอย่างเดียว",
-      en: "No. The assistant thinks and answers on your own AI account. Tonbab only counts the data calls against your plan's API quota (Starter 3,000 calls a day). Every plan and the trial can read and write; after a trial or plan ends, the company is read-only.",
+      th: "ไม่ใช้ ผู้ช่วยคิดและตอบด้วยบัญชี AI ของคุณเอง ฝั่ง Tonbab นับแค่จำนวนครั้งที่เรียกข้อมูลตามโควตา API ของแพ็กเกจ (Starter 1,000 ครั้งต่อวัน) ทุกแพ็กเกจและช่วงทดลองอ่านข้อมูลได้ ตั้งแต่ Standard และช่วงทดลองเขียนข้อมูลได้ด้วย ส่วน Starter อ่านได้อย่างเดียว เมื่อหมดช่วงทดลองหรือแพ็กเกจ บริษัทจะเป็นแบบอ่านอย่างเดียว",
+      en: "No. The assistant thinks and answers on your own AI account. Tonbab only counts the data calls against your plan's API quota (Starter 1,000 calls a day). Every plan and the trial can read; Standard and up, and the trial, can also write (Starter is read-only); after a trial or plan ends, the company is read-only.",
     },
   },
   {

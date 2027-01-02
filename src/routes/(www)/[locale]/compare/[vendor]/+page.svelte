@@ -14,10 +14,10 @@
 	const others = $derived(relatedCompares(v));
 	const baht = (n: number) => '฿' + n.toLocaleString('en-US');
 	const tonbabPlans = $derived([
-		{ name: 'Starter', price: baht(TONBAB_YEARLY.starter), note: th ? 'ทุกโมดูลหลักและภาษีไทย · สินค้า 1,000 รายการ · ออเดอร์ 1,000/เดือน' : 'Every core module and Thai tax · 1,000 products · 1,000 orders/mo' },
+		{ name: 'Starter', price: baht(TONBAB_YEARLY.starter), note: th ? 'ทุกโมดูลหลักและภาษีไทย · สินค้า 500 รายการ · ออเดอร์ 1,000/เดือน' : 'Every core module and Thai tax · 500 products · 1,000 orders/mo' },
 		{ name: 'Standard', price: baht(TONBAB_YEARLY.standard), note: th ? 'สินค้า 5,000 รายการ · บทบาทกำหนดเอง 3 บทบาท · ซื้อส่วนเสริมได้' : '5,000 products · 3 custom roles · add-ons available' },
 		{ name: 'Business', price: baht(TONBAB_YEARLY.business), note: th ? 'อนุมัติตามวงเงิน · ทีมขาย · ศูนย์ต้นทุน · SSO · ไม่จำกัดสินค้าและออเดอร์' : 'Approval rules · sales team tools · cost centres · SSO · unlimited products and orders' },
-		{ name: 'Enterprise', price: (th ? 'เริ่ม ' : 'from ') + baht(TONBAB_YEARLY.enterprise), note: th ? 'หลายบริษัทในบัญชีเดียว · จำกัด IP · ประวัติ 3 ปี' : 'Several companies in one account · IP allow-list · 3-year history' }
+		{ name: 'Enterprise', price: (th ? 'เริ่ม ' : 'from ') + baht(TONBAB_YEARLY.enterprise), note: th ? 'หลายบริษัทในบัญชีเดียว · จำกัด IP · ประวัติตามตกลง' : 'Several companies in one account · IP allow-list · activity history as agreed' }
 	]);
 </script>
 

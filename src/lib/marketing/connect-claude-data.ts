@@ -388,15 +388,15 @@ export const claudeFaq: { q: Bi; a: Bi }[] = [
       en: "Which Tonbab plans can use it?",
     },
     a: {
-      th: "ทุกแพ็กเกจ รวมถึงช่วงทดลองใช้ฟรี Claude อ่านและเขียนข้อมูลได้ทุกแพ็กเกจ เมื่อหมดช่วงทดลองหรือแพ็กเกจ บริษัทจะเป็นแบบอ่านอย่างเดียว ฝั่ง Claude ให้ดูเงื่อนไขของแพ็กเกจ Claude ที่คุณใช้",
-      en: "Every plan, and the free trial. Claude can read and write on all of them; after a trial or plan ends, the company is read-only. On the Claude side, check what your Claude plan allows.",
+      th: "ทุกแพ็กเกจ รวมถึงช่วงทดลองใช้ฟรี Claude อ่านข้อมูลได้ ตั้งแต่ Standard และช่วงทดลองเขียนข้อมูลได้ด้วย ส่วน Starter อ่านได้อย่างเดียว เมื่อหมดช่วงทดลองหรือแพ็กเกจ บริษัทจะเป็นแบบอ่านอย่างเดียว ฝั่ง Claude ให้ดูเงื่อนไขของแพ็กเกจ Claude ที่คุณใช้",
+      en: "Every plan, and the free trial. Claude can read on all of them and also write on Standard and up and during the trial (Starter is read-only); after a trial or plan ends, the company is read-only. On the Claude side, check what your Claude plan allows.",
     },
   },
   {
     q: { th: "มีค่าใช้จ่ายเพิ่มไหม?", en: "Does it cost extra?" },
     a: {
-      th: "ไม่มีค่าใช้จ่ายเพิ่มจาก Tonbab และไม่ใช้เครดิต Tonbab AI Claude คิดและตอบด้วยบัญชี Claude ของคุณเอง ฝั่ง Tonbab นับแค่จำนวนครั้งที่ดึงข้อมูลตามโควตา API ของแพ็กเกจ (Starter 3,000 ครั้งต่อวัน)",
-      en: "Nothing extra from Tonbab, and it doesn't use Tonbab AI credits. Claude thinks and answers on your own Claude account; Tonbab only counts data calls against your plan's API quota (Starter 3,000 a day).",
+      th: "ไม่มีค่าใช้จ่ายเพิ่มจาก Tonbab และไม่ใช้เครดิต Tonbab AI Claude คิดและตอบด้วยบัญชี Claude ของคุณเอง ฝั่ง Tonbab นับแค่จำนวนครั้งที่ดึงข้อมูลตามโควตา API ของแพ็กเกจ (Starter 1,000 ครั้งต่อวัน)",
+      en: "Nothing extra from Tonbab, and it doesn't use Tonbab AI credits. Claude thinks and answers on your own Claude account; Tonbab only counts data calls against your plan's API quota (Starter 1,000 a day).",
     },
   },
   {
