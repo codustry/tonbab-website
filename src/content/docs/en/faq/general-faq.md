@@ -58,7 +58,7 @@ Yes, through the REST API and the AI connector (MCP) for Claude, ChatGPT and Gem
 
 ### Does Tonbab have AI features? What are AI credits?
 
-Yes. **AI Count** in the pack station counts items from a photo: AI puts a dot on each item, and staff check and correct the dots before saving. AI features use your company's monthly AI credits. Most AI actions use 1 credit and heavier ones use more; AI Count uses 1–2 credits per photo however many items it finds. Allowances are Starter 100, Standard 500 and Business 2,000 a month, and Enterprise as agreed. See [AI credits](/en/docs/getting-started/plans-and-billing#ai-credits).
+Yes. **AI Count** in the pack station counts items from a photo: AI puts a dot on each item, and staff check and correct the dots before saving. AI features use your company's monthly AI credits. Most AI actions use 1 credit and heavier ones use more; AI Count uses 1–2 credits per photo however many items it finds. Allowances are Starter 200, Standard 500, Business 2,000 and Enterprise 5,000 a month (Enterprise more as agreed). See [AI credits](/en/docs/getting-started/plans-and-billing#ai-credits).
 
 ### Who can see employee salaries?
 

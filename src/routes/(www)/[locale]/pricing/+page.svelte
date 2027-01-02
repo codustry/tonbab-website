@@ -148,7 +148,7 @@
 				{ label: m.pr_r_etax, v: ['100', '500', '2,000', A()] },
 				{ label: m.pr_r_jobs, v: ['50', '200', U(), U()] },
 				{ label: m.pr_r_pages, v: ['500', '2,000', U(), U()] },
-				{ label: m.pr_r_ai_credits, v: ['100', '500', '2,000', A()] },
+				{ label: m.pr_r_ai_credits, v: ['200', '500', '2,000', m.pr_r_ai_credits_ent()] },
 				{ label: m.pr_r_storage, v: ['10 GB', '50 GB', '100 GB', A()] },
 				{ label: m.pr_r_file, v: ['200 MB', '1 GB', '5 GB', A()] },
 				{ label: m.pr_r_backup, v: [m.pr_br_soon(), m.pr_br_soon(), m.pr_br_soon(), m.pr_br_soon()] },
@@ -381,7 +381,7 @@
 	/** `monthly` is the "≈ per month" hint only (yearly ÷ 12, rounded); every plan is billed yearly. Features first, one size line last. */
 	type Plan = { key: string; name: () => string; yearly: number; monthly: number; lead: () => string; bullets: (() => string)[]; best?: boolean; quoted?: boolean };
 	const plans: Plan[] = [
-		{ key: 'starter', name: m.pr_plan_starter, yearly: fact('starter').yearly, monthly: fact('starter').monthly, lead: m.pr_includes, bullets: [m.pr_b_base_all, m.pr_b_tax, m.pr_b_accountant, m.pr_b_brands_1, m.pr_b_sta_places, m.pr_b_base_pay, m.pr_b_sta_5, ai('100'), m.pr_b_base_support, m.pr_b_videos, m.pr_b_sta_size] },
+		{ key: 'starter', name: m.pr_plan_starter, yearly: fact('starter').yearly, monthly: fact('starter').monthly, lead: m.pr_includes, bullets: [m.pr_b_base_all, m.pr_b_tax, m.pr_b_accountant, m.pr_b_brands_1, m.pr_b_sta_places, m.pr_b_base_pay, m.pr_b_sta_5, ai('200'), m.pr_b_base_support, m.pr_b_videos, m.pr_b_sta_size] },
 		{ key: 'standard', name: m.pr_plan_standard, yearly: fact('standard').yearly, monthly: fact('standard').monthly, lead: m.pr_everything_starter, bullets: [m.pr_b_std_mfg, m.pr_b_std_api, m.pr_b_std_roles, m.pr_b_std_addons, m.pr_b_brands_2, m.pr_b_std_3, ai('500'), m.pr_b_base_support, m.pr_b_videos, m.pr_b_std_size] },
 		{ key: 'business', name: m.pr_plan_business, yearly: fact('business').yearly, monthly: fact('business').monthly, lead: m.pr_everything_standard, bullets: [m.pr_b_bus_rep, m.pr_b_bus_approvals, m.pr_b_bus_sales, m.pr_b_bus_cost, m.pr_b_bus_sso, m.pr_b_bus_quality, m.pr_b_bus_export, m.pr_b_bus_7, ai('2,000'), m.pr_b_brands_5, m.pr_b_bus_places, m.pr_b_base_support, m.pr_b_videos, m.pr_b_bus_onboarding, m.pr_b_bus_size], best: true },
 		{ key: 'enterprise', name: m.pr_plan_enterprise, yearly: fact('enterprise').yearly, monthly: fact('enterprise').monthly, lead: m.pr_everything_business, bullets: [m.pr_b_ent_branches, m.pr_b_ent_multi, m.pr_b_ent_it, m.pr_b_ent_history, m.pr_b_ent_7, m.pr_b_ent_ai, m.pr_b_ent_onboarding, m.pr_b_ent_custom, m.pr_b_base_support, m.pr_b_videos, m.pr_b_ent_size], quoted: true }

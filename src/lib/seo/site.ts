@@ -118,8 +118,9 @@ export const ADDON_FACTS = {
  * `monthly` is only the "≈ per month" hint (yearly ÷ 12, rounded), never a
  * price you can pay. Starter and Standard are self-service; Business and
  * Enterprise come with a sales rep. Enterprise publishes no numbers for
- * branches, companies, storage, AI, API quotas, history, pools or SLA: those
- * are "agreed" in the contract.
+ * branches, companies, storage, API quotas, history, pools or SLA: those
+ * are "agreed" in the contract. AI credits: Enterprise publishes 5,000 a month,
+ * more as agreed (owner 2027-01-02).
  */
 export const PLAN_FACTS: {
   code: string;
@@ -144,9 +145,12 @@ export const PLAN_FACTS: {
   /**
    * Monthly AI credits (plans.ts `ai_credits`). Weighted: most AI actions use
    * 1 credit, heavier ones more. Resets each calendar month, Bangkok time.
-   * Enterprise: as agreed.
+   * Owner 2027-01-02: 200 / 500 / 2,000 / 5,000 (Enterprise: more as agreed,
+   * see `aiCreditsMore`). Show with aiCreditsLabel().
    */
-  aiCredits: number | Agreed;
+  aiCredits: number;
+  /** Enterprise: the published number is a floor; more is agreed in the contract. */
+  aiCreditsMore?: boolean;
   /** Active loyalty members (plans.ts `members`). Enterprise: as agreed. */
   members: number | Agreed;
   /** e-Tax documents sent by email per month (coming soon, #2184). Enterprise: as agreed. */
@@ -164,7 +168,7 @@ export const PLAN_FACTS: {
     employees: 10,
     warehouses: 2,
     posShops: 1,
-    aiCredits: 100,
+    aiCredits: 200,
     members: 500,
     eTaxDocs: 100,
     summary: {
@@ -225,7 +229,8 @@ export const PLAN_FACTS: {
     employees: null,
     warehouses: null,
     posShops: null,
-    aiCredits: AGREED,
+    aiCredits: 5000,
+    aiCreditsMore: true,
     members: AGREED,
     eTaxDocs: AGREED,
     salesRep: true,
@@ -243,6 +248,17 @@ export const PLAN_FACTS: {
 
 /** "ตามตกลง / As agreed" for an Enterprise value set in the contract. */
 export const AGREED_LABEL: Bi = { th: "ตามตกลง", en: "As agreed" };
+
+/** A plan's monthly AI credits as text: "2,000", or "5,000 (more as agreed)" / "5,000 (เพิ่มได้ตามตกลง)" on Enterprise. */
+export function aiCreditsLabel(
+  p: { aiCredits: number; aiCreditsMore?: boolean },
+  th: boolean,
+): string {
+  const n = p.aiCredits.toLocaleString("en-US");
+  return p.aiCreditsMore
+    ? `${n} ${th ? "(เพิ่มได้ตามตกลง)" : "(more as agreed)"}`
+    : n;
+}
 
 /**
  * What every plan includes vs what Business and Enterprise add (owner-approved
@@ -556,7 +572,7 @@ export function softwareJsonLd(locale: Locale): Record<string, unknown> {
     offers: PLAN_FACTS.map((p) => ({
       "@type": "Offer",
       name: p.name,
-      description: `${p.summary[th ? "th" : "en"]} ${th ? `ผู้ใช้ไม่จำกัด ครบทุกโมดูลหลักและภาษีไทย ${p.aiCredits === AGREED ? "เครดิต AI ตามตกลง" : `เครดิต AI ${p.aiCredits.toLocaleString("en-US")} ต่อเดือน`} ชำระรายปี` : `Unlimited users, every core module and Thai tax, ${p.aiCredits === AGREED ? "AI credits as agreed" : `${p.aiCredits.toLocaleString("en-US")} AI credits a month`}, billed yearly.`}`,
+      description: `${p.summary[th ? "th" : "en"]} ${th ? `ผู้ใช้ไม่จำกัด ครบทุกโมดูลหลักและภาษีไทย เครดิต AI ${p.aiCredits.toLocaleString("en-US")} ต่อเดือน${p.aiCreditsMore ? " (เพิ่มได้ตามตกลง)" : ""} ชำระรายปี` : `Unlimited users, every core module and Thai tax, ${p.aiCredits.toLocaleString("en-US")} AI credits a month${p.aiCreditsMore ? " (more as agreed)" : ""}, billed yearly.`}`,
       price: p.yearly,
       priceCurrency: "THB",
       url: `${SITE_ORIGIN}/${locale}/pricing`,

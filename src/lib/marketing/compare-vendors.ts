@@ -763,8 +763,8 @@ export const vendorCompares: VendorCompare[] = [
           "MCP connector free on every plan, and 500 automation credits",
         ),
         bi(
-          "ตัวเชื่อม MCP ทุกแพ็กเกจ และเครดิต AI 100 / 500 / 2,000 ต่อเดือน Enterprise ตามตกลง",
-          "MCP connector on every plan, and 100 / 500 / 2,000 AI credits a month; Enterprise as agreed",
+          "ตัวเชื่อม MCP ทุกแพ็กเกจ และเครดิต AI 200 / 500 / 2,000 / 5,000 ต่อเดือน (Enterprise เพิ่มได้ตามตกลง)",
+          "MCP connector on every plan, and 200 / 500 / 2,000 / 5,000 AI credits a month (Enterprise more as agreed)",
         ),
       ),
       row(

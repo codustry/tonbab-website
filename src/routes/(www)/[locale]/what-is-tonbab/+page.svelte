@@ -3,7 +3,7 @@
 	import Breadcrumbs from '$lib/components/www/Breadcrumbs.svelte';
 	import CtaBand from '$lib/components/www/CtaBand.svelte';
 	import LogoWall from '$lib/components/www/LogoWall.svelte';
-	import { AGREED, ENTITY, PLAN_FACTS, SUPPORT_YEARLY, TRIAL_DAYS, TRIAL_DAYS_WITH_REP, SITE_UPDATED } from '$lib/seo/site';
+	import { ENTITY, PLAN_FACTS, aiCreditsLabel, SUPPORT_YEARLY, TRIAL_DAYS, TRIAL_DAYS_WITH_REP, SITE_UPDATED } from '$lib/seo/site';
 	import { modulesContent } from '$lib/marketing/modules-data';
 	import { features } from '$lib/marketing/features-data';
 	import type { Bi } from '$lib/marketing/compare-data';
@@ -79,7 +79,7 @@
 					<thead class="bg-tnb-paper text-sm text-tnb-ink-soft"><tr><th scope="col" class="px-4 py-3 font-medium">{th ? 'แพ็กเกจ' : 'Plan'}</th><th scope="col" class="px-4 py-3 text-right font-medium">{th ? 'รายปี' : 'Yearly'}</th><th scope="col" class="px-4 py-3 text-right font-medium">{th ? 'เฉลี่ยต่อเดือน (≈)' : 'Per month (≈)'}</th><th scope="col" class="px-4 py-3 text-right font-medium">{th ? 'เครดิต AI/เดือน' : 'AI credits/mo'}</th><th scope="col" class="min-w-64 px-4 py-3 font-medium">{th ? 'เหมาะกับ' : 'For'}</th></tr></thead>
 					<tbody>
 						{#each PLAN_FACTS as p (p.code)}
-							<tr class="border-t border-tnb-line"><th scope="row" class="px-4 py-3 font-medium text-tnb-ink">{p.name}</th><td class="px-4 py-3 text-right tabular-nums">{p.from ? (th ? 'เริ่มต้น ' : 'from ') : ''}{baht(p.yearly)}</td><td class="px-4 py-3 text-right tabular-nums text-tnb-ink-soft">≈ {baht(p.monthly)}</td><td class="px-4 py-3 text-right tabular-nums text-tnb-ink-soft">{p.aiCredits === AGREED ? (th ? 'ตามตกลง' : 'As agreed') : p.aiCredits.toLocaleString('en-US')}</td><td class="px-4 py-3 text-sm leading-snug text-tnb-ink-soft">{p.summary[th ? 'th' : 'en']}</td></tr>
+							<tr class="border-t border-tnb-line"><th scope="row" class="px-4 py-3 font-medium text-tnb-ink">{p.name}</th><td class="px-4 py-3 text-right tabular-nums">{p.from ? (th ? 'เริ่มต้น ' : 'from ') : ''}{baht(p.yearly)}</td><td class="px-4 py-3 text-right tabular-nums text-tnb-ink-soft">≈ {baht(p.monthly)}</td><td class="px-4 py-3 text-right tabular-nums text-tnb-ink-soft">{aiCreditsLabel(p, th)}</td><td class="px-4 py-3 text-sm leading-snug text-tnb-ink-soft">{p.summary[th ? 'th' : 'en']}</td></tr>
 						{/each}
 					</tbody>
 				</table>

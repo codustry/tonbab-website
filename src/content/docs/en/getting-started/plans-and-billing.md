@@ -14,16 +14,16 @@ Starter and Standard are self-service: you sign up and buy online. Business and 
 
 | Plan | Per year | About per month | Storage / per file | AI credits / month | For |
 |---|---|---|---|---|---|
-| Starter | ฿9,900 | ≈ ฿825 | 10 GB / 200 MB | 100 | Getting your business on one system: sell, bill, track stock and stay tax-ready |
+| Starter | ฿9,900 | ≈ ฿825 | 10 GB / 200 MB | 200 | Getting your business on one system: sell, bill, track stock and stay tax-ready |
 | Standard | ฿24,900 | ≈ ฿2,075 | 50 GB / 1 GB | 500 | Businesses with real processes: buying, making, repairs and payroll in one flow |
 | Business | ฿49,900 | ≈ ฿4,158 | 100 GB / 5 GB | 2,000 | Growing companies that need control: approvals by amount, budgets by department, sales territories and audit-ready records |
-| Enterprise | from ฿120,000 | from ≈ ฿10,000 | As agreed | As agreed | Groups with several branches and companies, IT requirements and a yearly contract scoped with you |
+| Enterprise | from ฿120,000 | from ≈ ฿10,000 | As agreed | 5,000 (more as agreed) | Groups with several branches and companies, IT requirements and a yearly contract scoped with you |
 
 > **Special offer (sign-ups in 2027):** sign up between 1 Jan and 31 Dec 2027 and use Starter free for 12 months from your sign-up date. After that it's ฿9,900 a year, or upgrade any time. Your data is never deleted.
 
 Users are unlimited on every plan. Every plan is paid once a year. The "about per month" column is the yearly price divided by 12, shown only to give you a sense of scale; you can't pay monthly. Each plan includes everything in the cheaper plans.
 
-Enterprise starts at ฿120,000 a year and is scoped with you: branches, companies, storage, AI credits, API quotas, activity history, standards, onboarding and service levels are agreed in your contract. Users, products, warehouses, POS shops and devices are unlimited.
+Enterprise starts at ฿120,000 a year and is scoped with you: branches, companies, storage, AI credits above 5,000 a month, API quotas, activity history, standards, onboarding and service levels are agreed in your contract. Users, products, warehouses, POS shops and devices are unlimited.
 
 ## The free trial
 
@@ -114,7 +114,7 @@ Users are unlimited on every plan, so there's no extra-user add-on. API quotas p
 
 ## AI credits
 
-Every plan includes a monthly allowance of AI credits for the AI features inside Tonbab: Starter 100, Standard 500, Business 2,000 (also during the Business trial), and Enterprise as agreed. Each of these features carries an **AI** mark.
+Every plan includes a monthly allowance of AI credits for the AI features inside Tonbab: Starter 200, Standard 500, Business 2,000 (also during the Business trial), and Enterprise 5,000 (more as agreed). Each of these features carries an **AI** mark.
 
 - Most AI actions use 1 credit; heavier ones use more.
 - **AI Count** (counting items from a photo in the [pack station](/en/docs/commerce/pack-station#ai-count-tab)) uses 1–2 credits per photo, however many items it finds: 1 for a normal photo, 2 for a dense pile that has to be counted in sections. If a count fails, the credits are given back.

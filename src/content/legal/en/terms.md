@@ -54,7 +54,7 @@ These Terms of Use (the "**Terms**") are an agreement between **Codustry (Thaila
 
 ## 5. Tonbab AI and AI credits
 
-5.1 Features marked with the AI mark are **Tonbab AI**. Each company has a **monthly allowance of AI credits** set by its plan (currently Starter 100, Standard 500, Business 2,000; Enterprise as agreed in the signed order). The cost of each use is shown before you tap; most uses take 1 credit, heavier ones more, and a failed use returns its credits.
+5.1 Features marked with the AI mark are **Tonbab AI**. Each company has a **monthly allowance of AI credits** set by its plan (currently Starter 200, Standard 500, Business 2,000, Enterprise 5,000 or more as agreed in the signed order). The cost of each use is shown before you tap; most uses take 1 credit, heavier ones more, and a failed use returns its credits.
 
 5.2 Credits **reset at the start of each calendar month, Bangkok time**. Unused credits do not carry over and have no cash value. When credits run out, AI features pause until the next month; everything else keeps working. The API and MCP connector have their own usage limits and do not use AI credits.
 

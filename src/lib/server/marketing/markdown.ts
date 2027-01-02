@@ -64,6 +64,7 @@ import {
   TRIAL_DAYS_WITH_REP,
   type Bi,
   type Limit,
+  aiCreditsLabel,
 } from "$lib/seo/site";
 
 const baht = (n: number) => "฿" + n.toLocaleString("en-US");
@@ -91,7 +92,7 @@ export function pricingMd(l: Locale): string {
         : n.toLocaleString("en-US");
   const rows = PLAN_FACTS.map(
     (p) =>
-      `| ${p.name} | ${p.from ? (th ? "เริ่มต้น " : "from ") : ""}${baht(p.yearly)} | ≈ ${baht(p.monthly)} | ${v(p.aiCredits)} | ${p.summary[l]} |`,
+      `| ${p.name} | ${p.from ? (th ? "เริ่มต้น " : "from ") : ""}${baht(p.yearly)} | ≈ ${baht(p.monthly)} | ${aiCreditsLabel(p, th)} | ${p.summary[l]} |`,
   ).join("\n");
   const list = (items: Bi[]) => items.map((i) => `- ${i[l]}`).join("\n");
   const of4 = (vals: Limit[]) => vals.map(v).join(" / ");
@@ -285,10 +286,7 @@ export function aiMd(l: Locale): string {
       .map((p) => `- **${tr(p.title, l)}** — ${tr(p.body, l)}`)
       .join("\n"),
     `## ${th ? "เครดิต AI ต่อเดือน" : "AI credits per month"}`,
-    PLAN_FACTS.map(
-      (p) =>
-        `- ${p.name}: ${p.aiCredits === AGREED ? (th ? "ตามตกลง" : "as agreed") : p.aiCredits.toLocaleString("en-US")}`,
-    ).join("\n") +
+    PLAN_FACTS.map((p) => `- ${p.name}: ${aiCreditsLabel(p, th)}`).join("\n") +
       `\n\n${th ? "งาน AI ส่วนใหญ่ใช้ 1 เครดิต งานที่หนักกว่าใช้มากกว่านั้น สแกนใบเสร็จ 1 เครดิต AI Count 1–2 เครดิตต่อรูป" : "Most AI actions use 1 credit, heavier ones more: receipt scan 1, AI Count 1–2 per photo."} ${url(l, "/pricing")}`,
     `## ${th ? "ใช้ Tonbab ผ่าน AI ที่คุณใช้อยู่ (ทางเลือกเสริม)" : "Use Tonbab from the AI you already use (optional)"}`,
     th
@@ -397,7 +395,7 @@ Facts are current as of ${SITE_UPDATED}. Full content in one file: ${SITE_ORIGIN
 ## Overview
 ${link("en", "/what-is-tonbab", "What is Tonbab?", "definition, key facts, pricing table, FAQ")}
 ${link("th", "/what-is-tonbab", "Tonbab คืออะไร (ภาษาไทย)")}
-${link("en", "/pricing", "Pricing", `Starter ฿9,900, Standard ฿24,900, Business ฿49,900, Enterprise from ฿120,000 per year (scoped with you); unlimited users, every core module, full Thai tax and phone, chat and LINE support on every plan; Business and up add control and a sales rep (approval rules, sales team tools, cost centres, e-GP government tenders, SSO, Quality, export, Compliance & Audits), billed yearly; branches are Enterprise only, as agreed (coming soon); 30-day free Business trial, up to 90 days with a sales rep; monthly AI credits ${PLAN_FACTS.map((p) => (p.aiCredits === AGREED ? "as agreed" : p.aiCredits.toLocaleString("en-US"))).join(" / ")}`)}
+${link("en", "/pricing", "Pricing", `Starter ฿9,900, Standard ฿24,900, Business ฿49,900, Enterprise from ฿120,000 per year (scoped with you); unlimited users, every core module, full Thai tax and phone, chat and LINE support on every plan; Business and up add control and a sales rep (approval rules, sales team tools, cost centres, e-GP government tenders, SSO, Quality, export, Compliance & Audits), billed yearly; branches are Enterprise only, as agreed (coming soon); 30-day free Business trial, up to 90 days with a sales rep; monthly AI credits ${PLAN_FACTS.map((p) => aiCreditsLabel(p, false)).join(" / ")}`)}
 ${link("en", "/customers", "Customers")}
 ${link("en", "/whats-new", "What's new", `product changelog; latest ${releases[0].date}: ${releases[0].summary.en}`)}
 

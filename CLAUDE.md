@@ -146,8 +146,8 @@ accent only, never the button colour. Demo-booking runs on Khao Pad Forms.
   else as agreed. **No "consolidated reports" claim** (not built).
 - **Limits:** employees 10/30/200/unlimited; products 500/5,000/unlimited;
   warehouses 2/5/25/unlimited (+5 for ฿3,000/yr); POS shops 1/3/10/unlimited
-  (+1 for ฿3,000/yr, Standard and Business); AI credits 100/500/2,000/as
-  agreed; members 500/5,000/50,000/as agreed (+10,000 for ฿6,000/yr);
+  (+1 for ฿3,000/yr, Standard and Business); AI credits 200/500/2,000/5,000
+  (Enterprise more as agreed; owner 2027-01-02); members 500/5,000/50,000/as agreed (+10,000 for ฿6,000/yr);
   storage 10/50/100 GB/as agreed; Starter POs 50/month.
 - **Add-ons** (`ADDON_FACTS`): for Standard only, ฿12,000/yr each: approval
   rules, sales team pack, cost centres & budgets, e-GP tenders. AI credit

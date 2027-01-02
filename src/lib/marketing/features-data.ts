@@ -475,8 +475,8 @@ export const features: FeatureContent[] = [
       },
     ],
     plan: {
-      th: "ทุกแพ็กเกจใช้เครดิต AI รายเดือน: Starter 100, Standard 500, Business 2,000 และ Enterprise ตามตกลง",
-      en: "Every plan uses the monthly AI credits: Starter 100, Standard 500, Business 2,000, and Enterprise as agreed.",
+      th: "ทุกแพ็กเกจใช้เครดิต AI รายเดือน: Starter 200, Standard 500, Business 2,000 และ Enterprise 5,000 (เพิ่มได้ตามตกลง)",
+      en: "Every plan uses the monthly AI credits: Starter 200, Standard 500, Business 2,000, and Enterprise 5,000 (more as agreed).",
     },
     faq: [
       {
@@ -591,8 +591,8 @@ export const features: FeatureContent[] = [
       },
     ],
     plan: {
-      th: "ทุกแพ็กเกจใช้เครดิต AI รายเดือน (Starter 100, Standard 500, Business 2,000, Enterprise ตามตกลง) ใช้ได้ในหน้าเบิกค่าใช้จ่ายของฉัน (คนที่มีสิทธิ์เบิก) และหน้าบันทึกบิลซื้อ (คนที่มีสิทธิ์ลงบัญชี)",
-      en: "Every plan uses the monthly AI credits (Starter 100, Standard 500, Business 2,000, Enterprise as agreed). Available in My expenses for anyone allowed to claim, and on the new vendor bill for people allowed to post.",
+      th: "ทุกแพ็กเกจใช้เครดิต AI รายเดือน (Starter 200, Standard 500, Business 2,000, Enterprise 5,000 เพิ่มได้ตามตกลง) ใช้ได้ในหน้าเบิกค่าใช้จ่ายของฉัน (คนที่มีสิทธิ์เบิก) และหน้าบันทึกบิลซื้อ (คนที่มีสิทธิ์ลงบัญชี)",
+      en: "Every plan uses the monthly AI credits (Starter 200, Standard 500, Business 2,000, Enterprise 5,000, more as agreed). Available in My expenses for anyone allowed to claim, and on the new vendor bill for people allowed to post.",
     },
     faq: [
       {
