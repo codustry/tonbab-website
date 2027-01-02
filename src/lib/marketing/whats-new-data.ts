@@ -57,9 +57,8 @@ export const releases: Release[] = [
   {
     // codustry/tonbab #2566, #2568, #2572, #2574, #2580 (and #2487 for the
     // bill photo). Screenshots: owner-approved phone captures of our own
-    // workspace (company name blurred on the linked screen). Keep the one "coming soon"
-    // line until auto sign-in from a menu tile is merged in the app.
-    date: "2027-01-02",
+    // workspace (company name blurred on the linked screen).
+    date: "2027-01-04",
     title: {
       th: "ใช้ Tonbab ใน LINE ได้มากขึ้น",
       en: "Do more of your work in Tonbab from LINE",
@@ -163,8 +162,8 @@ export const releases: Release[] = [
           en: "Link Tonbab to LINE in one tap",
         },
         body: {
-          th: "กดเชื่อมบัญชีใน LINE ยืนยันบัญชี เลือกบริษัท แล้วเสร็จ เมนูจะเปลี่ยนตามบทบาทของคุณ เร็ว ๆ นี้ แตะปุ่มในเมนูแล้วเข้าสู่ระบบให้อัตโนมัติครับ",
-          en: "Tap to link inside LINE, confirm your account, pick your companies and you are done. The menu switches to your role. Coming soon: tapping a menu tile signs you in automatically.",
+          th: "กดเชื่อมบัญชีใน LINE ยืนยันบัญชี เลือกบริษัท แล้วเสร็จ เมนูจะเปลี่ยนตามบทบาทของคุณ แตะเมนูแล้วเข้าสู่ระบบให้อัตโนมัติครับ",
+          en: "Tap to link inside LINE, confirm your account, pick your companies and you are done. The menu switches to your role. Tap a menu tile and you're signed in automatically.",
         },
       },
       {

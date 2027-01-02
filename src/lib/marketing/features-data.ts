@@ -2261,7 +2261,10 @@ export const features: FeatureContent[] = [
         state: "live",
       },
       {
-        name: { th: "งานของฉัน รออนุมัติ ลางาน เช็กสต็อก ในแชต", en: "My work, approvals, leave and stock in chat" },
+        name: {
+          th: "งานของฉัน รออนุมัติ ลางาน เช็กสต็อก ในแชต",
+          en: "My work, approvals, leave and stock in chat",
+        },
         group: { th: "LINE @tonbab", en: "LINE @tonbab" },
         state: "live",
       },
@@ -2271,9 +2274,12 @@ export const features: FeatureContent[] = [
         state: "live",
       },
       {
-        name: { th: "แตะปุ่มในเมนูแล้วเข้าสู่ระบบอัตโนมัติ", en: "Automatic sign-in from a menu tile" },
+        name: {
+          th: "แตะเมนูแล้วเข้าสู่ระบบให้อัตโนมัติ",
+          en: "Tap a menu tile and you're signed in automatically",
+        },
         group: { th: "LINE @tonbab", en: "LINE @tonbab" },
-        state: "soon",
+        state: "live",
       },
     ],
     plan: {
