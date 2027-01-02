@@ -187,7 +187,7 @@ Need something that isn't in the box? Small items have fixed prices (before VAT)
 | Data migration from another system (master data and opening balances) | Business and Enterprise | ฿15,000 per source |
 | Connector set-up (bank files, marketplaces, time clocks, accounting-office export) | Business and Enterprise | ฿15,000 |
 
-Bigger work, such as custom fields and workflows, integrations with other systems, API and connector work and special industry needs, is quoted per scope, from ฿12,000 per man-day. Enterprise includes 5 print forms and 3 man-days a year. Every delivery has a 90-day warranty, and print forms, reports and connector set-ups keep working through upgrades at no charge while you subscribe. Tell us what you need on the [pricing page](/en/pricing#contact-sales) or at sales@codustry.com.
+Bigger work, such as custom fields and workflows, integrations with other systems, API and connector work and special industry needs, is quoted per scope, from ฿15,000 per man-day. Enterprise includes 5 print forms and 3 man-days a year. Every delivery has a 90-day warranty, and print forms, reports and connector set-ups keep working through upgrades at no charge while you subscribe. Tell us what you need on the [pricing page](/en/pricing#contact-sales) or at sales@codustry.com.
 
 ## See usage and pay
 
