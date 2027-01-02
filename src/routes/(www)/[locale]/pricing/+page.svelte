@@ -271,7 +271,7 @@
 		[m.pr_ob_step5, m.pr_ob_step5_d]
 	] as const;
 
-	/** Customization price list (owner 2027-01-01): fixed items, scoped work from ฿12,000 per man-day. */
+	/** Customization price list (owner 2027-01-01): fixed items, scoped work from ฿15,000 per man-day. */
 	const W = CUSTOM_WORK;
 	const customPrices: { name: () => string; detail: () => string; plans: () => string; price: number; unit: () => string }[] = [
 		{ name: m.pr_cu_p_form, detail: m.pr_cu_p_form_d, plans: m.pr_cu_all, price: W.printForm.price, unit: m.pr_cu_per_form },
