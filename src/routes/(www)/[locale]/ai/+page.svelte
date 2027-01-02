@@ -204,7 +204,7 @@
 			{#each PLAN_FACTS as p (p.code)}
 				<li class="rounded-2xl bg-tnb-mist p-5 ring-1 ring-tnb-hair">
 					<p class="text-sm font-semibold text-tnb-ink">{p.name}</p>
-					<p class="mt-2 text-3xl font-bold text-tnb-blue-deep tabular-nums">{p.aiCredits.toLocaleString('en-US')}</p>
+					<p class="mt-2 text-3xl font-bold text-tnb-blue-deep tabular-nums">{p.aiCredits.toLocaleString('en-US')}</p>{#if p.aiCreditsMore}<p class="text-[13px] font-medium text-tnb-ink-soft">{t({ en: 'more as agreed', th: 'เพิ่มได้ตามตกลง' })}</p>{/if}
 					<p class="mt-0.5 text-[13px] text-tnb-ink-soft">{t({ en: 'credits / month', th: 'เครดิต / เดือน' })}</p>
 				</li>
 			{/each}

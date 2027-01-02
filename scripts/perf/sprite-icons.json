@@ -95,6 +95,11 @@
     "PackageCheck",
     "HardDrive",
     "Fingerprint",
-    "Rocket"
+    "Rocket",
+    "Warehouse",
+    "Gift",
+    "Video",
+    "Printer",
+    "DatabaseZap"
   ]
 }

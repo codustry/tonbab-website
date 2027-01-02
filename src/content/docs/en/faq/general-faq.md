@@ -14,11 +14,11 @@ Tonbab (ต้นแบบ) is a cloud ERP for Thai businesses. It brings purcha
 
 ### Can I try it free?
 
-Yes. Sign up at [app.tonbab.com/signup](https://app.tonbab.com/signup). New companies get a free 90-day Business trial with no card. There is no free plan: when the trial ends the account is read-only until you choose a plan, and nothing is deleted. See [Sign up](/en/docs/getting-started/sign-up-and-company).
+Yes. Sign up at [app.tonbab.com/signup](https://app.tonbab.com/signup). New companies get a free Business trial with no card: 30 days when you sign up yourself, or up to 90 days when a sales rep looks after you. There is no free plan: when the trial ends the account is read-only until you choose a plan, and nothing is deleted. See [Sign up](/en/docs/getting-started/sign-up-and-company).
 
 ### How much does it cost?
 
-Starter ฿9,900/year, Standard ฿19,900/year, Business ฿49,900/year and Enterprise from ฿120,000/year (before 7% VAT). Plans are billed yearly only; there is no monthly plan. See [Plans and billing](/en/docs/getting-started/plans-and-billing).
+Starter ฿9,900/year, Standard ฿24,900/year, Business ฿49,900/year and Enterprise from ฿120,000/year, scoped with you (before 7% VAT). Every plan includes support by phone, chat and LINE. Plans are billed yearly only; there is no monthly plan. See [Plans and billing](/en/docs/getting-started/plans-and-billing).
 
 ### How many users does each plan include?
 
@@ -30,7 +30,7 @@ Yes, on every plan and during the free trial. Thai tax (VAT, withholding tax, 50
 
 ### Can I move my data from my current software?
 
-Yes. Move from FlowAccount, PEAK, Express, Xero, QuickBooks and other accounting software via Excel, or have our team do it with our setup service (฿30,000–100,000 one-time, quoted by scope; contact us). See [Data migration](/en/docs/migration/migrate-from-other-software).
+Yes. Move from FlowAccount, PEAK, Express, Xero, QuickBooks and other accounting software via Excel, with the video tutorials and guides on every plan. On Business, our team can do it with you in an onboarding package (Go-Live ฿39,000 includes migration), or migrate one system for ฿15,000; on Enterprise it is included. See [Data migration](/en/docs/migration/migrate-from-other-software).
 
 ### Does it connect to Shopee and Lazada?
 
@@ -58,7 +58,7 @@ Yes, through the REST API and the AI connector (MCP) for Claude, ChatGPT and Gem
 
 ### Does Tonbab have AI features? What are AI credits?
 
-Yes. **AI Count** in the pack station counts items from a photo: AI puts a dot on each item, and staff check and correct the dots before saving. AI features use your company's monthly AI credits. Most AI actions use 1 credit and heavier ones use more; AI Count uses 1–2 credits per photo however many items it finds. Allowances are Starter 300, Standard 1,000, Business 3,000 and Enterprise 10,000 a month. See [AI credits](/en/docs/getting-started/plans-and-billing#ai-credits).
+Yes. **AI Count** in the pack station counts items from a photo: AI puts a dot on each item, and staff check and correct the dots before saving. AI features use your company's monthly AI credits. Most AI actions use 1 credit and heavier ones use more; AI Count uses 1–2 credits per photo however many items it finds. Allowances are Starter 200, Standard 500, Business 2,000 and Enterprise 5,000 a month (Enterprise more as agreed). See [AI credits](/en/docs/getting-started/plans-and-billing#ai-credits).
 
 ### Who can see employee salaries?
 

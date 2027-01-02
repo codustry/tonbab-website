@@ -85,8 +85,8 @@ const cards: Card[] = [
     slug: "pricing",
     eyebrow: { th: "ราคา", en: "Pricing" },
     title: {
-      th: "ทดลองใช้ฟรี 90 วัน แพ็กเกจเริ่ม ฿9,900/ปี",
-      en: "90-day free trial, plans from ฿9,900/yr",
+      th: "ทดลองใช้ฟรี 30 วัน แพ็กเกจเริ่ม ฿9,900/ปี",
+      en: "30-day free trial, plans from ฿9,900/yr",
     },
   },
   {

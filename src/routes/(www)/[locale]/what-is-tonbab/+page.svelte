@@ -3,7 +3,7 @@
 	import Breadcrumbs from '$lib/components/www/Breadcrumbs.svelte';
 	import CtaBand from '$lib/components/www/CtaBand.svelte';
 	import LogoWall from '$lib/components/www/LogoWall.svelte';
-	import { ENTITY, PLAN_FACTS, SUPPORT_YEARLY, TRIAL_DAYS, SITE_UPDATED } from '$lib/seo/site';
+	import { ENTITY, PLAN_FACTS, aiCreditsLabel, SUPPORT_YEARLY, TRIAL_DAYS, TRIAL_DAYS_WITH_REP, SITE_UPDATED } from '$lib/seo/site';
 	import { modulesContent } from '$lib/marketing/modules-data';
 	import { features } from '$lib/marketing/features-data';
 	import type { Bi } from '$lib/marketing/compare-data';
@@ -23,7 +23,7 @@
 		[th ? 'ใช้งานบน' : 'Runs on', th ? 'เว็บ, ติดตั้งเป็นแอปบน iPhone และ Android (PWA), แอป Android สำหรับโหมดคีออสก์' : 'Web, installable web app on iPhone and Android (PWA), Android app for kiosk mode'],
 		[th ? 'โมดูล' : 'Modules', th ? 'Operation, Commerce, CRM, People, เวิร์กช็อป, Docs และบัญชี (ทุกโมดูลหลักมีในทุกแพ็กเกจ) ส่วนมาตรฐานและการตรวจประเมินอยู่ใน Business ขึ้นไป' : 'Operation, Commerce, CRM, People, Workshop, Docs and Accounting (every core module on every plan); Compliance & Audits on Business and up'],
 		[th ? 'ราคาเริ่มต้น' : 'Starting price', th ? `เริ่ม ${baht(PLAN_FACTS[0].yearly)}/ปี (ก่อน VAT) ชำระรายปี` : `From ${baht(PLAN_FACTS[0].yearly)}/yr (before VAT), billed yearly`],
-		[th ? 'ทดลองใช้' : 'Trial', th ? `แพ็กเกจ Business ฟรี ${TRIAL_DAYS} วัน หลังจากนั้นเป็นแบบอ่านอย่างเดียวจนกว่าจะเลือกแพ็กเกจ` : `${TRIAL_DAYS}-day free Business trial, then read-only until you choose a plan`],
+		[th ? 'ทดลองใช้' : 'Trial', th ? `แพ็กเกจ Business ฟรี ${TRIAL_DAYS} วัน (นานสูงสุด ${TRIAL_DAYS_WITH_REP} วันเมื่อมีทีมขายดูแล) หลังจากนั้นเป็นแบบอ่านอย่างเดียวจนกว่าจะเลือกแพ็กเกจ` : `${TRIAL_DAYS}-day free Business trial (up to ${TRIAL_DAYS_WITH_REP} days with a sales rep), then read-only until you choose a plan`],
 		[th ? 'เข้าใช้งาน' : 'Sign in', ENTITY.appUrl.replace('https://', '')],
 		[th ? 'ติดต่อฝ่ายขาย' : 'Sales', `${ENTITY.email} · ${ENTITY.phoneDisplay}`]
 	]);
@@ -79,12 +79,12 @@
 					<thead class="bg-tnb-paper text-sm text-tnb-ink-soft"><tr><th scope="col" class="px-4 py-3 font-medium">{th ? 'แพ็กเกจ' : 'Plan'}</th><th scope="col" class="px-4 py-3 text-right font-medium">{th ? 'รายปี' : 'Yearly'}</th><th scope="col" class="px-4 py-3 text-right font-medium">{th ? 'เฉลี่ยต่อเดือน (≈)' : 'Per month (≈)'}</th><th scope="col" class="px-4 py-3 text-right font-medium">{th ? 'เครดิต AI/เดือน' : 'AI credits/mo'}</th><th scope="col" class="min-w-64 px-4 py-3 font-medium">{th ? 'เหมาะกับ' : 'For'}</th></tr></thead>
 					<tbody>
 						{#each PLAN_FACTS as p (p.code)}
-							<tr class="border-t border-tnb-line"><th scope="row" class="px-4 py-3 font-medium text-tnb-ink">{p.name}</th><td class="px-4 py-3 text-right tabular-nums">{p.from ? (th ? 'เริ่มต้น ' : 'from ') : ''}{baht(p.yearly)}</td><td class="px-4 py-3 text-right tabular-nums text-tnb-ink-soft">≈ {baht(p.monthly)}</td><td class="px-4 py-3 text-right tabular-nums text-tnb-ink-soft">{p.aiCredits.toLocaleString('en-US')}</td><td class="px-4 py-3 text-sm leading-snug text-tnb-ink-soft">{p.summary[th ? 'th' : 'en']}</td></tr>
+							<tr class="border-t border-tnb-line"><th scope="row" class="px-4 py-3 font-medium text-tnb-ink">{p.name}</th><td class="px-4 py-3 text-right tabular-nums">{p.from ? (th ? 'เริ่มต้น ' : 'from ') : ''}{baht(p.yearly)}</td><td class="px-4 py-3 text-right tabular-nums text-tnb-ink-soft">≈ {baht(p.monthly)}</td><td class="px-4 py-3 text-right tabular-nums text-tnb-ink-soft">{aiCreditsLabel(p, th)}</td><td class="px-4 py-3 text-sm leading-snug text-tnb-ink-soft">{p.summary[th ? 'th' : 'en']}</td></tr>
 						{/each}
 					</tbody>
 				</table>
 			</div>
-			<p class="mt-3 text-sm text-tnb-ink-soft">{th ? `ทุกแพ็กเกจได้ครบทุกโมดูลหลัก ผู้ใช้ไม่จำกัด และภาษีไทยครบ Business ขึ้นไปเพิ่มการควบคุมสำหรับบริษัทที่โตขึ้น เช่น อนุมัติตามวงเงิน ทีมขายตามเขต และ SSO เครดิต AI ต่างกันตามแพ็กเกจ (งาน AI ส่วนใหญ่ใช้ 1 เครดิต งานที่หนักกว่าใช้มากกว่านั้น) ซัพพอร์ตรวมอยู่ในทุกแพ็กเกจ และ Priority support เป็นบริการเสริม ${baht(SUPPORT_YEARLY)}/ปี` : `Every plan has every core module, unlimited users and full Thai tax; Business and up add control for growing companies, such as approval rules by amount, sales territories and SSO. AI credits grow with the plan (most AI actions use 1 credit; heavier ones use more). Support is included in every plan; Priority support is an optional add-on at ${baht(SUPPORT_YEARLY)}/year.`} <a href={localePath(locale, '/pricing')} class="font-medium text-tnb-blue hover:underline">{th ? 'ดูรายละเอียดราคา' : 'Full pricing'}</a></p>
+			<p class="mt-3 text-sm text-tnb-ink-soft">{th ? `ทุกแพ็กเกจได้ครบทุกโมดูลหลัก ผู้ใช้ไม่จำกัด และภาษีไทยครบ Business ขึ้นไปเพิ่มการควบคุมสำหรับบริษัทที่โตขึ้น เช่น อนุมัติตามวงเงิน ทีมขายตามเขต และ SSO เครดิต AI ต่างกันตามแพ็กเกจ (งาน AI ส่วนใหญ่ใช้ 1 เครดิต งานที่หนักกว่าใช้มากกว่านั้น) ทุกแพ็กเกจมีซัพพอร์ตทางโทรศัพท์ แชท และ LINE และ Priority support เป็นบริการเสริม ${baht(SUPPORT_YEARLY)}/ปี` : `Every plan has every core module, unlimited users and full Thai tax; Business and up add control for growing companies, such as approval rules by amount, sales territories and SSO. AI credits grow with the plan (most AI actions use 1 credit; heavier ones use more). Support by phone, chat and LINE is included in every plan; Priority support is an optional add-on at ${baht(SUPPORT_YEARLY)}/year.`} <a href={localePath(locale, '/pricing')} class="font-medium text-tnb-blue hover:underline">{th ? 'ดูรายละเอียดราคา' : 'Full pricing'}</a></p>
 		</div>
 	</section>
 

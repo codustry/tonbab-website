@@ -3,7 +3,7 @@ title: "Tonbab API and MCP AI Connector Quickstart"
 description: "Connect Tonbab to Claude, ChatGPT or Gemini CLI via MCP (278 tools, several companies in one connection), or your systems via REST API: keys, permissions, webhooks and limits."
 section: api
 order: 1
-updated: 2026-12-30
+updated: 2027-01-02
 ---
 
 Tonbab connects in two ways. The **AI connector (MCP)** lets assistants like Claude or ChatGPT read your company's data prepare drafts and requests for a person to approve, and do some everyday actions within your permissions. The **REST API** is for your own systems and scripts. Every plan can use them.
@@ -119,7 +119,7 @@ Most writes are **drafts** or **requests** waiting for their usual approval: a p
 
 Nothing is approved, posted to the books or paid. The exception is a data-migration job that a person opens: it imports your history and may create reversal vouchers, and needs accounting permission.
 
-Every plan and the trial can read and write. When a trial or plan ends, the company is read-only.
+Every plan and the trial can read. Standard and up, and the trial, can also write; Starter is read-only. When a trial or plan ends, the company is read-only.
 
 Retries are safe: REST calls take an `Idempotency-Key` header and AI connector writes take a `client_request_id`, so the same request sent twice is saved once.
 
@@ -136,10 +136,10 @@ Each delivery is signed with the `Tonbab-Signature` header (HMAC-SHA256); verify
 
 | Plan | Keys | Webhooks | Per minute (per key/app) | Per day (whole company) | Create drafts |
 |---|---|---|---|---|---|
-| Starter | 2 | 1 | 30 | 3,000 | Yes |
+| Starter | 1 | 0 | 30 | 1,000 | No (read only) |
 | Standard | 3 | 2 | 60 | 10,000 | Yes |
 | Business | 5 | 3 | 60 | 20,000 | Yes |
-| Enterprise | Unlimited | 20 | 600 | 500,000 | Yes |
+| Enterprise | As agreed | As agreed | As agreed | As agreed | Yes |
 
 API keys and AI connectors share the daily allowance. It resets at 07:00 Bangkok time (00:00 UTC).
 

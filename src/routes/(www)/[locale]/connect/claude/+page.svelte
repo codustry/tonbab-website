@@ -121,9 +121,9 @@
 									<span class="sr-only">{t({ en: 'Tonbab tools used:', th: 'เครื่องมือ Tonbab ที่ใช้:' })}</span>
 									{#each p.tools as tool (tool)}<code class="rounded bg-white px-1.5 py-0.5 font-mono text-[11.5px] text-tnb-ink-soft">{tool}</code>{/each}
 								</div>
-								{#if p.draft}<p class="mt-1.5 text-[13px] text-tnb-ink-soft">{t({ en: 'Creates a draft for you to confirm in Tonbab · Starter and up', th: 'สร้างเป็นฉบับร่างให้คุณยืนยันใน Tonbab · ตั้งแต่ Starter' })}</p>{/if}
-								{#if p.request}<p class="mt-1.5 text-[13px] text-tnb-ink-soft">{t({ en: 'Sends a request your approver decides in Tonbab · Starter and up', th: 'ส่งคำขอให้ผู้อนุมัติตัดสินใน Tonbab · ตั้งแต่ Starter' })}</p>{/if}
-								{#if p.confirm}<p class="mt-1.5 text-[13px] text-tnb-ink-soft">{t({ en: 'Acts only after you say yes in the chat · Starter and up', th: 'ทำจริงก็ต่อเมื่อคุณยืนยันในแชท · ตั้งแต่ Starter' })}</p>{/if}
+								{#if p.draft}<p class="mt-1.5 text-[13px] text-tnb-ink-soft">{t({ en: 'Creates a draft for you to confirm in Tonbab · Standard and up', th: 'สร้างเป็นฉบับร่างให้คุณยืนยันใน Tonbab · ตั้งแต่ Standard' })}</p>{/if}
+								{#if p.request}<p class="mt-1.5 text-[13px] text-tnb-ink-soft">{t({ en: 'Sends a request your approver decides in Tonbab · Standard and up', th: 'ส่งคำขอให้ผู้อนุมัติตัดสินใน Tonbab · ตั้งแต่ Standard' })}</p>{/if}
+								{#if p.confirm}<p class="mt-1.5 text-[13px] text-tnb-ink-soft">{t({ en: 'Acts only after you say yes in the chat · Standard and up', th: 'ทำจริงก็ต่อเมื่อคุณยืนยันในแชท · ตั้งแต่ Standard' })}</p>{/if}
 							</li>
 						{/each}
 					</ul>

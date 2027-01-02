@@ -65,7 +65,7 @@
  *     accept company "all" and answer per-company sections, never summed.
  *     API keys stay single-company. Payroll/salary/commission never exposed.
  *   - MCP never spends AI credits (mcp.ts has no credit call); it shares the
- *     plan's API quota (plans.ts API_LIMITS). Every plan and the trial can read and write; after a
+ *     plan's API quota (plans.ts API_LIMITS). Every plan and the trial can read; writes from Standard (Starter read-only); after a
  *     trial or plan ends the company is read-only. There is no Free plan.
  *   - Clients: Claude (support.claude.com custom connectors), Claude Code
  *     (code.claude.com/docs/en/mcp), ChatGPT developer mode / custom apps
@@ -822,8 +822,8 @@ export const aiFaq: { q: Bi; a: Bi }[] = [
       en: "What are AI credits, and what if they run out?",
     },
     a: {
-      th: "ทุกแพ็กเกจได้เครดิต AI ทุกเดือน: Starter 300, Standard 1,000, Business 3,000 และ Enterprise 10,000 งาน AI ส่วนใหญ่ใช้ 1 เครดิต งานที่หนักกว่าใช้มากกว่านั้น สแกนใบเสร็จใช้ 1 เครดิต AI Count ใช้ 1–2 เครดิตต่อรูป ปุ่ม AI บอกจำนวนเครดิตก่อนกด เครดิตหมดแล้วยังกรอกเองได้ตามปกติ และเริ่มนับใหม่ทุกเดือนตามเวลาประเทศไทย",
-      en: "Every plan gets monthly AI credits: Starter 300, Standard 1,000, Business 3,000 and Enterprise 10,000. Most AI actions use 1 credit and heavier ones more: a receipt scan is 1, AI Count is 1–2 per photo. The AI button shows the cost before you tap. If credits run out you can still fill things in by hand, and they reset every month on Bangkok time.",
+      th: "ทุกแพ็กเกจได้เครดิต AI ทุกเดือน: Starter 200, Standard 500, Business 2,000 และ Enterprise 5,000 (เพิ่มได้ตามตกลง) งาน AI ส่วนใหญ่ใช้ 1 เครดิต งานที่หนักกว่าใช้มากกว่านั้น สแกนใบเสร็จใช้ 1 เครดิต AI Count ใช้ 1–2 เครดิตต่อรูป ปุ่ม AI บอกจำนวนเครดิตก่อนกด เครดิตหมดแล้วยังกรอกเองได้ตามปกติ และเริ่มนับใหม่ทุกเดือนตามเวลาประเทศไทย",
+      en: "Every plan gets monthly AI credits: Starter 200, Standard 500, Business 2,000, and Enterprise 5,000 (more as agreed). Most AI actions use 1 credit and heavier ones more: a receipt scan is 1, AI Count is 1–2 per photo. The AI button shows the cost before you tap. If credits run out you can still fill things in by hand, and they reset every month on Bangkok time.",
     },
   },
   {
@@ -832,8 +832,8 @@ export const aiFaq: { q: Bi; a: Bi }[] = [
       en: "Does connecting Claude or ChatGPT use Tonbab AI credits?",
     },
     a: {
-      th: "ไม่ใช้ ผู้ช่วยคิดและตอบด้วยบัญชี AI ของคุณเอง ฝั่ง Tonbab นับแค่จำนวนครั้งที่เรียกข้อมูลตามโควตา API ของแพ็กเกจ (Starter 3,000 ครั้งต่อวัน) ทุกแพ็กเกจและช่วงทดลองอ่านและเขียนข้อมูลได้ เมื่อหมดช่วงทดลองหรือแพ็กเกจ บริษัทจะเป็นแบบอ่านอย่างเดียว",
-      en: "No. The assistant thinks and answers on your own AI account. Tonbab only counts the data calls against your plan's API quota (Starter 3,000 calls a day). Every plan and the trial can read and write; after a trial or plan ends, the company is read-only.",
+      th: "ไม่ใช้ ผู้ช่วยคิดและตอบด้วยบัญชี AI ของคุณเอง ฝั่ง Tonbab นับแค่จำนวนครั้งที่เรียกข้อมูลตามโควตา API ของแพ็กเกจ (Starter 1,000 ครั้งต่อวัน) ทุกแพ็กเกจและช่วงทดลองอ่านข้อมูลได้ ตั้งแต่ Standard และช่วงทดลองเขียนข้อมูลได้ด้วย ส่วน Starter อ่านได้อย่างเดียว เมื่อหมดช่วงทดลองหรือแพ็กเกจ บริษัทจะเป็นแบบอ่านอย่างเดียว",
+      en: "No. The assistant thinks and answers on your own AI account. Tonbab only counts the data calls against your plan's API quota (Starter 1,000 calls a day). Every plan and the trial can read; Standard and up, and the trial, can also write (Starter is read-only); after a trial or plan ends, the company is read-only.",
     },
   },
   {

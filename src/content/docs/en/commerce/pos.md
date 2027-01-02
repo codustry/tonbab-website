@@ -3,7 +3,7 @@ title: "POS: Shop Setup, Devices, Payments and Receipts"
 description: "Set up Tonbab POS: which products to sell, devices and staff PINs, PromptPay, card via Beam or cash, receipt printers, refunds and the end-of-day report."
 section: commerce
 order: 1
-updated: 2026-11-17
+updated: 2027-01-02
 ---
 
 Tonbab POS is a point-of-sale app for tablets, phones and Sunmi devices. Each sale takes stock out of the shop's warehouse straight away. You can take payment with your shop's own PromptPay QR, card and QR through Beam, or record cash.
@@ -71,4 +71,4 @@ Unpaid orders can be cancelled with **Cancel order**.
 
 ## Plan limits
 
-Shops and POS devices: Starter 1/2, Standard 2/5, Business 5/10, Enterprise unlimited. See [Plans and billing](/en/docs/getting-started/plans-and-billing).
+POS shops at head office Starter 1, Standard 3, Business 10, Enterprise unlimited; POS devices are unlimited on every plan. See [Plans and billing](/en/docs/getting-started/plans-and-billing).

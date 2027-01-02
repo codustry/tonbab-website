@@ -3,7 +3,7 @@ title: "Inventory, Warehouses, Transfers, Lots and Units"
 description: "View stock and movements, transfer between warehouses, adjust stock, track lots and serials, and set units of measure in Tonbab."
 section: operation
 order: 5
-updated: 2026-11-18
+updated: 2027-01-02
 ---
 
 The **Warehouse Controls** menu in the Operation app holds everything about stock: balances, movements, transfers, adjustments and serial numbers. Products and warehouses themselves are under **Master Data**.
@@ -60,7 +60,7 @@ Set this in **Master Data** › **Warehouses** under **Type**:
 | Customer (consignment held at customer) | Consignment stock at a customer; needs a customer |
 | In transit | Goods on the way |
 
-How many warehouses you can create depends on your plan (Starter 3, Standard 5, Business 10, Enterprise unlimited).
+How many warehouses you can create depends on your plan (Starter 2, Standard 5, Business 25, Enterprise unlimited).
 
 ## Stock costing
 
