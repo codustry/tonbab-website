@@ -14,10 +14,10 @@
 	const others = $derived(relatedCompares(v));
 	const baht = (n: number) => '฿' + n.toLocaleString('en-US');
 	const tonbabPlans = $derived([
-		{ name: 'Starter', price: baht(TONBAB_YEARLY.starter), note: th ? 'ทุกโมดูลหลักและภาษีไทย · สินค้า 1,000 รายการ · ออเดอร์ 1,000/เดือน' : 'Every core module and Thai tax · 1,000 products · 1,000 orders/mo' },
+		{ name: 'Starter', price: baht(TONBAB_YEARLY.starter), note: th ? 'ทุกโมดูลหลักและภาษีไทย · สินค้า 500 รายการ · ออเดอร์ 1,000/เดือน' : 'Every core module and Thai tax · 500 products · 1,000 orders/mo' },
 		{ name: 'Standard', price: baht(TONBAB_YEARLY.standard), note: th ? 'สินค้า 5,000 รายการ · บทบาทกำหนดเอง 3 บทบาท · ซื้อส่วนเสริมได้' : '5,000 products · 3 custom roles · add-ons available' },
 		{ name: 'Business', price: baht(TONBAB_YEARLY.business), note: th ? 'อนุมัติตามวงเงิน · ทีมขาย · ศูนย์ต้นทุน · SSO · ไม่จำกัดสินค้าและออเดอร์' : 'Approval rules · sales team tools · cost centres · SSO · unlimited products and orders' },
-		{ name: 'Enterprise', price: (th ? 'เริ่ม ' : 'from ') + baht(TONBAB_YEARLY.enterprise), note: th ? 'หลายบริษัทในบัญชีเดียว · จำกัด IP · ประวัติ 3 ปี' : 'Several companies in one account · IP allow-list · 3-year history' }
+		{ name: 'Enterprise', price: (th ? 'เริ่ม ' : 'from ') + baht(TONBAB_YEARLY.enterprise), note: th ? 'หลายบริษัทในบัญชีเดียว · จำกัด IP · ประวัติตามตกลง' : 'Several companies in one account · IP allow-list · activity history as agreed' }
 	]);
 </script>
 
@@ -116,7 +116,7 @@
 			<div class="rounded-xl border-2 border-tnb-blue/40 bg-tnb-wash/40 p-6">
 				<h2 class="text-lg font-bold text-tnb-ink">{th ? 'เลือก Tonbab ถ้า…' : 'Choose Tonbab if…'}</h2>
 				<ul class="mt-3 space-y-2 text-tnb-ink">{#each v.chooseTonbab as c (c.en)}<li class="flex gap-2"><Check class="mt-1 h-4 w-4 shrink-0 text-tnb-blue" aria-hidden="true" /><span>{t(c)}</span></li>{/each}</ul>
-				<a href="https://app.tonbab.com/signup" class="btn-amber mt-5 inline-flex px-5 py-2.5">{th ? 'ทดลอง Business ฟรี 90 วัน' : 'Try Business free for 90 days'}</a>
+				<a href="https://app.tonbab.com/signup" class="btn-amber mt-5 inline-flex px-5 py-2.5">{th ? 'ทดลอง Business ฟรี 30 วัน' : 'Try Business free for 30 days'}</a>
 			</div>
 		</div>
 	</section>

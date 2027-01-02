@@ -57,12 +57,24 @@ accent only, never the button colour. Demo-booking runs on Khao Pad Forms.
 
 - **Never invent traction stats.** Use real production numbers only.
 - **Plans** (owner, 2026-11-16, re-priced 2026-12-19, tiered by control
-  2026-12-29): Starter ฿9,900/yr, Standard ฿19,900/yr, Business ฿49,900/yr,
-  Enterprise from ฿120,000/yr (quoted). **Users are unlimited on every
-  plan.** **Annual billing only — no monthly plan, no Free plan.** A small
-  "≈ ฿825 / month" hint (yearly ÷ 12, rounded) sits under each price, never
-  as a payable price. Every new company gets a **90-day free Business
-  trial**; afterwards the account is **read-only until a plan is chosen**.
+  2026-12-29, re-shaped 2027-01-01 in codustry/tonbab#2550): Starter
+  ฿9,900/yr, Standard ฿24,900/yr, Business ฿49,900/yr (recommended),
+  Enterprise "from ฿120,000/yr, scoped with you". **Users are unlimited on
+  every plan.** **Annual billing only — no monthly plan, no Free plan.** A
+  small "≈ ฿825 / month" hint (yearly ÷ 12, rounded) sits under each price,
+  never as a payable price. Free Business trial: **30 days self-serve, up to
+  90 days with a sales rep** (`TRIAL_DAYS`, `TRIAL_DAYS_WITH_REP`); mention
+  trials only where the site already talks about them. Afterwards the
+  account is **read-only until a plan is chosen**.
+  **Sales motion:** Starter and Standard are self-serve (Buy now / Try it);
+  only Business and Enterprise get a sales rep ("Talk to sales" /
+  "Contact sales"). The /pricing contact form routes Business/Enterprise,
+  >30 staff, several companies or ISO/export/BOI/SSO/branch/customization
+  needs to sales (mailto sales@ for now); everyone else sees self-serve.
+  **Enterprise publishes no numbers** for branches, companies, storage, AI,
+  API quotas, history, LINE/SMS/e-Tax/member allowances or SLA: say
+  "ตามตกลง / As agreed". Users, products, warehouses, shops and devices are
+  unlimited.
   **Support is included in every plan** (trial and Enterprise too): email,
   phone, chat and LINE Mon–Fri 8:00–17:00; Sat–Sun chat and LINE 8:00–17:00;
   **closed on Thai public holidays, for everyone incl. Priority support**.
@@ -71,8 +83,26 @@ accent only, never the button colour. Demo-booking runs on Khao Pad Forms.
   2 h/month setup help, quarterly remote check-up, 1 online training a
   year, 99.5% uptime promise. (No success manager, 99.9%, 24/7 or
   Enterprise support package — removed 2026-12-19.)
-  **Onboarding / go-live is separate**: ฿30,000–100,000 one-time, quoted by
-  scope — all prices **excl. 7% VAT**.
+  **Onboarding** (`ONBOARDING` in site.ts; owner 2027-01-01, #2556): every
+  plan gets video tutorials and guides (free, self-serve). Business can buy
+  an **optional** package: Quick Start ฿15,000, **Go-Live ฿39,000
+  (recommended)**, Go-Live On-site ฿69,000; extra on-site day ฿12,000 per
+  man-day (+ upcountry travel ฿3,000 / ฿6,000 / at cost); extra video
+  session ฿4,000. Enterprise includes about 7 man-days at the floor. Method:
+  plan, train, migrate, parallel run, go-live. Never offer human onboarding
+  to Starter or Standard. Year 1 "Business + Go-Live ฿88,900"; 2-year
+  Business prepay = Go-Live 50% off (฿119,300 for 2 years).
+  **Customization** (`CUSTOM_WORK`): print form ฿2,900, pre-printed or
+  continuous paper fit ฿4,900, small report ฿6,000 (every plan); medium
+  report ฿12,000, migration ฿15,000 per source, connector set-up ฿15,000
+  (Business+); other work "quoted per scope, from ฿12,000 per man-day";
+  Enterprise 5 forms + 3 man-days a year; 90-day warranty.
+  **ROI** (`$lib/marketing/roi.ts`, #roi on /pricing): conservative model
+  (50% of time saved, hard vs upside), defaults from the research file;
+  plan cards say "pays back in about X months*" (Enterprise: work it out
+  with sales). No "×" headlines. depa: no subsidy percentages; the 200%
+  deduction toggle stays hidden (`SHOW_DEPA`) until the catalogue listing
+  is live. No monthly billing. All prices **excl. 7% VAT**.
 - **Starter launch promotion (owner 2026-12-29):** sign up 1 Jan–31 Dec 2027,
   Starter free for 12 months from sign-up, then ฿9,900/yr. Shown with the
   price struck through while `starterPromoActive()` (site.ts `STARTER_PROMO`)
@@ -83,54 +113,61 @@ accent only, never the button colour. Demo-booking runs on Khao Pad Forms.
   and full Thai tax; higher plans add control for growing companies. Plan
   one-liners and "who it's for" live in `src/lib/seo/site.ts` `PLAN_FACTS`
   (summary, forWho) — by business and needs ("approvals by amount,
-  branches, sales territories"), never "up to N employees". Employees appear
+  budgets by department, sales territories"), never "up to N employees". Employees appear
   only as ONE row of the size-limits table ("พนักงานในระบบ HR และเงินเดือน").
 - **Every plan** (`EVERY_PLAN_INCLUDES` in site.ts): every core module;
   unlimited users; VAT/WHT reports, 50 ทวิ, bank reconciliation, RD e-filing
-  files, ledger and statements; 2 free outside-accountant seats; POS,
-  marketplaces and the chat inbox; payroll; manufacturing, repair jobs,
-  lots/serials, RFQ, imports with landed cost and FTA; simple approvals
-  (leave, OT, claims, single-approver PR/PO); preset roles with salary/cost
-  hiding; API + MCP within quota; **2-factor sign-in incl. requiring it
-  for the whole company** (not an Enterprise feature); support. Staying legal
-  is never an upgrade.
-- **Business and up** (`BUSINESS_ADDS`): SSO (sign in with company account);
-  approval rules by amount / multi-step (PR, PO, CRM discount, quotation,
-  credit); unlimited custom roles (Starter preset only, Standard up to 3);
-  activity history (Starter/Standard 90 days, Business 1 year, Enterprise
-  3 years); cost/profit centres and budgets; sales team tools
-  (territories, hand-over, forecast, commission); Quality (inspection lots,
-  NCR); Compliance & Audits (invite-only early access; Business buys
-  standards as add-ons, Enterprise includes them); BOI certificate register
-  and deadlines (coming soon); head office + 2 branches (branches coming
-  soon). **Enterprise**: several companies in one account, IP allow-list,
-  SCIM (coming soon), 3-year history, every standard + attendance connector
-  + BOI stock tracking included. **No "consolidated reports" claim** (not
-  built).
-- **Business-feature add-ons** (`ADDON_FACTS`): for Standard only,
-  ฿12,000/yr each: approval rules, sales team pack, cost centres & budgets.
-  AI credit pack +1,000/month ฿6,000/yr (any plan). BOI stock tracking
-  ฿24,000/yr (Business; included in Enterprise; coming soon). SSO, Quality,
-  Compliance, BOI register and history >90 days are NOT sold as add-ons.
-  Branches: Starter HQ only; Standard +1 ฿12,000 (add-on); Business HQ + 2
-  included, more ฿12,000 each; Enterprise 5 included, then ฿10,000 (6–20)
-  and ฿6,000 (21+). All "coming soon" until built.
+  files, ledger and statements; e-Tax by email within a monthly allowance
+  (100/500/2,000/as agreed, coming soon); 2 free outside-accountant seats;
+  POS, marketplaces and the chat inbox; payroll and LINE-only staff; BOM and
+  assembly, repair jobs, lots/serials, RFQ, imports with landed cost and
+  FTA; member points and cards; basic PDPA; simple approvals (leave, OT,
+  claims, single-approver PR/PO); preset roles with salary/cost hiding; API
+  + MCP within quota (**Starter read-only**, 1 key, 1,000/day; drafts from
+  Standard); **2-factor sign-in incl. requiring it for the whole company**;
+  video tutorials and guides; support. Staying legal is never an upgrade.
+- **Manufacturing:** Starter BOM/assembly; Standard work orders, routing and
+  QC steps; Business MRP and scheduling. **Members:** points/cards on every
+  plan; tiers/coupons/referrals from Standard; journeys, segments and
+  broadcasts on Business.
+- **Business and up** (`BUSINESS_ADDS`): a sales rep; SSO; approval rules
+  by amount / multi-step (PR, PO, CRM discount, quotation, credit);
+  unlimited custom roles (Starter preset only, Standard up to 3); activity
+  history (Starter/Standard 90 days, Business 1 year, Enterprise as agreed);
+  cost/profit centres and budgets; sales team tools; e-GP tenders; own
+  domain; export documents; auditor link; Quality (inspection lots, NCR);
+  full PDPA pack; Compliance & Audits (invite-only early access; standards
+  an add-on from ฿24,000/yr on Business, Enterprise as agreed); BOI
+  certificate register and deadlines (coming soon). **Branches (สาขา) are
+  Enterprise only** (as agreed, coming soon). POS shops and warehouses on
+  lower plans are selling points and stock locations at head office; never
+  promise branches below Enterprise. **Enterprise**: branches and several
+  companies in one account, IP allow-list, SCIM (coming soon), everything
+  else as agreed. **No "consolidated reports" claim** (not built).
+- **Limits:** employees 10/30/200/unlimited; products 500/5,000/unlimited;
+  warehouses 2/5/25/unlimited (+5 for ฿3,000/yr); POS shops 1/3/10/unlimited
+  (+1 for ฿3,000/yr, Standard and Business); AI credits 200/500/2,000/5,000
+  (Enterprise more as agreed; owner 2027-01-02); members 500/5,000/50,000/as agreed (+10,000 for ฿6,000/yr);
+  storage 10/50/100 GB/as agreed; Starter POs 50/month.
+- **Add-ons** (`ADDON_FACTS`): for Standard only, ฿12,000/yr each: approval
+  rules, sales team pack, cost centres & budgets, e-GP tenders. AI credit
+  pack +1,000/month ฿6,000/yr (any plan). BOI stock tracking ฿24,000/yr
+  (Business; Enterprise as agreed; coming soon). SSO, Quality, Export, BOI
+  register and history >90 days are NOT sold as add-ons. No branch add-on.
   We sell no slip checks (shops connect their own EasySlip/Thunder/SlipOK key)
-  and no response-time SLA. Volume add-ons (owner-final 2026-12-20, every plan):
-  extra brand ฿5,000/yr (brands included 1/2/5/unlimited; every brand gets
-  every sales channel with unlimited stores, so there is NO channels
-  add-on), extra POS shop ฿2,000/yr, attendance connector ฿2,000/yr per
-  connected time-clock system (included in Enterprise), +100 GB ฿1,000/yr,
-  +1 TB ฿8,000/yr (backup is included in storage, marked coming soon).
-  API: every plan can read and create drafts. **No extra-user
-  add-on** — users are unlimited on every plan. The single
+  and no response-time SLA. Volume add-ons: extra brand ฿5,000/yr (brands
+  included 1/2/5/unlimited; every brand gets every sales channel with
+  unlimited stores, so there is NO channels add-on), attendance connector
+  ฿2,000/yr per connected time-clock system, +100 GB ฿1,000/yr, +1 TB
+  ฿8,000/yr (backup is included in storage, marked coming soon). **No
+  extra-user add-on** — users are unlimited on every plan. The single
   source is the product repo's `src/lib/shared/plans.ts`; /pricing and
   `src/lib/seo/site.ts` (PLAN_FACTS → JSON-LD, llms.txt) mirror it — change the
   product first, then both. Still no self-host and no public-GitHub claims.
 - **Self-serve signup is live** at https://app.tonbab.com/signup (since
-  2026-11-09): email-verified, a new company starts on the 90-day Business
-  trial, then read-only until a plan is chosen. "Start free trial" / plan
-  buttons link there;
+  2026-11-09): email-verified, a new company starts on the Business trial
+  (30 days self-serve, up to 90 with a rep), then read-only until a plan is
+  chosen. Buy / Try buttons link there with `?plan=<code>`;
   Enterprise emails sales@codustry.com.
 - /compare cites competitors with dated source footnotes. Never claim Thai
   rivals lack Thai tax compliance (PEAK/FlowAccount/AccRevo are strong there);

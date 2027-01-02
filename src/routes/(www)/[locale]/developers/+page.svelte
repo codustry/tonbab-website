@@ -176,16 +176,18 @@
 		}
 	];
 
-	// Mirrors the product's plans.ts API_LIMITS (codustry/workflow, checked 2026-11-17).
+	// Mirrors the product's plans.ts API_LIMITS (codustry/workflow, checked 2027-01-02). Enterprise quotas are
+	// "as agreed" per contract, never published (owner 2027-01-01).
 	const PLAN_COLS = [m.pr_plan_starter, m.pr_plan_standard, m.pr_plan_business, m.pr_plan_enterprise];
 	const RW: Bi = { en: 'Read + drafts and requests', th: 'อ่าน + สร้างฉบับร่างและคำขอ' };
-	const UNL: Bi = { en: 'Unlimited', th: 'ไม่จำกัด' };
+	const RO: Bi = { en: 'Read only', th: 'อ่านอย่างเดียว' };
+	const AGREED: Bi = { en: 'As agreed', th: 'ตามตกลง' };
 	const limits: { label: Bi; v: (Bi | string)[] }[] = [
-		{ label: { en: 'Access', th: 'การใช้งาน' }, v: [RW, RW, RW, RW] },
-		{ label: { en: 'API keys', th: 'API key' }, v: ['2', '3', '5', UNL] },
-		{ label: { en: 'Webhook endpoints', th: 'ปลายทาง webhook' }, v: ['1', '2', '3', '20'] },
-		{ label: { en: 'Requests per minute', th: 'คำขอต่อนาที' }, v: ['30', '60', '60', '600'] },
-		{ label: { en: 'Calls per day', th: 'จำนวนเรียกต่อวัน' }, v: ['3,000', '10,000', '20,000', '500,000'] }
+		{ label: { en: 'Access', th: 'การใช้งาน' }, v: [RO, RW, RW, RW] },
+		{ label: { en: 'API keys', th: 'API key' }, v: ['1', '3', '5', AGREED] },
+		{ label: { en: 'Webhook endpoints', th: 'ปลายทาง webhook' }, v: ['0', '2', '3', AGREED] },
+		{ label: { en: 'Requests per minute', th: 'คำขอต่อนาที' }, v: ['30', '60', '60', AGREED] },
+		{ label: { en: 'Calls per day', th: 'จำนวนเรียกต่อวัน' }, v: ['1,000', '10,000', '20,000', AGREED] }
 	];
 	const OPENAPI = 'https://api.tonbab.com/v1/openapi.json';
 	const quick: { title: Bi; body: Bi; code: string }[] = [
@@ -276,7 +278,7 @@
 						<li class="flex gap-2.5 text-[15px] leading-snug text-tnb-ink"><Check class="mt-0.5 h-4 w-4 shrink-0 text-tnb-ink-soft" aria-hidden="true" />{t(r)}</li>
 					{/each}
 				</ul>
-				<p class="mt-4 text-sm text-tnb-ink-soft">{t({ en: 'Reading and writing work on every plan and the trial.', th: 'อ่านและเขียนข้อมูลได้ทุกแพ็กเกจและช่วงทดลอง' })}</p>
+				<p class="mt-4 text-sm text-tnb-ink-soft">{t({ en: 'Reading works on every plan and the trial. Writing works on Standard and up and during the trial; Starter is read-only.', th: 'อ่านข้อมูลได้ทุกแพ็กเกจและช่วงทดลอง ส่วนการเขียนใช้ได้ตั้งแต่ Standard และช่วงทดลอง (Starter อ่านได้อย่างเดียว)' })}</p>
 			</div>
 		</div>
 

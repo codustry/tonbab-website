@@ -2617,8 +2617,8 @@ export const modulesContent: ModuleContent[] = [
           th: "แพ็กเกจไหนมีเวิร์กช็อป",
         },
         a: {
-          en: "Every plan has work orders, repair jobs, rentals and maintenance. Plans set the number of repair jobs a month (50 on Starter, 200 on Standard, unlimited from Business). Quality inspection and NCR are on Business and up.",
-          th: "ทุกแพ็กเกจมีใบสั่งผลิต งานซ่อม งานเช่า และงานซ่อมบำรุง แพ็กเกจกำหนดจำนวนงานซ่อมต่อเดือน (Starter 50 งาน Standard 200 งาน ตั้งแต่ Business ไม่จำกัด) ส่วนการตรวจคุณภาพและ NCR มีใน Business ขึ้นไป",
+          en: "Every plan has repair jobs, rentals and maintenance, and assembly orders; work orders come from Standard. Plans set the number of repair jobs a month (50 on Starter, 200 on Standard, unlimited from Business). Quality inspection and NCR are on Business and up.",
+          th: "ทุกแพ็กเกจมีงานซ่อม งานเช่า งานซ่อมบำรุง และใบประกอบสินค้า ส่วนใบสั่งผลิตมีตั้งแต่ Standard แพ็กเกจกำหนดจำนวนงานซ่อมต่อเดือน (Starter 50 งาน Standard 200 งาน ตั้งแต่ Business ไม่จำกัด) ส่วนการตรวจคุณภาพและ NCR มีใน Business ขึ้นไป",
         },
       },
       {
