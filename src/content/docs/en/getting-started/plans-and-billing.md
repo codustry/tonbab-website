@@ -114,7 +114,7 @@ Users are unlimited on every plan, so there's no extra-user add-on. API quotas p
 
 ## AI credits
 
-Every plan includes a monthly allowance of AI credits for the AI features inside Tonbab: Starter 200, Standard 500, Business 2,000 (also during the Business trial), and Enterprise 5,000 (more as agreed). Each of these features carries an **AI** mark.
+Every plan includes a monthly allowance of AI credits for the AI features inside Tonbab: Starter 200, Standard 500, Business 2,000, and Enterprise 5,000 (more as agreed). A trial includes 1,000 credits a month. Each of these features carries an **AI** mark.
 
 - Most AI actions use 1 credit; heavier ones use more.
 - **AI Count** (counting items from a photo in the [pack station](/en/docs/commerce/pack-station#ai-count-tab)) uses 1–2 credits per photo, however many items it finds: 1 for a normal photo, 2 for a dense pile that has to be counted in sections. If a count fails, the credits are given back.
