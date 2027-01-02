@@ -42,6 +42,45 @@ export const MODULE_LABEL: Record<ReleaseItem["module"], Bi> = {
 
 export const releases: Release[] = [
   {
+    // codustry/tonbab #2557 (#2183): full tax invoice requests by QR. Merge this
+    // site entry only after #2557 is merged in the app (honesty rule above).
+    date: "2027-01-02",
+    title: {
+      th: "ลูกค้าขอใบกำกับภาษีเต็มรูปเองผ่าน QR",
+      en: "Customers request a full tax invoice by QR",
+    },
+    summary: {
+      th: "ลูกค้าสแกน QR บนใบเสร็จเพื่อขอใบกำกับภาษีเต็มรูป เลือกรับทางอีเมล ไปรษณีย์ หรือรับเองที่ร้าน และฝ่ายบัญชีอนุมัติและส่งจากกล่องคำขอ",
+      en: "Customers scan the QR on their receipt to ask for a full tax invoice and choose email, post or pickup. Accounting approves and delivers from one inbox.",
+    },
+    items: [
+      {
+        module: "commerce",
+        title: {
+          th: "คำขอใบกำกับภาษีเต็มรูปจาก QR บนใบเสร็จ",
+          en: "Full tax invoice requests from the receipt QR",
+        },
+        body: {
+          th: "ไม่ต้องเข้าสู่ระบบ นิติบุคคลกรอกเลขผู้เสียภาษี 13 หลักที่ระบบตรวจให้ บุคคลธรรมดาไม่ต้องกรอกเลขก็ได้ เลือกรับเป็น PDF ทางอีเมล ส่งตัวจริงทางไปรษณีย์ หรือรับเองที่ร้าน แล้วดูสถานะและเลขพัสดุได้ในหน้าเดิม",
+          en: "No login needed. Companies enter a checked 13-digit tax ID; individuals may leave it out. The customer picks a PDF by email, the paper invoice by post, or pickup, then follows the status and tracking number on the same page.",
+        },
+        href: "/docs/commerce/full-tax-invoice-requests",
+      },
+      {
+        module: "accounting",
+        title: {
+          th: "กล่องคำขอสำหรับฝ่ายบัญชี",
+          en: "An inbox for accounting",
+        },
+        body: {
+          th: "ฝ่ายบัญชีเป็นผู้อนุมัติ ได้ใบกำกับภาษีเต็มรูปด้วยเลขที่ถัดไป หนึ่งใบต่อคำสั่งซื้อ ลงวันที่ตามวันที่ขายเดิมและระบุเลขที่ใบอย่างย่อที่ออกแทน ภาษียังอยู่ในเดือนที่ขาย ถ้ายื่น ภ.พ.30 ของเดือนนั้นแล้วต้องติ๊กยืนยันก่อน ส่ง PDF ทางอีเมลหรือบันทึกเลขพัสดุได้ในหน้าเดียว อนุมัติอัตโนมัติปิดไว้เป็นค่าเริ่มต้น",
+          en: "Accounting approves. The full tax invoice takes your next number, one per order, is dated on the original sale date and names the abbreviated invoice it replaces. The VAT stays in the sale month; if that month's PP.30 is filed, a confirmation comes first. Email the PDF or record the tracking number from the same page. Auto-approve is off by default.",
+        },
+        href: "/docs/commerce/full-tax-invoice-requests",
+      },
+    ],
+  },
+  {
     // codustry/tonbab PRs merged 31 Dec 2026 – 1 Jan 2027: #1925 (document
     // numbering; prod switch date set to 2027-01-01 by the owner), #2521
     // (Compliance P2-1), #2526 (Compliance P2-0), #2523 (Docs speed), #2518
