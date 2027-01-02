@@ -42,7 +42,7 @@ describe("slim marketing indexes match their sources", () => {
         lede: f.lede,
       });
     }
-    expect(featureHomeCards.length).toBe(4);
+    expect(featureHomeCards.length).toBe(6);
   });
   it("ai", () => {
     expect(assistantKeys).toEqual(assistants.map((a) => a.key));

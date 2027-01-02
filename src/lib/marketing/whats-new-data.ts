@@ -20,11 +20,24 @@ export interface ReleaseItem {
   earlyAccess?: boolean;
 }
 
+export interface ReleaseImage {
+  /** Real screenshots in static/whats-new. */
+  src: string;
+  width: number;
+  height: number;
+  alt: Bi;
+  /** "phone" = tall phone screenshot; "menu" = one role's LINE menu. */
+  kind: "phone" | "menu";
+  /** Shown under a menu: whose menu it is. */
+  caption?: Bi;
+}
+
 export interface Release {
   /** ISO date of the release note. */
   date: string;
   title: Bi;
   summary: Bi;
+  images?: ReleaseImage[];
   items: ReleaseItem[];
 }
 
@@ -41,6 +54,142 @@ export const MODULE_LABEL: Record<ReleaseItem["module"], Bi> = {
 };
 
 export const releases: Release[] = [
+  {
+    // codustry/tonbab #2566, #2568, #2572, #2574, #2580 (and #2487 for the
+    // bill photo). Screenshots: owner-approved phone captures of our own
+    // workspace (company name blurred on the linked screen).
+    date: "2027-01-04",
+    title: {
+      th: "ใช้ Tonbab ใน LINE ได้มากขึ้น",
+      en: "Do more of your work in Tonbab from LINE",
+    },
+    summary: {
+      th: "เชื่อมบัญชี Tonbab กับ LINE ทางการ @tonbab แล้วได้เมนูตามงานของแต่ละคนครับ ถามเรื่องงาน การอนุมัติ การลา และสต็อกได้ในแชต",
+      en: "Link your Tonbab account to our official LINE account, @tonbab, and get a menu for your job. Ask about your work, approvals, leave and stock right in the chat.",
+    },
+    images: [
+      {
+        kind: "phone",
+        src: "/whats-new/line-chat-my-work.webp",
+        width: 780,
+        height: 1523,
+        alt: {
+          th: "แชต @tonbab บนมือถือ การ์ดงานของฉันตอบในแชต เหนือเมนูของเจ้าของกิจการ",
+          en: "The @tonbab chat on a phone: a My work card answered in the chat, above the owner menu",
+        },
+      },
+      {
+        kind: "phone",
+        src: "/whats-new/line-chat-scan-bill.webp",
+        width: 780,
+        height: 1523,
+        alt: {
+          th: "แชต @tonbab ชวนถ่ายรูปหรือเลือกรูปบิลส่งในแชต เหนือเมนูบัญชี",
+          en: "The @tonbab chat asking for a bill photo, with camera and gallery buttons above the accounting menu",
+        },
+      },
+      {
+        kind: "phone",
+        src: "/whats-new/line-linked-phone.webp",
+        width: 780,
+        height: 799,
+        alt: {
+          th: "หน้าจอใน LINE ยืนยันว่าเชื่อมบัญชีแล้ว และเมนูจะเปลี่ยนตามงานของคุณ",
+          en: "A screen inside LINE confirming the account is linked and the menu will change to match your job",
+        },
+      },
+      {
+        kind: "menu",
+        src: "/whats-new/line-menu-owner.webp",
+        width: 1000,
+        height: 673,
+        caption: { th: "เจ้าของกิจการ", en: "Owner" },
+        alt: {
+          th: "เมนูเจ้าของกิจการ แท็บภาพรวม: ยอดขายวันนี้ เงินเข้าออก ลูกหนี้ค้าง เจ้าหนี้ครบกำหนด สต็อกต่ำ และตารางผลิต",
+          en: "Owner menu, Overview tab: today's sales, cash in and out, receivables, bills due, low stock and production schedule",
+        },
+      },
+      {
+        kind: "menu",
+        src: "/whats-new/line-menu-sales.webp",
+        width: 1000,
+        height: 673,
+        caption: { th: "ฝ่ายขาย", en: "Sales" },
+        alt: {
+          th: "เมนูฝ่ายขาย: งานของฉัน ลูกค้าวันนี้ เช็กอินเยี่ยมลูกค้า บันทึกเสียง และเพิ่มผู้ติดต่อ",
+          en: "Sales menu: my work, today's customers, visit check-in, voice note and add contact",
+        },
+      },
+      {
+        kind: "menu",
+        src: "/whats-new/line-menu-warehouse.webp",
+        width: 1000,
+        height: 673,
+        caption: { th: "คลังสินค้า", en: "Warehouse" },
+        alt: {
+          th: "เมนูคลังสินค้า: ใบรับของ จัดส่งและแพ็ก เช็กสต็อก ตรวจนับ และโอนย้าย",
+          en: "Warehouse menu: goods receipts, ship and pack, check stock, stock count and transfers",
+        },
+      },
+      {
+        kind: "menu",
+        src: "/whats-new/line-menu-accounting.webp",
+        width: 1000,
+        height: 673,
+        caption: { th: "บัญชี", en: "Accounting" },
+        alt: {
+          th: "เมนูบัญชี: ภาษีใกล้ครบกำหนด ลูกหนี้ค้าง เจ้าหนี้ครบกำหนด 50 ทวิ ใบเสนอราคา และผู้ขาย",
+          en: "Accounting menu: tax due soon, receivables, bills due, withholding certificates, quotations and suppliers",
+        },
+      },
+    ],
+    items: [
+      {
+        module: "platform",
+        title: {
+          th: "เมนู LINE ตามงานของแต่ละคน",
+          en: "A LINE menu for each job",
+        },
+        body: {
+          th: "เจ้าของกิจการ ฝ่ายขาย บัญชี จัดซื้อ คลังสินค้า ผลิต บุคคล หน้าร้าน และพนักงาน ได้เมนูของตัวเองพร้อมแท็บ ตามสิทธิ์ที่มี ปุ่ม รออนุมัติ งานของฉัน ลางาน และเช็กสต็อก ตอบในแชตได้ทันที ปุ่มอื่นเปิดหน้าที่ต้องใช้ให้",
+          en: "Owners, sales, accounting, purchasing, warehouse, production, HR, shop and staff each get their own menu with tabs, based on their permissions. Approvals, My work, Leave and Check stock answer in the chat. Other tiles open the right page.",
+        },
+      },
+      {
+        module: "platform",
+        title: {
+          th: "เชื่อม Tonbab กับ LINE ได้ในแตะเดียว",
+          en: "Link Tonbab to LINE in one tap",
+        },
+        body: {
+          th: "กดเชื่อมบัญชีใน LINE ยืนยันบัญชี เลือกบริษัท แล้วเสร็จ เมนูจะเปลี่ยนตามบทบาทของคุณ แตะเมนูแล้วเข้าสู่ระบบให้อัตโนมัติครับ",
+          en: "Tap to link inside LINE, confirm your account, pick your companies and you are done. The menu switches to your role. Tap a menu tile and you're signed in automatically.",
+        },
+      },
+      {
+        module: "platform",
+        title: {
+          th: "การ์ดคำตอบแบบใหม่",
+          en: "New reply cards",
+        },
+        body: {
+          th: "คำตอบในแชตเป็นการ์ดที่อ่านง่าย มีหัวการ์ดบอกเรื่องและสถานะ รายละเอียดเป็นแถว และปุ่มกว้างกดง่าย",
+          en: "Answers in the chat are now clear cards: a header with the topic and status, details in rows and wide buttons that are easy to tap.",
+        },
+      },
+      {
+        module: "people",
+        title: {
+          th: "ส่งรูปบิลทาง LINE เพื่อเบิกค่าใช้จ่าย",
+          en: "Send a bill photo on LINE to claim it",
+        },
+        body: {
+          th: "ส่งรูปหรือ PDF ใบเสร็จในแชต แล้วกดลิงก์เพื่อตรวจสอบและส่งเบิก ให้ Tonbab AI อ่านข้อมูลได้ (ใช้ 1 เครดิต AI) ระบบไม่บันทึกจนกว่าคุณจะกดส่ง",
+          en: "Send a receipt photo or PDF in the chat, then open the link to check and submit it. Tonbab AI can read it for you (1 AI credit). Nothing is saved until you submit.",
+        },
+      },
+    ],
+  },
   {
     // codustry/tonbab #2557 (#2183): full tax invoice requests by QR. Merge this
     // site entry only after #2557 is merged in the app (honesty rule above).

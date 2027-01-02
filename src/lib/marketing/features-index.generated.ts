@@ -165,6 +165,15 @@ export const featureTags: FeatureTag[] = [
     ai: false,
   },
   {
+    key: "line",
+    module: "people",
+    keyword: {
+      th: "ใช้ระบบ ERP ผ่าน LINE",
+      en: "Use your ERP from LINE",
+    },
+    ai: true,
+  },
+  {
     key: "mobile",
     module: "operation",
     keyword: {
@@ -186,20 +195,37 @@ export const featureTags: FeatureTag[] = [
 
 export const featureHomeCards: FeatureHomeCard[] = [
   {
-    key: "crm-lead-campaigns",
-    module: "crm",
-    visual: "leads",
+    key: "line",
+    module: "people",
+    visual: "line",
     eyebrow: {
-      th: "CRM · ลีดและแคมเปญ",
-      en: "CRM · Leads and campaigns",
+      th: "ทั้งระบบ · ใช้ผ่าน LINE",
+      en: "Platform · On LINE",
     },
     h1: {
-      th: "จากบูธงานแฟร์ ถึงดีลที่ปิดได้ — วัดผลได้ทุกขั้น",
-      en: "From trade-show booth to won deal — measured at every step",
+      th: "เมนู LINE ตามหน้าที่ของแต่ละคน",
+      en: "A LINE menu for each role, linked in one tap",
     },
     lede: {
-      th: "ลูกค้าสแกน QR กรอกชื่อและเบอร์ ลีดเข้า CRM ถึงมือเซลส์ที่ถูกคนทันที และผู้จัดการเห็นว่าแคมเปญไหนได้ยอดจริง",
-      en: "A visitor scans a QR code and leaves a name and phone; the lead reaches the right salesperson in the CRM, and managers see which campaign actually sold.",
+      th: "เจ้าของและทีมดูงาน รออนุมัติ ลางาน และเช็กสต็อกได้ในแชต @tonbab และส่งรูปบิลเข้ามาเบิกได้",
+      en: "Owners and staff see their work and approvals, request leave and check stock in the @tonbab chat, and send bill photos to claim.",
+    },
+  },
+  {
+    key: "thai-tax",
+    module: "accounting",
+    visual: "wht",
+    eyebrow: {
+      th: "บัญชี · ภาษีไทย",
+      en: "Accounting · Thai tax",
+    },
+    h1: {
+      th: "ภาษีไทยครบ ตั้งแต่ 50 ทวิ ถึง ภ.พ.30",
+      en: "Thai tax done properly — from 50 Tawi to PP30",
+    },
+    lede: {
+      th: "จ่ายเงินแล้วได้ 50 ทวิ สิ้นเดือนได้รายงานและไฟล์ภาษีพร้อมยื่น ลูกค้าสแกน QR ขอใบกำกับภาษีเต็มรูปเองได้",
+      en: "Pay a vendor and the 50 Tawi is ready, month-end tax reports and files are ready to submit, and customers request a full tax invoice by QR.",
     },
   },
   {
@@ -220,6 +246,23 @@ export const featureHomeCards: FeatureHomeCard[] = [
     },
   },
   {
+    key: "sales-channels",
+    module: "commerce",
+    visual: "channels",
+    eyebrow: {
+      th: "Commerce · มาร์เก็ตเพลสและขนส่ง",
+      en: "Commerce · Marketplaces and shipping",
+    },
+    h1: {
+      th: "ออเดอร์จากทุกร้านออนไลน์ ตัดสต็อกจากคลังเดียว",
+      en: "Every online shop's orders, one stock ledger",
+    },
+    lede: {
+      th: "เชื่อมร้าน Shopify และ LINE SHOPPING ตรงกับ Tonbab แพ็ก จองขนส่ง และกระทบยอดเงินโอนได้ในระบบเดียวกับสต็อกและบัญชี ส่วน Shopee, Lazada และ TikTok Shop ใกล้เปิดให้ใช้",
+      en: "Connect Shopify and LINE SHOPPING shops directly, then pack, book couriers and match payouts in the same system as your stock and books. Shopee, Lazada and TikTok Shop are coming soon.",
+    },
+  },
+  {
     key: "members-loyalty",
     module: "commerce",
     visual: "members",
@@ -237,20 +280,20 @@ export const featureHomeCards: FeatureHomeCard[] = [
     },
   },
   {
-    key: "sales-channels",
-    module: "commerce",
-    visual: "channels",
+    key: "crm-lead-campaigns",
+    module: "crm",
+    visual: "leads",
     eyebrow: {
-      th: "Commerce · มาร์เก็ตเพลสและขนส่ง",
-      en: "Commerce · Marketplaces and shipping",
+      th: "CRM · ลีดและแคมเปญ",
+      en: "CRM · Leads and campaigns",
     },
     h1: {
-      th: "ออเดอร์จากทุกร้านออนไลน์ ตัดสต็อกจากคลังเดียว",
-      en: "Every online shop's orders, one stock ledger",
+      th: "จากบูธงานแฟร์ ถึงดีลที่ปิดได้ — วัดผลได้ทุกขั้น",
+      en: "From trade-show booth to won deal — measured at every step",
     },
     lede: {
-      th: "เชื่อมร้าน Shopify และ LINE SHOPPING ตรงกับ Tonbab แพ็ก จองขนส่ง และกระทบยอดเงินโอนได้ในระบบเดียวกับสต็อกและบัญชี ส่วน Shopee, Lazada และ TikTok Shop ใกล้เปิดให้ใช้",
-      en: "Connect Shopify and LINE SHOPPING shops directly, then pack, book couriers and match payouts in the same system as your stock and books. Shopee, Lazada and TikTok Shop are coming soon.",
+      th: "ลูกค้าสแกน QR กรอกชื่อและเบอร์ ลีดเข้า CRM ถึงมือเซลส์ที่ถูกคนทันที และผู้จัดการเห็นว่าแคมเปญไหนได้ยอดจริง",
+      en: "A visitor scans a QR code and leaves a name and phone; the lead reaches the right salesperson in the CRM, and managers see which campaign actually sold.",
     },
   },
 ];

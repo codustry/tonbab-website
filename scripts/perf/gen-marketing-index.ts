@@ -18,10 +18,12 @@ import { features } from "../../src/lib/marketing/features-data";
 import { assistants, builtInLive } from "../../src/lib/marketing/ai-data";
 
 export const HOME_NEW_KEYS = [
-  "crm-lead-campaigns",
+  "line",
+  "thai-tax",
   "omnichannel-chat",
-  "members-loyalty",
   "sales-channels",
+  "members-loyalty",
+  "crm-lead-campaigns",
 ];
 
 export function industryIndex() {

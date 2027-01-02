@@ -40,15 +40,30 @@
 	</div>
 </section>
 
-{#each releases as r (r.date)}
-	<section class="border-t border-tnb-hair bg-tnb-paper" aria-labelledby="rel-{r.date}">
+{#each releases as r, i (r.date + r.title.en)}
+	<section class="border-t border-tnb-hair bg-tnb-paper" aria-labelledby="rel-{r.date}-{i}">
 		<div class="container mx-auto grid max-w-6xl gap-6 px-4 py-12 lg:grid-cols-[14rem_1fr] lg:gap-12">
 			<div class="lg:sticky lg:top-24 lg:self-start">
 				<p class="text-sm font-semibold text-tnb-blue"><time datetime={r.date}>{fmtDate(r.date)}</time></p>
-				<h2 id="rel-{r.date}" class="mt-1 text-2xl font-bold tracking-tight text-balance text-tnb-ink">{t(r.title)}</h2>
+				<h2 id="rel-{r.date}-{i}" class="mt-1 text-2xl font-bold tracking-tight text-balance text-tnb-ink">{t(r.title)}</h2>
 			</div>
 			<div class="min-w-0">
 				<p class="max-w-3xl text-[17px] leading-relaxed text-tnb-ink">{t(r.summary)}</p>
+				{#if r.images}
+					<div class="mt-8 grid grid-cols-2 items-start gap-3 sm:grid-cols-3 sm:gap-4">
+						{#each r.images.filter((im) => im.kind === 'phone') as im (im.src)}
+							<img src={im.src} alt={t(im.alt)} width={im.width} height={im.height} loading="lazy" decoding="async" class="h-auto w-full rounded-2xl border border-tnb-hair" />
+						{/each}
+					</div>
+					<div class="mt-4 grid gap-4 sm:grid-cols-2">
+						{#each r.images.filter((im) => im.kind === 'menu') as im (im.src)}
+							<figure>
+								<img src={im.src} alt={t(im.alt)} width={im.width} height={im.height} loading="lazy" decoding="async" class="h-auto w-full rounded-2xl border border-tnb-hair" />
+								{#if im.caption}<figcaption class="mt-2 text-sm font-semibold text-tnb-ink-soft">{t(im.caption)}</figcaption>{/if}
+							</figure>
+						{/each}
+					</div>
+				{/if}
 				<ul class="mt-8 grid gap-4 md:grid-cols-2">
 					{#each r.items as it (it.title.en)}
 						<li class="flex flex-col rounded-2xl bg-tnb-mist p-5 sm:p-6 {it.earlyAccess ? 'ring-1 ring-emerald-200 md:col-span-2' : ''}">
