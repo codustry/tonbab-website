@@ -81,7 +81,8 @@ export type FeatureVisual =
   | "members"
   | "leads"
   | "quality"
-  | "compliance";
+  | "compliance"
+  | "line";
 export type ChannelState = "live" | "dev" | "soon" | "off";
 
 export interface FeatureContent {
@@ -1303,8 +1304,8 @@ export const features: FeatureContent[] = [
       en: "Thai tax done properly — from 50 Tawi to PP30",
     },
     lede: {
-      th: "จ่ายเงินแล้วได้หนังสือรับรอง 50 ทวิ ทันที สิ้นเดือนได้รายงานภาษีพร้อมยื่น ไม่ต้องกรอกซ้ำ",
-      en: "Pay a vendor and the 50 Tawi certificate is ready; at month end the tax reports are ready to file — nothing re-typed.",
+      th: "จ่ายเงินแล้วได้ 50 ทวิ สิ้นเดือนได้รายงานและไฟล์ภาษีพร้อมยื่น ลูกค้าสแกน QR ขอใบกำกับภาษีเต็มรูปเองได้",
+      en: "Pay a vendor and the 50 Tawi is ready, month-end tax reports and files are ready to submit, and customers request a full tax invoice by QR.",
     },
     answer: {
       th: "หนังสือรับรองการหักภาษี ณ ที่จ่าย (50 ทวิ) คือเอกสารที่ผู้จ่ายเงินต้องออกให้ผู้รับเงินเมื่อหักภาษี ณ ที่จ่าย Tonbab ออก 50 ทวิ จากรายการจ่ายเงินพร้อมเลขผู้เสียภาษีและที่อยู่ของผู้รับเงิน รวมยอดเข้า ภ.ง.ด.3/53 และทำรายงานภาษีซื้อ-ขายกับ ภ.พ.30 ให้ ฝั่งเงินเดือนออก 50 ทวิ รายพนักงานได้ด้วย",
@@ -1331,6 +1332,16 @@ export const features: FeatureContent[] = [
         body: {
           th: "ใบกำกับภาษี รายงานภาษีซื้อ-ภาษีขาย และ ภ.พ.30 จากเอกสารในระบบโดยตรง",
           en: "Tax invoices, purchase and sales VAT reports and PP30 straight from the documents in the system.",
+        },
+      },
+      {
+        title: {
+          th: "ใบกำกับภาษีเต็มรูปผ่าน QR",
+          en: "Full tax invoice by QR",
+        },
+        body: {
+          th: "ลูกค้าสแกน QR บนใบเสร็จเพื่อขอใบกำกับภาษีเต็มรูป ฝ่ายบัญชีอนุมัติและส่งจากกล่องคำขอ",
+          en: "Customers scan the QR on their receipt to ask for a full tax invoice; accounting approves and delivers it from one inbox.",
         },
       },
       {
@@ -2174,6 +2185,125 @@ export const features: FeatureContent[] = [
     ],
     related: ["crm-lead-campaigns", "mobile", "security"],
     modules: ["crm"],
+  },
+  {
+    key: "line",
+    module: "people",
+    keyword: {
+      th: "ใช้ระบบ ERP ผ่าน LINE",
+      en: "Use your ERP from LINE",
+    },
+    seoTitle: {
+      th: "ใช้ Tonbab ผ่าน LINE เมนูตามหน้าที่ อนุมัติ ลางาน เช็กสต็อก | Tonbab",
+      en: "Tonbab on LINE: A Menu per Role, Approvals, Leave, Stock | Tonbab",
+    },
+    metaDescription: {
+      th: "เชื่อมบัญชีกับ LINE @tonbab แล้วได้เมนูตามหน้าที่ ดูงานของฉันและรออนุมัติ ลางาน เช็กสต็อกในแชต และส่งรูปบิลเพื่อเบิกค่าใช้จ่าย",
+      en: "Link your account to @tonbab on LINE for a menu that fits your role: see your work and approvals, request leave, check stock in chat and send bill photos to claim.",
+    },
+    eyebrow: {
+      th: "ทั้งระบบ · ใช้ผ่าน LINE",
+      en: "Platform · On LINE",
+    },
+    h1: {
+      th: "เมนู LINE ตามหน้าที่ของแต่ละคน",
+      en: "A LINE menu for each role, linked in one tap",
+    },
+    lede: {
+      th: "เจ้าของและทีมดูงาน รออนุมัติ ลางาน และเช็กสต็อกได้ในแชต @tonbab และส่งรูปบิลเข้ามาเบิกได้",
+      en: "Owners and staff see their work and approvals, request leave and check stock in the @tonbab chat, and send bill photos to claim.",
+    },
+    answer: {
+      th: "Tonbab ใช้ผ่าน LINE ได้ด้วยบัญชีทางการ @tonbab เชื่อมบัญชีใน LINE แล้วเลือกบริษัท เมนูด้านล่างแชตจะเปลี่ยนตามหน้าที่และสิทธิ์ของคุณ งานของฉัน รออนุมัติ ลางาน และเช็กสต็อกตอบในแชต ปุ่มอื่นเปิดหน้าใน Tonbab และส่งรูปหรือ PDF บิลเพื่อไปตรวจและส่งเบิกได้",
+      en: "Tonbab works on LINE through the official account @tonbab. Link your account inside LINE and pick your companies, and the menu under the chat changes to fit your role and permissions. My work, approvals, leave and stock answer in the chat, other tiles open the page in Tonbab, and a bill photo or PDF can be sent in to check and claim.",
+    },
+    visual: "line",
+    ai: true,
+    highlights: [
+      {
+        title: { th: "เมนูตามหน้าที่", en: "A menu per role" },
+        body: {
+          th: "เจ้าของกิจการ ฝ่ายขาย บัญชี จัดซื้อ คลังสินค้า ผลิต บุคคล หน้าร้าน และพนักงาน มีเมนูของตัวเองพร้อมแท็บ แสดงตามสิทธิ์",
+          en: "Owner, sales, accounting, purchasing, warehouse, production, HR, shop and staff each have a menu with tabs, shown by permission.",
+        },
+      },
+      {
+        title: { th: "เชื่อมในแตะเดียว", en: "Link in one tap" },
+        body: {
+          th: "กดเชื่อมใน LINE ยืนยันบัญชี เลือกบริษัท แล้วเมนูจะเปลี่ยนตามหน้าที่ของคุณ",
+          en: "Tap to link inside LINE, confirm your account, pick your companies, and the menu switches to your role.",
+        },
+      },
+      {
+        title: { th: "ตอบในแชต", en: "Answers in the chat" },
+        body: {
+          th: "งานของฉัน รออนุมัติ ลางาน และเช็กสต็อก ตอบเป็นการ์ดอ่านง่ายในแชต",
+          en: "My work, approvals, leave and stock come back as clear cards in the chat.",
+        },
+      },
+      {
+        title: { th: "ส่งรูปบิลเพื่อเบิก", en: "Send a bill to claim" },
+        body: {
+          th: "ส่งรูปหรือ PDF ในแชต แล้วกดลิงก์เพื่อตรวจและส่งเบิก ให้ Tonbab AI อ่านได้ ใช้ 1 เครดิต AI",
+          en: "Send a photo or PDF in the chat, open the link to check and submit it. Tonbab AI can read it for 1 AI credit.",
+        },
+      },
+    ],
+    statusRows: [
+      {
+        name: { th: "เชื่อมบัญชีใน LINE", en: "Link your account inside LINE" },
+        group: { th: "LINE @tonbab", en: "LINE @tonbab" },
+        state: "live",
+      },
+      {
+        name: { th: "เมนูตามหน้าที่และสิทธิ์", en: "Menu by role and permission" },
+        group: { th: "LINE @tonbab", en: "LINE @tonbab" },
+        state: "live",
+      },
+      {
+        name: { th: "งานของฉัน รออนุมัติ ลางาน เช็กสต็อก ในแชต", en: "My work, approvals, leave and stock in chat" },
+        group: { th: "LINE @tonbab", en: "LINE @tonbab" },
+        state: "live",
+      },
+      {
+        name: { th: "ส่งรูปบิลเพื่อเบิกค่าใช้จ่าย", en: "Send a bill photo to claim" },
+        group: { th: "LINE @tonbab", en: "LINE @tonbab" },
+        state: "live",
+      },
+      {
+        name: { th: "แตะปุ่มในเมนูแล้วเข้าสู่ระบบอัตโนมัติ", en: "Automatic sign-in from a menu tile" },
+        group: { th: "LINE @tonbab", en: "LINE @tonbab" },
+        state: "soon",
+      },
+    ],
+    plan: {
+      th: "ใช้ได้ทุกแพ็กเกจ การให้ Tonbab AI อ่านบิลใช้เครดิต AI รายเดือน",
+      en: "Available on every plan. Reading a bill with Tonbab AI uses your monthly AI credits.",
+    },
+    faq: [
+      {
+        q: {
+          th: "ต้องมี LINE OA ของบริษัทเองไหม?",
+          en: "Do we need our own LINE OA?",
+        },
+        a: {
+          th: "ไม่ต้อง เมนูตามหน้าที่อยู่บนบัญชีทางการ @tonbab เพิ่มเพื่อนแล้วเชื่อมบัญชีได้เลย",
+          en: "No. The role menus are on the official @tonbab account. Add it as a friend and link your account.",
+        },
+      },
+      {
+        q: {
+          th: "คนอื่นเห็นข้อมูลที่ไม่ควรเห็นไหม?",
+          en: "Can people see things they should not?",
+        },
+        a: {
+          th: "คำตอบและปุ่มแสดงตามสิทธิ์ของแต่ละคนใน Tonbab",
+          en: "Answers and tiles follow each person's permissions in Tonbab.",
+        },
+      },
+    ],
+    related: ["ai-receipt-scan", "mobile", "omnichannel-chat"],
+    modules: ["people", "accounting"],
   },
   {
     key: "mobile",

@@ -14,6 +14,7 @@
 	export function brandKeyFor(label: string): BrandKey | null {
 		const l = label.toLowerCase();
 		if (l === 'ig') return 'instagram';
+		if (l === 'fb') return 'facebook';
 		return (Object.keys(BRAND_NAMES) as BrandKey[]).find((k) => l.startsWith(k)) ?? null;
 	}
 </script>

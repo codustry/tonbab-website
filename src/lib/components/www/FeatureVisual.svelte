@@ -33,6 +33,7 @@
 		leads: { en: 'Lead campaign: a QR per salesperson and the funnel to won value (example data)', th: 'แคมเปญลีด: QR ต่อเซลส์ และฟันเนลถึงยอดปิด (ข้อมูลตัวอย่าง)' },
 		quality: { en: 'Inspection lot decision and the NCR it opens (example data)', th: 'ตัดสินผลล็อตตรวจ และใบ NCR ที่เปิดให้ (ข้อมูลตัวอย่าง)' },
 		compliance: { en: 'ISO 9001 program: certificate countdown and clause status (example data)', th: 'โปรแกรม ISO 9001: นับถอยหลังใบรับรองและสถานะข้อกำหนด (ข้อมูลตัวอย่าง)' },
+		line: { en: 'The owner menu on LINE', th: 'เมนูของเจ้าของกิจการบน LINE' },
 		receipt: { en: 'Receipt scan: fields filled, checked and highlighted, saved as a draft (example data)', th: 'สแกนใบเสร็จ: กรอกให้ ตรวจให้ ไฮไลต์ช่องที่ต้องดู แล้วเก็บเป็นฉบับร่าง (ข้อมูลตัวอย่าง)' }
 	};
 
@@ -110,7 +111,10 @@
 
 <figure class="min-w-0">
 	<div aria-hidden="true">
-		{#if visual === 'landed'}
+		{#if visual === 'line'}
+			<!-- The real LINE menu (static/whats-new), not a drawing. -->
+			<img src="/whats-new/line-menu-owner.webp" alt="" width="1000" height="673" loading="lazy" decoding="async" class="h-auto w-full rounded-xl border border-tnb-line shadow-[0_10px_30px_-12px_rgba(23,22,28,0.2)]" />
+		{:else if visual === 'landed'}
 			<div class="overflow-hidden rounded-xl border border-tnb-line bg-white shadow-[0_10px_30px_-12px_rgba(23,22,28,0.2)]">
 				<div class="flex items-center justify-between border-b border-tnb-line bg-tnb-mist px-4 py-2.5 text-xs">
 					<span class="font-semibold text-tnb-ink">RFQ · PR-2026-0142</span>

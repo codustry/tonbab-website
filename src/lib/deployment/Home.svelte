@@ -169,7 +169,7 @@
 	// "New in Tonbab" band — the four areas that shipped in December 2026.
 	// Every card links to a /features page whose status table says what is
 	// live and what is still coming.
-	// (the four keys live in scripts/perf/gen-marketing-index.ts)
+	// (the six keys live in scripts/perf/gen-marketing-index.ts; last refreshed Jan 2027)
 	const newFeatures = featureHomeCards;
 
 	const trust = [m.mkt_trust_bilingual, m.mkt_trust_pwa, m.mkt_trust_promptpay];
@@ -356,12 +356,12 @@
 	</div>
 </section>
 
-<!-- ───────────────────── New in Tonbab (Dec 2026) ───────────────────── -->
+<!-- ───────────────────── New in Tonbab (Jan 2027) ───────────────────── -->
 <section class="border-t border-tnb-hair bg-white" aria-labelledby="new-title">
 	<div class="container mx-auto max-w-6xl px-4 py-20">
-		<p class="text-sm font-semibold tracking-wider text-tnb-blue uppercase">{t({ en: 'New in Tonbab · December 2026', th: 'ใหม่ใน Tonbab · ธันวาคม 2569' })}</p>
-		<h2 id="new-title" class="mt-3 max-w-3xl text-3xl font-bold tracking-tight text-balance text-tnb-ink sm:text-4xl">{t({ en: 'From the first chat to the repeat order', th: 'ตั้งแต่แชทแรก จนถึงออเดอร์ซ้ำ' })}</h2>
-		<p class="mt-4 max-w-2xl text-lg leading-relaxed text-tnb-ink-soft">{t({ en: 'Lead campaigns for your sales team, one inbox for every chat, a membership programme for your shop and direct connections to your online shops — all on the same customers and stock.', th: 'แคมเปญลีดสำหรับทีมขาย กล่องแชทรวมทุกช่องทาง ระบบสมาชิกสำหรับร้าน และการเชื่อมร้านออนไลน์โดยตรง — ใช้ลูกค้าและสต็อกชุดเดียวกันทั้งหมด' })}</p>
+		<p class="text-sm font-semibold tracking-wider text-tnb-blue uppercase">{t({ en: 'New in Tonbab · January 2027', th: 'ใหม่ใน Tonbab · มกราคม 2570' })}</p>
+		<h2 id="new-title" class="mt-3 max-w-3xl text-3xl font-bold tracking-tight text-balance text-tnb-ink sm:text-4xl">{t({ en: 'Work from LINE, from the first chat to the repeat order', th: 'ทำงานจาก LINE ได้ ตั้งแต่แชทแรกจนถึงออเดอร์ซ้ำ' })}</h2>
+		<p class="mt-4 max-w-2xl text-lg leading-relaxed text-tnb-ink-soft">{t({ en: 'A LINE menu for each role, Thai tax done, one inbox for every chat, your online shops connected, a membership programme and lead campaigns — all on the same customers and stock.', th: 'เมนู LINE ตามหน้าที่ ภาษีไทยครบ กล่องแชทรวม เชื่อมร้านออนไลน์ ระบบสมาชิก และแคมเปญลีด ใช้ลูกค้าและสต็อกชุดเดียวกันทั้งหมด' })}</p>
 		<div class="mt-10 grid gap-5 md:grid-cols-2">
 			{#each newFeatures as f (f.key)}
 				{@const th = SUITE_THEME[f.module]}
